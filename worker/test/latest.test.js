@@ -85,7 +85,7 @@ const samplePayload = {
     {
       title: "Happy Thanksgiving from Tarmac Time",
       platform: "both",
-      publish_date: Date.parse("2026-11-24T16:00:00Z") / 1000,
+      publish_date: Date.parse("2027-11-24T16:00:00Z") / 1000,
       web_url: THANKS,
     },
     {

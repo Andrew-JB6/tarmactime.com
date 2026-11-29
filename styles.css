@@ -310,6 +310,20 @@ footer p {
   letter-spacing: 0.08em;
 }
 
+footer .credit {
+  margin-top: 0.55rem;
+  letter-spacing: 0.04em;
+}
+
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
 @media (min-width: 760px) {
   .brand {
     padding-top: 5.5rem;
@@ -707,4 +721,70 @@ footer p {
   color: var(--gold);
   font-family: var(--serif);
   font-size: 1.25rem;
+}
+
+/* ---- Open issue ------------------------------------------------------- */
+
+.issue-page {
+  padding-bottom: 1rem;
+}
+
+.issue-kicker {
+  margin: 0.4rem 0 0;
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.issue-hero {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+  margin: 1.5rem auto 0;
+  border: 1px solid rgba(201, 164, 76, 0.3);
+}
+
+.issue-body {
+  margin-top: 2rem;
+  color: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.issue-body p {
+  margin: 0.85rem 0;
+}
+
+.issue-body ul,
+.issue-body ol {
+  margin: 0.45rem 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.issue-body li {
+  margin: 0.2rem 0;
+}
+
+.issue-body strong,
+.issue-body b {
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.issue-body a {
+  color: var(--gold);
+}
+
+.issue-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.issue-body mark {
+  background: transparent;
+  color: inherit;
 }

@@ -218,8 +218,23 @@
     if (first) first.focus();
   }
 
-  function readerUrl(id) {
-    return "/issue/?id=" + encodeURIComponent(id);
+  // Keep in step with PUBLIC_ISSUE_AGE_MS in scripts/build-public-pages.mjs.
+  var PUBLIC_ISSUE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function publicPath(post) {
+    if (!post || typeof post.slug !== "string") return "";
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)) return "";
+    var published = Date.parse(post.publish_date);
+    if (isNaN(published) || Date.now() - published <= PUBLIC_ISSUE_AGE_MS) return "";
+    return "/issue/" + post.slug + "/";
+  }
+
+  function readerUrl(post) {
+    return publicPath(post) || "/issue/?id=" + encodeURIComponent(post.id);
+  }
+
+  function isOpenHref(href) {
+    return /^\/issue\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(href || "");
   }
 
   // ---- issues list (home page) ------------------------------------------------
@@ -232,8 +247,9 @@
     posts.forEach(function (post) {
       var li = el("li", "issue");
       var a = el("a", "issue-link");
-      a.href = readerUrl(post.id);
+      a.href = readerUrl(post);
       a.setAttribute("data-id", post.id);
+      if (publicPath(post)) a.setAttribute("data-public", "true");
       if (post.thumbnail_url) {
         var img = el("img", "issue-thumb");
         img.src = post.thumbnail_url;
@@ -259,6 +275,7 @@
     if (a.__ttBound) return;
     a.__ttBound = true;
     a.addEventListener("click", function (event) {
+      if (isOpenHref(a.getAttribute("href"))) return;
       if (getToken()) return;
       event.preventDefault();
       var titleNode = a.querySelector(".issue-title");
@@ -312,14 +329,19 @@
         if (!data || !data.posts) return;
         var bySlug = {};
         data.posts.forEach(function (post) {
-          if (post.slug) bySlug[post.slug] = post.id;
+          if (post.slug) bySlug[post.slug] = post;
         });
         Array.prototype.forEach.call(doc.querySelectorAll("a[href]"), function (a) {
           try {
             var url = new URL(a.getAttribute("href"));
             var m = url.pathname.match(/^\/p\/([^/]+)\/?$/);
-            if (url.hostname === "tarmactime.beehiiv.com" && m && bySlug[m[1]]) {
-              a.setAttribute("href", location.origin + "/issue/?id=" + encodeURIComponent(bySlug[m[1]]));
+            var post = m && bySlug[m[1]];
+            if (url.hostname === "tarmactime.beehiiv.com" && post) {
+              var open = publicPath(post);
+              a.setAttribute(
+                "href",
+                open || location.origin + "/issue/?id=" + encodeURIComponent(post.id)
+              );
             }
           } catch (e) {}
         });
@@ -414,8 +436,33 @@
       });
     }
 
+    function start() {
+      fetch(API + "/posts", { headers: { Accept: "application/json" } })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (data) {
+          var posts = (data && data.posts) || [];
+          var post = id === "latest" ? posts[0] : null;
+          if (!post) {
+            for (var i = 0; i < posts.length; i++) {
+              if (posts[i].id === id) post = posts[i];
+            }
+          }
+          var path = publicPath(post);
+          if (!path) return load();
+          return fetch(path).then(function (res) {
+            if (res.ok) location.replace(path);
+            else load();
+          });
+        })
+        .catch(function () {
+          load();
+        });
+    }
+
     window.addEventListener("resize", fit);
-    load();
+    start();
   }
 
   window.TarmacGate = { setToken: setToken };

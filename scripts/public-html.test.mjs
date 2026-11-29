@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
@@ -42,11 +42,28 @@ test("homepage is crawlable and the signup form is intact", () => {
     graph.map((node) => node["@type"]).sort(),
     ["Organization", "Periodical", "WebSite"]
   );
+  const org = graph.find((node) => node["@type"] === "Organization");
+  assert.equal(org.founder["@type"], "Person");
+  assert.equal(org.founder.name, "Andrew Brecht");
+  assert.equal(org.founder.url, "https://andrewbrecht.com/");
+  assert.ok(org.sameAs.includes("https://tarmactime.beehiiv.com/"));
+  assert.ok(org.sameAs.includes("https://andrewbrecht.com/"));
+
   const list = blocks.find((block) => block["@type"] === "ItemList");
   assert.ok(list.numberOfItems >= 1);
   assert.equal(list.itemListElement[0].item["@type"], "PublicationIssue");
-  assert.equal(list.itemListElement[0].item.isAccessibleForFree, false);
-  assert.equal(typeof list.itemListElement[0].item.name, "string");
+  for (const entry of list.itemListElement) {
+    const item = entry.item;
+    assert.equal(typeof item.name, "string");
+    assert.equal(typeof item.isAccessibleForFree, "boolean");
+    if (item.isAccessibleForFree) {
+      assert.match(item.url, /^https:\/\/tarmactime\.com\/issue\/[a-z0-9-]+\/$/);
+    } else {
+      assert.equal(item.url, undefined);
+    }
+  }
+  assert.match(home, /Created by Andrew Brecht/);
+  assert.match(home, /href="https:\/\/andrewbrecht\.com\/"/);
 });
 
 test("archive lists the same public issues and issue pages stay gated", () => {
@@ -72,8 +89,30 @@ test("robots and sitemap name the public pages", () => {
   assert.match(robots, /Sitemap: https:\/\/tarmactime\.com\/sitemap\.xml/);
   assert.match(sitemap, /<loc>https:\/\/tarmactime\.com\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/tarmactime\.com\/archive\/<\/loc>/);
-  assert.doesNotMatch(sitemap, /\/issue\//);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/tarmactime\.com\/issue\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /\/issue\/\?/);
   assert.doesNotMatch(sitemap, /\/latest\//);
   assert.equal(favicon.subarray(0, 4).toString("hex"), "00000100");
   assert.match(join, /https:\/\/tarmactime-signup\.tarmactime\.workers\.dev\//);
+  for (const html of [home, archive, issue, latest, missing]) {
+    assert.match(html, /Created by Andrew Brecht/);
+    assert.match(html, /href="https:\/\/andrewbrecht\.com\/"/);
+  }
+});
+
+test("open issue pages are crawlable and listed in the sitemap", async () => {
+  const entries = await readdir(new URL("../issue", import.meta.url), { withFileTypes: true });
+  const pages = entries.filter((entry) => entry.isDirectory());
+  for (const entry of pages) {
+    const page = await readFile(new URL(`../issue/${entry.name}/index.html`, import.meta.url), "utf8");
+    assert.equal(page.includes("noindex"), false, entry.name);
+    assert.match(page, new RegExp(`rel="canonical" href="https://tarmactime.com/issue/${entry.name}/"`));
+    assert.match(page, /"@type": "NewsArticle"/);
+    assert.match(page, /"name": "Andrew Brecht"/);
+    assert.match(page, /"name": "Tarmac Time"/);
+    assert.match(page, /id="join-form"/);
+    assert.match(page, /Created by Andrew Brecht/);
+    assert.match(sitemap, new RegExp(`<loc>https://tarmactime.com/issue/${entry.name}/</loc>`));
+    assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  }
 });
