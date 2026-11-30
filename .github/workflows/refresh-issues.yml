@@ -34,14 +34,17 @@ jobs:
       - name: Check the page builder
         run: node --test scripts/build-public-pages.test.mjs
 
-      - name: Rebuild the issue list, archive, and sitemap
+      - name: Rebuild the issue list, open issues, and sitemap
+        env:
+          BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
+          BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
         run: node scripts/build-public-pages.mjs
 
       - name: Commit updated public pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html archive/index.html sitemap.xml
+          git add -A -- index.html archive/index.html sitemap.xml issue
           if git diff --cached --quiet; then
             echo "Public issue list is already current."
             exit 0

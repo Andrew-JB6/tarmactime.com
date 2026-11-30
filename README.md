@@ -65,9 +65,11 @@ Apex `A` records, all four:
 
 ## Search
 
-The homepage and `/archive/` are the public pages. `/issue/` and `/latest/` stay `noindex`, and issue text stays behind the subscriber gate.
+The homepage and `/archive/` are public. An issue published more than 30 days ago is public too: the daily build writes it to `/issue/<slug>/` with the full letter, a title and description, NewsArticle JSON-LD, and a canonical URL, and adds that URL to `sitemap.xml`. Newer issues stay behind the subscriber gate. `/issue/` (the reader, addressed with `?id=`) and `/latest/` stay `noindex`.
 
-`scripts/build-public-pages.mjs` reads the public list at `https://tarmactime-signup.tarmactime.workers.dev/posts` and writes titles, dates, and subtitles into `index.html` and `archive/index.html`, between the `issues:start` and `issues:end` comments. It also writes `sitemap.xml`. It does not request issue bodies.
+`scripts/build-public-pages.mjs` reads the public list at `https://tarmactime-signup.tarmactime.workers.dev/posts` and writes titles, dates, and subtitles into `index.html` and `archive/index.html`, between the `issues:start` and `issues:end` comments. That list does not include issue bodies. For each issue older than 30 days, the script asks the beehiiv API for `free_rss_content` (`data.content.free.rss`) and writes `issue/<slug>/index.html`. It also writes `sitemap.xml`.
+
+The API key is `BEEHIIV_API_KEY`, the same key already stored as a Worker secret. Add it as a repository Actions secret so the daily job can keep publishing issues as they age past 30 days. `BEEHIIV_PUBLICATION_ID` is optional; if it is unset the script uses `pub_90708af4-4ca0-4fe3-a057-1d9707d0aa06`.
 
 GitHub Actions runs that script every day, and when `main` changes the script or those pages. The workflow commits the result to `main`. In the repository settings, Actions needs permission to write to `main`. You can also run the workflow by hand from the Actions tab.
 
