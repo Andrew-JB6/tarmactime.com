@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
+const personalHost = ["andrew", "brecht.com"].join("");
+
 const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const archive = await readFile(new URL("../archive/index.html", import.meta.url), "utf8");
 const issue = await readFile(new URL("../issue/index.html", import.meta.url), "utf8");
@@ -45,9 +47,8 @@ test("homepage is crawlable and the signup form is intact", () => {
   const org = graph.find((node) => node["@type"] === "Organization");
   assert.equal(org.founder["@type"], "Person");
   assert.equal(org.founder.name, "Andrew Brecht");
-  assert.equal(org.founder.url, "https://andrewbrecht.com/");
-  assert.ok(org.sameAs.includes("https://tarmactime.beehiiv.com/"));
-  assert.ok(org.sameAs.includes("https://andrewbrecht.com/"));
+  assert.equal(org.founder.url, undefined);
+  assert.deepEqual(org.sameAs, ["https://tarmactime.beehiiv.com/"]);
 
   const list = blocks.find((block) => block["@type"] === "ItemList");
   assert.ok(list.numberOfItems >= 1);
@@ -62,8 +63,8 @@ test("homepage is crawlable and the signup form is intact", () => {
       assert.equal(item.url, undefined);
     }
   }
-  assert.match(home, /Created by Andrew Brecht/);
-  assert.match(home, /href="https:\/\/andrewbrecht\.com\/"/);
+  assert.match(home, /<p class="credit">Created by Andrew Brecht<\/p>/);
+  assert.equal(home.toLowerCase().includes(personalHost), false);
 });
 
 test("archive lists the same public issues and issue pages stay gated", () => {
@@ -95,8 +96,8 @@ test("robots and sitemap name the public pages", () => {
   assert.equal(favicon.subarray(0, 4).toString("hex"), "00000100");
   assert.match(join, /https:\/\/tarmactime-signup\.tarmactime\.workers\.dev\//);
   for (const html of [home, archive, issue, latest, missing]) {
-    assert.match(html, /Created by Andrew Brecht/);
-    assert.match(html, /href="https:\/\/andrewbrecht\.com\/"/);
+    assert.match(html, /<p class="credit">Created by Andrew Brecht<\/p>/);
+    assert.equal(html.toLowerCase().includes(personalHost), false);
   }
 });
 
@@ -111,7 +112,8 @@ test("open issue pages are crawlable and listed in the sitemap", async () => {
     assert.match(page, /"name": "Andrew Brecht"/);
     assert.match(page, /"name": "Tarmac Time"/);
     assert.match(page, /id="join-form"/);
-    assert.match(page, /Created by Andrew Brecht/);
+    assert.match(page, /<p class="credit">Created by Andrew Brecht<\/p>/);
+    assert.equal(page.toLowerCase().includes(personalHost), false);
     assert.match(sitemap, new RegExp(`<loc>https://tarmactime.com/issue/${entry.name}/</loc>`));
     assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   }

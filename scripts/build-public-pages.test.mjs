@@ -144,8 +144,8 @@ test("adds publication issues as JSON-LD and a sitemap of indexable pages", () =
   assert.match(rendered.pages[0].html, /"name": "Andrew Brecht"/);
   assert.match(rendered.pages[0].html, /"name": "Tarmac Time"/);
   assert.match(rendered.pages[0].html, /id="join-form"/);
-  assert.match(rendered.pages[0].html, /Created by Andrew Brecht/);
-  assert.match(rendered.pages[0].html, /https:\/\/andrewbrecht\.com\//);
+  assert.match(rendered.pages[0].html, /<p class="credit">Created by Andrew Brecht<\/p>/);
+  assert.equal(rendered.pages[0].html.toLowerCase().includes(["andrew", "brecht.com"].join("")), false);
   assert.match(rendered.pages[0].html, /tarmactime\.beehiiv\.com\/p\/tarmac-time-criteria/);
 });
 

@@ -474,7 +474,6 @@ export function renderIssuePage(post, options = {}) {
     author: {
       "@type": "Person",
       name: "Andrew Brecht",
-      url: "https://andrewbrecht.com/",
     },
     publisher: {
       "@type": "Organization",
@@ -598,7 +597,7 @@ ${body}
 
     <footer class="wrap">
       <p>© 2026 Tarmac Time</p>
-      <p class="credit"><a href="https://andrewbrecht.com/">Created by Andrew Brecht</a></p>
+      <p class="credit">Created by Andrew Brecht</p>
     </footer>
     <script src="/join.js" defer></script>
   </body>
