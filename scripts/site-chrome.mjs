@@ -32,6 +32,7 @@ export function headerHtml({ current = "" } = {}) {
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           ${item("/jobs/", "Jobs", "jobs")}
           ${item("/archive/", "Issues", "issues")}
+          ${item("/operators/", "Operators", "operators")}
           ${item("/time-bands/", "Time Bands", "bands")}
           ${item("/criteria/", "Criteria", "criteria")}
           ${item("/#join", "Subscribe", "subscribe")}
@@ -49,6 +50,7 @@ export function footerHtml() {
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
           <a href="/archive/">Issues</a>
+          <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time bands</a>
           <a href="/criteria/">Criteria</a>
           <a href="/aircraft/">Aircraft</a>

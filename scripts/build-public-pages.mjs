@@ -780,7 +780,7 @@ async function main() {
   const gated = usable.length - result.open;
   console.log(
     `Wrote ${result.open} open ${result.open === 1 ? "issue" : "issues"}, ` +
-      `${result.jobs} parsed postings, and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
+      `${result.jobs} parsed postings, ${result.operators} operators, and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
   );
 }
 

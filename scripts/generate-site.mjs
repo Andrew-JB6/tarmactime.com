@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
 import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
+import { groupOperators, operatorsLd, renderOperatorsMain } from "./operators.mjs";
 import { breadcrumbLd, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
@@ -151,6 +152,7 @@ ${jsonForScript(breadcrumbLd([
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="/jobs/">Jobs</a>
           <a href="/archive/">Issues</a>
+          <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time Bands</a>
           <a href="/criteria/">Criteria</a>
           <a href="/#join">Subscribe</a>
@@ -176,6 +178,7 @@ ${signupHtml({ title: "Get the next issue", lede: "This issue is open. Join the 
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
           <a href="/archive/">Issues</a>
+          <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time bands</a>
           <a href="/criteria/">Criteria</a>
           <a href="/aircraft/">Aircraft</a>
@@ -537,11 +540,50 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
     )
   );
 
+  const directory = groupOperators(jobs);
+  const listed = directory.operators.reduce((sum, operator) => sum + operator.count, 0);
+  if (listed + directory.unnamed !== jobs.length) {
+    throw new Error(`Operator directory covers ${listed + directory.unnamed} of ${jobs.length} postings.`);
+  }
+  const operatorsUrl = `${SITE}/operators/`;
+  const operatorsTitle = "Business Aviation Operator Directory — Tarmac Time";
+  const operatorsDescription = `${directory.operators.length} operators and employers named in public Tarmac Time issues, with published bases, aircraft, and links to the source issue.`;
+  await writePage(
+    root,
+    "operators/index.html",
+    pageHtml({
+      title: operatorsTitle,
+      description: operatorsDescription,
+      canonical: operatorsUrl,
+      current: "operators",
+      jsonLd: [
+        operatorsLd({
+          operators: directory.operators,
+          canonical: operatorsUrl,
+          title: operatorsTitle,
+          description: operatorsDescription,
+          site: SITE,
+        }),
+        breadcrumbLd([crumbsHome, { name: "Operators", url: operatorsUrl }]),
+      ],
+      main: `${renderOperatorsMain({
+        ...directory,
+        postingCount: jobs.length,
+        issueCount: open.length,
+        formatDate: formatIssueDate,
+        aircraftPages: new Set(aircraftPages.map((family) => family.slug)),
+      })}
+${signupHtml({ title: "Get the next letter", lede: "New issues arrive every other week with named employers and direct Sourced links." })}`,
+      extraScripts: ["/operators.js"],
+    })
+  );
+
   const lastmod = usable.length ? usable[0].publish_date.slice(0, 10) : "";
   const urls = [
     `${SITE}/`,
     `${SITE}/jobs/`,
     `${SITE}/archive/`,
+    `${SITE}/operators/`,
     `${SITE}/criteria/`,
     `${SITE}/time-bands/`,
     `${SITE}/time-bands/low-time/`,
@@ -563,7 +605,7 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
     `</urlset>\n`;
   await writeFile(path.join(root, "sitemap.xml"), sitemap);
 
-  return { open: open.length, jobs: jobs.length, aircraft: aircraftPages.length, paid: paid.length };
+  return { open: open.length, jobs: jobs.length, aircraft: aircraftPages.length, paid: paid.length, operators: directory.operators.length };
 }
 
 export async function loadOfflinePosts(root) {
