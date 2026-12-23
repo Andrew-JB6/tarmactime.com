@@ -76,7 +76,7 @@
       '<form class="gate-form gate-join join-form" novalidate>' +
       '<div class="hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" value="" /></label></div>' +
       '<div class="join-fields">' +
-      '<div class="field"><label for="gate-name">First name <span>Optional</span></label>' +
+      '<div class="field"><label for="gate-name">First name</label>' +
       '<input id="gate-name" name="first_name" type="text" autocomplete="given-name" maxlength="80" /></div>' +
       '<div class="field"><label for="gate-email">Email</label>' +
       '<input id="gate-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required /></div>' +
@@ -314,7 +314,7 @@
     '<base target="_blank">' +
     "<style>html,body{margin:0;background:#0B0B0B;overflow:hidden}" +
     "img{max-width:100%;height:auto}" +
-    "a,a.link,a *{color:#C9A44C !important;-webkit-text-decoration-color:#C9A44C !important;text-decoration-color:#C9A44C !important}" +
+    "a,a.link,a *{color:#C9A24A !important;-webkit-text-decoration-color:#C9A24A !important;text-decoration-color:#C9A24A !important}" +
     ".bh__byline_social_wrapper{display:none !important}" +
     "mark[style*='#ffffff'],mark[style*='#FFFFFF'],mark[style*='255, 255, 255']{background:transparent !important}</style>";
 
@@ -465,7 +465,11 @@
     start();
   }
 
-  window.TarmacGate = { setToken: setToken };
+  window.TarmacGate = {
+    setToken: setToken,
+    getToken: getToken,
+    clearToken: clearToken,
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {

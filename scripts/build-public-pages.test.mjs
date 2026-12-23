@@ -132,6 +132,17 @@ test("adds publication issues as JSON-LD and a sitemap of indexable pages", () =
   assert.doesNotMatch(rendered.sitemap, /\/latest\//);
   assert.match(rendered.indexHtml, /id="join-form"/);
   assert.match(rendered.archiveHtml, /Happy Thanksgiving from Tarmac Time/);
+  const homeWithoutList = PAGE.replace(/<ol id="issue-list">[\s\S]*?<\/ol>/, '<section id="join"><form id="join-form"></form></section>');
+  const skipped = renderPublicFiles(homeWithoutList, PAGE, POSTS, {
+    now: NOW,
+    bodies: {
+      "post_319ebd95-7021-461d-9516-2b80da606c03": "<p>Welcome aboard.</p>",
+    },
+  });
+  assert.equal(skipped.indexHtml.includes("issues:start"), false);
+  assert.match(skipped.indexHtml, /id="join-form"/);
+  assert.match(skipped.archiveHtml, /Happy Thanksgiving from Tarmac Time/);
+  assert.match(skipped.archiveHtml, /id="issue-list-jsonld"/);
   assert.doesNotMatch(rendered.indexHtml, /Welcome aboard/);
   assert.equal(rendered.pages.length, 1);
   assert.match(rendered.pages[0].html, /Welcome aboard/);
@@ -144,7 +155,7 @@ test("adds publication issues as JSON-LD and a sitemap of indexable pages", () =
   assert.match(rendered.pages[0].html, /"name": "Andrew Brecht"/);
   assert.match(rendered.pages[0].html, /"name": "Tarmac Time"/);
   assert.match(rendered.pages[0].html, /id="join-form"/);
-  assert.match(rendered.pages[0].html, /<p class="credit">Created by Andrew Brecht<\/p>/);
+  assert.match(rendered.pages[0].html, /© 2026 Tarmac Time/);
   assert.equal(rendered.pages[0].html.toLowerCase().includes(["andrew", "brecht.com"].join("")), false);
   assert.match(rendered.pages[0].html, /tarmactime\.beehiiv\.com\/p\/tarmac-time-criteria/);
 });
