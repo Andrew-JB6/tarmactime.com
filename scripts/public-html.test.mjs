@@ -364,4 +364,30 @@ test("the jobs unlock modal keeps its top edge in view", async () => {
 test("the daily refresh commits the operator directory", async () => {
   const workflow = await readFile(new URL("../.github/workflows/refresh-issues.yml", import.meta.url), "utf8");
   assert.match(workflow, /git add -A -- [^\n]*\boperators\b/);
+  assert.match(workflow, /git add -A -- [^\n]*\bcontract-jobs\b/);
+});
+
+test("contract jobs is a noindex coming-soon page linked from every nav", async () => {
+  const page = await readFile(new URL("../contract-jobs/index.html", import.meta.url), "utf8");
+  assert.match(page, /<meta name="robots" content="noindex, follow"/);
+  assert.match(page, /<p class="kicker">Coming soon<\/p>/);
+  assert.match(page, /<h1>Contract Jobs<\/h1>/);
+  assert.match(page, /A dedicated feed for contract pilot flying is coming soon/);
+  assert.match(page, /Join the list to hear when Contract Jobs opens/);
+  assert.match(page, /id="join-form"/);
+  assert.match(page, /src="\/join\.js"/);
+  assert.match(page, /href="\/jobs\/"/);
+  assert.match(page, /href="\/operators\/"/);
+  assert.match(page, /aria-current="page"/);
+  assert.doesNotMatch(page, /class="job-card"/);
+  assert.doesNotMatch(page, /\$\d/);
+  assert.doesNotMatch(sitemap, /\/contract-jobs\//);
+  assert.match(join, /https:\/\/tarmactime-signup\.tarmactime\.workers\.dev\//);
+  for (const sitePage of await sitePages()) {
+    const html = await readFile(sitePage, "utf8");
+    for (const nav of html.match(/<nav class="(?:site-nav|footer-links)"[\s\S]*?<\/nav>/g) || []) {
+      assert.match(nav, /href="\/contract-jobs\/"/, sitePage.pathname);
+      assert.match(nav, /<span>Soon<\/span>/, sitePage.pathname);
+    }
+  }
 });

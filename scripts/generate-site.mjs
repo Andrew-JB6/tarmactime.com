@@ -151,6 +151,7 @@ ${jsonForScript(breadcrumbLd([
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="/jobs/">Jobs</a>
+          <a class="nav-soon" href="/contract-jobs/">Contract Jobs <span>Soon</span></a>
           <a href="/archive/">Issues</a>
           <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time Bands</a>
@@ -177,6 +178,7 @@ ${signupHtml({ title: "Get the next issue", lede: "This issue is open. Join the 
         </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
+          <a class="nav-soon" href="/contract-jobs/">Contract Jobs <span>Soon</span></a>
           <a href="/archive/">Issues</a>
           <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time bands</a>
@@ -545,6 +547,27 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
   if (listed + directory.unnamed !== jobs.length) {
     throw new Error(`Operator directory covers ${listed + directory.unnamed} of ${jobs.length} postings.`);
   }
+  const contractUrl = `${SITE}/contract-jobs/`;
+  await writePage(
+    root,
+    "contract-jobs/index.html",
+    pageHtml({
+      title: "Contract Jobs — Tarmac Time",
+      description: "A dedicated feed for contract pilot flying is coming soon. No contract listings are published here yet.",
+      canonical: contractUrl,
+      robots: "noindex, follow",
+      current: "contract",
+      jsonLd: [breadcrumbLd([crumbsHome, { name: "Contract Jobs", url: contractUrl }])],
+      main: `      <section class="page-hero contract-page">
+          <p class="kicker">Coming soon</p>
+          <h1>Contract Jobs</h1>
+          <p class="lede" style="margin-left:0">A dedicated feed for contract pilot flying is coming soon. This page does not list openings, rates, or a launch date.</p>
+          <p class="contract-links"><a href="/jobs/">Browse public jobs</a> · <a href="/operators/">Operator directory</a></p>
+${signupHtml({ title: "Join the list", lede: "Join the list to hear when Contract Jobs opens" })}
+        </section>`,
+    })
+  );
+
   const operatorsUrl = `${SITE}/operators/`;
   const operatorsTitle = "Business Aviation Operator Directory — Tarmac Time";
   const operatorsDescription = `${directory.operators.length} operators and employers named in public Tarmac Time issues, with published bases, aircraft, and links to the source issue.`;
