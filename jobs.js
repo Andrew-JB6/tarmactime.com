@@ -188,9 +188,6 @@
       " issue · Verify on employer site</p>" +
       '<div class="job-actions">' +
       apply +
-      '<a class="text-link" href="/issue/' +
-      encodeURIComponent(job.issueSlug) +
-      '/">Source issue</a>' +
       "</div></article>"
     );
   }

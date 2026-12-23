@@ -7,7 +7,6 @@ import { groupOperators, postingAircraft, postingBase, postingOperations } from 
 const personalHost = ["andrew", "brecht.com"].join("");
 
 const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const archive = await readFile(new URL("../archive/index.html", import.meta.url), "utf8");
 const issue = await readFile(new URL("../issue/index.html", import.meta.url), "utf8");
 const latest = await readFile(new URL("../latest/index.html", import.meta.url), "utf8");
 const missing = await readFile(new URL("../404.html", import.meta.url), "utf8");
@@ -40,9 +39,7 @@ test("homepage is crawlable and the signup form is intact", () => {
   assert.match(home, /id="company"/);
   assert.match(home, /id="join-status"/);
   assert.ok(home.indexOf('id="join"') < home.indexOf("home-start-panel"));
-  assert.match(home, /href="\/archive\/"/);
-  assert.match(archive, /class="issue-title"/);
-  assert.match(archive, /class="issue-date"/);
+  assert.doesNotMatch(home, /href="\/archive\/"/);
   assert.doesNotMatch(home, /beehiiv\.com\/p\//);
 
   const blocks = jsonLdBlocks(home);
@@ -57,32 +54,13 @@ test("homepage is crawlable and the signup form is intact", () => {
   assert.equal(org.founder.url, undefined);
   assert.deepEqual(org.sameAs, ["https://tarmactime.beehiiv.com/", "https://www.instagram.com/tarmac.time/"]);
 
-  const list = blocks.find((block) => block["@type"] === "ItemList");
-  assert.ok(list.numberOfItems >= 1);
-  assert.equal(list.itemListElement[0].item["@type"], "PublicationIssue");
-  for (const entry of list.itemListElement) {
-    const item = entry.item;
-    assert.equal(typeof item.name, "string");
-    assert.equal(typeof item.isAccessibleForFree, "boolean");
-    if (item.isAccessibleForFree) {
-      assert.match(item.url, /^https:\/\/tarmactime\.com\/issue\/[a-z0-9-]+\/$/);
-    } else {
-      assert.equal(item.url, undefined);
-    }
-  }
+  assert.equal(blocks.some((block) => block["@type"] === "ItemList"), false);
   assert.match(home, /© 2026 Tarmac Time/);
   assert.doesNotMatch(home, /Created by Andrew Brecht/);
   assert.equal(home.toLowerCase().includes(personalHost), false);
 });
 
-test("archive lists the same public issues and issue pages stay gated", () => {
-  assert.match(archive, /<link rel="canonical" href="https:\/\/tarmactime\.com\/archive\/"/);
-  assert.match(archive, /<h1>Past issues<\/h1>/);
-  assert.match(archive, /class="issue-title"/);
-  assert.match(archive, /src="\/gate\.js"/);
-  assert.doesNotMatch(archive, /noindex/);
-  assert.doesNotMatch(archive, /Loading issues/);
-  assert.equal(jsonLdBlocks(archive).some((block) => block["@type"] === "CollectionPage"), true);
+test("the gated reader and latest shortcut stay noindex", () => {
   assert.match(issue, /<meta name="robots" content="noindex"/);
   assert.match(latest, /<meta name="robots" content="noindex"/);
   assert.match(missing, /<meta name="robots" content="noindex"/);
@@ -97,35 +75,16 @@ test("robots and sitemap name the public pages", () => {
   assert.doesNotMatch(robots, /Disallow:/);
   assert.match(robots, /Sitemap: https:\/\/tarmactime\.com\/sitemap\.xml/);
   assert.match(sitemap, /<loc>https:\/\/tarmactime\.com\/<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/tarmactime\.com\/archive\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\//);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/tarmactime\.com\/issue\/<\/loc>/);
   assert.doesNotMatch(sitemap, /\/issue\/\?/);
   assert.doesNotMatch(sitemap, /\/latest\//);
   assert.equal(favicon.subarray(0, 4).toString("hex"), "00000100");
   assert.match(join, /https:\/\/tarmactime-signup\.tarmactime\.workers\.dev\//);
-  for (const html of [home, archive, issue, latest, missing]) {
+  for (const html of [home, issue, latest, missing]) {
     assert.match(html, /© 2026 Tarmac Time/);
     assert.doesNotMatch(html, /Created by Andrew Brecht/);
     assert.equal(html.toLowerCase().includes(personalHost), false);
-  }
-});
-
-test("open issue pages are crawlable and listed in the sitemap", async () => {
-  const entries = await readdir(new URL("../issue", import.meta.url), { withFileTypes: true });
-  const pages = entries.filter((entry) => entry.isDirectory());
-  for (const entry of pages) {
-    const page = await readFile(new URL(`../issue/${entry.name}/index.html`, import.meta.url), "utf8");
-    assert.equal(page.includes("noindex"), false, entry.name);
-    assert.match(page, new RegExp(`rel="canonical" href="https://tarmactime.com/issue/${entry.name}/"`));
-    assert.match(page, /"@type": "NewsArticle"/);
-    assert.match(page, /"name": "Andrew Brecht"/);
-    assert.match(page, /"name": "Tarmac Time"/);
-    assert.match(page, /id="join-form"/);
-    assert.match(page, /© 2026 Tarmac Time/);
-    assert.doesNotMatch(page, /Created by Andrew Brecht/);
-    assert.equal(page.toLowerCase().includes(personalHost), false);
-    assert.match(sitemap, new RegExp(`<loc>https://tarmactime.com/issue/${entry.name}/</loc>`));
-    assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   }
 });
 
@@ -186,7 +145,7 @@ test("operator directory accounts for every public posting", () => {
   assert.deepEqual(cards.map((card) => [decode(card[1]), Number(card[2])]), operators.map((operator) => [operator.name, operator.count]));
   assert.match(operatorsPage, new RegExp(`<strong>${operators.length}</strong><span>Operators</span>`));
   assert.match(operatorsPage, new RegExp(`<strong>${board.postingCount}</strong><span>Public postings</span>`));
-  assert.match(operatorsPage, new RegExp(`<strong>${board.publicIssueCount}</strong><span>Public issues</span>`));
+  assert.doesNotMatch(operatorsPage, /Public issues/);
 });
 
 test("every operator card shows only facts found in its own postings", () => {
@@ -209,7 +168,10 @@ test("every operator card shows only facts found in its own postings", () => {
     for (const job of jobs) if (job.payText) assert.ok(decode(card).includes(job.payText), name);
 
     const issues = new Map(jobs.flatMap((job) => [[job.issueSlug, job.issueDate], ...(job.alsoListedIn || []).map((item) => [item.slug, item.date])]));
-    assert.deepEqual([...card.matchAll(/href="\/issue\/([^/]+)\/"/g)].map((match) => match[1]).sort(), [...issues.keys()].sort(), name);
+    assert.doesNotMatch(card, /href="\/issue\//, name);
+    const titles = new Map(jobs.flatMap((job) => [[job.issueSlug, job.issueTitle], ...(job.alsoListedIn || []).map((item) => [item.slug, item.title])]));
+    const shown = [...card.matchAll(/<div class="op-source">[\s\S]*?<ul>([\s\S]*?)<\/ul>/g)].flatMap((m) => [...m[1].matchAll(/<li>([^<]*)<\/li>/g)].map((x) => decode(x[1])));
+    assert.deepEqual(shown.sort(), [...titles.values()].sort(), name);
     const newest = [...issues.values()].sort((a, b) => Date.parse(b) - Date.parse(a))[0];
     assert.equal(card.match(/<time datetime="([^"]+)"/)[1], newest, name);
     assert.ok(card.includes(`href="/jobs/?q=${encodeURIComponent(name)}"`), name);
@@ -373,32 +335,67 @@ test("the jobs unlock modal keeps its top edge in view", async () => {
 test("the daily refresh commits the operator directory", async () => {
   const workflow = await readFile(new URL("../.github/workflows/refresh-issues.yml", import.meta.url), "utf8");
   assert.match(workflow, /git add -A -- [^\n]*\boperators\b/);
-  assert.match(workflow, /git add -A -- [^\n]*\bcontract-jobs\b/);
+  assert.match(workflow, /git add -A -- [^\n]*\bdata\b/);
+  assert.doesNotMatch(workflow, /archive|contract-jobs/);
 });
 
-test("contract jobs is a noindex coming-soon page linked from every nav", async () => {
-  const page = await readFile(new URL("../contract-jobs/index.html", import.meta.url), "utf8");
-  assert.match(page, /<meta name="robots" content="noindex, follow"/);
-  assert.match(page, /<p class="kicker">Coming soon<\/p>/);
-  assert.match(page, /<h1>Contract Jobs<\/h1>/);
-  assert.match(page, /A dedicated feed for contract pilot flying is coming soon/);
-  assert.match(page, /Join the list to hear when Contract Jobs opens/);
-  assert.match(page, /id="join-form"/);
-  assert.match(page, /src="\/join\.js"/);
-  assert.match(page, /href="\/jobs\/"/);
-  assert.match(page, /href="\/operators\/"/);
-  assert.match(page, /aria-current="page"/);
-  assert.doesNotMatch(page, /class="job-card"/);
-  assert.doesNotMatch(page, /\$\d/);
-  assert.doesNotMatch(sitemap, /\/contract-jobs\//);
-  assert.match(join, /https:\/\/tarmactime-signup\.tarmactime\.workers\.dev\//);
+test("past issues and contract jobs are removed from every page", async () => {
+  const { access } = await import("node:fs/promises");
+  for (const gone of ["../archive", "../contract-jobs"]) {
+    await assert.rejects(access(new URL(gone, import.meta.url)), { code: "ENOENT" }, gone);
+  }
+  const issueEntries = await readdir(new URL("../issue", import.meta.url), { withFileTypes: true });
+  assert.deepEqual(issueEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name), []);
+  assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\//);
   for (const sitePage of await sitePages()) {
     const html = await readFile(sitePage, "utf8");
+    assert.doesNotMatch(html, /href="\/(?:archive|contract-jobs)\/?/, sitePage.pathname);
+    assert.doesNotMatch(html, /href="\/issue\/(?!\?id=latest")/, sitePage.pathname);
+    assert.doesNotMatch(html, /Contract Jobs|>Issues<|Source issue|nav-soon/, sitePage.pathname);
+    if (sitePage.pathname.endsWith("/issue/index.html") || sitePage.pathname.endsWith("/latest/index.html")) continue;
     for (const nav of html.match(/<nav class="(?:site-nav|footer-links)"[\s\S]*?<\/nav>/g) || []) {
-      assert.match(nav, /href="\/contract-jobs\/"/, sitePage.pathname);
-      assert.match(nav, /<span>Soon<\/span>/, sitePage.pathname);
+      assert.match(nav, /href="\/jobs\/"/, sitePage.pathname);
+      assert.match(nav, /href="\/criteria\/"/, sitePage.pathname);
     }
   }
+  const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");
+  const jobsJs = await readFile(new URL("../jobs.js", import.meta.url), "utf8");
+  assert.doesNotMatch(jobsPage, /Public issue archive|older than 30 days/);
+  assert.doesNotMatch(jobsJs, /Source issue/);
+  assert.equal(board.postingCount, 93);
+  assert.equal(board.jobs.length, 93);
+  assert.equal(groupOperators(board.jobs).operators.length, 83);
+});
+
+test("every internal link, script, stylesheet, and image on the site resolves", async () => {
+  const { stat } = await import("node:fs/promises");
+  const root = new URL("../", import.meta.url);
+  async function resolves(target) {
+    const clean = target.split("#")[0].split("?")[0];
+    if (!clean || !clean.startsWith("/")) return true;
+    const candidates = clean.endsWith("/") ? ["." + clean + "index.html"] : ["." + clean, "." + clean + "/index.html"];
+    for (const candidate of candidates) {
+      try {
+        const info = await stat(new URL(candidate, root));
+        if (info.isFile()) return true;
+      } catch {}
+    }
+    return false;
+  }
+  const broken = [];
+  let checked = 0;
+  for (const sitePage of await sitePages()) {
+    const html = await readFile(sitePage, "utf8");
+    for (const match of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+      const target = match[1];
+      if (!target.startsWith("/") || target.startsWith("//")) continue;
+      checked += 1;
+      if (!(await resolves(target))) broken.push(sitePage.pathname + " -> " + target);
+    }
+  }
+  assert.deepEqual(broken, []);
+  assert.ok(checked > 500, "checked " + checked);
+  console.log("Checked " + checked + " internal references.");
 });
 
 test("first name stays optional and the label no longer says Optional", async () => {

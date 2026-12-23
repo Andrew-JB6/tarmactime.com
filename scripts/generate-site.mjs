@@ -235,8 +235,6 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     const parsed = parseIssueHtml(clean, post);
     parsedIssues.push({ post, parsed, clean });
     allJobs.push(...parsed.jobs);
-    const html = renderPublicIssuePage(post, parsed, publicSlugs);
-    await writePage(root, `issue/${post.slug}/index.html`, html);
   }
 
   const jobs = uniqueJobs(allJobs);
@@ -250,11 +248,7 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
   await writeFile(path.join(root, "data", "jobs.json"), JSON.stringify(payload, null, 2) + "\n");
 
   const indexPath = path.join(root, "index.html");
-  const archivePath = path.join(root, "archive", "index.html");
   let indexHtml = await readFile(indexPath, "utf8");
-  let archiveHtml = await readFile(archivePath, "utf8");
-  indexHtml = applyIssueJsonLd(applyIssueMarkers(indexHtml, posts, { now }), posts, { now });
-  archiveHtml = applyIssueJsonLd(applyIssueMarkers(archiveHtml, posts, { now }), posts, { now });
 
   const featured = jobs.slice(0, 6);
   indexHtml = replaceMarked(indexHtml, "<!-- jobs:start -->", "<!-- jobs:end -->", jobCards(featured, 6));
@@ -262,9 +256,7 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     indexHtml,
     "<!-- stats:start -->",
     "<!-- stats:end -->",
-    `<div class="kpi" role="listitem"><strong data-count="${open.length}">${open.length}</strong><span>Public issues</span></div>
-          <div class="kpi" role="listitem"><strong data-count="${jobs.length}">${jobs.length}</strong><span>Parsed postings</span></div>
-          <div class="kpi" role="listitem"><strong data-count="30" data-suffix=" days">30 days</strong><span>Then an issue opens</span></div>`
+    `<div class="kpi" role="listitem"><strong data-count="${jobs.length}">${jobs.length}</strong><span>Parsed postings</span></div>`
   );
   const familyCounts = new Map();
   for (const job of jobs) {
@@ -318,7 +310,6 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- aircraft-bento:start -->", "<!-- aircraft-bento:end -->", bento);
   await writeFile(indexPath, indexHtml);
-  await writeFile(archivePath, archiveHtml);
 
   const crumbsHome = { name: "Home", url: `${SITE}/` };
 
@@ -342,8 +333,7 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
         <h2>Sourced links</h2>
         <p>Each listing names the employer and points to the original application page. Tarmac Time does not blur companies, hide the apply link behind a signup wall, or pin sponsored rows above the list.</p>
         <h2>Independence</h2>
-        <p>Tarmac Time is a newsletter and a public archive of jobs that appeared in published issues. It is not an employer, a recruiter, or a hiring agency. Older public issues may describe roles that have since closed. Verify every listing on the employer site.</p>
-        <p><a href="/issue/tarmac-time-criteria/">Read the original criteria issue</a></p>
+        <p>Tarmac Time is a newsletter and a public board of jobs that appeared in published issues. It is not an employer, a recruiter, or a hiring agency. Older public issues may describe roles that have since closed. Verify every listing on the employer site.</p>
 ${signupHtml()}
       </section>`,
       [crumbsHome, { name: "Criteria", url: `${SITE}/criteria/` }]
@@ -513,7 +503,6 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
         <td>${escapeHtml(job.employer)}</td>
         <td>${escapeHtml(job.payText)}</td>
         <td>${escapeHtml(formatIssueDate(job.issueDate))}</td>
-        <td><a href="/issue/${escapeHtml(job.issueSlug)}/">Issue</a></td>
       </tr>`
     )
     .join("\n");
@@ -531,7 +520,7 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
         <p class="lede" style="margin-left:0">${paid.length} public posting${paid.length === 1 ? "" : "s"} stated a salary or hourly rate. Sign-on bonuses are left out of this table. These figures are copied from the published letter and may be stale. Verify on the employer site.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Role</th><th>Employer</th><th>Pay as listed</th><th>Issue date</th><th>Source</th></tr></thead>
+            <thead><tr><th>Role</th><th>Employer</th><th>Pay as listed</th><th>Issue date</th></tr></thead>
             <tbody>
               ${salaryRows || "<tr><td colspan=5>No disclosed salary figures in the current public issues.</td></tr>"}
             </tbody>
@@ -547,30 +536,9 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
   if (listed + directory.unnamed !== jobs.length) {
     throw new Error(`Operator directory covers ${listed + directory.unnamed} of ${jobs.length} postings.`);
   }
-  const contractUrl = `${SITE}/contract-jobs/`;
-  await writePage(
-    root,
-    "contract-jobs/index.html",
-    pageHtml({
-      title: "Contract Jobs — Tarmac Time",
-      description: "A dedicated feed for contract pilot flying is coming soon. No contract listings are published here yet.",
-      canonical: contractUrl,
-      robots: "noindex, follow",
-      current: "contract",
-      jsonLd: [breadcrumbLd([crumbsHome, { name: "Contract Jobs", url: contractUrl }])],
-      main: `      <section class="page-hero contract-page">
-          <p class="kicker">Coming soon</p>
-          <h1>Contract Jobs</h1>
-          <p class="lede" style="margin-left:0">A dedicated feed for contract pilot flying is coming soon. This page does not list openings, rates, or a launch date.</p>
-          <p class="contract-links"><a href="/jobs/">Browse public jobs</a> · <a href="/operators/">Operator directory</a></p>
-${signupHtml({ title: "Join the list", lede: "Join the list to hear when Contract Jobs opens" })}
-        </section>`,
-    })
-  );
-
   const operatorsUrl = `${SITE}/operators/`;
   const operatorsTitle = "Business Aviation Operator Directory — Tarmac Time";
-  const operatorsDescription = `${directory.operators.length} operators and employers named in public Tarmac Time issues, with published bases, aircraft, and links to the source issue.`;
+  const operatorsDescription = `${directory.operators.length} operators and employers named in public Tarmac Time issues, with published bases, aircraft, and links to the jobs board.`;
   await writePage(
     root,
     "operators/index.html",
@@ -605,7 +573,6 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
   const urls = [
     `${SITE}/`,
     `${SITE}/jobs/`,
-    `${SITE}/archive/`,
     `${SITE}/operators/`,
     `${SITE}/criteria/`,
     `${SITE}/time-bands/`,
@@ -618,7 +585,6 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
   if (part135.length) urls.push(`${SITE}/jobs/part-135/`);
   if (aircraftPages.length >= 2) urls.push(`${SITE}/aircraft/`);
   for (const family of aircraftPages) urls.push(`${SITE}/aircraft/${family.slug}/`);
-  for (const post of open) urls.push(`${SITE}/issue/${post.slug}/`);
   const uniqueUrls = [...new Set(urls)];
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -632,7 +598,13 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
 }
 
 export async function loadOfflinePosts(root) {
-  const archive = await readFile(path.join(root, "archive", "index.html"), "utf8");
+  try {
+    const stored = JSON.parse(await readFile(path.join(root, "data", "posts.json"), "utf8"));
+    if (Array.isArray(stored) && stored.length) return stored;
+  } catch {
+    // Fall back to the homepage list below if the stored list is missing.
+  }
+  const archive = await readFile(path.join(root, "index.html"), "utf8");
   const posts = [];
   // The visible list shows a day only. The JSON-LD next to it keeps the exact publication time.
   const listLd = archive.match(/id="issue-list-jsonld">([\s\S]*?)<\/script>/);

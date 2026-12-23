@@ -21,7 +21,6 @@ export function faviconLinks(prefix = "/") {
 export function headerHtml({ current = "" } = {}) {
   const item = (href, label, key) =>
     `<a href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`;
-  const contract = `<a class="nav-soon" href="/contract-jobs/"${current === "contract" ? ' aria-current="page"' : ""}>Contract Jobs <span>Soon</span></a>`;
   return `    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="site-header-inner">
@@ -32,8 +31,6 @@ export function headerHtml({ current = "" } = {}) {
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           ${item("/jobs/", "Jobs", "jobs")}
-          ${contract}
-          ${item("/archive/", "Issues", "issues")}
           ${item("/operators/", "Operators", "operators")}
           ${item("/time-bands/", "Time Bands", "bands")}
           ${item("/criteria/", "Criteria", "criteria")}
@@ -51,8 +48,6 @@ export function footerHtml() {
         </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
-          <a class="nav-soon" href="/contract-jobs/">Contract Jobs <span>Soon</span></a>
-          <a href="/archive/">Issues</a>
           <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time bands</a>
           <a href="/criteria/">Criteria</a>
