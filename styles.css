@@ -501,6 +501,15 @@ h2 em {
   display: none;
 }
 
+#jobs-lock {
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
 .jobs-lock-notice {
   margin: 0.8rem 0 0;
   padding: 0.7rem 0.85rem;
