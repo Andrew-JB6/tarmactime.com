@@ -75,7 +75,8 @@ test("robots and sitemap name the public pages", () => {
   assert.doesNotMatch(robots, /Disallow:/);
   assert.match(robots, /Sitemap: https:\/\/tarmactime\.com\/sitemap\.xml/);
   assert.match(sitemap, /<loc>https:\/\/tarmactime\.com\/<\/loc>/);
-  assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\//);
+  assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\/|\/operators\/|\/criteria\//);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 30);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/tarmactime\.com\/issue\/<\/loc>/);
   assert.doesNotMatch(sitemap, /\/issue\/\?/);
   assert.doesNotMatch(sitemap, /\/latest\//);
@@ -88,7 +89,6 @@ test("robots and sitemap name the public pages", () => {
   }
 });
 
-const operatorsPage = await readFile(new URL("../operators/index.html", import.meta.url), "utf8");
 const board = JSON.parse(await readFile(new URL("../data/jobs.json", import.meta.url), "utf8"));
 
 async function sitePages(dir = new URL("../", import.meta.url)) {
@@ -138,74 +138,20 @@ test("operator facts ignore pilot requirements and look-alike words", () => {
   assert.deepEqual(postingAircraft({ title: "CFI", location: "Falcon Field (Mesa/Phoenix, AZ)", aircraftFamilies: [] }), []);
 });
 
-test("operator directory accounts for every public posting", () => {
+test("operator grouping still accounts for every public posting", () => {
   const { operators, unnamed } = groupOperators(board.jobs);
   assert.equal(operators.reduce((sum, operator) => sum + operator.count, 0) + unnamed, board.postingCount);
-  const cards = [...operatorsPage.matchAll(/<article class="glass-card op-card"[^>]*data-name="([^"]*)" data-count="(\d+)"/g)];
-  assert.deepEqual(cards.map((card) => [decode(card[1]), Number(card[2])]), operators.map((operator) => [operator.name, operator.count]));
-  assert.match(operatorsPage, new RegExp(`<strong>${operators.length}</strong><span>Operators</span>`));
-  assert.match(operatorsPage, new RegExp(`<strong>${board.postingCount}</strong><span>Public postings</span>`));
-  assert.doesNotMatch(operatorsPage, /Public issues/);
+  assert.equal(operators.length, 83);
 });
 
-test("every operator card shows only facts found in its own postings", () => {
-  const cards = operatorsPage.match(/<article class="glass-card op-card"[\s\S]*?<\/article>/g);
-  for (const card of cards) {
-    const name = decode(card.match(/data-name="([^"]*)"/)[1]);
-    const jobs = board.jobs.filter((job) => job.employer === name);
-    assert.ok(jobs.length, name);
-    const source = JSON.stringify(jobs);
-    for (const [, tag] of card.matchAll(/class="badge op-tag">([^<]+)</g)) assert.ok(source.includes(tag), `${name}: ${tag}`);
-    for (const [, slug] of card.matchAll(/href="\/aircraft\/([^/]+)\/"/g)) {
-      assert.ok(AIRCRAFT_FAMILIES.some((family) => family.slug === slug), slug);
-      assert.ok(jobs.some((job) => postingAircraft(job).some((item) => item.slug === slug)), `${name}: ${slug}`);
-    }
-    const base = decode(card.match(/class="op-base">([^<]*)</)[1]);
-    if (base !== "Base not listed") {
-      for (const job of jobs.filter((item) => postingBase(item))) assert.ok(base.includes(postingBase(job)), name);
-    } else assert.ok(jobs.every((job) => !postingBase(job)), name);
-    assert.equal((card.match(/class="op-pay"/g) || []).length, jobs.filter((job) => job.payText).length, name);
-    for (const job of jobs) if (job.payText) assert.ok(decode(card).includes(job.payText), name);
-
-    const issues = new Map(jobs.flatMap((job) => [[job.issueSlug, job.issueDate], ...(job.alsoListedIn || []).map((item) => [item.slug, item.date])]));
-    assert.doesNotMatch(card, /href="\/issue\//, name);
-    const titles = new Map(jobs.flatMap((job) => [[job.issueSlug, job.issueTitle], ...(job.alsoListedIn || []).map((item) => [item.slug, item.title])]));
-    const shown = [...card.matchAll(/<div class="op-source">[\s\S]*?<ul>([\s\S]*?)<\/ul>/g)].flatMap((m) => [...m[1].matchAll(/<li>([^<]*)<\/li>/g)].map((x) => decode(x[1])));
-    assert.deepEqual(shown.sort(), [...titles.values()].sort(), name);
-    const newest = [...issues.values()].sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-    assert.equal(card.match(/<time datetime="([^"]+)"/)[1], newest, name);
-    assert.ok(card.includes(`href="/jobs/?q=${encodeURIComponent(name)}"`), name);
-    assert.doesNotMatch(card, /verified|headquarter|fleet|mailto:|tel:/i, name);
-  }
-});
-
-test("operator directory has SEO metadata, JSON-LD, and a sitemap entry", () => {
-  const url = "https://tarmactime.com/operators/";
-  assert.ok(operatorsPage.includes(`<link rel="canonical" href="${url}"`));
-  assert.match(operatorsPage, /<meta name="robots" content="index, follow"/);
-  assert.ok(operatorsPage.includes(`property="og:url" content="${url}"`));
-  for (const tag of ['property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"', 'name="twitter:title"']) {
-    assert.ok(operatorsPage.includes(tag), tag);
-  }
-  const blocks = jsonLdBlocks(operatorsPage);
-  const collection = blocks.find((block) => block["@type"] === "CollectionPage");
-  assert.equal(collection.url, url);
-  assert.equal(collection.mainEntity.numberOfItems, groupOperators(board.jobs).operators.length);
-  for (const item of collection.mainEntity.itemListElement) assert.ok(operatorsPage.includes(`id="${item.url.split("#")[1]}"`), item.name);
-  assert.equal(blocks.find((block) => block["@type"] === "BreadcrumbList").itemListElement.at(-1).item, url);
-  assert.ok(sitemap.includes(`<loc>${url}</loc>`));
-  assert.match(operatorsPage, /id="operator-filters"[^>]* hidden>/);
-  assert.match(operatorsPage, /src="\/operators\.js"/);
-});
-
-test("every page keeps the exact footer credit and links the directory", async () => {
+test("every page keeps the exact footer credit", async () => {
   for (const page of await sitePages()) {
     const html = await readFile(page, "utf8");
     assert.match(html, /<p class="credit">© 2026 Tarmac Time<\/p>/, page.pathname);
     assert.doesNotMatch(html, /Created by Andrew Brecht|Tarmac Time,? LLC|®/, page.pathname);
     assert.equal(html.toLowerCase().includes(personalHost), false, page.pathname);
     for (const nav of html.match(/<nav class="(?:site-nav|footer-links)"[\s\S]*?<\/nav>/g) || []) {
-      assert.match(nav, /href="\/operators\/"/, page.pathname);
+      assert.doesNotMatch(nav, /href="\/(?:operators|criteria)\/"/, page.pathname);
     }
   }
 });
@@ -282,9 +228,9 @@ test("archive tags follow the letter, and the two duplicate employers collapse",
   assert.match(falcon, /Globus Medical/);
   assert.match(learjet, /AirNet II/);
   assert.match(crj, /Contour Aviation/);
-  assert.doesNotMatch(operatorsPage, /Part 121/);
-  assert.match(operatorsPage, /Also listed as Revolution Flight LLC/);
-  assert.match(operatorsPage, /Also listed as George J\. Priester Aviation/);
+  const grouped = groupOperators(board.jobs).operators;
+  assert.ok(grouped.some((operator) => operator.name === "Revolution Geosystems" && operator.aliases.includes("Revolution Flight LLC")));
+  assert.ok(grouped.some((operator) => operator.name === "Priester Aviation" && operator.aliases.includes("George J. Priester Aviation")));
   assert.equal(board.postingCount, 93);
   assert.equal(board.jobs.filter((job) => /Revolution/.test(job.employer)).length, 1);
   assert.equal(board.jobs.filter((job) => job.employer === "Priester Aviation").length, 2);
@@ -332,30 +278,31 @@ test("the jobs unlock modal keeps its top edge in view", async () => {
   assert.match(css, /margin-top: 0\.75rem/);
 });
 
-test("the daily refresh commits the operator directory", async () => {
+test("the daily refresh commits the jobs data", async () => {
   const workflow = await readFile(new URL("../.github/workflows/refresh-issues.yml", import.meta.url), "utf8");
-  assert.match(workflow, /git add -A -- [^\n]*\boperators\b/);
+  assert.doesNotMatch(workflow, /git add -A -- [^\n]*\b(?:operators|criteria)\b/);
   assert.match(workflow, /git add -A -- [^\n]*\bdata\b/);
-  assert.doesNotMatch(workflow, /archive|contract-jobs/);
+  assert.doesNotMatch(workflow, /archive\/|contract-jobs|operators\/|criteria\//);
 });
 
-test("past issues and contract jobs are removed from every page", async () => {
+test("past issues, contract jobs, operators, and criteria are removed from every page", async () => {
   const { access } = await import("node:fs/promises");
-  for (const gone of ["../archive", "../contract-jobs"]) {
+  for (const gone of ["../archive", "../contract-jobs", "../operators", "../criteria", "../operators.js"]) {
     await assert.rejects(access(new URL(gone, import.meta.url)), { code: "ENOENT" }, gone);
   }
   const issueEntries = await readdir(new URL("../issue", import.meta.url), { withFileTypes: true });
   assert.deepEqual(issueEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name), []);
-  assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\//);
+  assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\/|\/operators\/|\/criteria\//);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 30);
   for (const sitePage of await sitePages()) {
     const html = await readFile(sitePage, "utf8");
-    assert.doesNotMatch(html, /href="\/(?:archive|contract-jobs)\/?/, sitePage.pathname);
+    assert.doesNotMatch(html, /href="\/(?:archive|contract-jobs|operators|criteria)\/?/, sitePage.pathname);
     assert.doesNotMatch(html, /href="\/issue\/(?!\?id=latest")/, sitePage.pathname);
-    assert.doesNotMatch(html, /Contract Jobs|>Issues<|Source issue|nav-soon/, sitePage.pathname);
+    assert.doesNotMatch(html, /Contract Jobs|>Issues<|>Operators<|>Criteria<|Source issue|nav-soon|operator directory/, sitePage.pathname);
     if (sitePage.pathname.endsWith("/issue/index.html") || sitePage.pathname.endsWith("/latest/index.html")) continue;
     for (const nav of html.match(/<nav class="(?:site-nav|footer-links)"[\s\S]*?<\/nav>/g) || []) {
       assert.match(nav, /href="\/jobs\/"/, sitePage.pathname);
-      assert.match(nav, /href="\/criteria\/"/, sitePage.pathname);
+      assert.match(nav, /href="\/time-bands\/"/, sitePage.pathname);
     }
   }
   const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");

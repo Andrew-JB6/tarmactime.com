@@ -31,9 +31,7 @@ export function headerHtml({ current = "" } = {}) {
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           ${item("/jobs/", "Jobs", "jobs")}
-          ${item("/operators/", "Operators", "operators")}
           ${item("/time-bands/", "Time Bands", "bands")}
-          ${item("/criteria/", "Criteria", "criteria")}
           ${item("/#join", "Subscribe", "subscribe")}
         </nav>
       </div>
@@ -48,9 +46,7 @@ export function footerHtml() {
         </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
-          <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time bands</a>
-          <a href="/criteria/">Criteria</a>
           <a href="/aircraft/">Aircraft</a>
           <a href="/resources/low-time-business-aviation/">Low-time guide</a>
           <a href="/salaries/">Disclosed pay</a>
