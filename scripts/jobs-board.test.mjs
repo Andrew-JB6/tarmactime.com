@@ -53,8 +53,8 @@ test("homepage wires the takeoff frames and posters", async () => {
   }
   const webp = await stat(new URL("../assets/takeoff-poster.webp", import.meta.url));
   const jpg = await stat(new URL("../assets/takeoff-poster.jpg", import.meta.url));
-  assert.equal(webp.size, 20150);
-  assert.equal(jpg.size, 59803);
+  assert.equal(webp.size, 52290);
+  assert.equal(jpg.size, 91070);
   assert.match(home, /class="takeoff-intro"/);
   assert.match(home, /class="takeoff-canvas"/);
   assert.match(home, /srcset="\/assets\/takeoff-poster\.webp"/);
