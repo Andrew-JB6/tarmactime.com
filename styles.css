@@ -901,7 +901,7 @@ td {
 }
 
 html.motion-ready .takeoff-intro {
-  height: 280svh;
+  height: 235svh;
   min-height: 0;
 }
 
@@ -1325,7 +1325,7 @@ html:not(.motion-ready) .takeoff-blackout {
 
 @media (max-width: 768px) {
   html.motion-ready .takeoff-intro {
-    height: 230svh;
+    height: 198svh;
   }
 
   .takeoff-copy {

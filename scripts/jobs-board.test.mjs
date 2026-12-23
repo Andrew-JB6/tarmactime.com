@@ -40,7 +40,7 @@ test("homepage hero drops the duplicate tagline and uses a short search placehol
 
 test("homepage wires the takeoff frames and posters", async () => {
   const { readdir, stat } = await import("node:fs/promises");
-  const frames = (await readdir(new URL("../assets/takeoff", import.meta.url))).filter((name) => name.endsWith(".webp")).sort();
+  const frames = (await readdir(new URL("../assets/takeoff", import.meta.url))).sort();
   assert.equal(frames.length, 62);
   assert.equal(frames[0], "f-001.webp");
   assert.equal(frames[61], "f-062.webp");
@@ -67,5 +67,9 @@ test("homepage wires the takeoff frames and posters", async () => {
   assert.match(homeJs, /\/assets\/takeoff\/f-/);
   assert.match(homeJs, /FRAME_COUNT = 62/);
   assert.match(homeJs, /TAXI_END = 27/);
-  assert.match(homeJs, /TAXI_MS = 2200/);
+  assert.match(homeJs, /TAXI_MS = 1500/);
+  assert.match(homeJs, /FADE_START = 0\.65/);
+  assert.match(homeJs, /targetFrame = TAXI_END \+ progress \* \(FRAME_COUNT - 1 - TAXI_END\)/);
+  assert.doesNotMatch(homeJs, /canvas\.style\.opacity/);
+  assert.doesNotMatch(homeJs, /cutout|vortices|empty-runway/);
 });

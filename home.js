@@ -13,7 +13,15 @@
   var homeStart = document.getElementById("home-start");
   var FRAME_COUNT = 62;
   var TAXI_END = 27;
-  var TAXI_MS = 2200;
+  var TAXI_MS = 1500;
+  var DAMPING_MS = 75;
+  var CATCH_UP_FPS = 60;
+  var FADE_START = 0.65;
+  // The whole frame drifts up evenly across the scrolled climb, scaled about the runway horizon.
+  // Keep it linear: the footage already climbs at a constant rate, so easing here reads as a speed-up.
+  var MOMENTUM_SCALE = 0.05;
+  var MOMENTUM_LIFT = 0.025;
+  var HORIZON_Y = 424 / 576;
   var frames = new Array(FRAME_COUNT);
   var displayedFrame = 0;
   var targetFrame = 0;
@@ -21,7 +29,8 @@
   var drawing = false;
   var ticking = false;
   var taxiPlaying = false;
-  var taxiStartedAt = 0;
+  var taxiElapsed = 0;
+  var lastTick = 0;
   var scrollTakenOver = false;
   var pointerX = window.innerWidth / 2;
   var pointerY = window.innerHeight / 3;
@@ -94,21 +103,26 @@
   function drawFrame(index) {
     if (!ctx || !canvas || !stage) return;
     var rounded = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(index)));
-    if (!frameReady(rounded) || rounded === drawnFrame) return;
+    var momentum = Math.max(0, Math.min(1, (index - TAXI_END) / (FRAME_COUNT - 1 - TAXI_END)));
+    var key = momentum > 0 ? index : rounded;
+    if (!frameReady(rounded) || key === drawnFrame) return;
     var image = frames[rounded];
     var width = stage.clientWidth;
     var height = stage.clientHeight;
-    var scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * 1.16;
-    var drawWidth = image.naturalWidth * scale;
-    var drawHeight = image.naturalHeight * scale;
+    var cover = Math.max(width / image.naturalWidth, height / image.naturalHeight) * 1.16;
+    var baseHeight = image.naturalHeight * cover;
+    var zoom = 1 + MOMENTUM_SCALE * momentum;
+    var drawWidth = image.naturalWidth * cover * zoom;
+    var drawHeight = baseHeight * zoom;
     var dx = (width - drawWidth) * 0.5;
-    var dy = 0;
+    var dy = -baseHeight * (HORIZON_Y * (zoom - 1) + MOMENTUM_LIFT * momentum);
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(image, dx, dy, drawWidth, drawHeight);
-    drawnFrame = rounded;
+    drawnFrame = key;
     canvas.dataset.frame = String(rounded + 1);
+    canvas.dataset.momentum = momentum.toFixed(3);
     canvas.classList.add("is-ready");
-    if (stage) stage.classList.add("is-canvas-ready");
+    stage.classList.add("is-canvas-ready");
   }
 
   function holdForDecode(next) {
@@ -119,34 +133,37 @@
     var cursor = from;
     while (cursor !== to) {
       var candidate = cursor + step;
-      if (!frameReady(candidate)) return cursor;
+      if (!frameReady(candidate)) return cursor === from ? displayedFrame : cursor;
       cursor = candidate;
     }
     return next;
   }
 
-  function taxiTarget(now) {
-    if (!taxiStartedAt) taxiStartedAt = now;
-    var t = Math.min(1, (now - taxiStartedAt) / TAXI_MS);
-    var eased = 1 - Math.pow(1 - t, 3);
-    return eased * TAXI_END;
+  function taxiTarget(elapsed) {
+    var t = Math.min(1, elapsed / TAXI_MS);
+    return (1 - (1 - t) * (1 - t)) * TAXI_END;
   }
 
   function tickFrames(now) {
-    if (taxiPlaying && !scrollTakenOver) targetFrame = taxiTarget(now);
+    var dt = lastTick ? Math.min(50, now - lastTick) : 1000 / 60;
+    lastTick = now;
+    if (taxiPlaying) targetFrame = taxiTarget(taxiElapsed + dt);
     var delta = targetFrame - displayedFrame;
-    var next = Math.abs(delta) < 0.05 ? targetFrame : displayedFrame + delta * 0.2;
+    var step = delta * (1 - Math.exp(-dt / DAMPING_MS));
+    // Scrolling mid-taxi leaves a long way to catch up; play those frames instead of skipping them.
+    if (displayedFrame < TAXI_END) step = Math.min(step, (CATCH_UP_FPS * dt) / 1000);
+    var next = Math.abs(delta) < 0.05 ? targetFrame : displayedFrame + step;
     displayedFrame = holdForDecode(next);
+    // The taxi clock waits for frames that are still downloading, so a slow network never skips ahead.
+    if (taxiPlaying && displayedFrame === next) taxiElapsed += dt;
     drawFrame(displayedFrame);
-    var taxiDone = !taxiPlaying || scrollTakenOver || (targetFrame >= TAXI_END && displayedFrame >= TAXI_END - 0.05 && frameReady(TAXI_END));
-    if (taxiPlaying && taxiDone && !scrollTakenOver) {
-      taxiPlaying = false;
-      displayedFrame = TAXI_END;
-      targetFrame = TAXI_END;
-      drawFrame(displayedFrame);
+    if (taxiPlaying && taxiElapsed >= TAXI_MS && displayedFrame === TAXI_END) taxiPlaying = false;
+    if (displayedFrame !== targetFrame || taxiPlaying) {
+      requestAnimationFrame(tickFrames);
+    } else {
+      drawing = false;
+      lastTick = 0;
     }
-    if (displayedFrame !== targetFrame || taxiPlaying) requestAnimationFrame(tickFrames);
-    else drawing = false;
   }
 
   function requestDraw() {
@@ -182,13 +199,15 @@
 
   function preloadFrames() {
     if (reduce || !canvas) return;
-    var chain = Promise.resolve();
-    for (var i = 0; i <= TAXI_END; i += 1) {
-      chain = chain.then(loadFrame.bind(null, i));
-    }
-    chain.then(function () {
-      for (var j = TAXI_END + 1; j < FRAME_COUNT; j += 1) loadFrame(j);
-    });
+    loadFrame(0)
+      .then(function () {
+        var taxi = [];
+        for (var i = 1; i <= TAXI_END; i += 1) taxi.push(loadFrame(i));
+        return Promise.all(taxi);
+      })
+      .then(function () {
+        for (var j = TAXI_END + 1; j < FRAME_COUNT; j += 1) loadFrame(j);
+      });
   }
 
   function updateIntro(progress) {
@@ -208,7 +227,8 @@
       copy.style.filter = "blur(" + (6 * copyFade).toFixed(2) + "px)";
     }
     if (foot) foot.style.opacity = String(1 - copyFade);
-    var black = progress <= 0.78 ? 0 : Math.min(1, (progress - 0.78) / 0.22);
+    var fade = Math.max(0, Math.min(1, (progress - FADE_START) / (1 - FADE_START)));
+    var black = 0.5 - 0.5 * Math.cos(Math.PI * fade);
     if (blackout) blackout.style.opacity = String(black);
   }
 
