@@ -37,8 +37,12 @@
   var pointerQueued = false;
   var ctx = canvas ? canvas.getContext("2d") : null;
 
+  // Phones keep the lighter 1024x576 frames; screens wider than 768px get 1920x1080.
+  // Decided once at load so a resize or rotation never downloads a second frame set.
+  var desktopFrames = window.matchMedia("(min-width: 769px)").matches;
   function frameSrc(index) {
-    return "/assets/takeoff/f-" + String(index + 1).padStart(3, "0") + ".webp";
+    var dir = desktopFrames ? "/assets/takeoff-1080p/f-" : "/assets/takeoff/f-";
+    return dir + String(index + 1).padStart(3, "0") + ".webp";
   }
 
   function frameReady(index) {
