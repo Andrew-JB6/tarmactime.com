@@ -323,6 +323,44 @@ test("archive tags follow the letter, and the two duplicate employers collapse",
   assert.match(salaries, /Priester Aviation/);
 });
 
+test("aircraft pages use singular mentions for a single posting", async () => {
+  const pages = (await readdir(new URL("../aircraft/", import.meta.url), { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  assert.ok(pages.length > 1);
+  let singular = 0;
+  for (const slug of pages) {
+    const html = await readFile(new URL(`../aircraft/${slug}/index.html`, import.meta.url), "utf8");
+    const line = html.match(/<p class="lede"[^>]*>(\d+) public posting(s?) (mention|mentions) /);
+    assert.ok(line, slug);
+    const count = Number(line[1]);
+    if (count === 1) {
+      singular += 1;
+      assert.equal(line[2], "", slug);
+      assert.equal(line[3], "mentions", slug);
+    } else {
+      assert.equal(line[2], "s", slug);
+      assert.equal(line[3], "mention", slug);
+    }
+    assert.doesNotMatch(html, /\b1 public posting mention /, slug);
+    assert.doesNotMatch(html, /\b1 public postings\b/, slug);
+  }
+  assert.ok(singular >= 1);
+  const falcon = await readFile(new URL("../aircraft/falcon/index.html", import.meta.url), "utf8");
+  const crj = await readFile(new URL("../aircraft/crj/index.html", import.meta.url), "utf8");
+  assert.match(falcon, /1 public posting mentions Falcon\./);
+  assert.match(crj, /1 public posting mentions CRJ\./);
+});
+
+test("the jobs unlock modal keeps its top edge in view", async () => {
+  const jobsJs = await readFile(new URL("../jobs.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(jobsJs, /email\.focus\(\{ preventScroll: true \}\)/);
+  assert.match(jobsJs, /modal\.scrollTop = 0/);
+  assert.match(css, /\.jobs-unlock \{[^}]*overflow: auto/s);
+  assert.match(css, /margin-top: 0\.75rem/);
+});
+
 test("the daily refresh commits the operator directory", async () => {
   const workflow = await readFile(new URL("../.github/workflows/refresh-issues.yml", import.meta.url), "utf8");
   assert.match(workflow, /git add -A -- [^\n]*\boperators\b/);

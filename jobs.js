@@ -288,8 +288,11 @@
     if (!modal) return;
     if (typeof modal.showModal === "function") modal.showModal();
     else modal.setAttribute("open", "");
+    modal.scrollTop = 0;
     var email = document.getElementById("jobs-unlock-email");
-    if (email) email.focus();
+    // Focusing the email field otherwise scrolls a tall mobile dialog past its heading.
+    if (email) email.focus({ preventScroll: true });
+    modal.scrollTop = 0;
   }
 
   function closeModal() {

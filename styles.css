@@ -570,7 +570,10 @@ h2 em {
 
 .jobs-unlock {
   width: min(52rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
   padding: 0;
+  overflow: auto;
   border: 1px solid var(--gold);
   background: var(--ink);
   color: var(--cream);
@@ -643,6 +646,11 @@ h2 em {
   .jobs-unlock-brand {
     border-right: 0;
     border-bottom: 1px solid var(--rule);
+  }
+
+  .jobs-unlock {
+    margin-top: 0.75rem;
+    margin-bottom: auto;
   }
 }
 

@@ -434,7 +434,7 @@ ${signupHtml()}
         `      <section class="page-hero">
           <p class="kicker">Aircraft</p>
           <h1>${escapeHtml(family.name)} jobs</h1>
-          <p class="lede" style="margin-left:0">${matches.length} public posting${matches.length === 1 ? "" : "s"} mention ${escapeHtml(family.name)}. These come from issues older than 30 days. Verify on the employer site.</p>
+          <p class="lede" style="margin-left:0">${matches.length} public posting${matches.length === 1 ? "" : "s"} mention${matches.length === 1 ? "s" : ""} ${escapeHtml(family.name)}. These come from issues older than 30 days. Verify on the employer site.</p>
           <div class="job-grid">${jobCards(matches, 50)}</div>
           <p><a href="/aircraft/">All aircraft pages</a> · <a href="/jobs/?aircraft=${family.slug}">Filter the board</a></p>
         </section>`,
