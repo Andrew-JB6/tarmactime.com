@@ -1365,7 +1365,7 @@ html:not(.motion-ready) .takeoff-blackout {
   .takeoff-intro,
   .takeoff-stage {
     height: auto !important;
-    min-height: 92svh !important;
+    min-height: 100svh !important;
   }
 
   .takeoff-copy {
