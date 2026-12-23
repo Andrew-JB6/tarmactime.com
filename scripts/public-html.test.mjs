@@ -361,13 +361,12 @@ test("aircraft pages use singular mentions for a single posting", async () => {
   assert.match(crj, /1 public posting mentions CRJ\./);
 });
 
-test("the jobs unlock modal keeps its top edge in view", async () => {
-  const jobsJs = await readFile(new URL("../jobs.js", import.meta.url), "utf8");
+test("the jobs board no longer ships the unlock modal styles", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(jobsJs, /email\.focus\(\{ preventScroll: true \}\)/);
-  assert.match(jobsJs, /modal\.scrollTop = 0/);
-  assert.match(css, /\.jobs-unlock \{[^}]*overflow: auto/s);
-  assert.match(css, /margin-top: 0\.75rem/);
+  const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /\.jobs-unlock/);
+  assert.doesNotMatch(jobsPage, /jobs-unlock-modal|<dialog/);
+  assert.match(css, /\.job-employer \{/);
 });
 
 test("the daily refresh commits the operator directory", async () => {
@@ -406,7 +405,7 @@ test("first name stays optional and the label no longer says Optional", async ()
     const html = await readFile(page, "utf8");
     assert.doesNotMatch(html, /First name <span>Optional<\/span>/, page.pathname);
     if (html.includes('name="first_name"')) {
-      assert.match(html, /<label for="(?:first-name|jobs-unlock-name)">First name<\/label>/, page.pathname);
+      assert.match(html, /<label for="first-name">First name<\/label>/, page.pathname);
       assert.doesNotMatch(html, /name="first_name"[^>]*required/, page.pathname);
     }
   }

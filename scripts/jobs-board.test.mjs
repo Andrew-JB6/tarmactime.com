@@ -8,23 +8,40 @@ const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const criteria = await readFile(new URL("../criteria/index.html", import.meta.url), "utf8");
 const issue = await readFile(new URL("../issue/from-vision-jets-to-king-airs-this-week-s-pilot-jobs/index.html", import.meta.url), "utf8");
 
-test("jobs board ships a locked default and an unlock modal", () => {
-  assert.match(jobsPage, /Subscribe free to reveal employer names and direct Sourced apply links/);
-  assert.match(jobsPage, /id="jobs-unlock-modal"/);
-  assert.match(jobsPage, /Unlock every operator/);
-  assert.match(jobsPage, /Join free and unlock/);
-  assert.match(jobsPage, /Already a subscriber\? Enter your email/);
+const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+const archive = await readFile(new URL("../archive/index.html", import.meta.url), "utf8");
+const board = JSON.parse(await readFile(new URL("../data/jobs.json", import.meta.url), "utf8"));
+const lockPattern = /unlock|is-locked|employer-blur|job-lock|jobs-lock|jobs-unlock|data-unlock|Subscribe free to reveal|Reveal employer|once the board is unlocked|<dialog/i;
+
+test("jobs board is fully unlocked: no lock, blur, or signup modal", () => {
+  assert.doesNotMatch(jobsPage, lockPattern);
+  assert.doesNotMatch(jobsJs, lockPattern);
+  assert.doesNotMatch(jobsJs, /localStorage|tt_read_token|TarmacGate|showModal/);
+  assert.doesNotMatch(jobsPage, /gate\.js/);
+  assert.doesNotMatch(css, /jobs-lock|jobs-unlock|employer-blur|job-lock-banner|employer-hint|is-locked|benefit-grid/);
   assert.doesNotMatch(jobsPage, /Employer Portal/);
   assert.doesNotMatch(jobsPage, /Create Company Account/);
-  assert.match(jobsJs, /Unlock to apply/);
-  assert.match(jobsJs, /is-locked/);
-  assert.match(jobsJs, /tt_read_token|TarmacGate/);
-  assert.match(jobsJs, /if \(unlocked\(\)\) parts\.push\(job\.employer\)/);
   assert.match(jobsPage, /class="pay-toggle"/);
-  assert.match(jobsJs, /id="jobs-lock"/);
-  assert.match(jobsPage, /id="jobs-empty-unlock"[^>]*>Unlock to search employers</);
-  assert.match(jobsJs, /getElementById\("job-empty"\)\.addEventListener\("click"/);
-  assert.match(jobsJs, /emptyUnlock\.hidden = unlocked\(\)/);
+  assert.match(jobsPage, /id="jobs-filters"/);
+  assert.match(jobsPage, /placeholder="Title, employer, ICAO"/);
+  assert.match(jobsPage, /<p>No postings match those filters\.<\/p>/);
+});
+
+test("jobs board always renders the employer name and a direct Sourced apply link", () => {
+  assert.match(jobsJs, /'<p class="job-employer">' \+ escapeHtml\(job\.employer\) \+ "<\/p>"/);
+  assert.match(jobsJs, /'<a class="btn btn-gold" href="' \+\s*escapeHtml\(job\.applyUrl\) \+\s*'" target="_blank" rel="noopener noreferrer">Sourced<\/a>'/);
+  assert.match(jobsJs, /parts\.push\(job\.employer\)/);
+  assert.doesNotMatch(jobsJs, /if \(unlocked\(\)\)|open \?|data-unlock|<button type="button" class="btn btn-gold"/);
+  assert.equal(board.jobs.length, 93);
+  assert.equal(new Set(board.jobs.map((job) => job.employer)).size, 83);
+  for (const job of board.jobs) {
+    assert.ok(job.employer, job.slug);
+    assert.match(job.applyUrl || "", /^https?:\/\//, job.slug);
+  }
+});
+
+test("archive keeps its 30-day issue gate", () => {
+  assert.match(archive, /<script src="\/gate\.js" defer><\/script>/);
 });
 
 test("SEO landing pages and public issues stay unblurred", () => {
