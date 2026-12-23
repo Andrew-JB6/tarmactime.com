@@ -21,6 +21,7 @@ test("jobs board ships a locked default and an unlock modal", () => {
   assert.match(jobsJs, /tt_read_token|TarmacGate/);
   assert.match(jobsJs, /if \(unlocked\(\)\) parts\.push\(job\.employer\)/);
   assert.match(jobsPage, /class="pay-toggle"/);
+  assert.match(jobsJs, /id="jobs-lock"/);
 });
 
 test("SEO landing pages and public issues stay unblurred", () => {
@@ -35,4 +36,18 @@ test("homepage hero drops the duplicate tagline and uses a short search placehol
   assert.doesNotMatch(home, /class="kicker">Business aviation careers/);
   assert.match(home, /placeholder="Keyword, aircraft, base"/);
   assert.match(home, /hero-lede/);
+});
+
+test("homepage wires the local hero loop and poster", async () => {
+  const { stat } = await import("node:fs/promises");
+  const video = await stat(new URL("../assets/hero-tarmac-loop.mp4", import.meta.url));
+  const poster = await stat(new URL("../assets/hero-tarmac-poster.jpg", import.meta.url));
+  assert.equal(video.size, 387187);
+  assert.equal(poster.size, 47439);
+  assert.match(home, /class="hero-video"/);
+  assert.match(home, /src="\/assets\/hero-tarmac-loop\.mp4"/);
+  assert.match(home, /poster="\/assets\/hero-tarmac-poster\.jpg"/);
+  assert.match(home, /src="\/assets\/hero-tarmac-poster\.jpg"/);
+  assert.match(home, /src="\/home\.js"/);
+  assert.doesNotMatch(home, /BUSINESS AVIATION CAREERS/);
 });

@@ -245,7 +245,7 @@
     if (status) {
       status.hidden = !open;
       status.innerHTML = open
-        ? 'Signed in as subscriber · <button type="button" class="text-link" id="jobs-lock">Lock</button>'
+        ? 'Signed in as subscriber <button type="button" id="jobs-lock">Lock</button>'
         : "";
     }
     var keyword = document.getElementById("filter-q");

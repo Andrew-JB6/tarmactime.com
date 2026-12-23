@@ -388,10 +388,15 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" href="/assets/hero-tarmac-poster.jpg" as="image" />
     <link rel="stylesheet" href="/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <header class="site-header">
       <div class="site-header-inner">
         <a class="nav-brand" href="/" aria-label="Tarmac Time home">
@@ -410,30 +415,61 @@
     </header>
 
     <main id="main">
-      <section class="hero">
-        <img
-          class="hero-lockup"
-          src="/assets/logo-stacked.svg"
-          width="280"
-          height="280"
-          alt="Tarmac Time, business aviation careers"
-        />
-        <h1>Named employers. Direct <em>Sourced</em> links.</h1>
-        <p class="lede hero-lede">
-          A curated letter for pilots and aviation professionals. Public issues name the operator, the published base, and the employer page.
-        </p>
-        <form class="search-bar" action="/jobs/" method="get" role="search">
-          <input type="search" name="q" placeholder="Keyword, aircraft, base" aria-label="Keyword" />
-          <input type="search" name="aircraft_q" placeholder="Aircraft" aria-label="Aircraft" />
-          <input type="search" name="base" placeholder="Base or state" aria-label="Base or state" />
-          <button class="btn" type="submit">Search jobs</button>
-        </form>
-        <div class="pill-row" style="justify-content:center">
-          <a class="pill" href="/jobs/?band=low-time">Low Time</a>
-          <a class="pill" href="/jobs/?band=middle-time">Middle Time</a>
-          <a class="pill" href="/jobs/?band=high-time">High Time</a>
-          <a class="pill" href="/jobs/part-135/">Part 135</a>
-          <!-- aircraft:start -->
+      <section class="hero hero-cinematic">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            class="hero-poster"
+            src="/assets/hero-tarmac-poster.jpg"
+            width="1280"
+            height="720"
+            alt=""
+          />
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/assets/hero-tarmac-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="/assets/hero-tarmac-loop.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-scrim"></div>
+          <div class="hero-spotlight"></div>
+          <div class="hero-grain"></div>
+        </div>
+        <div class="hero-stack">
+          <img
+            class="hero-lockup"
+            src="/assets/logo-stacked.svg"
+            width="280"
+            height="280"
+            alt="Tarmac Time, business aviation careers"
+          />
+          <h1>
+            <span class="hero-word">Named</span>
+            <span class="hero-word">employers.</span>
+            <span class="hero-word">Direct</span>
+            <span class="hero-word"><em>Sourced</em></span>
+            <span class="hero-word">links.</span>
+          </h1>
+          <p class="lede hero-lede">
+            A curated letter for pilots and aviation professionals. Public issues name the operator, the published base, and the employer page.
+          </p>
+          <form class="search-bar" action="/jobs/" method="get" role="search">
+            <input type="search" name="q" placeholder="Keyword, aircraft, base" aria-label="Keyword" />
+            <input type="search" name="aircraft_q" placeholder="Aircraft" aria-label="Aircraft" />
+            <input type="search" name="base" placeholder="Base or state" aria-label="Base or state" />
+            <button class="btn" type="submit">Search jobs</button>
+          </form>
+          <div class="pill-row">
+            <a class="pill" href="/jobs/?band=low-time">Low Time</a>
+            <a class="pill" href="/jobs/?band=middle-time">Middle Time</a>
+            <a class="pill" href="/jobs/?band=high-time">High Time</a>
+            <a class="pill" href="/jobs/part-135/">Part 135</a>
+            <!-- aircraft:start -->
 <a class="pill" href="/aircraft/citation/">Citation</a>
           <a class="pill" href="/aircraft/pc-12/">PC-12</a>
           <a class="pill" href="/aircraft/caravan/">Caravan</a>
@@ -441,20 +477,87 @@
           <a class="pill" href="/aircraft/king-air/">King Air</a>
           <a class="pill" href="/aircraft/gulfstream/">Gulfstream</a>
           <!-- aircraft:end -->
+          </div>
+        </div>
+        <div class="hero-kpi" role="list">
+          <!-- stats:start -->
+<div class="kpi" role="listitem"><strong data-count="14">14</strong><span>Public issues</span></div>
+          <div class="kpi" role="listitem"><strong data-count="94">94</strong><span>Parsed postings</span></div>
+          <div class="kpi" role="listitem"><strong data-count="30" data-suffix=" days">30 days</strong><span>Then an issue opens</span></div>
+          <!-- stats:end -->
+        </div>
+        <a class="scroll-cue" href="#bands" aria-label="Scroll to time bands"><span></span></a>
+      </section>
+
+      <div class="home-body">
+      <p class="home-note muted">
+        Counts come from public issues already published on Tarmac Time. Older listings may have closed. Verify every role on the employer site.
+      </p>
+
+      <section class="section" id="bands">
+        <h2>Browse by time band</h2>
+        <p class="lede home-lede">The letter sorts every seat by the hours the employer actually requires.</p>
+        <div class="bento-grid">
+          <!-- bands:start -->
+<article class="glass-card reveal">
+            <p class="kicker">200–1,000 hours</p>
+            <h3>Low Time</h3>
+            <p>Instruction, pipeline, SIC, and first turbine seats when the published minimums fit.</p>
+            <p class="glass-meta"><strong data-count="40">40</strong> public postings</p>
+            <a href="/time-bands/low-time/">Low Time jobs</a>
+          </article>
+          <article class="glass-card reveal">
+            <p class="kicker">1,001–2,000 hours</p>
+            <h3>Middle Time</h3>
+            <p>More multi-engine or turbine time. Type ratings may be preferred. Read the employer requirements.</p>
+            <p class="glass-meta"><strong data-count="20">20</strong> public postings</p>
+            <a href="/time-bands/middle-time/">Middle Time jobs</a>
+          </article>
+          <article class="glass-card reveal">
+            <p class="kicker">2,001+ hours</p>
+            <h3>High Time</h3>
+            <p>Captain, PIC, and senior operator seats. Many ask for ATP, type time, or both.</p>
+            <p class="glass-meta"><strong data-count="34">34</strong> public postings</p>
+            <a href="/time-bands/high-time/">High Time jobs</a>
+          </article>
+          <!-- bands:end -->
         </div>
       </section>
 
-      <section class="section">
-        <div class="trust-row">
-          <!-- stats:start -->
-<div class="panel"><strong>14</strong><span>Public issues</span></div>
-          <div class="panel"><strong>94</strong><span>Parsed postings</span></div>
-          <div class="panel"><strong>30 days</strong><span>Then an issue opens</span></div>
-          <!-- stats:end -->
+      <section class="section" id="aircraft">
+        <h2>Featured aircraft</h2>
+        <p class="lede home-lede">Families named most often in the public issues. Counts are unique postings, not open seats.</p>
+        <div class="bento-grid bento-aircraft">
+          <!-- aircraft-bento:start -->
+<a class="glass-card reveal" href="/aircraft/citation/"><h3>Citation</h3><p class="glass-meta"><strong>8</strong> public postings</p></a>
+          <a class="glass-card reveal" href="/aircraft/pc-12/"><h3>PC-12</h3><p class="glass-meta"><strong>8</strong> public postings</p></a>
+          <a class="glass-card reveal" href="/aircraft/caravan/"><h3>Caravan</h3><p class="glass-meta"><strong>7</strong> public postings</p></a>
+          <a class="glass-card reveal" href="/aircraft/cessna/"><h3>Cessna</h3><p class="glass-meta"><strong>6</strong> public postings</p></a>
+          <a class="glass-card reveal" href="/aircraft/king-air/"><h3>King Air</h3><p class="glass-meta"><strong>5</strong> public postings</p></a>
+          <a class="glass-card reveal" href="/aircraft/gulfstream/"><h3>Gulfstream</h3><p class="glass-meta"><strong>5</strong> public postings</p></a>
+          <!-- aircraft-bento:end -->
         </div>
-        <p class="muted" style="margin-top:1rem">
-          Counts come from public issues already published on Tarmac Time. Older listings may have closed. Verify every role on the employer site.
-        </p>
+      </section>
+
+      <section class="section" id="how">
+        <h2>How Tarmac Time works</h2>
+        <ol class="how-steps">
+          <li class="glass-card reveal">
+            <span class="how-index">01</span>
+            <h3>Read the public letter</h3>
+            <p>Issues older than 30 days open here with the original job list, rewritten as readable cards.</p>
+          </li>
+          <li class="glass-card reveal">
+            <span class="how-index">02</span>
+            <h3>Sort by time</h3>
+            <p>Low Time, Middle Time, and High Time follow the hours printed in the letter, so a pilot can skip seats that ask for more time.</p>
+          </li>
+          <li class="glass-card reveal">
+            <span class="how-index">03</span>
+            <h3>Apply on the employer page</h3>
+            <p>Each public listing names the operator and points to the original Sourced application page. Verify the role before you apply.</p>
+          </li>
+        </ol>
       </section>
 
       <section class="section">
@@ -564,18 +667,18 @@
       </section>
 
       <section class="section card-grid">
-        <article class="panel">
+        <article class="glass-card reveal">
           <h2>Business Aviation Update</h2>
           <p>Each letter stays inside business aviation: the operators, aircraft, and career moves that matter to this corner of flying.</p>
         </article>
-        <article class="panel">
+        <article class="glass-card reveal">
           <h2>Beyond the Cockpit</h2>
           <p>Weekend Spotlights and notes from the community sit beside the job list, so the letter is more than a board of openings.</p>
         </article>
       </section>
 
       <section class="section" id="issues">
-        <h2>Past issues</h2>
+        <h2>Latest public issues</h2>
         <p class="muted">Open after 30 days. Newer issues stay with the list.</p>
         <ol class="issue-list" id="issue-list">
           <!-- issues:start -->
@@ -773,7 +876,7 @@
         <p><a href="/archive/">Issue archive</a></p>
       </section>
 
-      <section class="signup wrap" id="join" aria-labelledby="join-title">
+      <section class="signup wrap home-cta" id="join" aria-labelledby="join-title">
         <h2 id="join-title">Join the list</h2>
         <p class="lede">The next issue comes to your inbox. Public jobs stay readable here either way.</p>
         <form id="join-form" class="join-form" method="post" novalidate>
@@ -795,6 +898,7 @@
           <p id="join-status" class="form-status" tabindex="-1" hidden></p>
         </form>
       </section>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -818,5 +922,6 @@
     <script src="/gate.js" defer></script>
     <script src="/join.js" defer></script>
     <script src="/nav.js" defer></script>
+    <script src="/home.js" defer></script>
   </body>
 </html>

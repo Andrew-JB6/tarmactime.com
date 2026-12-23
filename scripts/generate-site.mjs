@@ -257,9 +257,9 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     indexHtml,
     "<!-- stats:start -->",
     "<!-- stats:end -->",
-    `<div class="panel"><strong>${open.length}</strong><span>Public issues</span></div>
-          <div class="panel"><strong>${jobs.length}</strong><span>Parsed postings</span></div>
-          <div class="panel"><strong>30 days</strong><span>Then an issue opens</span></div>`
+    `<div class="kpi" role="listitem"><strong data-count="${open.length}">${open.length}</strong><span>Public issues</span></div>
+          <div class="kpi" role="listitem"><strong data-count="${jobs.length}">${jobs.length}</strong><span>Parsed postings</span></div>
+          <div class="kpi" role="listitem"><strong data-count="30" data-suffix=" days">30 days</strong><span>Then an issue opens</span></div>`
   );
   const familyCounts = new Map();
   for (const job of jobs) {
@@ -275,6 +275,43 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     })
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- aircraft:start -->", "<!-- aircraft:end -->", pills);
+  const bandCopy = {
+    "low-time": {
+      hours: "200–1,000 hours",
+      copy: "Instruction, pipeline, SIC, and first turbine seats when the published minimums fit.",
+    },
+    "middle-time": {
+      hours: "1,001–2,000 hours",
+      copy: "More multi-engine or turbine time. Type ratings may be preferred. Read the employer requirements.",
+    },
+    "high-time": {
+      hours: "2,001+ hours",
+      copy: "Captain, PIC, and senior operator seats. Many ask for ATP, type time, or both.",
+    },
+  };
+  const bandCards = ["low-time", "middle-time", "high-time"]
+    .map((slug) => {
+      const count = jobs.filter((job) => job.band === slug).length;
+      const label = slug === "low-time" ? "Low Time" : slug === "middle-time" ? "Middle Time" : "High Time";
+      const meta = bandCopy[slug];
+      return `<article class="glass-card reveal">
+            <p class="kicker">${meta.hours}</p>
+            <h3>${label}</h3>
+            <p>${meta.copy}</p>
+            <p class="glass-meta"><strong data-count="${count}">${count}</strong> public postings</p>
+            <a href="/time-bands/${slug}/">${label} jobs</a>
+          </article>`;
+    })
+    .join("\n          ");
+  indexHtml = replaceMarked(indexHtml, "<!-- bands:start -->", "<!-- bands:end -->", bandCards);
+  const bento = topFamilies
+    .map(([slug, count]) => {
+      const family = AIRCRAFT_FAMILIES.find((item) => item.slug === slug);
+      const name = family ? family.name : slug;
+      return `<a class="glass-card reveal" href="/aircraft/${slug}/"><h3>${escapeHtml(name)}</h3><p class="glass-meta"><strong>${count}</strong> public postings</p></a>`;
+    })
+    .join("\n          ");
+  indexHtml = replaceMarked(indexHtml, "<!-- aircraft-bento:start -->", "<!-- aircraft-bento:end -->", bento);
   await writeFile(indexPath, indexHtml);
   await writeFile(archivePath, archiveHtml);
 
