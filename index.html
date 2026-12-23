@@ -388,7 +388,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" href="/assets/hero-tarmac-poster.jpg" as="image" />
+    <link rel="preload" href="/assets/takeoff-poster.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="/styles.css" />
     <script>
       document.documentElement.classList.add("js");
@@ -415,61 +415,62 @@
     </header>
 
     <main id="main">
-      <section class="hero hero-cinematic">
-        <div class="hero-media" aria-hidden="true">
-          <img
-            class="hero-poster"
-            src="/assets/hero-tarmac-poster.jpg"
-            width="1280"
-            height="720"
-            alt=""
-          />
-          <video
-            class="hero-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="/assets/hero-tarmac-poster.jpg"
-            aria-hidden="true"
-          >
-            <source src="/assets/hero-tarmac-loop.mp4" type="video/mp4" />
-          </video>
-          <div class="hero-scrim"></div>
-          <div class="hero-spotlight"></div>
-          <div class="hero-grain"></div>
+      <section class="takeoff-intro" aria-label="Business jet takeoff">
+        <div class="takeoff-stage">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/assets/takeoff/f-028.webp" type="image/webp" />
+            <source srcset="/assets/takeoff-poster.webp" type="image/webp" />
+            <img
+              class="takeoff-poster"
+              src="/assets/takeoff-poster.jpg"
+              width="1280"
+              height="704"
+              alt="Head-on business jet on a wet night runway"
+            />
+          </picture>
+          <canvas class="takeoff-canvas" aria-hidden="true"></canvas>
+          <div class="takeoff-scrim" aria-hidden="true"></div>
+          <div class="takeoff-blackout" aria-hidden="true"></div>
+          <div class="takeoff-copy">
+            <h1>
+              <span class="hero-word">Named</span>
+              <span class="hero-word">employers.</span>
+              <span class="hero-word">Direct</span>
+              <span class="hero-word"><em>Sourced</em></span>
+              <span class="hero-word">links.</span>
+            </h1>
+            <p class="lede hero-lede">
+              A curated letter for pilots and aviation professionals. Public issues name the operator, the published base, and the employer page.
+            </p>
+          </div>
+          <div class="takeoff-foot">
+            <a class="skip-intro" href="#home-start">Skip intro</a>
+            <p class="takeoff-cue">Scroll to take off<span aria-hidden="true"></span></p>
+          </div>
         </div>
-        <div class="hero-stack">
-          <img
-            class="hero-lockup"
-            src="/assets/logo-stacked.svg"
-            width="280"
-            height="280"
-            alt="Tarmac Time, business aviation careers"
-          />
-          <h1>
-            <span class="hero-word">Named</span>
-            <span class="hero-word">employers.</span>
-            <span class="hero-word">Direct</span>
-            <span class="hero-word"><em>Sourced</em></span>
-            <span class="hero-word">links.</span>
-          </h1>
-          <p class="lede hero-lede">
-            A curated letter for pilots and aviation professionals. Public issues name the operator, the published base, and the employer page.
-          </p>
-          <form class="search-bar" action="/jobs/" method="get" role="search">
-            <input type="search" name="q" placeholder="Keyword, aircraft, base" aria-label="Keyword" />
-            <input type="search" name="aircraft_q" placeholder="Aircraft" aria-label="Aircraft" />
-            <input type="search" name="base" placeholder="Base or state" aria-label="Base or state" />
-            <button class="btn" type="submit">Search jobs</button>
-          </form>
-          <div class="pill-row">
-            <a class="pill" href="/jobs/?band=low-time">Low Time</a>
-            <a class="pill" href="/jobs/?band=middle-time">Middle Time</a>
-            <a class="pill" href="/jobs/?band=high-time">High Time</a>
-            <a class="pill" href="/jobs/part-135/">Part 135</a>
-            <!-- aircraft:start -->
+      </section>
+
+      <div class="home-body" id="home-start">
+      <section class="section home-start-panel">
+        <div class="kpi-strip" role="list">
+          <!-- stats:start -->
+<div class="kpi" role="listitem"><strong data-count="14">14</strong><span>Public issues</span></div>
+          <div class="kpi" role="listitem"><strong data-count="94">94</strong><span>Parsed postings</span></div>
+          <div class="kpi" role="listitem"><strong data-count="30" data-suffix=" days">30 days</strong><span>Then an issue opens</span></div>
+          <!-- stats:end -->
+        </div>
+        <form class="search-bar" action="/jobs/" method="get" role="search">
+          <input type="search" name="q" placeholder="Keyword, aircraft, base" aria-label="Keyword" />
+          <input type="search" name="aircraft_q" placeholder="Aircraft" aria-label="Aircraft" />
+          <input type="search" name="base" placeholder="Base or state" aria-label="Base or state" />
+          <button class="btn" type="submit">Search jobs</button>
+        </form>
+        <div class="pill-row">
+          <a class="pill" href="/jobs/?band=low-time">Low Time</a>
+          <a class="pill" href="/jobs/?band=middle-time">Middle Time</a>
+          <a class="pill" href="/jobs/?band=high-time">High Time</a>
+          <a class="pill" href="/jobs/part-135/">Part 135</a>
+          <!-- aircraft:start -->
 <a class="pill" href="/aircraft/citation/">Citation</a>
           <a class="pill" href="/aircraft/pc-12/">PC-12</a>
           <a class="pill" href="/aircraft/caravan/">Caravan</a>
@@ -477,22 +478,11 @@
           <a class="pill" href="/aircraft/king-air/">King Air</a>
           <a class="pill" href="/aircraft/gulfstream/">Gulfstream</a>
           <!-- aircraft:end -->
-          </div>
         </div>
-        <div class="hero-kpi" role="list">
-          <!-- stats:start -->
-<div class="kpi" role="listitem"><strong data-count="14">14</strong><span>Public issues</span></div>
-          <div class="kpi" role="listitem"><strong data-count="94">94</strong><span>Parsed postings</span></div>
-          <div class="kpi" role="listitem"><strong data-count="30" data-suffix=" days">30 days</strong><span>Then an issue opens</span></div>
-          <!-- stats:end -->
-        </div>
-        <a class="scroll-cue" href="#bands" aria-label="Scroll to time bands"><span></span></a>
+        <p class="home-note muted">
+          Counts come from public issues already published on Tarmac Time. Older listings may have closed. Verify every role on the employer site.
+        </p>
       </section>
-
-      <div class="home-body">
-      <p class="home-note muted">
-        Counts come from public issues already published on Tarmac Time. Older listings may have closed. Verify every role on the employer site.
-      </p>
 
       <section class="section" id="bands">
         <h2>Browse by time band</h2>
@@ -526,7 +516,7 @@
 
       <section class="section" id="aircraft">
         <h2>Featured aircraft</h2>
-        <p class="lede home-lede">Families named most often in the public issues. Counts are unique postings, not open seats.</p>
+        <p class="lede home-lede">Families named most often in the public issues, counted as unique postings.</p>
         <div class="bento-grid bento-aircraft">
           <!-- aircraft-bento:start -->
 <a class="glass-card reveal" href="/aircraft/citation/"><h3>Citation</h3><p class="glass-meta"><strong>8</strong> public postings</p></a>

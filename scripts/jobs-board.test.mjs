@@ -38,16 +38,34 @@ test("homepage hero drops the duplicate tagline and uses a short search placehol
   assert.match(home, /hero-lede/);
 });
 
-test("homepage wires the local hero loop and poster", async () => {
-  const { stat } = await import("node:fs/promises");
-  const video = await stat(new URL("../assets/hero-tarmac-loop.mp4", import.meta.url));
-  const poster = await stat(new URL("../assets/hero-tarmac-poster.jpg", import.meta.url));
-  assert.equal(video.size, 387187);
-  assert.equal(poster.size, 47439);
-  assert.match(home, /class="hero-video"/);
-  assert.match(home, /src="\/assets\/hero-tarmac-loop\.mp4"/);
-  assert.match(home, /poster="\/assets\/hero-tarmac-poster\.jpg"/);
-  assert.match(home, /src="\/assets\/hero-tarmac-poster\.jpg"/);
+test("homepage wires the takeoff frames and posters", async () => {
+  const { readdir, stat } = await import("node:fs/promises");
+  const frames = (await readdir(new URL("../assets/takeoff", import.meta.url))).filter((name) => name.endsWith(".webp")).sort();
+  assert.equal(frames.length, 62);
+  assert.equal(frames[0], "f-001.webp");
+  assert.equal(frames[61], "f-062.webp");
+  for (const name of frames) {
+    const info = await stat(new URL(`../assets/takeoff/${name}`, import.meta.url));
+    assert.ok(info.size > 1000, name);
+  }
+  const webp = await stat(new URL("../assets/takeoff-poster.webp", import.meta.url));
+  const jpg = await stat(new URL("../assets/takeoff-poster.jpg", import.meta.url));
+  assert.equal(webp.size, 21584);
+  assert.equal(jpg.size, 63743);
+  assert.match(home, /class="takeoff-intro"/);
+  assert.match(home, /class="takeoff-canvas"/);
+  assert.match(home, /srcset="\/assets\/takeoff-poster\.webp"/);
+  assert.match(home, /srcset="\/assets\/takeoff\/f-028\.webp"/);
+  assert.match(home, /src="\/assets\/takeoff-poster\.jpg"/);
+  assert.match(home, /id="home-start"/);
+  assert.match(home, /href="#home-start"/);
   assert.match(home, /src="\/home\.js"/);
+  assert.doesNotMatch(home, /hero-tarmac-loop\.mp4/);
+  assert.doesNotMatch(home, /hero-tarmac-poster\.jpg/);
   assert.doesNotMatch(home, /BUSINESS AVIATION CAREERS/);
+  const homeJs = await (await import("node:fs/promises")).readFile(new URL("../home.js", import.meta.url), "utf8");
+  assert.match(homeJs, /\/assets\/takeoff\/f-/);
+  assert.match(homeJs, /FRAME_COUNT = 62/);
+  assert.match(homeJs, /TAXI_END = 27/);
+  assert.match(homeJs, /TAXI_MS = 2200/);
 });
