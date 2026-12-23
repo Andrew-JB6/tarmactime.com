@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
-import { parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
+import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
 import { breadcrumbLd, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
@@ -569,16 +569,23 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
 export async function loadOfflinePosts(root) {
   const archive = await readFile(path.join(root, "archive", "index.html"), "utf8");
   const posts = [];
+  // The visible list shows a day only. The JSON-LD next to it keeps the exact publication time.
+  const listLd = archive.match(/id="issue-list-jsonld">([\s\S]*?)<\/script>/);
+  const listed = listLd ? JSON.parse(listLd[1]).itemListElement || [] : [];
+  const exactDates = new Map(
+    listed.map(({ item }) => [`${item.name}|${formatIssueDate(item.datePublished)}`, item.datePublished])
+  );
   const re = /<a class="issue-link" href="([^"]+)" data-id="([^"]+)"[^>]*>[\s\S]*?<span class="issue-date">([^<]*)<\/span>\s*<span class="issue-title">([^<]*)<\/span>(?:\s*<span class="issue-sub">([^<]*)<\/span>)?/g;
   let match;
   while ((match = re.exec(archive))) {
     const href = match[1];
     const slugMatch = href.match(/^\/issue\/([a-z0-9-]+)\/$/);
+    const title = decodeEntities(match[4]);
     posts.push({
       id: match[2],
-      title: match[4].replace(/&amp;/g, "&"),
-      subtitle: (match[5] || "").replace(/&amp;/g, "&"),
-      publish_date: new Date(match[3]).toISOString(),
+      title,
+      subtitle: decodeEntities(match[5] || ""),
+      publish_date: exactDates.get(`${title}|${match[3]}`) || new Date(`${match[3]} 12:00 GMT-0700`).toISOString(),
       slug: slugMatch ? slugMatch[1] : "",
       thumbnail_url: (match[0].match(/src="(https:[^"]+)"/) || [])[1] || "",
     });
