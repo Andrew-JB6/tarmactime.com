@@ -207,6 +207,10 @@ h2 em {
   font-size: 1.08rem;
 }
 
+.hero-lede {
+  max-width: 46rem;
+}
+
 .search-bar {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr auto;
@@ -229,6 +233,26 @@ h2 em {
   background: var(--surface-warm);
   color: var(--cream);
   font: inherit;
+}
+
+.filter-rail .pay-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--cream);
+  font-size: 0.92rem;
+}
+
+.filter-rail .pay-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--gold);
 }
 
 .btn,
@@ -475,6 +499,126 @@ h2 em {
 
 .filter-toggle {
   display: none;
+}
+
+.jobs-lock-notice {
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--rule);
+  background: var(--surface-warm);
+  color: var(--muted);
+}
+
+.job-employer.is-locked,
+.job-lock-banner {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.employer-blur {
+  display: inline-block;
+  max-width: 12rem;
+  filter: blur(6px);
+  user-select: none;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.employer-hint,
+.job-lock-banner {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.job-lock-banner {
+  margin: 0 0 0.55rem;
+  letter-spacing: 0.04em;
+}
+
+.jobs-unlock {
+  width: min(52rem, calc(100% - 1.5rem));
+  padding: 0;
+  border: 1px solid var(--gold);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.jobs-unlock::backdrop {
+  background: rgba(11, 11, 11, 0.82);
+}
+
+.jobs-unlock-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+.jobs-unlock-brand,
+.jobs-unlock-form {
+  padding: 1.6rem 1.4rem 1.4rem;
+}
+
+.jobs-unlock-brand {
+  background: var(--surface-warm);
+  border-right: 1px solid var(--rule);
+}
+
+.jobs-unlock-brand h2,
+.jobs-unlock-form h2 {
+  margin: 0.8rem 0 0.8rem;
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.benefit-grid article {
+  padding: 0.7rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.benefit-grid strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+
+.benefit-grid span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.jobs-unlock-form {
+  position: relative;
+}
+
+.jobs-unlock .join-form {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+@media (max-width: 860px) {
+  .jobs-unlock-grid,
+  .benefit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jobs-unlock-brand {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
 }
 
 .issue-list,

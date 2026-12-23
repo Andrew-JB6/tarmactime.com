@@ -465,7 +465,11 @@
     start();
   }
 
-  window.TarmacGate = { setToken: setToken };
+  window.TarmacGate = {
+    setToken: setToken,
+    getToken: getToken,
+    clearToken: clearToken,
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {

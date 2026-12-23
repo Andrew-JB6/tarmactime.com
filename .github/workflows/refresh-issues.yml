@@ -35,7 +35,7 @@ jobs:
           node-version: "22"
 
       - name: Check the page builder
-        run: node --test scripts/build-public-pages.test.mjs scripts/public-html.test.mjs
+        run: node --test scripts/build-public-pages.test.mjs scripts/public-html.test.mjs scripts/jobs-board.test.mjs
 
       - name: Rebuild the issue list, open issues, and sitemap
         env:

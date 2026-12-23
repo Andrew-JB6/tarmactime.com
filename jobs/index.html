@@ -65,7 +65,7 @@
         <form class="filter-rail" id="jobs-filters">
           <h2>Filter</h2>
           <label for="filter-q">Keyword</label>
-          <input id="filter-q" name="q" type="search" placeholder="Title, employer, ICAO" />
+          <input id="filter-q" name="q" type="search" placeholder="Title, aircraft, ICAO" />
           <label for="filter-band">Time band</label>
           <select id="filter-band" name="band">
             <option value="">All bands</option>
@@ -89,9 +89,9 @@
           <select id="filter-state" name="state">
             <option value="">All locations</option>
           </select>
-          <label>
+          <label class="pay-toggle" for="filter-pay">
             <input id="filter-pay" name="pay" type="checkbox" value="1" />
-            Pay listed only
+            <span>Pay listed only</span>
           </label>
           <p><button class="btn" type="reset">Clear filters</button></p>
         </form>
@@ -100,6 +100,8 @@
         <p class="kicker">Public issue archive</p>
         <h1>Pilot jobs</h1>
         <p class="lede" style="margin-left:0">These postings come from Tarmac Time issues older than 30 days. A role may have closed. Verify on the employer site.</p>
+        <p id="jobs-lock-notice" class="jobs-lock-notice">Subscribe free to reveal employer names and direct Sourced apply links.</p>
+        <p id="jobs-unlock-status" class="muted" hidden></p>
         <p id="result-count" class="muted">Loading postings…</p>
         <div class="pill-row" id="active-filters"></div>
         <div class="job-grid" id="job-results"></div>
@@ -125,6 +127,53 @@
         <p class="credit">© 2026 Tarmac Time</p>
       </div>
     </footer>
+    <dialog class="jobs-unlock" id="jobs-unlock-modal" aria-labelledby="jobs-unlock-title">
+      <div class="jobs-unlock-grid">
+        <section class="jobs-unlock-brand">
+          <img src="/assets/logo-mark.svg" width="56" height="56" alt="" />
+          <h2 id="jobs-unlock-title">Unlock every operator &amp; direct apply link</h2>
+          <div class="benefit-grid">
+            <article><strong>Named employers</strong><span>See the operator on every card.</span></article>
+            <article><strong>Direct Sourced apply links</strong><span>Open the original employer listing.</span></article>
+            <article><strong>Biweekly curated drops</strong><span>New issues arrive every other week.</span></article>
+            <article><strong>Free — no spam</strong><span>A short letter, not a sales list.</span></article>
+          </div>
+        </section>
+        <section class="jobs-unlock-form">
+          <button type="button" class="gate-close" aria-label="Close">&times;</button>
+          <h2>Ready to see who's hiring?</h2>
+          <p class="muted">Join free with the same email gate used for subscriber issues.</p>
+          <form id="jobs-join-form" class="join-form" novalidate>
+            <div class="hp" aria-hidden="true">
+              <label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" value="" /></label>
+            </div>
+            <div class="join-fields">
+              <div class="field">
+                <label for="jobs-unlock-name">First name <span>Optional</span></label>
+                <input id="jobs-unlock-name" name="first_name" type="text" autocomplete="given-name" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="jobs-unlock-email">Email</label>
+                <input id="jobs-unlock-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required />
+              </div>
+              <button type="submit">Join free and unlock</button>
+            </div>
+          </form>
+          <form id="jobs-member-form" class="join-form" novalidate hidden>
+            <div class="join-fields">
+              <div class="field">
+                <label for="jobs-member-email">Your subscriber email</label>
+                <input id="jobs-member-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required />
+              </div>
+              <button type="submit">Continue</button>
+            </div>
+          </form>
+          <p id="jobs-unlock-form-status" class="form-status" hidden></p>
+          <p class="gate-switch"><button type="button" class="gate-toggle" id="jobs-unlock-toggle">Already a subscriber? Enter your email</button></p>
+        </section>
+      </div>
+    </dialog>
+    <script src="/gate.js" defer></script>
     <script src="/jobs.js" defer></script>
     <script src="/nav.js" defer></script>
   </body>
