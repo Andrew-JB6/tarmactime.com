@@ -213,11 +213,23 @@
   function updateIntro(progress) {
     if (!intro || reduce) return;
     if (progress > 0.001) {
-      scrollTakenOver = true;
-      taxiPlaying = false;
-      targetFrame = TAXI_END + progress * (FRAME_COUNT - 1 - TAXI_END);
-    } else if (scrollTakenOver || !taxiPlaying) {
+      if (!scrollTakenOver) {
+        // First scroll: start the 1.5 s taxi-up from frame 1 (it used to autoplay on load).
+        scrollTakenOver = true;
+        taxiPlaying = true;
+        taxiElapsed = 0;
+      }
+      if (!taxiPlaying || progress * (FRAME_COUNT - 1 - TAXI_END) > 0.5) {
+        // Once the taxi-up has finished, or the scroll is already past it, the scroll drives the climb.
+        taxiPlaying = false;
+        targetFrame = TAXI_END + progress * (FRAME_COUNT - 1 - TAXI_END);
+      }
+    } else if (scrollTakenOver && !taxiPlaying) {
+      // Back at the top after the taxi-up finished: rest on the end of the taxi, as before.
       targetFrame = TAXI_END;
+    } else if (!scrollTakenOver) {
+      // Before any scroll the jet stays on frame 1.
+      targetFrame = 0;
     }
     requestDraw();
     var copyFade = progress <= 0.04 ? 0 : Math.min(1, (progress - 0.04) / 0.22);
@@ -274,7 +286,7 @@
     requestAnimationFrame(function () {
       root.classList.add("hero-in");
     });
-    taxiPlaying = true;
+    // taxiPlaying stays false until the first scroll, so the jet holds on frame 1 when the page loads.
     preloadFrames();
     resizeCanvas();
     requestDraw();
