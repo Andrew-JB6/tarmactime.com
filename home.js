@@ -108,6 +108,7 @@
     drawnFrame = rounded;
     canvas.dataset.frame = String(rounded + 1);
     canvas.classList.add("is-ready");
+    if (stage) stage.classList.add("is-canvas-ready");
   }
 
   function holdForDecode(next) {
@@ -209,7 +210,6 @@
     if (foot) foot.style.opacity = String(1 - copyFade);
     var black = progress <= 0.78 ? 0 : Math.min(1, (progress - 0.78) / 0.22);
     if (blackout) blackout.style.opacity = String(black);
-    if (canvas) canvas.style.opacity = String(1 - black * 0.92);
   }
 
   function updateScroll() {

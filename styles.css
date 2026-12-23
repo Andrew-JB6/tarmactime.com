@@ -896,6 +896,7 @@ td {
   position: relative;
   height: auto;
   min-height: 76svh;
+  margin-top: -4.3125rem;
   background: #0b0b0b;
 }
 
@@ -968,12 +969,18 @@ html.motion-ready .takeoff-stage {
   opacity: 0;
 }
 
+.takeoff-stage.is-canvas-ready picture,
+.takeoff-stage.is-canvas-ready .takeoff-poster {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .takeoff-copy {
   position: relative;
   z-index: 4;
   width: min(46rem, calc(100% - 2rem));
   margin: 0 auto;
-  padding-top: clamp(88px, 12vh, 130px);
+  padding-top: clamp(74px, 9.5vh, 100px);
   text-align: center;
 }
 
@@ -993,23 +1000,28 @@ html.motion-ready .takeoff-stage {
 
 .home-page .hero-lede {
   max-width: 36rem;
-  margin: 0.7rem auto 0;
+  margin: 0.45rem auto 0;
   color: #efe6d4;
   text-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
 }
 
 .takeoff-foot {
   position: absolute;
-  z-index: 4;
-  left: 0;
-  right: 0;
-  bottom: 1.4rem;
+  z-index: 6;
+  left: 50%;
+  bottom: clamp(22px, 3.8vh, 38px);
   display: grid;
   justify-items: center;
-  gap: 0.7rem;
+  gap: 0.32rem;
+  width: max-content;
+  transform: translateX(-50%);
 }
 
 .skip-intro {
+  padding: 0.28rem 0.72rem;
+  border: 1px solid rgba(201, 162, 74, 0.28);
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.68);
   color: var(--gold-light);
   font-size: 0.82rem;
   letter-spacing: 0.08em;
@@ -1028,8 +1040,8 @@ html.motion-ready .takeoff-stage {
 .takeoff-cue span {
   display: block;
   width: 1px;
-  height: 2.1rem;
-  margin: 0.45rem auto 0;
+  height: 1.45rem;
+  margin: 0.28rem auto 0;
   background: linear-gradient(180deg, var(--gold-light), transparent);
   animation: cue-pulse 1.8s ease-in-out infinite;
 }
@@ -1353,7 +1365,11 @@ html:not(.motion-ready) .takeoff-blackout {
   .takeoff-intro,
   .takeoff-stage {
     height: auto !important;
-    min-height: 76svh !important;
+    min-height: 92svh !important;
+  }
+
+  .takeoff-copy {
+    padding-top: clamp(74px, 9.5vh, 100px);
   }
 
   .takeoff-stage {
