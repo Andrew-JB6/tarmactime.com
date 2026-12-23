@@ -2,7 +2,7 @@
 // Every value on a card comes from a published letter. Anything not stated is left off.
 
 import { escapeHtml, slugify } from "./html-utils.mjs";
-import { AIRCRAFT_FAMILIES, STATE_NAMES } from "./parse-issue.mjs";
+import { AIRCRAFT_FAMILIES, STATE_NAMES, canonicalEmployer } from "./parse-issue.mjs";
 
 const UNNAMED = "Not listed";
 const TOP_FAMILY_CHIPS = 6;
@@ -83,7 +83,7 @@ export function groupOperators(jobs) {
   const groups = new Map();
   let unnamed = 0;
   for (const job of jobs) {
-    const name = String(job.employer || "").replace(/\s+/g, " ").trim();
+    const name = canonicalEmployer(job.employer);
     const key = operatorKey(name);
     if (!key || name === UNNAMED) {
       unnamed += 1;
@@ -102,7 +102,9 @@ export function groupOperators(jobs) {
     const pay = [];
     let bonus = "";
     const states = new Set();
+    const aliases = new Set();
     for (const job of group.jobs) {
+      for (const alias of job.employerListedAs || []) if (alias && alias !== group.name) aliases.add(alias);
       for (const issue of postingIssues(job)) if (!issues.has(issue.slug)) issues.set(issue.slug, issue);
       for (const item of postingAircraft(job)) aircraft.set(item.slug, item);
       for (const operation of postingOperations(job)) operations.add(operation);
@@ -118,6 +120,7 @@ export function groupOperators(jobs) {
     used.add(slug);
     return {
       name: group.name,
+      aliases: [...aliases],
       slug,
       count: group.jobs.length,
       bases: [...bases],
@@ -183,6 +186,7 @@ function operatorCard(operator, { formatDate, aircraftPages }) {
     .join("");
   return `            <article class="glass-card op-card" id="${operator.slug}" data-name="${escapeHtml(operator.name)}" data-count="${operator.count}" data-seen="${escapeHtml(operator.lastSeen)}" data-ops="${escapeHtml(operator.operations.join("|"))}" data-aircraft="${escapeHtml(operator.aircraft.map((item) => item.slug).join("|"))}" data-pay="${operator.pay.length ? "1" : ""}" data-search="${escapeHtml(search)}">
               <div class="op-head"><h2>${escapeHtml(operator.name)}</h2><span class="op-count">${plural(operator.count, "posting")}</span></div>
+              ${operator.aliases.length ? `<p class="op-alias">Also listed as ${escapeHtml(operator.aliases.join(", "))}</p>` : ""}
               <p class="op-base">${operator.bases.length ? escapeHtml(operator.bases.join(" / ")) : "Base not listed"}</p>
               ${tags ? `<div class="badge-row">${tags}</div>` : ""}${pay}${bonus}
               <div class="op-source"><p>Last seen <time datetime="${escapeHtml(operator.lastSeen)}">${escapeHtml(formatDate(operator.lastSeen))}</time></p><ul>${issues}</ul></div>

@@ -260,7 +260,17 @@
     renderGateChrome();
     if (count) count.textContent = list.length + (list.length === 1 ? " posting" : " postings");
     if (grid) grid.innerHTML = list.map(card).join("");
-    if (empty) empty.hidden = list.length !== 0;
+    if (empty) {
+      empty.hidden = list.length !== 0;
+      var emptyUnlock = document.getElementById("jobs-empty-unlock");
+      var emptyCopy = empty.querySelector("p");
+      if (emptyUnlock) emptyUnlock.hidden = unlocked();
+      if (emptyCopy) {
+        emptyCopy.textContent = unlocked()
+          ? "No postings match those filters."
+          : "No postings match those filters. Employer names are searchable once the board is unlocked.";
+      }
+    }
     renderChips();
     writeUrl();
   }
@@ -390,6 +400,12 @@
       });
     }
     document.getElementById("job-results").addEventListener("click", function (event) {
+      var trigger = event.target.closest("[data-unlock]");
+      if (!trigger || unlocked()) return;
+      event.preventDefault();
+      openModal();
+    });
+    document.getElementById("job-empty").addEventListener("click", function (event) {
       var trigger = event.target.closest("[data-unlock]");
       if (!trigger || unlocked()) return;
       event.preventDefault();

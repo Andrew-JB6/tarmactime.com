@@ -20,17 +20,19 @@ const AIRCRAFT_FAMILIES = [
   { slug: "pc-12", name: "PC-12", re: /\bpc-?12\b/i },
   { slug: "pc-24", name: "PC-24", re: /\bpc-?24\b/i },
   { slug: "caravan", name: "Caravan", re: /\bcaravan\b|\bc208\b|\b208 fleet\b/i },
-  { slug: "learjet", name: "Learjet", re: /\blearjet\b|\blear jet\b/i },
+  { slug: "learjet", name: "Learjet", re: /\blearjet\b|\blear jet\b|\blear\s?\d{2}\b/i },
   { slug: "hawker", name: "Hawker", re: /\bhawker\b|\bhs-?125\b|\b800xp\b/i },
   { slug: "phenom", name: "Phenom", re: /\bphenom\b/i },
   { slug: "vision-jet", name: "Vision Jet", re: /\bvision jet\b|\bsf50\b/i },
-  { slug: "falcon", name: "Falcon", re: /\bfalcon\b/i },
+  // "Falcon Field" is an airport, not a Dassault Falcon.
+  { slug: "falcon", name: "Falcon", re: /\bfalcon\b(?!\s+field)/i },
   { slug: "embraer", name: "Embraer", re: /\bemb-?\d+\b|\bembraer\b/i },
-  { slug: "cessna", name: "Cessna", re: /\bcessna\b|\bc-?172\b|\bc-?337\b|\bc-?414\b|\bskymaster\b|\bcherokee\b/i },
+  // A Cherokee is a Piper, so it is not a Cessna.
+  { slug: "cessna", name: "Cessna", re: /\bcessna\b|\bc-?172\b|\bc-?337\b|\bc-?414\b|\bskymaster\b/i },
   { slug: "beaver", name: "Beaver", re: /\bbeaver\b|\bdhc-?2\b/i },
   { slug: "casa", name: "CASA", re: /\bcasa\b|\bc-?212\b/i },
   { slug: "dash-8", name: "Dash 8", re: /\bdash-?8\b/i },
-  { slug: "crj", name: "CRJ", re: /\bcrj\b/i },
+  { slug: "crj", name: "CRJ", re: /\bcrj-?\d{0,3}\b/i },
   { slug: "boeing", name: "Boeing", re: /\bb737\b|\bboeing\b/i },
   { slug: "sabre", name: "Sabre", re: /\bsabre\b/i },
   { slug: "global", name: "Global", re: /\bglobal\s?\d{3,4}\b/i },
@@ -222,22 +224,51 @@ function parseRotation(text) {
   return match ? match[1].replace(/\s+/g, " ") : "";
 }
 
+// A Part number counts only when the letter describes the operation. A pilot
+// requirement such as "PIC (Part 121 or 135)" or "Part 135 experience" does not.
 function parseOperation(text) {
-  if (/part\s*91k/i.test(text)) return "Part 91K";
-  if (/part\s*135/i.test(text)) return "Part 135";
-  if (/part\s*91\b/i.test(text)) return "Part 91";
-  if (/part\s*121/i.test(text)) return "Part 121";
-  if (/part\s*61/i.test(text)) return "Part 61";
+  const kept = [];
+  const re = /\bpart\s*(91k|91|121|135|61)\b/gi;
+  let match;
+  while ((match = re.exec(text))) {
+    const before = text.slice(Math.max(0, match.index - 28), match.index);
+    const after = text.slice(match.index + match[0].length, match.index + match[0].length + 28);
+    if (/\b(?:pic|experience|time)\b[^.]{0,18}$/i.test(before)) continue;
+    if (/^\s*(?:or\s+(?:part\s*)?\d+\s*)?(?:experience|pic|time|current|checkride|minimums)\b/i.test(after)) continue;
+    if (/^\s*or\s+(?:part\s*)?\d+/i.test(after) && /\bpic\b/i.test(before)) continue;
+    kept.push(match[1].toUpperCase());
+  }
+  for (const part of ["91K", "135", "91", "121", "61"]) {
+    if (kept.includes(part)) return `Part ${part}`;
+  }
   return "";
 }
 
 function parseSeat(title) {
   if (/\bchief pilot\b/i.test(title)) return "Chief Pilot";
-  if (/\bcaptain\b|\bpic\b/i.test(title)) return "Captain";
-  if (/\bfirst officer\b|\bfo\b|\bsic\b|\bsecond[- ]in[- ]command\b|\bco-?pilot\b/i.test(title)) return "First Officer";
+  const captain = /\bcaptain\b|\bpic\b/i.test(title);
+  const firstOfficer = /\bfirst officer\b|\bfo\b|\bsic\b|\bsecond[- ]in[- ]command\b|\bco-?pilot\b/i.test(title);
+  // A title that names both seats does not say which one this card is.
+  if (captain && firstOfficer) return "";
+  if (captain) return "Captain";
+  if (firstOfficer) return "First Officer";
   if (/\bcfi\b|\bcfii\b|\binstructor\b/i.test(title)) return "Instructor";
   if (/\bcontract\b/i.test(title)) return "Contract";
   return "";
+}
+
+// Same employer, printed under two names. The letters do not contradict a merge:
+// both Revolution lines are the same ADP job, and neither Priester line says the
+// companies are unrelated. The canonical name is the one the newer letter uses,
+// or the shorter name when both are current.
+const EMPLOYER_ALIASES = new Map([
+  ["revolution flight llc", "Revolution Geosystems"],
+  ["george j. priester aviation", "Priester Aviation"],
+]);
+
+export function canonicalEmployer(name) {
+  const listed = String(name || "").replace(/\s+/g, " ").trim();
+  return EMPLOYER_ALIASES.get(listed.toLowerCase()) || listed;
 }
 
 function parseAircraft(text) {
@@ -511,7 +542,8 @@ function mergeJob(primary, secondary) {
 export function uniqueJobs(jobs) {
   const seen = new Map();
   for (const job of jobs) {
-    const key = (job.applyUrl || "") + "|" + job.title.toLowerCase() + "|" + (job.employer || "").toLowerCase();
+    const key =
+      (job.applyUrl || "") + "|" + job.title.toLowerCase() + "|" + canonicalEmployer(job.employer).toLowerCase();
     const prev = seen.get(key);
     if (!prev) {
       seen.set(key, { ...job, alsoListedIn: [] });
@@ -523,9 +555,19 @@ export function uniqueJobs(jobs) {
       ...(prev.alsoListedIn || []),
       { slug: older.issueSlug, date: older.issueDate, title: older.issueTitle },
     ];
-    seen.set(key, { ...mergeJob(newer, older), alsoListedIn: also, slug: prev.slug, id: prev.id });
+    const merged = { ...mergeJob(newer, older), alsoListedIn: also, slug: prev.slug, id: prev.id };
+    const printed = [...new Set([...(prev.employerListedAs || [prev.employer]), newer.employer, older.employer].filter(Boolean))];
+    if (printed.some((name) => name !== canonicalEmployer(name))) merged.employerListedAs = printed;
+    seen.set(key, merged);
   }
-  return [...seen.values()].sort((a, b) => Date.parse(b.issueDate) - Date.parse(a.issueDate));
+  return [...seen.values()]
+    .map((job) => {
+      const employer = canonicalEmployer(job.employer);
+      if (employer === job.employer && !job.employerListedAs) return job;
+      const printed = job.employerListedAs || [job.employer];
+      return { ...job, employer, employerListedAs: printed.filter((name) => name !== employer) };
+    })
+    .sort((a, b) => Date.parse(b.issueDate) - Date.parse(a.issueDate));
 }
 
 export { AIRCRAFT_FAMILIES, BANDS, STATE_NAMES };

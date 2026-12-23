@@ -144,14 +144,16 @@ test("operator grouping merges only case, spacing, and punctuation variants", ()
     job("ACME  Jets Inc", { issueSlug: "b", issueTitle: "B", issueDate: "2026-07-01T00:00:00.000Z" }),
     job("Priester Aviation"),
     job("George J. Priester Aviation"),
+    job("Revolution Geosystems"),
+    job("Revolution Flight LLC"),
     job("Not listed"),
     job(""),
   ]);
   assert.equal(unnamed, 2);
   assert.deepEqual(operators.map((operator) => [operator.name, operator.count]), [
     ["Acme Jets, Inc.", 2],
-    ["George J. Priester Aviation", 1],
-    ["Priester Aviation", 1],
+    ["Priester Aviation", 2],
+    ["Revolution Geosystems", 2],
   ]);
   assert.equal(operators[0].lastSeen, "2026-07-01T00:00:00.000Z");
   assert.deepEqual(operators[0].issues.map((issue) => issue.slug), ["b", "a"]);
@@ -164,8 +166,8 @@ test("operator facts ignore pilot requirements and look-alike words", () => {
   assert.equal(postingBase({ location: "Part 135 Charter" }), "");
   assert.equal(postingBase({ location: "Operation Bases Listed In Application" }), "");
   assert.equal(postingBase({ location: "Tampa, FL (KTPA)", icao: "KTPA" }), "Tampa, FL (KTPA)");
-  assert.deepEqual(postingAircraft({ title: "Cherokee 6 Pilot", aircraftFamilies: ["cessna"] }).map((item) => item.name), ["Cherokee"]);
-  assert.deepEqual(postingAircraft({ title: "CFI", location: "Falcon Field", aircraftFamilies: ["falcon"] }), []);
+  assert.deepEqual(postingAircraft({ title: "Cherokee 6 Pilot", aircraftFamilies: [] }).map((item) => item.name), ["Cherokee"]);
+  assert.deepEqual(postingAircraft({ title: "CFI", location: "Falcon Field (Mesa/Phoenix, AZ)", aircraftFamilies: [] }), []);
 });
 
 test("operator directory accounts for every public posting", () => {
@@ -235,6 +237,90 @@ test("every page keeps the exact footer credit and links the directory", async (
       assert.match(nav, /href="\/operators\/"/, page.pathname);
     }
   }
+});
+
+test("archive tags follow the letter, and the two duplicate employers collapse", async () => {
+  const { parseIssueHtml, uniqueJobs, canonicalEmployer } = await import("./parse-issue.mjs");
+  const { readFile } = await import("node:fs/promises");
+  const parse = async (slug) =>
+    parseIssueHtml(await readFile(new URL(`../data/issue-sources/${slug}.html`, import.meta.url), "utf8"), {
+      slug,
+      title: slug,
+      publish_date: "2026-06-01T00:00:00.000Z",
+    }).jobs;
+
+  const island = (await parse("low-time-pilot-jobs-as-low-as-250-total-time-open-now")).find((job) => job.employer === "Island Air Service");
+  assert.equal(island.title, "Cherokee 6 Pilot");
+  assert.deepEqual(island.aircraftFamilies, []);
+
+  for (const slug of ["low-time-pilot-jobs", "tarmac-time-vol-001"]) {
+    const thrust = (await parse(slug)).find((job) => job.employer === "Thrust Flight Group");
+    assert.match(thrust.location, /Falcon Field/);
+    assert.deepEqual(thrust.aircraftFamilies, [], slug);
+  }
+  const globus = (await parse("from-vision-jets-to-king-airs-this-week-s-pilot-jobs")).find((job) => job.employer === "Globus Medical");
+  assert.ok(globus.aircraftFamilies.includes("falcon"));
+
+  const makers = (await parse("take-flight-10-pilot-jobs-from-sic-to-chief-pilot-positions")).find((job) => job.employer === "Makers Air");
+  assert.match(makers.requirements.join(" "), /PIC \(Part 121 or 135\)/);
+  assert.equal(makers.operation, "");
+
+  const contour = (await parse("tarmac-time-003")).find((job) => job.employer === "Contour Aviation");
+  assert.equal(contour.title, "First Officer CRJ200");
+  assert.deepEqual(contour.aircraftNames, ["CRJ"]);
+
+  const airnet = (await parse("10pilotjobsopen")).find((job) => job.employer === "AirNet II");
+  assert.equal(airnet.title, "Baron 58 PIC / Lear 35 SIC");
+  assert.deepEqual(airnet.aircraftNames, ["Learjet"]);
+  assert.equal(airnet.seat, "");
+
+  const north = (await parse("tarmac-time-vol-005")).find((job) => job.title === "Turbine/Jet Pilot (SIC/PIC)");
+  assert.equal(north.seat, "");
+
+  const kept = [
+    ["tarmac-time-vol-001", "Tradewind Aviation", "Part 135"],
+    ["tarmac-time-vol-001", "Alaska Seaplanes", "Part 135"],
+    ["tarmac-time-vol-002", "FlyUSA", "Part 135"],
+    ["tarmac-time-vol-002", "Jett Aircraft", "Part 135"],
+    ["tarmac-time-vol-002", "Sierra Charlie Aviation", "Part 61"],
+  ];
+  for (const [slug, employer, operation] of kept) {
+    const job = (await parse(slug)).find((item) => item.employer === employer);
+    assert.equal(job.operation, operation, employer);
+  }
+
+  assert.equal(canonicalEmployer("Revolution Flight LLC"), "Revolution Geosystems");
+  assert.equal(canonicalEmployer("George J. Priester Aviation"), "Priester Aviation");
+
+  const revolution = uniqueJobs([
+    ...(await parse("tarmac-time-vol-005")).filter((job) => /Revolution/.test(job.employer)),
+    ...(await parse("from-vision-jets-to-king-airs-this-week-s-pilot-jobs")).filter((job) => /Revolution/.test(job.employer)),
+  ]);
+  assert.equal(revolution.length, 1);
+  assert.equal(revolution[0].employer, "Revolution Geosystems");
+  assert.deepEqual(revolution[0].employerListedAs, ["Revolution Flight LLC"]);
+  assert.equal(revolution[0].alsoListedIn.length, 1);
+
+  const cessna = await readFile(new URL("../aircraft/cessna/index.html", import.meta.url), "utf8");
+  const falcon = await readFile(new URL("../aircraft/falcon/index.html", import.meta.url), "utf8");
+  const learjet = await readFile(new URL("../aircraft/learjet/index.html", import.meta.url), "utf8");
+  const crj = await readFile(new URL("../aircraft/crj/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(cessna, /Island Air Service/);
+  assert.match(cessna, /A2G International/);
+  assert.doesNotMatch(falcon, /Thrust Flight/);
+  assert.match(falcon, /Globus Medical/);
+  assert.match(learjet, /AirNet II/);
+  assert.match(crj, /Contour Aviation/);
+  assert.doesNotMatch(operatorsPage, /Part 121/);
+  assert.match(operatorsPage, /Also listed as Revolution Flight LLC/);
+  assert.match(operatorsPage, /Also listed as George J\. Priester Aviation/);
+  assert.equal(board.postingCount, 93);
+  assert.equal(board.jobs.filter((job) => /Revolution/.test(job.employer)).length, 1);
+  assert.equal(board.jobs.filter((job) => job.employer === "Priester Aviation").length, 2);
+  assert.equal(board.jobs.some((job) => job.employer === "George J. Priester Aviation"), false);
+  const salaries = await readFile(new URL("../salaries/index.html", import.meta.url), "utf8");
+  assert.match(salaries, /\$195,000- \$210,000\/year/);
+  assert.match(salaries, /Priester Aviation/);
 });
 
 test("the daily refresh commits the operator directory", async () => {

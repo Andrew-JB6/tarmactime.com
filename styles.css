@@ -1538,6 +1538,16 @@ a.badge:hover {
   transition: background 180ms ease, border-color 180ms ease;
 }
 
+#job-empty .btn {
+  margin-top: 0.8rem;
+}
+
+.op-alias {
+  margin: -0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .op-board:hover {
   border-color: var(--gold-light);
   background: rgba(201, 162, 74, 0.12);

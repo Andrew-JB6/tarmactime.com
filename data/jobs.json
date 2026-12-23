@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T22:46:19.458Z",
+  "generatedAt": "2026-12-23T23:04:02.868Z",
   "publicIssueCount": 14,
-  "postingCount": 94,
+  "postingCount": 93,
   "jobs": [
     {
       "title": "Survey Pilot (208 Fleet)",
@@ -40,7 +40,16 @@
       "issueDate": "2026-07-21T18:54:38.000Z",
       "slug": "survey-pilot-208-fleet-revolution-geosystems",
       "id": "survey-pilot-208-fleet-revolution-geosystems",
-      "alsoListedIn": []
+      "alsoListedIn": [
+        {
+          "slug": "tarmac-time-vol-005",
+          "date": "2026-06-27T18:36:42.000Z",
+          "title": "Tarmac Time Vol. #005"
+        }
+      ],
+      "employerListedAs": [
+        "Revolution Flight LLC"
+      ]
     },
     {
       "title": "Pilot",
@@ -712,7 +721,7 @@
       "icao": "",
       "band": "middle-time",
       "bandLabel": "Middle Time",
-      "operation": "Part 121",
+      "operation": "",
       "aircraftFamilies": [
         "caravan"
       ],
@@ -1073,13 +1082,9 @@
       "band": "low-time",
       "bandLabel": "Low Time",
       "operation": "",
-      "aircraftFamilies": [
-        "cessna"
-      ],
-      "aircraftNames": [
-        "Cessna"
-      ],
-      "aircraftModel": "Cessna",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
       "seat": "",
       "rotation": "",
       "minHours": 500,
@@ -1667,7 +1672,7 @@
       "aircraftFamilies": [],
       "aircraftNames": [],
       "aircraftModel": "",
-      "seat": "Captain",
+      "seat": "",
       "rotation": "",
       "minHours": 1250,
       "hoursText": "Total: 1,250 hrs",
@@ -1735,7 +1740,7 @@
     },
     {
       "title": "G200 First Officer (SIC)",
-      "employer": "George J. Priester Aviation",
+      "employer": "Priester Aviation",
       "location": "Kenosha, WI",
       "state": "WI",
       "icao": "",
@@ -1772,46 +1777,10 @@
       "issueDate": "2026-06-27T18:36:42.000Z",
       "slug": "g200-first-officer-sic-george-j-priester-aviation",
       "id": "g200-first-officer-sic-george-j-priester-aviation",
-      "alsoListedIn": []
-    },
-    {
-      "title": "Survey Pilot (208 Fleet)",
-      "employer": "Revolution Flight LLC",
-      "location": "Huntsville, AL",
-      "state": "AL",
-      "icao": "",
-      "band": "low-time",
-      "bandLabel": "Low Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "caravan"
-      ],
-      "aircraftNames": [
-        "Caravan"
-      ],
-      "aircraftModel": "Caravan",
-      "seat": "",
-      "rotation": "",
-      "minHours": 600,
-      "hoursText": "Total: 600 hrs",
-      "requirements": [
-        "Total: 600 hrs"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8071757e-a623-4507-bb3d-1f2ff6f09760&ccId=9201783484139_3&lang=en_US&jobId=946523&jwId=9201783484139_1",
-      "applyLabel": "Sourced",
-      "issueId": "post_934da6f0-42de-4c10-ac36-19ce7a5b95a7",
-      "issueSlug": "tarmac-time-vol-005",
-      "issueTitle": "Tarmac Time Vol. #005",
-      "issueDate": "2026-06-27T18:36:42.000Z",
-      "slug": "survey-pilot-208-fleet-revolution-flight-llc",
-      "id": "survey-pilot-208-fleet-revolution-flight-llc",
-      "alsoListedIn": []
+      "alsoListedIn": [],
+      "employerListedAs": [
+        "George J. Priester Aviation"
+      ]
     },
     {
       "title": "Pipeline Patrol Pilot",
@@ -2258,10 +2227,14 @@
       "band": "low-time",
       "bandLabel": "Low Time",
       "operation": "",
-      "aircraftFamilies": [],
-      "aircraftNames": [],
-      "aircraftModel": "",
-      "seat": "Captain",
+      "aircraftFamilies": [
+        "learjet"
+      ],
+      "aircraftNames": [
+        "Learjet"
+      ],
+      "aircraftModel": "Learjet",
+      "seat": "",
       "rotation": "",
       "minHours": 800,
       "hoursText": "Total: 800 hrs",
@@ -2414,13 +2387,9 @@
       "band": "low-time",
       "bandLabel": "Low Time",
       "operation": "",
-      "aircraftFamilies": [
-        "falcon"
-      ],
-      "aircraftNames": [
-        "Falcon"
-      ],
-      "aircraftModel": "Falcon",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
       "seat": "Instructor",
       "rotation": "",
       "minHours": null,
@@ -2685,9 +2654,13 @@
       "band": "low-time",
       "bandLabel": "Low Time",
       "operation": "",
-      "aircraftFamilies": [],
-      "aircraftNames": [],
-      "aircraftModel": "",
+      "aircraftFamilies": [
+        "crj"
+      ],
+      "aircraftNames": [
+        "CRJ"
+      ],
+      "aircraftModel": "CRJ",
       "seat": "First Officer",
       "rotation": "",
       "minHours": 500,

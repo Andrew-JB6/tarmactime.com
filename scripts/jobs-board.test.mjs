@@ -22,6 +22,9 @@ test("jobs board ships a locked default and an unlock modal", () => {
   assert.match(jobsJs, /if \(unlocked\(\)\) parts\.push\(job\.employer\)/);
   assert.match(jobsPage, /class="pay-toggle"/);
   assert.match(jobsJs, /id="jobs-lock"/);
+  assert.match(jobsPage, /id="jobs-empty-unlock"[^>]*>Unlock to search employers</);
+  assert.match(jobsJs, /getElementById\("job-empty"\)\.addEventListener\("click"/);
+  assert.match(jobsJs, /emptyUnlock\.hidden = unlocked\(\)/);
 });
 
 test("SEO landing pages and public issues stay unblurred", () => {

@@ -106,7 +106,10 @@
         <p id="result-count" class="muted">Loading postings…</p>
         <div class="pill-row" id="active-filters"></div>
         <div class="job-grid" id="job-results"></div>
-        <p id="job-empty" class="panel" hidden>No postings match those filters. Employer names are searchable once the board is unlocked.</p>
+        <div id="job-empty" class="panel" hidden>
+          <p>No postings match those filters. Employer names are searchable once the board is unlocked.</p>
+          <button type="button" class="btn" id="jobs-empty-unlock" data-unlock="1">Unlock to search employers</button>
+        </div>
       </div>
     </main>
 
