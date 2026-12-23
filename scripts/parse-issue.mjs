@@ -1,0 +1,531 @@
+// Parse Tarmac Time Beehiiv issue HTML into editorial sections and job cards.
+// Fields are taken only from the published letter. Missing values stay empty.
+
+import { escapeHtml, slugify } from "./html-utils.mjs";
+
+const BOX = /[━─═]+/g;
+const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}🟢🟡🔴🟠🔵⚪⚫🔥⭐🍁✈️✅⚠️🚀🎉👋👉]/gu;
+
+const BANDS = {
+  "low-time": { id: "low-time", label: "Low Time", hours: "200–1,000 hrs" },
+  "middle-time": { id: "middle-time", label: "Middle Time", hours: "1,001–2,000 hrs" },
+  "high-time": { id: "high-time", label: "High Time", hours: "2,001+ hrs" },
+};
+
+const AIRCRAFT_FAMILIES = [
+  { slug: "king-air", name: "King Air", re: /\bking air\b|\bbe-?200\b|\bbe-?300\b|\bbe-?350\b|\bbe-?90\b|\bbe200\b|\bbe350\b/i },
+  { slug: "citation", name: "Citation", re: /\bcitation\b|\bcj[1-4]\b|\b560xl\b|\bxls\+?\b|\bce-?525\b|\bce-?650\b|\bexcel\b/i },
+  { slug: "challenger", name: "Challenger", re: /\bchallenger\b|\bcl-?30[05]\b|\bcl-?604\b/i },
+  { slug: "gulfstream", name: "Gulfstream", re: /\bgulfstream\b|\bg-?200\b|\bg-?550\b|\bg-?600\b|\bgiv\b|\bgvii\b/i },
+  { slug: "pc-12", name: "PC-12", re: /\bpc-?12\b/i },
+  { slug: "pc-24", name: "PC-24", re: /\bpc-?24\b/i },
+  { slug: "caravan", name: "Caravan", re: /\bcaravan\b|\bc208\b|\b208 fleet\b/i },
+  { slug: "learjet", name: "Learjet", re: /\blearjet\b|\blear jet\b/i },
+  { slug: "hawker", name: "Hawker", re: /\bhawker\b|\bhs-?125\b|\b800xp\b/i },
+  { slug: "phenom", name: "Phenom", re: /\bphenom\b/i },
+  { slug: "vision-jet", name: "Vision Jet", re: /\bvision jet\b|\bsf50\b/i },
+  { slug: "falcon", name: "Falcon", re: /\bfalcon\b/i },
+  { slug: "embraer", name: "Embraer", re: /\bemb-?\d+\b|\bembraer\b/i },
+  { slug: "cessna", name: "Cessna", re: /\bcessna\b|\bc-?172\b|\bc-?337\b|\bc-?414\b|\bskymaster\b|\bcherokee\b/i },
+  { slug: "beaver", name: "Beaver", re: /\bbeaver\b|\bdhc-?2\b/i },
+  { slug: "casa", name: "CASA", re: /\bcasa\b|\bc-?212\b/i },
+  { slug: "dash-8", name: "Dash 8", re: /\bdash-?8\b/i },
+  { slug: "crj", name: "CRJ", re: /\bcrj\b/i },
+  { slug: "boeing", name: "Boeing", re: /\bb737\b|\bboeing\b/i },
+  { slug: "sabre", name: "Sabre", re: /\bsabre\b/i },
+  { slug: "global", name: "Global", re: /\bglobal\s?\d{3,4}\b/i },
+];
+
+const STATE_NAMES = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
+  CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia",
+  HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
+  KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
+  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri",
+  MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
+  NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio",
+  OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina",
+  SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont",
+  VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+  DC: "District of Columbia", ON: "Ontario",
+};
+
+const APPLY_LABEL = /^(apply|apply here|career page|apply now)$/i;
+
+export function decodeEntities(value) {
+  return String(value)
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
+}
+
+export function stripTags(html) {
+  return decodeEntities(String(html || "").replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function cleanLine(value) {
+  return decodeEntities(String(value || ""))
+    .replace(BOX, " ")
+    .replace(EMOJI_RE, " ")
+    .replace(/\u00a0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function htmlToLines(html) {
+  let source = String(html || "");
+  source = source.replace(/<!--[\s\S]*?-->/g, "");
+  source = source.replace(/<(b|strong)\b[^>]*>([\s\S]*?)<\/\1>/gi, (full, _tag, inner) => {
+    const text = stripTags(inner);
+    return text.includes("|") ? `\n${full}\n` : full;
+  });
+  source = source.replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, text) => {
+    const label = stripTags(text) || "Link";
+    return ` [[${label}|${href}]] `;
+  });
+  source = source.replace(/<br\s*\/?>/gi, "\n");
+  source = source.replace(/<\/(p|div|li|h[1-6]|ul|ol|tr|blockquote|figure)>/gi, "\n");
+  source = source.replace(/<(p|div|li|h[1-6]|ul|ol|tr|blockquote|hr)\b[^>]*>/gi, "\n");
+  source = source.replace(/<[^>]+>/g, " ");
+  return source
+    .split(/\n+/)
+    .map(cleanLine)
+    .filter(Boolean);
+}
+
+function isPoweredBy(line) {
+  return /powered by beehiiv/i.test(line);
+}
+
+function isFooterish(line) {
+  return (
+    /^see you up there/i.test(line) ||
+    /^until next time/i.test(line) ||
+    /^andrew @ tarmac time/i.test(line) ||
+    /^on linkedin/i.test(line) ||
+    /^know a pilot/i.test(line) ||
+    /^forward this email/i.test(line) ||
+    /^sincerely/i.test(line) ||
+    /^the tarmac time team/i.test(line)
+  );
+}
+
+function detectSection(line) {
+  const text = line.replace(/\[\[.*?\]\]/g, "").trim();
+  if (/business aviation update/i.test(text)) return { type: "news", title: "Business Aviation Update" };
+  if (/beyond the cockpit/i.test(text)) return { type: "beyond", title: "Beyond the Cockpit" };
+  if (/^spotlight\b/i.test(text) || /\bspotlight\b/i.test(text) && text.length < 40) {
+    return { type: "spotlight", title: "Spotlight" };
+  }
+  if (/^low time\b/i.test(text) && text.length < 60 && !/total hours/i.test(text)) {
+    return { type: "jobs", band: "low-time", title: "Low Time" };
+  }
+  if (/^middle time\b/i.test(text) && text.length < 60 && !/total hours/i.test(text)) {
+    return { type: "jobs", band: "middle-time", title: "Middle Time" };
+  }
+  if (/^high time\b/i.test(text) && text.length < 60 && !/total hours/i.test(text)) {
+    return { type: "jobs", band: "high-time", title: "High Time" };
+  }
+  if (/how (we |i )?rank jobs|how jobs are ranked|tarmac time criteria/i.test(text)) {
+    return { type: "criteria", title: "How jobs are ranked" };
+  }
+  return null;
+}
+
+function extractLinks(line) {
+  const links = [];
+  const re = /\[\[([^\]|]+)\|([^\]]+)\]\]/g;
+  let match;
+  while ((match = re.exec(line))) {
+    links.push({ label: match[1].trim(), href: match[2].trim() });
+  }
+  return links;
+}
+
+function lineText(line) {
+  return line.replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\s+/g, " ").trim();
+}
+
+function looksLikeJobTitle(line) {
+  const text = lineText(line);
+  if (!text || text.length > 140) return false;
+  if (detectSection(text)) return false;
+  if (APPLY_LABEL.test(text)) return false;
+  if (/^hours:?$/i.test(text)) return false;
+  if (/\|/.test(text) && !/^https?:/i.test(text)) return true;
+  return false;
+}
+
+function splitTitle(raw) {
+  const text = lineText(raw).replace(/\s+\|\s*$/, "").trim();
+  const parts = text.split("|").map((part) => part.trim()).filter(Boolean);
+  return {
+    title: parts[0] || text,
+    employer: parts[1] || "",
+    location: parts.slice(2).join(" · "),
+  };
+}
+
+function looksLikePlace(text) {
+  if (!text || text.length > 80) return false;
+  if (/\|/.test(text)) return false;
+  if (/^(total|pic|multi|cfi|atp|hours|salary|pay|full time|part time)/i.test(text)) return false;
+  return /,\s*[A-Z]{2}\b/.test(text) || /\b[A-Z]{2}\b/.test(text) || /airport|field|islands|canada|northwest/i.test(text);
+}
+
+function parseHours(text) {
+  const total = text.match(/(?:total|minimum|as little as|min(?:imum)?)\s*:?\s*([\d,]+)\s*(?:\+|–|-)?\s*(?:hrs|hours)?/i);
+  if (total) return Number(total[1].replace(/,/g, ""));
+  const hrs = text.match(/\b([\d,]+)\s*(?:\+|–|-)?\s*(?:hrs|hours)\b/i);
+  if (hrs && /total|minimum|as little as|flight hours|total time/i.test(text)) {
+    return Number(hrs[1].replace(/,/g, ""));
+  }
+  return null;
+}
+
+function parsePay(text) {
+  const bonusOnly = /sign-on|retention bonus/i.test(text) && !/salary|pay:|per year|\/year|\/hour|flight hour/i.test(text);
+  const range = text.match(/\$\s*([\d,]+(?:\.\d+)?)\s*(?:–|-|to)\s*\$?\s*([\d,]+(?:\.\d+)?)/i);
+  const single = text.match(/\$\s*([\d,]+(?:\.\d+)?)/);
+  if (!range && !single) return { payText: "", payMin: null, payMax: null, payUnit: "" };
+  const amount = (range ? range[0] : single[0]).replace(/\s+/g, " ");
+  if (bonusOnly) {
+    return { payText: amount + " sign-on/retention bonus", payMin: null, payMax: null, payUnit: "bonus" };
+  }
+  const unit = /\/\s*hour|per hour|flight hour/i.test(text)
+    ? "hour"
+    : /year|salary|annual/i.test(text) || Number((range || single)[1].replace(/,/g, "")) >= 1000
+      ? "year"
+      : "";
+  const min = Number((range ? range[1] : single[1]).replace(/,/g, ""));
+  const max = range ? Number(range[2].replace(/,/g, "")) : min;
+  const unambiguous = /salary|pay:|pay |anticipated|yearly|per year|\/year|\/hour|per hour|flight hour|minimum base salary/i.test(text);
+  if (!unambiguous) return { payText: "", payMin: null, payMax: null, payUnit: "" };
+  const suffix = unit === "hour" ? "/hour" : unit === "year" ? "/year" : "";
+  return {
+    payText: amount + suffix,
+    payMin: Number.isFinite(min) ? min : null,
+    payMax: Number.isFinite(max) ? max : null,
+    payUnit: unit,
+  };
+}
+
+function parseRotation(text) {
+  const match = text.match(/\b(\d+\s*(?:days?\s*)?on\s*\/\s*\d+\s*(?:days?\s*)?off|\d+-weeks?-on\/\d+-weeks?-off|\d+\s*on\/\s*\d+\s*off)\b/i);
+  return match ? match[1].replace(/\s+/g, " ") : "";
+}
+
+function parseOperation(text) {
+  if (/part\s*91k/i.test(text)) return "Part 91K";
+  if (/part\s*135/i.test(text)) return "Part 135";
+  if (/part\s*91\b/i.test(text)) return "Part 91";
+  if (/part\s*121/i.test(text)) return "Part 121";
+  if (/part\s*61/i.test(text)) return "Part 61";
+  return "";
+}
+
+function parseSeat(title) {
+  if (/\bchief pilot\b/i.test(title)) return "Chief Pilot";
+  if (/\bcaptain\b|\bpic\b/i.test(title)) return "Captain";
+  if (/\bfirst officer\b|\bfo\b|\bsic\b|\bsecond[- ]in[- ]command\b|\bco-?pilot\b/i.test(title)) return "First Officer";
+  if (/\bcfi\b|\bcfii\b|\binstructor\b/i.test(title)) return "Instructor";
+  if (/\bcontract\b/i.test(title)) return "Contract";
+  return "";
+}
+
+function parseAircraft(text) {
+  const families = [];
+  for (const family of AIRCRAFT_FAMILIES) {
+    if (family.re.test(text)) families.push({ slug: family.slug, name: family.name });
+  }
+  return families;
+}
+
+function parseLocation(location, blob) {
+  const source = `${location} ${blob}`;
+  const icao = source.match(/\b(K[A-Z]{3})\b/);
+  const stateMatch = source.match(/,\s*([A-Z]{2})\b/);
+  const state = stateMatch ? stateMatch[1] : "";
+  return {
+    location: location || "",
+    state: STATE_NAMES[state] ? state : "",
+    icao: icao ? icao[1] : "",
+  };
+}
+
+function certsFrom(requirements) {
+  return requirements.filter((item) => /\b(ATP|CFI|CFII|MEI|type rating|commercial|instrument|medical|certificate|rating)\b/i.test(item));
+}
+
+function stripUtm(href) {
+  try {
+    const url = new URL(href, "https://tarmactime.com");
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((key) => url.searchParams.delete(key));
+    return url.toString();
+  } catch {
+    return href;
+  }
+}
+
+function jobSlug(job, used) {
+  let base = slugify(`${job.title}-${job.employer || "listing"}`) || "job";
+  let slug = base;
+  let n = 2;
+  while (used.has(slug)) slug = `${base}-${n++}`;
+  used.add(slug);
+  return slug;
+}
+
+export function parseIssueHtml(html, post = {}) {
+  const lines = htmlToLines(html).filter((line) => !isPoweredBy(line));
+  const sections = [];
+  let current = { type: "intro", title: "", band: "", lines: [], jobs: [] };
+  const jobs = [];
+  const usedSlugs = new Set();
+
+  function pushSection() {
+    if (current.lines.length || current.jobs.length || current.type !== "intro") sections.push(current);
+  }
+
+  let i = 0;
+  while (i < lines.length) {
+    const raw = lines[i];
+    const text = lineText(raw);
+    if (isFooterish(text) || isPoweredBy(raw)) {
+      i += 1;
+      continue;
+    }
+    const section = detectSection(text);
+    if (section && (section.type !== "jobs" || text.length < 90)) {
+      pushSection();
+      current = { type: section.type, title: section.title, band: section.band || "", lines: [], jobs: [] };
+      i += 1;
+      continue;
+    }
+
+    if ((current.type === "jobs" || current.band) && looksLikeJobTitle(raw)) {
+      const parsedTitle = splitTitle(raw);
+      let employer = parsedTitle.employer;
+      let location = parsedTitle.location;
+      const requirements = [];
+      const notes = [];
+      let applyUrl = "";
+      let applyLabel = "Sourced";
+      i += 1;
+      if (!employer && i < lines.length && !looksLikeJobTitle(lines[i]) && !detectSection(lineText(lines[i]))) {
+        const next = lineText(lines[i]);
+        if (next && !APPLY_LABEL.test(next) && extractLinks(lines[i]).length === 0) {
+          employer = next;
+          i += 1;
+        }
+      }
+      if (!location && i < lines.length && looksLikePlace(lineText(lines[i]))) {
+        location = lineText(lines[i]);
+        i += 1;
+      }
+      while (i < lines.length) {
+        const look = lines[i];
+        const lookText = lineText(look);
+        if (detectSection(lookText) || looksLikeJobTitle(look) || isFooterish(lookText)) break;
+        const links = extractLinks(look);
+        const apply = links.find((link) => APPLY_LABEL.test(link.label) || /apply|career/i.test(link.label));
+        if (apply) {
+          applyUrl = stripUtm(apply.href);
+          applyLabel = "Sourced";
+          const leftover = lookText.replace(apply.label, "").replace(/👉/g, "").trim();
+          if (leftover) notes.push(leftover);
+          i += 1;
+          break;
+        }
+        if (/^hours:?$/i.test(lookText)) {
+          i += 1;
+          continue;
+        }
+        if (lookText) {
+          if (/^(total|pic|multi|cfi|atp|turbine|instrument|night|xc|cross|hours)/i.test(lookText) || lookText.length < 120) {
+            requirements.push(lookText);
+          } else {
+            notes.push(lookText);
+          }
+        }
+        i += 1;
+      }
+      const blob = [parsedTitle.title, employer, location, ...requirements, ...notes].join(" · ");
+      const loc = parseLocation(location, blob);
+      const pay = parsePay(blob);
+      const aircraft = parseAircraft(blob);
+      const job = {
+        title: parsedTitle.title,
+        employer: employer || "Not listed",
+        location: loc.location || "",
+        state: loc.state,
+        icao: loc.icao,
+        band: current.band || "",
+        bandLabel: current.band ? BANDS[current.band].label : "",
+        operation: parseOperation(blob),
+        aircraftFamilies: aircraft.map((item) => item.slug),
+        aircraftNames: aircraft.map((item) => item.name),
+        aircraftModel: aircraft[0] ? aircraft[0].name : "",
+        seat: parseSeat(parsedTitle.title),
+        rotation: parseRotation(blob),
+        minHours: parseHours(blob),
+        hoursText: requirements.find((item) => /total|hours|hrs/i.test(item)) || "",
+        requirements,
+        certs: certsFrom(requirements.concat(notes)),
+        notes: notes.join(" "),
+        payText: pay.payText,
+        payMin: pay.payMin,
+        payMax: pay.payMax,
+        payUnit: pay.payUnit,
+        applyUrl,
+        applyLabel,
+        issueId: post.id || "",
+        issueSlug: post.slug || "",
+        issueTitle: post.title || "",
+        issueDate: post.publish_date || "",
+      };
+      job.slug = jobSlug(job, usedSlugs);
+      job.id = job.slug;
+      current.jobs.push(job);
+      jobs.push(job);
+      continue;
+    }
+
+    current.lines.push(raw);
+    i += 1;
+  }
+  pushSection();
+  return { sections, jobs, lines };
+}
+
+function renderLinks(line, publicSlugs) {
+  return escapeHtml(line).replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, (_, label, href) => {
+    const safe = href.replace(/&amp;/g, "&");
+    const external = /^https?:/i.test(safe);
+    const rel = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `<a href="${escapeHtml(safe)}"${rel}>${escapeHtml(label)}</a>`;
+  });
+}
+
+export function renderJobCard(job, options = {}) {
+  const dateLabel = options.dateLabel || "";
+  const issueHref = job.issueSlug ? `/issue/${job.issueSlug}/` : "/archive/";
+  const loc = [job.location, job.icao].filter(Boolean).join(" · ") || "Base not listed";
+  const pay = job.payText ? job.payText : "Pay not listed";
+  const badges = [
+    job.bandLabel,
+    job.operation,
+    ...(job.aircraftNames || []),
+    job.seat,
+  ].filter(Boolean);
+  const reqs = (job.requirements || []).slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  const apply = job.applyUrl
+    ? `<a class="btn btn-gold" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
+    : `<span class="muted">Apply link not listed</span>`;
+  return `<article class="job-card" data-job="${escapeHtml(job.slug)}">
+      <div class="job-card-top">
+        <h3 class="job-title">${escapeHtml(job.title)}</h3>
+        <p class="job-employer">${escapeHtml(job.employer)}</p>
+      </div>
+      <p class="job-meta">${escapeHtml(loc)}</p>
+      <div class="badge-row">${badges.map((badge) => `<span class="badge">${escapeHtml(badge)}</span>`).join("")}</div>
+      ${job.hoursText ? `<p class="job-hours">${escapeHtml(job.hoursText)}</p>` : ""}
+      ${reqs ? `<ul class="job-reqs">${reqs}</ul>` : ""}
+      <p class="job-pay">${escapeHtml(pay)}</p>
+      <p class="job-fresh">From ${escapeHtml(dateLabel || "public issue")} · Verify on employer site</p>
+      <div class="job-actions">
+        ${apply}
+        <a class="text-link" href="${issueHref}">Source issue</a>
+      </div>
+    </article>`;
+}
+
+export function renderParsedIssue(parsed, post, options = {}) {
+  const dateLabel = options.dateLabel || "";
+  const publicSlugs = options.publicSlugs || new Set();
+  const parts = [];
+  for (const section of parsed.sections) {
+    if (section.type === "intro") {
+      const copy = section.lines
+        .filter((line) => !detectSection(lineText(line)))
+        .map((line) => `<p>${renderLinks(line, publicSlugs)}</p>`)
+        .join("\n");
+      if (copy) parts.push(`<div class="issue-intro">${copy}</div>`);
+      continue;
+    }
+    if (section.type === "criteria") {
+      const copy = section.lines.map((line) => `<p>${renderLinks(line, publicSlugs)}</p>`).join("\n");
+      parts.push(`<section class="issue-section"><h2>How jobs are ranked</h2>${copy}<p><a href="/criteria/">Read the Tarmac Time criteria</a></p></section>`);
+      continue;
+    }
+    if (section.type === "jobs") {
+      if (!section.jobs.length) continue;
+      const band = BANDS[section.band] || { label: section.title, hours: "" };
+      const cards = section.jobs.map((job) => renderJobCard(job, { dateLabel })).join("\n");
+      parts.push(`<section class="issue-section" id="${escapeHtml(section.band || "jobs")}">
+        <h2>${escapeHtml(band.label)}${band.hours ? ` <span>${escapeHtml(band.hours)}</span>` : ""}</h2>
+        <div class="job-grid">${cards}</div>
+      </section>`);
+      continue;
+    }
+    if (section.type === "spotlight" || section.type === "news" || section.type === "beyond") {
+      const copy = section.lines.map((line) => `<p>${renderLinks(line, publicSlugs)}</p>`).join("\n");
+      parts.push(`<section class="issue-section issue-${section.type}"><h2>${escapeHtml(section.title)}</h2>${copy}</section>`);
+      continue;
+    }
+    const copy = section.lines.map((line) => `<p>${renderLinks(line, publicSlugs)}</p>`).join("\n");
+    if (copy) parts.push(`<section class="issue-section">${copy}</section>`);
+  }
+  return parts.join("\n");
+}
+
+function mergeJob(primary, secondary) {
+  const merged = { ...primary };
+  for (const key of [
+    "location", "state", "icao", "operation", "rotation", "hoursText", "notes",
+    "payText", "payUnit", "seat", "aircraftModel",
+  ]) {
+    if (!merged[key] && secondary[key]) merged[key] = secondary[key];
+  }
+  if (merged.minHours == null && secondary.minHours != null) merged.minHours = secondary.minHours;
+  if (merged.payMin == null && secondary.payMin != null) merged.payMin = secondary.payMin;
+  if (merged.payMax == null && secondary.payMax != null) merged.payMax = secondary.payMax;
+  if ((!merged.requirements || !merged.requirements.length) && secondary.requirements) {
+    merged.requirements = secondary.requirements;
+  }
+  if ((!merged.certs || !merged.certs.length) && secondary.certs) merged.certs = secondary.certs;
+  if ((!merged.aircraftFamilies || !merged.aircraftFamilies.length) && secondary.aircraftFamilies) {
+    merged.aircraftFamilies = secondary.aircraftFamilies;
+    merged.aircraftNames = secondary.aircraftNames;
+  }
+  return merged;
+}
+
+export function uniqueJobs(jobs) {
+  const seen = new Map();
+  for (const job of jobs) {
+    const key = (job.applyUrl || "") + "|" + job.title.toLowerCase() + "|" + (job.employer || "").toLowerCase();
+    const prev = seen.get(key);
+    if (!prev) {
+      seen.set(key, { ...job, alsoListedIn: [] });
+      continue;
+    }
+    const newer = Date.parse(job.issueDate) >= Date.parse(prev.issueDate) ? job : prev;
+    const older = newer === job ? prev : job;
+    const also = [
+      ...(prev.alsoListedIn || []),
+      { slug: older.issueSlug, date: older.issueDate, title: older.issueTitle },
+    ];
+    seen.set(key, { ...mergeJob(newer, older), alsoListedIn: also, slug: prev.slug, id: prev.id });
+  }
+  return [...seen.values()].sort((a, b) => Date.parse(b.issueDate) - Date.parse(a.issueDate));
+}
+
+export { AIRCRAFT_FAMILIES, BANDS, STATE_NAMES };

@@ -314,7 +314,7 @@
     '<base target="_blank">' +
     "<style>html,body{margin:0;background:#0B0B0B;overflow:hidden}" +
     "img{max-width:100%;height:auto}" +
-    "a,a.link,a *{color:#C9A44C !important;-webkit-text-decoration-color:#C9A44C !important;text-decoration-color:#C9A44C !important}" +
+    "a,a.link,a *{color:#C9A24A !important;-webkit-text-decoration-color:#C9A24A !important;text-decoration-color:#C9A24A !important}" +
     ".bh__byline_social_wrapper{display:none !important}" +
     "mark[style*='#ffffff'],mark[style*='#FFFFFF'],mark[style*='255, 255, 255']{background:transparent !important}</style>";
 

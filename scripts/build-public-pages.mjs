@@ -534,7 +534,7 @@ ${jsonForScript(jsonLd)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -596,8 +596,7 @@ ${body}
     </main>
 
     <footer class="wrap">
-      <p>© 2026 Tarmac Time</p>
-      <p class="credit">Created by Andrew Brecht</p>
+      <p class="credit">© 2026 Tarmac Time</p>
     </footer>
     <script src="/join.js" defer></script>
   </body>
@@ -737,51 +736,51 @@ async function removeStaleIssues(issueRoot, keepSlugs) {
   }
 }
 
+async function loadPosts(root) {
+  try {
+    const response = await fetch(POSTS_URL, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!response.ok) throw new Error("status " + response.status);
+    const data = await response.json();
+    if (!data || data.ok !== true || !Array.isArray(data.posts)) {
+      throw new Error("Posts list payload was not a public issue list.");
+    }
+    return data.posts;
+  } catch (error) {
+    const { loadOfflinePosts } = await import("./generate-site.mjs");
+    const posts = await loadOfflinePosts(root);
+    if (!posts.length) throw error;
+    console.warn("Using the committed issue list because the public /posts request failed.");
+    return posts;
+  }
+}
+
 async function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const response = await fetch(POSTS_URL, {
-    headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!response.ok) {
-    throw new Error("Posts list request failed with status " + response.status);
-  }
-  const data = await response.json();
-  if (!data || data.ok !== true || !Array.isArray(data.posts)) {
-    throw new Error("Posts list payload was not a public issue list.");
-  }
-
+  const posts = await loadPosts(root);
   const now = Date.now();
-  const usable = normalizePosts(data.posts);
+  const usable = normalizePosts(posts);
   const open = usable.filter((post) => isPublicIssue(post, now));
-  const bodies = open.length ? await loadBodies(open) : {};
-
-  const indexPath = path.join(root, "index.html");
-  const archivePath = path.join(root, "archive", "index.html");
-  const rendered = renderPublicFiles(
-    await readFile(indexPath, "utf8"),
-    await readFile(archivePath, "utf8"),
-    data.posts,
-    { now, bodies }
-  );
-  await writeFile(indexPath, rendered.indexHtml);
-  await writeFile(archivePath, rendered.archiveHtml);
-  await writeFile(path.join(root, "sitemap.xml"), rendered.sitemap);
-
-  const issueRoot = path.join(root, "issue");
-  const keep = new Set();
-  for (const page of rendered.pages) {
-    const dir = path.join(issueRoot, page.slug);
-    await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, "index.html"), page.html);
-    keep.add(page.slug);
+  let bodies = {};
+  const apiKey = (process.env.BEEHIIV_API_KEY || "").trim();
+  if (open.length && (apiKey || process.env.ISSUE_BODIES_JSON)) {
+    bodies = await loadBodies(open);
+  } else if (open.length) {
+    const { loadOfflineBodies } = await import("./generate-site.mjs");
+    bodies = await loadOfflineBodies(root, open);
+    console.warn("Rebuilding public issues from committed HTML because BEEHIIV_API_KEY is not set.");
   }
-  await removeStaleIssues(issueRoot, keep);
 
-  const gated = usable.length - rendered.pages.length;
+  const { generateSite } = await import("./generate-site.mjs");
+  const result = await generateSite(root, posts, bodies, now);
+  await removeStaleIssues(path.join(root, "issue"), new Set(open.map((post) => post.slug)));
+
+  const gated = usable.length - result.open;
   console.log(
-    `Wrote ${rendered.pages.length} open ${rendered.pages.length === 1 ? "issue" : "issues"} ` +
-      `and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
+    `Wrote ${result.open} open ${result.open === 1 ? "issue" : "issues"}, ` +
+      `${result.jobs} parsed postings, and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
   );
 }
 

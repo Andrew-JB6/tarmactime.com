@@ -3,6 +3,7 @@ var SIGNUP_ENDPOINT = "https://tarmactime-signup.tarmactime.workers.dev/";
 
 (function () {
   var form = document.getElementById("join-form");
+  if (!form) return;
   var status = document.getElementById("join-status");
   var section = document.getElementById("join");
   var button = form.querySelector("button[type='submit']");

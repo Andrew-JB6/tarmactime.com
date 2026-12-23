@@ -4,58 +4,56 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page not found — Tarmac Time</title>
-    <meta
-      name="description"
-      content="That page is not on Tarmac Time, a business aviation news and pilot jobs newsletter."
-    />
+    <meta name="description" content="That page is not on Tarmac Time." />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#0B0B0B" />
     <meta name="color-scheme" content="dark" />
-
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/favicon-512.png" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="wrap brand">
-      <a class="brand-lockup" href="/" aria-label="Tarmac Time home">
-        <img
-          class="logo logo-stacked"
-          src="/assets/logo-stacked.png"
-          width="460"
-          height="368"
-          alt="Tarmac Time, business aviation careers"
-        />
-        <img
-          class="logo logo-horizontal"
-          src="/assets/logo-horizontal.png"
-          width="894"
-          height="250"
-          alt="Tarmac Time, business aviation careers"
-        />
-      </a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="nav-brand" href="/" aria-label="Tarmac Time home">
+          <img class="nav-mark" src="/assets/logo-mark.svg" width="44" height="44" alt="" />
+          <span class="nav-wordmark">Tarmac Time</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="/jobs/">Jobs</a>
+          <a href="/archive/">Issues</a>
+          <a href="/time-bands/">Time Bands</a>
+          <a href="/criteria/">Criteria</a>
+          <a href="/#join">Subscribe</a>
+        </nav>
+      </div>
     </header>
-
-    <main class="wrap">
+    <main id="main" class="page-hero">
       <h1>That page is not <em>on the list.</em></h1>
-      <p class="lede">
-        The address does not match a page on Tarmac Time.
-        Head back <a href="/">home</a>, or browse <a href="/archive/">past issues</a>.
-      </p>
+      <p class="lede" style="margin-left:0">The address does not match a page on Tarmac Time. Head back <a href="/">home</a>, browse <a href="/jobs/">jobs</a>, or open the <a href="/archive/">issue archive</a>.</p>
     </main>
-
-    <footer class="wrap">
-      <p>© 2026 Tarmac Time</p>
-      <p class="credit">Created by Andrew Brecht</p>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
+          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
+        </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/jobs/">Jobs</a>
+          <a href="/archive/">Issues</a>
+          <a href="/time-bands/">Time bands</a>
+          <a href="/criteria/">Criteria</a>
+          <a href="https://www.instagram.com/tarmac.time/" target="_blank" rel="noopener noreferrer">@tarmac.time</a>
+        </nav>
+        <p class="credit">© 2026 Tarmac Time</p>
+      </div>
     </footer>
+    <script src="/nav.js" defer></script>
   </body>
 </html>

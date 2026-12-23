@@ -21,17 +21,13 @@ function jsonLdBlocks(html) {
 }
 
 test("homepage is crawlable and the signup form is intact", () => {
-  assert.match(home, /<title>Tarmac Time — Business Aviation News &amp; Pilot Jobs Newsletter<\/title>/);
-  assert.match(
-    home,
-    /A free letter for pilots and aviation professionals, every other week\. Business aviation news, pilot jobs by time, and a look beyond the cockpit\./
-  );
-  assert.match(home, /class="site-kicker">A business aviation news and pilot jobs newsletter</);
-  assert.match(home, /A short list <em>worth your time\.<\/em>/);
+  assert.match(home, /<title>Tarmac Time — Business Aviation Pilot Jobs &amp; Careers<\/title>/);
+  assert.match(home, /Named employers/);
   assert.match(home, /alt="Tarmac Time, business aviation careers"/);
+  assert.match(home, /action="\/jobs\/"/);
   assert.match(home, /id="join-form"/);
   assert.match(home, /name="email"/);
-  assert.match(home, /src="join\.js"/);
+  assert.match(home, /src="\/join\.js"/);
   assert.doesNotMatch(home, /Loading issues/);
   assert.match(home, /class="issue-title"/);
   assert.match(home, /class="issue-date"/);
@@ -48,7 +44,7 @@ test("homepage is crawlable and the signup form is intact", () => {
   assert.equal(org.founder["@type"], "Person");
   assert.equal(org.founder.name, "Andrew Brecht");
   assert.equal(org.founder.url, undefined);
-  assert.deepEqual(org.sameAs, ["https://tarmactime.beehiiv.com/"]);
+  assert.deepEqual(org.sameAs, ["https://tarmactime.beehiiv.com/", "https://www.instagram.com/tarmac.time/"]);
 
   const list = blocks.find((block) => block["@type"] === "ItemList");
   assert.ok(list.numberOfItems >= 1);
@@ -63,7 +59,8 @@ test("homepage is crawlable and the signup form is intact", () => {
       assert.equal(item.url, undefined);
     }
   }
-  assert.match(home, /<p class="credit">Created by Andrew Brecht<\/p>/);
+  assert.match(home, /© 2026 Tarmac Time/);
+  assert.doesNotMatch(home, /Created by Andrew Brecht/);
   assert.equal(home.toLowerCase().includes(personalHost), false);
 });
 
@@ -96,7 +93,8 @@ test("robots and sitemap name the public pages", () => {
   assert.equal(favicon.subarray(0, 4).toString("hex"), "00000100");
   assert.match(join, /https:\/\/tarmactime-signup\.tarmactime\.workers\.dev\//);
   for (const html of [home, archive, issue, latest, missing]) {
-    assert.match(html, /<p class="credit">Created by Andrew Brecht<\/p>/);
+    assert.match(html, /© 2026 Tarmac Time/);
+    assert.doesNotMatch(html, /Created by Andrew Brecht/);
     assert.equal(html.toLowerCase().includes(personalHost), false);
   }
 });
@@ -112,7 +110,8 @@ test("open issue pages are crawlable and listed in the sitemap", async () => {
     assert.match(page, /"name": "Andrew Brecht"/);
     assert.match(page, /"name": "Tarmac Time"/);
     assert.match(page, /id="join-form"/);
-    assert.match(page, /<p class="credit">Created by Andrew Brecht<\/p>/);
+    assert.match(page, /© 2026 Tarmac Time/);
+    assert.doesNotMatch(page, /Created by Andrew Brecht/);
     assert.equal(page.toLowerCase().includes(personalHost), false);
     assert.match(sitemap, new RegExp(`<loc>https://tarmactime.com/issue/${entry.name}/</loc>`));
     assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
