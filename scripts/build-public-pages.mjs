@@ -229,7 +229,11 @@ function replaceMarked(html, start, end, inner) {
 }
 
 export function applyIssueMarkers(html, posts, options) {
-  return replaceMarked(html, "<!-- issues:start -->", "<!-- issues:end -->", renderIssueListHtml(posts, options));
+  const start = "<!-- issues:start -->";
+  const end = "<!-- issues:end -->";
+  // The homepage no longer lists issues. The archive still does.
+  if (!html.includes(start) && !html.includes(end)) return html;
+  return replaceMarked(html, start, end, renderIssueListHtml(posts, options));
 }
 
 export function applyIssueJsonLd(html, posts, options) {
@@ -581,7 +585,7 @@ ${body}
           </div>
           <div class="join-fields">
             <div class="field">
-              <label for="first-name">First name <span>Optional</span></label>
+              <label for="first-name">First name</label>
               <input id="first-name" name="first_name" type="text" autocomplete="given-name" maxlength="80" />
             </div>
             <div class="field">

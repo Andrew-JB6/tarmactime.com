@@ -31,9 +31,18 @@ test("homepage is crawlable and the signup form is intact", () => {
   assert.match(home, /name="email"/);
   assert.match(home, /src="\/join\.js"/);
   assert.doesNotMatch(home, /Loading issues/);
-  assert.match(home, /class="issue-title"/);
-  assert.match(home, /class="issue-date"/);
+  assert.doesNotMatch(home, /Latest public issues/);
+  assert.doesNotMatch(home, /id="issue-list"/);
+  assert.doesNotMatch(home, /issues:start/);
+  assert.match(home, /id="first-name"/);
+  assert.match(home, /<label for="first-name">First name<\/label>/);
+  assert.doesNotMatch(home, /First name <span>Optional<\/span>/);
+  assert.match(home, /id="company"/);
+  assert.match(home, /id="join-status"/);
+  assert.ok(home.indexOf('id="join"') < home.indexOf("home-start-panel"));
   assert.match(home, /href="\/archive\/"/);
+  assert.match(archive, /class="issue-title"/);
+  assert.match(archive, /class="issue-date"/);
   assert.doesNotMatch(home, /beehiiv\.com\/p\//);
 
   const blocks = jsonLdBlocks(home);
@@ -390,4 +399,19 @@ test("contract jobs is a noindex coming-soon page linked from every nav", async 
       assert.match(nav, /<span>Soon<\/span>/, sitePage.pathname);
     }
   }
+});
+
+test("first name stays optional and the label no longer says Optional", async () => {
+  for (const page of await sitePages()) {
+    const html = await readFile(page, "utf8");
+    assert.doesNotMatch(html, /First name <span>Optional<\/span>/, page.pathname);
+    if (html.includes('name="first_name"')) {
+      assert.match(html, /<label for="(?:first-name|jobs-unlock-name)">First name<\/label>/, page.pathname);
+      assert.doesNotMatch(html, /name="first_name"[^>]*required/, page.pathname);
+    }
+  }
+  const gate = await readFile(new URL("../gate.js", import.meta.url), "utf8");
+  assert.match(gate, /First name<\/label>/);
+  assert.doesNotMatch(gate, /First name <span>Optional<\/span>/);
+  assert.match(gate, /id="gate-name"/);
 });

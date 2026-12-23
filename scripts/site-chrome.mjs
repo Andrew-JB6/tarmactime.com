@@ -77,7 +77,7 @@ export function signupHtml({ title = "Join the list", lede = "New issues arrive 
           </div>
           <div class="join-fields">
             <div class="field">
-              <label for="first-name">First name <span>Optional</span></label>
+              <label for="first-name">First name</label>
               <input id="first-name" name="first_name" type="text" autocomplete="given-name" maxlength="80" />
             </div>
             <div class="field">

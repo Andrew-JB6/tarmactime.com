@@ -76,7 +76,7 @@
       '<form class="gate-form gate-join join-form" novalidate>' +
       '<div class="hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" value="" /></label></div>' +
       '<div class="join-fields">' +
-      '<div class="field"><label for="gate-name">First name <span>Optional</span></label>' +
+      '<div class="field"><label for="gate-name">First name</label>' +
       '<input id="gate-name" name="first_name" type="text" autocomplete="given-name" maxlength="80" /></div>' +
       '<div class="field"><label for="gate-email">Email</label>' +
       '<input id="gate-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required /></div>' +

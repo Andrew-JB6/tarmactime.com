@@ -1306,9 +1306,26 @@ html:not(.motion-ready) .takeoff-blackout {
 }
 
 .home-page .home-cta {
-  margin-top: 1rem;
-  margin-bottom: 2rem;
-  padding: 2rem 1.2rem 2.2rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.4rem;
+  padding: 2.1rem 1.25rem 2.2rem;
+  text-align: center;
+}
+
+.home-page .home-cta .lede {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.home-page .home-start-panel {
+  padding-top: 1.5rem;
+}
+
+.contract-page .signup .lede {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 .js.motion-ready .hero-word,
