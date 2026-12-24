@@ -116,9 +116,18 @@
     <script>
       document.documentElement.classList.add("js");
       // Hide the top bar on the opening jet screen before first paint; home.js reveals it at #home-start.
-      if (!location.hash || location.hash === "#main" || location.hash === "#top") {
-        document.documentElement.classList.add("intro-at-top");
-      }
+      // After this tab has already entered the site, skip the jet intro before the hero can paint.
+      (function () {
+        var skipIntro = false;
+        try {
+          skipIntro = sessionStorage.getItem("tarmac-intro-seen") === "1";
+        } catch (e) {}
+        if (skipIntro) {
+          document.documentElement.classList.add("intro-skipped");
+        } else if (!location.hash || location.hash === "#main" || location.hash === "#top") {
+          document.documentElement.classList.add("intro-at-top");
+        }
+      })();
     </script>
   </head>
   <body class="home-page">
@@ -192,7 +201,7 @@
           </div>
         </div>
 
-        <form class="search-bar home-jobs-search" action="/jobs/" method="get" role="search">
+        <form class="search-bar home-jobs-search" id="home-jobs-search" action="/jobs/" method="get" role="search">
           <input type="search" name="q" placeholder="Title, employer, ICAO" aria-label="Search by title, employer, or ICAO" />
           <select name="band" aria-label="Flight time band">
             <option value="">All flight times</option>
@@ -240,27 +249,6 @@
             <p>Browse free. Subscribe only for inbox drops.</p>
           </article>
         </div>
-        <div class="home-about-how" id="how" aria-labelledby="how-heading">
-          <p class="home-jobs-eyebrow">How it works</p>
-          <h3 id="how-heading" class="home-about-how-title">Three steps from search to application</h3>
-          <ol class="home-how-steps">
-            <li class="glass-card home-step-card reveal">
-              <span class="how-index">01</span>
-              <h4>Filter for your hours and aircraft</h4>
-              <p>Filter by hours, aircraft, or base.</p>
-            </li>
-            <li class="glass-card home-step-card reveal">
-              <span class="how-index">02</span>
-              <h4>Review base, requirements, and disclosed pay</h4>
-              <p>Check minimums and any disclosed pay.</p>
-            </li>
-            <li class="glass-card home-step-card reveal">
-              <span class="how-index">03</span>
-              <h4>Apply directly on the operator's site</h4>
-              <p>Apply straight on the operator's site.</p>
-            </li>
-          </ol>
-        </div>
       </section>
 
       <section class="section home-jobs-featured" id="featured-jobs" aria-labelledby="featured-jobs-heading">
@@ -270,7 +258,7 @@
             <h2 id="featured-jobs-heading">What’s hiring right now</h2>
             <p class="lede home-section-lede">Unlocked employer names and direct Sourced apply links across every flight-time band.</p>
           </div>
-          <a class="text-link home-section-link" href="/jobs/">Browse all 93 roles →</a>
+          <a class="text-link home-section-link" href="/jobs/">Browse all roles →</a>
         </div>
         <div class="job-grid home-jobs-grid">
           <!-- jobs:start -->

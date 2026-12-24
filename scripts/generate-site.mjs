@@ -290,9 +290,7 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     "<!-- jobs:end -->",
     featured.slice(0, 6).map((job) => renderHomeJobCard(job)).join("\n          ")
   );
-  indexHtml = indexHtml
-    .replace(/(Browse all )\d+( roles)/, `$1${jobs.length}$2`)
-    .replace(/(View all )\d+( pilot jobs)/, `$1${jobs.length}$2`);
+  indexHtml = indexHtml.replace(/(View all )\d+( pilot jobs)/, `$1${jobs.length}$2`);
   const familyCounts = new Map();
   for (const job of jobs) {
     for (const slug of job.aircraftFamilies || []) {

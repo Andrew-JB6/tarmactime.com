@@ -15,10 +15,12 @@
 
   function paramsFromUrl() {
     var p = new URLSearchParams(location.search);
-    state.q = [p.get("q") || "", p.get("base") || "", p.get("aircraft_q") || ""].filter(Boolean).join(" ");
+    state.q = [p.get("q") || "", p.get("base") || "", p.get("aircraft_q") || ""].map(function (value) {
+      return String(value).trim();
+    }).filter(Boolean).join(" ");
     state.band = normalizeBand(p.get("band") || "");
     state.op = p.get("op") || "";
-    state.aircraft = p.get("aircraft") || "";
+    state.aircraft = String(p.get("aircraft") || "").trim();
     state.seat = p.get("seat") || "";
     state.state = p.get("state") || "";
     state.pay = p.get("pay") === "1";

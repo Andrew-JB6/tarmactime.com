@@ -36,6 +36,46 @@
   var pointerY = window.innerHeight / 3;
   var pointerQueued = false;
   var ctx = canvas ? canvas.getContext("2d") : null;
+  var INTRO_SEEN_KEY = "tarmac-intro-seen";
+  var introSkipped = root.classList.contains("intro-skipped");
+
+  function markIntroSeen() {
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    } catch (e) {}
+  }
+
+  function introAlreadySeen() {
+    try {
+      return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyIntroSkip() {
+    introSkipped = true;
+    root.classList.add("intro-skipped");
+    root.classList.remove("intro-at-top");
+    markIntroSeen();
+    if (header) {
+      header.removeAttribute("aria-hidden");
+      header.removeAttribute("inert");
+    }
+  }
+
+  function skipIntroAndShowStart(keepJoinHash) {
+    applyIntroSkip();
+    if (keepJoinHash && location.hash === "#join") {
+      var join = document.getElementById("join");
+      if (join) join.scrollIntoView();
+      updateScroll();
+      return;
+    }
+    window.scrollTo(0, 0);
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    updateScroll();
+  }
 
   // Phones keep the lighter 1024x576 frames; screens wider than 768px get 1920x1080.
   // Decided once at load so a resize or rotation never downloads a second frame set.
@@ -85,7 +125,7 @@
   }
 
   function introProgress() {
-    if (!intro) return 0;
+    if (!intro || introSkipped) return 0;
     var max = Math.max(1, intro.offsetHeight - window.innerHeight);
     return Math.min(1, Math.max(0, (window.scrollY - intro.offsetTop) / max));
   }
@@ -215,7 +255,7 @@
   }
 
   function updateIntro(progress) {
-    if (!intro || reduce) return;
+    if (!intro || reduce || introSkipped) return;
     if (progress > 0.001) {
       if (!scrollTakenOver) {
         // First scroll: start the 1.5 s taxi-up from frame 1 (it used to autoplay on load).
@@ -253,8 +293,13 @@
   // <html>, which only gets "js" when scripts run, so without JS the bar stays visible.
   function updateIntroHeader() {
     if (!header || !homeStart) return;
+    if (introSkipped) {
+      applyIntroSkip();
+      return;
+    }
     var revealAt = (header.offsetHeight || 69) + 32;
     var onIntro = homeStart.getBoundingClientRect().top > revealAt;
+    if (!onIntro) markIntroSeen();
     root.classList.toggle("intro-at-top", onIntro);
     if (onIntro) {
       header.setAttribute("aria-hidden", "true");
@@ -296,7 +341,11 @@
     requestAnimationFrame(applyPointer);
   }
 
-  if (reduce) {
+  if (introSkipped) {
+    applyIntroSkip();
+    revealAll();
+    setFinalCounts();
+  } else if (reduce) {
     root.classList.add("reduce-motion");
     revealAll();
     setFinalCounts();
@@ -347,13 +396,44 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () {
-    resizeCanvas();
+    if (!introSkipped) resizeCanvas();
     updateScroll();
   });
   window.addEventListener("orientationchange", function () {
-    resizeCanvas();
+    if (!introSkipped) resizeCanvas();
     updateScroll();
   });
+  window.addEventListener("pageshow", function () {
+    if (introAlreadySeen() || introSkipped) skipIntroAndShowStart(true);
+  });
+  document.querySelectorAll('a.nav-brand[href="/"], a.footer-lockup[href="/"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (!introAlreadySeen() && root.classList.contains("intro-at-top")) return;
+      event.preventDefault();
+      skipIntroAndShowStart();
+    });
+  });
+  var skipIntroLink = document.querySelector(".skip-intro");
+  if (skipIntroLink) {
+    skipIntroLink.addEventListener("click", function () {
+      markIntroSeen();
+    });
+  }
+  var homeSearch = document.getElementById("home-jobs-search");
+  if (homeSearch) {
+    homeSearch.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var params = new URLSearchParams();
+      var query = String((homeSearch.elements.q && homeSearch.elements.q.value) || "").trim();
+      var band = String((homeSearch.elements.band && homeSearch.elements.band.value) || "").trim();
+      var aircraft = String((homeSearch.elements.aircraft && homeSearch.elements.aircraft.value) || "").trim();
+      if (query) params.set("q", query);
+      if (band) params.set("band", band);
+      if (aircraft) params.set("aircraft", aircraft);
+      markIntroSeen();
+      location.href = "/jobs/" + (params.toString() ? "?" + params.toString() : "");
+    });
+  }
   updateScroll();
 
   if (finePointer && !reduce) {
