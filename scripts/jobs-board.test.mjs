@@ -101,3 +101,27 @@ test("takeoff jet holds on frame 1 until the first scroll", async () => {
   // The first scroll starts the taxi-up.
   assert.match(homeJs, /if \(!scrollTakenOver\) \{\s*\/\/[^\n]*\n\s*scrollTakenOver = true;\s*taxiPlaying = true;\s*taxiElapsed = 0;/);
 });
+
+test("desktop gets 1080p takeoff frames and phones keep the lighter set", async () => {
+  const { readdir, stat } = await import("node:fs/promises");
+  const frames = (await readdir(new URL("../assets/takeoff-1080p", import.meta.url)))
+    .filter((name) => /^f-\d{3}\.webp$/.test(name))
+    .sort();
+  assert.equal(frames.length, 62);
+  assert.equal(frames[0], "f-001.webp");
+  assert.equal(frames[61], "f-062.webp");
+  for (const name of frames) {
+    const info = await stat(new URL(`../assets/takeoff-1080p/${name}`, import.meta.url));
+    assert.ok(info.size > 1000, name);
+  }
+  await stat(new URL("../assets/takeoff-1080p/takeoff-poster.webp", import.meta.url));
+  await stat(new URL("../assets/takeoff-1080p/takeoff-poster.jpg", import.meta.url));
+  // Poster preloads are split by the same 768px breakpoint, so each screen fetches one poster.
+  assert.match(home, /rel="preload"[\s\S]*?takeoff-poster\.webp"[\s\S]*?media="\(max-width: 768px\)"/);
+  assert.match(home, /href="\/assets\/takeoff-1080p\/takeoff-poster\.webp"[\s\S]*?media="\(min-width: 769px\)"/);
+  assert.match(home, /media="\(max-width: 768px\)"\s*srcset="\/assets\/takeoff-poster\.webp"/);
+  assert.match(home, /<source srcset="\/assets\/takeoff-1080p\/takeoff-poster\.webp" type="image\/webp" \/>/);
+  const homeJs = await readFile(new URL("../home.js", import.meta.url), "utf8");
+  assert.match(homeJs, /matchMedia\("\(min-width: 769px\)"\)\.matches/);
+  assert.match(homeJs, /desktopFrames \? "\/assets\/takeoff-1080p\/f-" : "\/assets\/takeoff\/f-"/);
+});

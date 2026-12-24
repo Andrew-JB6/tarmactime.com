@@ -98,7 +98,20 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" href="/assets/takeoff-poster.webp" as="image" type="image/webp" />
+    <link
+      rel="preload"
+      href="/assets/takeoff-poster.webp"
+      as="image"
+      type="image/webp"
+      media="(max-width: 768px)"
+    />
+    <link
+      rel="preload"
+      href="/assets/takeoff-1080p/takeoff-poster.webp"
+      as="image"
+      type="image/webp"
+      media="(min-width: 769px)"
+    />
     <link rel="stylesheet" href="/styles.css" />
     <script>
       document.documentElement.classList.add("js");
@@ -126,13 +139,28 @@
       <section class="takeoff-intro" aria-label="Business jet takeoff">
         <div class="takeoff-stage">
           <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="/assets/takeoff/f-028.webp" type="image/webp" />
-            <source srcset="/assets/takeoff-poster.webp" type="image/webp" />
+            <source
+              media="(prefers-reduced-motion: reduce) and (max-width: 768px)"
+              srcset="/assets/takeoff/f-028.webp"
+              type="image/webp"
+            />
+            <source
+              media="(prefers-reduced-motion: reduce)"
+              srcset="/assets/takeoff-1080p/f-028.webp"
+              type="image/webp"
+            />
+            <source
+              media="(max-width: 768px)"
+              srcset="/assets/takeoff-poster.webp"
+              type="image/webp"
+            />
+            <source srcset="/assets/takeoff-1080p/takeoff-poster.webp" type="image/webp" />
+            <source media="(min-width: 769px)" srcset="/assets/takeoff-1080p/takeoff-poster.jpg" />
             <img
               class="takeoff-poster"
               src="/assets/takeoff-poster.jpg"
               width="1280"
-              height="704"
+              height="720"
               alt="Head-on business jet on a wet night runway"
             />
           </picture>
