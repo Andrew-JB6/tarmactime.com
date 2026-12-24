@@ -1584,16 +1584,6 @@ a.badge:hover {
   white-space: nowrap;
 }
 
-.home-jobs-kpis {
-  margin-top: 1.5rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.home-jobs-kpis .kpi {
-  text-align: center;
-  background: rgba(20, 20, 20, 0.72);
-}
-
 .home-section-head {
   display: flex;
   flex-wrap: wrap;
@@ -1809,10 +1799,6 @@ a.badge:hover {
 }
 
 @media (max-width: 680px) {
-  .home-jobs-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .home-jobs-grid {
     grid-template-columns: minmax(0, 1fr);
   }

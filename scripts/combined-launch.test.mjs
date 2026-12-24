@@ -77,7 +77,7 @@ test("hero subline and metadata are jobs-first", () => {
   assert.match(home, /<title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator<\/title>/);
 });
 
-test("#home-start has the jobs-first hero, KPI strip, and What is Tarmac Time section", () => {
+test("#home-start has the jobs-first hero and What is Tarmac Time section, with no stats boxes", () => {
   const body = home.slice(home.indexOf('id="home-start"'), home.indexOf("</main>"));
   const jobs = board.jobs;
   const open = jobs.length;
@@ -90,10 +90,9 @@ test("#home-start has the jobs-first hero, KPI strip, and What is Tarmac Time se
   assert.match(ctas, /^\s*<a class="btn btn-gold home-jobs-cta-primary" href="\/jobs\/">Open positions<\/a>\s*$/);
   assert.doesNotMatch(body, /Browse \d+ open roles|Low-time roles \(\d+\)|home-jobs-cta-secondary/);
   assert.match(body, /<form class="search-bar home-jobs-search" action="\/jobs\/" method="get"/);
-  assert.ok(body.includes(`<strong data-count="${open}">${open}</strong><span>Open roles</span>`));
-  assert.ok(body.includes(`<strong data-count="${employers}">${employers}</strong><span>Employers</span>`));
-  assert.ok(body.includes(`<strong data-count="${low}">${low}</strong><span>Low-time roles</span>`));
-  assert.ok(body.includes(`<strong data-count="${paid}">${paid}</strong><span>With disclosed pay</span>`));
+  assert.doesNotMatch(body, /kpi-strip|home-jobs-kpis|class="kpi"|data-count|stats:start|stats:end/);
+  assert.doesNotMatch(home, /kpi-strip|home-jobs-kpis/);
+  assert.doesNotMatch(body, /<span>(Open roles|Employers|Low-time roles|With disclosed pay)<\/span>/);
   assert.match(body, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
   const about = body.slice(body.indexOf('id="about"'), body.indexOf('id="featured-jobs"'));
   const ledes = [...about.matchAll(/<p class="lede home-about-lede">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
@@ -110,7 +109,7 @@ test("#home-start has the jobs-first hero, KPI strip, and What is Tarmac Time se
   assert.match(body, /Review base, requirements, and disclosed pay/);
   assert.match(body, /Apply directly on the operator's site/);
   assert.doesNotMatch(body, /maintenance|flight attendant|<dialog/i);
-  const order = ["home-jobs-hero", "home-jobs-kpis", 'id="about"', 'id="featured-jobs"', 'id="bands"', 'id="join"'].map((key) => body.indexOf(key));
+  const order = ["home-jobs-hero", 'id="about"', 'id="featured-jobs"', 'id="bands"', 'id="join"'].map((key) => body.indexOf(key));
   for (let i = 1; i < order.length; i += 1) assert.ok(order[i - 1] >= 0 && order[i - 1] < order[i], "order " + i);
   assert.equal((body.match(/class="job-card home-job-card/g) || []).length, 6);
   assert.equal((body.match(/>Sourced<\/a>/g) || []).length, 6);

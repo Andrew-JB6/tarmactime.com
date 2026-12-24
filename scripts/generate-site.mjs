@@ -290,20 +290,6 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     "<!-- jobs:end -->",
     featured.slice(0, 6).map((job) => renderHomeJobCard(job)).join("\n          ")
   );
-  const employers = groupOperators(jobs).operators.length;
-  const lowTime = jobs.filter((job) => job.band === "low-time").length;
-  const disclosed = jobs.filter((job) => job.payText && job.payUnit !== "bonus").length;
-  indexHtml = replaceMarked(
-    indexHtml,
-    "<!-- stats:start -->",
-    "<!-- stats:end -->",
-    [
-      `<div class="kpi" role="listitem"><strong data-count="${jobs.length}">${jobs.length}</strong><span>Open roles</span></div>`,
-      `<div class="kpi" role="listitem"><strong data-count="${employers}">${employers}</strong><span>Employers</span></div>`,
-      `<div class="kpi" role="listitem"><strong data-count="${lowTime}">${lowTime}</strong><span>Low-time roles</span></div>`,
-      `<div class="kpi" role="listitem"><strong data-count="${disclosed}">${disclosed}</strong><span>With disclosed pay</span></div>`,
-    ].join("\n          ")
-  );
   indexHtml = indexHtml
     .replace(/(Browse all )\d+( roles)/, `$1${jobs.length}$2`)
     .replace(/(View all )\d+( pilot jobs)/, `$1${jobs.length}$2`);
