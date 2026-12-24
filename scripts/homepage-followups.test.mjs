@@ -53,6 +53,10 @@ test("jet intro plays on every homepage load and then locks to #home-start", () 
   assert.match(home, /<a class="nav-brand" href="\/"/);
   assert.doesNotMatch(home, /nav-mark/);
   assert.doesNotMatch(home, /Direct operator listings|About Tarmac Time|Live board preview|>Explore</);
+  assert.doesNotMatch(home, /Unlocked employer names and direct Sourced apply links/);
+  assert.doesNotMatch(home, /Direct operator listing|Pay not listed|Base not listed|home-job-hours/);
+  assert.match(generateSite, /home-job-pay is-disclosed/);
+  assert.doesNotMatch(generateSite, /Direct operator listing/);
 });
 
 test("homepage has no search bar and jobs board still filters by band query params", async () => {

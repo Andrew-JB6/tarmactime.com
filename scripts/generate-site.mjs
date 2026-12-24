@@ -27,24 +27,26 @@ const FEATURED_SLUGS = [
 function renderHomeJobCard(job) {
   const location = job.location || "";
   const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
-  const loc = [location, icao].filter(Boolean).join(" · ") || "Base not listed";
+  const loc = [location, icao].filter(Boolean).join(" · ");
   const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
   const apply = job.applyUrl
     ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
     : `<span class="muted">Apply link not listed</span>`;
-  return `<article class="job-card home-job-card reveal" data-job="${escapeHtml(job.slug)}">
-            <div class="job-card-top">
-              <p class="job-employer">${escapeHtml(job.employer)}</p>
-              <h3 class="job-title">${escapeHtml(job.title)}</h3>
-            </div>
-            <p class="job-meta">${escapeHtml(loc)}</p>
-            ${job.bandLabel ? `<p class="home-job-band">${escapeHtml(job.bandLabel)}</p>` : ""}
-            ${job.hoursText ? `<p class="home-job-hours">${escapeHtml(job.hoursText)}</p>` : ""}
-            <div class="home-job-footer">
-              <p class="home-job-pay${disclosed ? " is-disclosed" : ""}">${escapeHtml(disclosed ? job.payText : "Direct operator listing")}</p>
-              ${apply}
-            </div>
-          </article>`;
+  const lines = [
+    `<article class="job-card home-job-card reveal" data-job="${escapeHtml(job.slug)}">`,
+    `            <div class="job-card-top">`,
+    `              <p class="job-employer">${escapeHtml(job.employer)}</p>`,
+    `              <h3 class="job-title">${escapeHtml(job.title)}</h3>`,
+    `            </div>`,
+  ];
+  if (loc) lines.push(`            <p class="job-meta">${escapeHtml(loc)}</p>`);
+  if (job.bandLabel) lines.push(`            <p class="home-job-band">${escapeHtml(job.bandLabel)}</p>`);
+  lines.push(`            <div class="home-job-footer">`);
+  if (disclosed) lines.push(`              <p class="home-job-pay is-disclosed">${escapeHtml(job.payText)}</p>`);
+  lines.push(`              ${apply}`);
+  lines.push(`            </div>`);
+  lines.push(`          </article>`);
+  return lines.join("\n");
 }
 
 function replaceMarked(html, start, end, inner) {
