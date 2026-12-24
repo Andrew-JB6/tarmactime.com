@@ -43,25 +43,16 @@ test("jet intro plays once per session and return visits skip it before paint", 
   assert.match(home, /<a class="nav-brand" href="\/"/);
 });
 
-test("homepage search can filter by flight time alone and option values match jobs.json", () => {
-  const form = home.match(/<form class="search-bar home-jobs-search"[\s\S]*?<\/form>/)[0];
-  assert.match(form, /id="home-jobs-search"/);
-  assert.match(form, /action="\/jobs\/"/);
-  assert.match(form, /method="get"/);
-  assert.doesNotMatch(form, /\srequired\b/);
-  assert.match(homeJs, /home-jobs-search/);
-  assert.match(homeJs, /if \(band\) params\.set\("band", band\)/);
-  assert.match(homeJs, /location\.href = "\/jobs\/"/);
-
-  const bands = [...form.matchAll(/<select name="band"[\s\S]*?<\/select>/g)][0][0];
-  const aircraft = [...form.matchAll(/<select name="aircraft"[\s\S]*?<\/select>/g)][0][0];
-  const bandValues = [...bands.matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]).filter(Boolean);
-  const aircraftValues = [...aircraft.matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]).filter(Boolean);
-  const jobBands = new Set(board.jobs.map((job) => job.band));
-  const jobFamilies = new Set(board.jobs.flatMap((job) => job.aircraftFamilies || []));
-  assert.deepEqual(bandValues, ["low-time", "middle-time", "high-time"]);
-  for (const value of bandValues) assert.ok(jobBands.has(value), value);
-  for (const value of aircraftValues) assert.ok(jobFamilies.has(value), value);
+test("homepage has no search bar and jobs board still filters by band query params", async () => {
+  const jobsPage = await read("jobs/index.html");
+  assert.doesNotMatch(home, /home-jobs-search|id="home-jobs-search"|Search jobs|All flight times/);
+  assert.doesNotMatch(home, /<form class="search-bar/);
+  assert.doesNotMatch(homeJs, /home-jobs-search/);
+  assert.doesNotMatch(css, /home-jobs-search|home-start-panel \.search-bar/);
+  assert.match(css, /\.search-bar \{/);
+  assert.match(jobsPage, /id="jobs-filters"/);
+  assert.match(jobsPage, /placeholder="Title, employer, ICAO"/);
   assert.match(jobsJs, /state\.band = normalizeBand\(p\.get\("band"\) \|\| ""\)/);
   assert.match(jobsJs, /if \(state\.band && job\.band !== state\.band\) return false/);
+  assert.equal(board.jobs.filter((job) => job.band === "low-time").length, 39);
 });

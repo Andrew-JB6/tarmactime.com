@@ -419,21 +419,6 @@
       markIntroSeen();
     });
   }
-  var homeSearch = document.getElementById("home-jobs-search");
-  if (homeSearch) {
-    homeSearch.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var params = new URLSearchParams();
-      var query = String((homeSearch.elements.q && homeSearch.elements.q.value) || "").trim();
-      var band = String((homeSearch.elements.band && homeSearch.elements.band.value) || "").trim();
-      var aircraft = String((homeSearch.elements.aircraft && homeSearch.elements.aircraft.value) || "").trim();
-      if (query) params.set("q", query);
-      if (band) params.set("band", band);
-      if (aircraft) params.set("aircraft", aircraft);
-      markIntroSeen();
-      location.href = "/jobs/" + (params.toString() ? "?" + params.toString() : "");
-    });
-  }
   updateScroll();
 
   if (finePointer && !reduce) {
