@@ -123,3 +123,41 @@ test("jobs board accepts band=Low Time links", () => {
   assert.match(jobsJs, /state\.band = normalizeBand\(p\.get\("band"\) \|\| ""\)/);
   assert.match(jobsJs, /key === "low" \|\| key === "low-time"/);
 });
+
+test("top bar hides on the opening jet screen and returns at #home-start", async () => {
+  const homeJs = await read("home.js");
+  const css = await read("styles.css");
+  // Set before first paint only when scripts run and the URL has no in-page target.
+  assert.match(home, /document\.documentElement\.classList\.add\("js"\);[\s\S]*?classList\.add\("intro-at-top"\)/);
+  assert.match(home, /if \(!location\.hash \|\| location\.hash === "#main"/);
+  // home.js toggles it from the #home-start position on every scroll update.
+  assert.match(homeJs, /root\.classList\.toggle\("intro-at-top", onIntro\)/);
+  assert.match(homeJs, /homeStart\.getBoundingClientRect\(\)\.top > revealAt/);
+  assert.match(homeJs, /header\.setAttribute\("inert", ""\)/);
+  assert.match(homeJs, /header\.setAttribute\("aria-hidden", "true"\)/);
+  assert.match(homeJs, /updateIntroHeader\(\);/);
+  // Hidden state only applies with JS, only on the homepage, and disables pointer events.
+  assert.match(css, /html\.js\.intro-at-top body\.home-page \.site-header \{[\s\S]*?opacity: 0;[\s\S]*?visibility: hidden;[\s\S]*?pointer-events: none;/);
+  assert.doesNotMatch(css, /(^|\n)\.intro-at-top[^{]*\.site-header/);
+  assert.doesNotMatch(css, /body:not\(\.home-page\)[^{]*\.site-header[^}]*opacity: 0/);
+  // The opening title and bottom cue stay.
+  assert.match(home, /<h1><span class="hero-word hero-wordmark">Tarmac Time<\/span><\/h1>/);
+  assert.match(home, /class="skip-intro" href="#home-start">Skip intro</);
+});
+
+test("no locked, blurred, or gated job cards remain anywhere", async () => {
+  const lockPattern = /(?<!un)(?<!Opa-)(?<!no )lock(?!up)(?!ed cards)|unlock modal|unlock to|is-locked|is-locked|employer-blur|job-lock|jobs-lock|data-unlock|<dialog|gate\.js|Subscribe free to reveal|Reveal employer/i;
+  for (const page of await sitePages()) {
+    const html = await readFile(page, "utf8");
+    assert.doesNotMatch(html, lockPattern, page.pathname);
+  }
+  for (const file of ["jobs.js", "home.js", "join.js", "nav.js"]) {
+    assert.doesNotMatch(await read(file), /unlock|is-locked|employer-blur|gate\.js|<dialog/i, file);
+  }
+  await assert.rejects(access(new URL("gate.js", root)), { code: "ENOENT" });
+  assert.equal(board.jobs.length, 93);
+  for (const job of board.jobs) {
+    assert.ok(job.employer && job.employer !== "Not listed", job.slug);
+    assert.match(job.applyUrl || "", /^https?:\/\//, job.slug);
+  }
+});

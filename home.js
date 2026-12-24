@@ -248,12 +248,30 @@
     if (blackout) blackout.style.opacity = String(black);
   }
 
+  // The opening jet screen has no top bar. It fades back in once #home-start arrives
+  // (scrolling through the takeoff, Skip intro, or a /#join link). The class lives on
+  // <html>, which only gets "js" when scripts run, so without JS the bar stays visible.
+  function updateIntroHeader() {
+    if (!header || !homeStart) return;
+    var revealAt = (header.offsetHeight || 69) + 32;
+    var onIntro = homeStart.getBoundingClientRect().top > revealAt;
+    root.classList.toggle("intro-at-top", onIntro);
+    if (onIntro) {
+      header.setAttribute("aria-hidden", "true");
+      header.setAttribute("inert", "");
+    } else {
+      header.removeAttribute("aria-hidden");
+      header.removeAttribute("inert");
+    }
+  }
+
   function updateScroll() {
     ticking = false;
     var y = window.scrollY || 0;
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var frost = homeStart ? homeStart.getBoundingClientRect().top <= 140 : y > 40;
     if (header) header.classList.toggle("is-frosted", frost);
+    updateIntroHeader();
     if (progressBar) progressBar.style.transform = "scaleX(" + Math.min(1, y / max) + ")";
     updateIntro(introProgress());
   }
