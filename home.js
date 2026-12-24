@@ -37,8 +37,12 @@
   var pointerQueued = false;
   var ctx = canvas ? canvas.getContext("2d") : null;
 
+  // Phones keep the lighter 1024x576 frames; screens wider than 768px get 1920x1080.
+  // Decided once at load so a resize or rotation never downloads a second frame set.
+  var desktopFrames = window.matchMedia("(min-width: 769px)").matches;
   function frameSrc(index) {
-    return "/assets/takeoff/f-" + String(index + 1).padStart(3, "0") + ".webp";
+    var dir = desktopFrames ? "/assets/takeoff-1080p/f-" : "/assets/takeoff/f-";
+    return dir + String(index + 1).padStart(3, "0") + ".webp";
   }
 
   function frameReady(index) {
@@ -213,11 +217,23 @@
   function updateIntro(progress) {
     if (!intro || reduce) return;
     if (progress > 0.001) {
-      scrollTakenOver = true;
-      taxiPlaying = false;
-      targetFrame = TAXI_END + progress * (FRAME_COUNT - 1 - TAXI_END);
-    } else if (scrollTakenOver || !taxiPlaying) {
+      if (!scrollTakenOver) {
+        // First scroll: start the 1.5 s taxi-up from frame 1 (it used to autoplay on load).
+        scrollTakenOver = true;
+        taxiPlaying = true;
+        taxiElapsed = 0;
+      }
+      if (!taxiPlaying || progress * (FRAME_COUNT - 1 - TAXI_END) > 0.5) {
+        // Once the taxi-up has finished, or the scroll is already past it, the scroll drives the climb.
+        taxiPlaying = false;
+        targetFrame = TAXI_END + progress * (FRAME_COUNT - 1 - TAXI_END);
+      }
+    } else if (scrollTakenOver && !taxiPlaying) {
+      // Back at the top after the taxi-up finished: rest on the end of the taxi, as before.
       targetFrame = TAXI_END;
+    } else if (!scrollTakenOver) {
+      // Before any scroll the jet stays on frame 1.
+      targetFrame = 0;
     }
     requestDraw();
     var copyFade = progress <= 0.04 ? 0 : Math.min(1, (progress - 0.04) / 0.22);
@@ -232,12 +248,30 @@
     if (blackout) blackout.style.opacity = String(black);
   }
 
+  // The opening jet screen has no top bar. It fades back in once #home-start arrives
+  // (scrolling through the takeoff, Skip intro, or a /#join link). The class lives on
+  // <html>, which only gets "js" when scripts run, so without JS the bar stays visible.
+  function updateIntroHeader() {
+    if (!header || !homeStart) return;
+    var revealAt = (header.offsetHeight || 69) + 32;
+    var onIntro = homeStart.getBoundingClientRect().top > revealAt;
+    root.classList.toggle("intro-at-top", onIntro);
+    if (onIntro) {
+      header.setAttribute("aria-hidden", "true");
+      header.setAttribute("inert", "");
+    } else {
+      header.removeAttribute("aria-hidden");
+      header.removeAttribute("inert");
+    }
+  }
+
   function updateScroll() {
     ticking = false;
     var y = window.scrollY || 0;
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var frost = homeStart ? homeStart.getBoundingClientRect().top <= 140 : y > 40;
     if (header) header.classList.toggle("is-frosted", frost);
+    updateIntroHeader();
     if (progressBar) progressBar.style.transform = "scaleX(" + Math.min(1, y / max) + ")";
     updateIntro(introProgress());
   }
@@ -274,7 +308,7 @@
     requestAnimationFrame(function () {
       root.classList.add("hero-in");
     });
-    taxiPlaying = true;
+    // taxiPlaying stays false until the first scroll, so the jet holds on frame 1 when the page loads.
     preloadFrames();
     resizeCanvas();
     requestDraw();

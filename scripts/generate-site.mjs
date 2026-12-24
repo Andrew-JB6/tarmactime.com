@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
 import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
-import { groupOperators, operatorsLd, renderOperatorsMain } from "./operators.mjs";
+import { groupOperators } from "./operators.mjs";
 import { breadcrumbLd, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
@@ -14,11 +14,52 @@ import {
   sanitizeIssueHtml,
 } from "./build-public-pages.mjs";
 
+// Homepage featured cards, kept stable across daily refreshes while each posting is still listed.
+const FEATURED_SLUGS = [
+  "pilot-first-officer-emb-120-berry-aviation",
+  "survey-pilot-208-fleet-revolution-geosystems",
+  "gulfstream-g200-sic-jet-linx",
+  "pc-12-bush-pilot-alaska-seaplanes",
+  "pc-24-captain-jet-aviation",
+  "challenger-300-captain-priester-aviation",
+];
+const HOME_PILL_FAMILIES = ["citation", "pc-12", "caravan", "king-air", "gulfstream", "challenger", "falcon"];
+
+function renderHomeJobCard(job) {
+  const location = job.location || "";
+  const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
+  const loc = [location, icao].filter(Boolean).join(" · ") || "Base not listed";
+  const badges = [
+    job.bandLabel ? `<span class="badge badge-band">${escapeHtml(job.bandLabel)}</span>` : "",
+    job.operation ? `<span class="badge">${escapeHtml(job.operation)}</span>` : "",
+    ...(job.aircraftNames || []).map((name) => `<span class="badge">${escapeHtml(name)}</span>`),
+  ].filter(Boolean);
+  const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
+  const apply = job.applyUrl
+    ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
+    : `<span class="muted">Apply link not listed</span>`;
+  return `<article class="job-card home-job-card reveal" data-job="${escapeHtml(job.slug)}">
+            <div class="job-card-top">
+              <p class="job-employer">${escapeHtml(job.employer)}</p>
+              <h3 class="job-title">${escapeHtml(job.title)}</h3>
+            </div>
+            <p class="job-meta">${escapeHtml(loc)}</p>
+            <div class="badge-row">${badges.join("")}</div>
+            ${job.hoursText ? `<p class="home-job-hours">${escapeHtml(job.hoursText)}</p>` : ""}
+            <div class="home-job-footer">
+              <p class="home-job-pay${disclosed ? " is-disclosed" : ""}">${escapeHtml(disclosed ? job.payText : "Direct operator listing")}</p>
+              ${apply}
+            </div>
+          </article>`;
+}
+
 function replaceMarked(html, start, end, inner) {
   const startAt = html.indexOf(start);
   const endAt = html.indexOf(end, startAt + start.length);
   if (startAt < 0 || endAt < 0) return html;
-  return html.slice(0, startAt + start.length) + "\n" + inner + "\n          " + html.slice(endAt);
+  const lineStart = html.lastIndexOf("\n", startAt) + 1;
+  const indent = /^[ \t]*$/.test(html.slice(lineStart, startAt)) ? html.slice(lineStart, startAt) : "";
+  return html.slice(0, startAt + start.length) + "\n" + indent + inner + "\n" + indent + html.slice(endAt);
 }
 
 function addDays(iso, days) {
@@ -44,7 +85,7 @@ export function jobPostingLd(job) {
       name: "Tarmac Time",
       value: job.slug,
     },
-    url: `${SITE}/issue/${job.issueSlug}/`,
+    url: `${SITE}/jobs/`,
     directApply: false,
   };
   if (job.location || job.state) {
@@ -130,7 +171,6 @@ ${jsonForScript(article)}
     <script type="application/ld+json">
 ${jsonForScript(breadcrumbLd([
     { name: "Home", url: `${SITE}/` },
-    { name: "Issues", url: `${SITE}/archive/` },
     { name: post.title, url: canonical },
   ]))}
     </script>
@@ -151,11 +191,7 @@ ${jsonForScript(breadcrumbLd([
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="/jobs/">Jobs</a>
-          <a class="nav-soon" href="/contract-jobs/">Contract Jobs <span>Soon</span></a>
-          <a href="/archive/">Issues</a>
-          <a href="/operators/">Operators</a>
           <a href="/time-bands/">Time Bands</a>
-          <a href="/criteria/">Criteria</a>
           <a href="/#join">Subscribe</a>
         </nav>
       </div>
@@ -178,15 +214,8 @@ ${signupHtml({ title: "Get the next issue", lede: "This issue is open. Join the 
         </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
-          <a class="nav-soon" href="/contract-jobs/">Contract Jobs <span>Soon</span></a>
-          <a href="/archive/">Issues</a>
-          <a href="/operators/">Operators</a>
-          <a href="/time-bands/">Time bands</a>
-          <a href="/criteria/">Criteria</a>
-          <a href="/aircraft/">Aircraft</a>
-          <a href="/resources/low-time-business-aviation/">Low-time guide</a>
-          <a href="/salaries/">Disclosed pay</a>
-          <a href="https://www.instagram.com/tarmac.time/" target="_blank" rel="noopener noreferrer">@tarmac.time</a>
+          <a href="/time-bands/">Time Bands</a>
+          <a href="/#join">Subscribe</a>
         </nav>
         <p class="credit">© 2026 Tarmac Time</p>
       </div>
@@ -199,7 +228,7 @@ ${signupHtml({ title: "Get the next issue", lede: "This issue is open. Join the 
 }
 
 function jobCards(jobs, limit) {
-  return jobs.slice(0, limit).map((job) => renderJobCard(job, { dateLabel: formatIssueDate(job.issueDate) })).join("\n");
+  return jobs.slice(0, limit).map((job) => renderJobCard(job)).join("\n");
 }
 
 async function writePage(root, rel, html) {
@@ -235,8 +264,6 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     const parsed = parseIssueHtml(clean, post);
     parsedIssues.push({ post, parsed, clean });
     allJobs.push(...parsed.jobs);
-    const html = renderPublicIssuePage(post, parsed, publicSlugs);
-    await writePage(root, `issue/${post.slug}/index.html`, html);
   }
 
   const jobs = uniqueJobs(allJobs);
@@ -250,48 +277,52 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
   await writeFile(path.join(root, "data", "jobs.json"), JSON.stringify(payload, null, 2) + "\n");
 
   const indexPath = path.join(root, "index.html");
-  const archivePath = path.join(root, "archive", "index.html");
   let indexHtml = await readFile(indexPath, "utf8");
-  let archiveHtml = await readFile(archivePath, "utf8");
-  indexHtml = applyIssueJsonLd(applyIssueMarkers(indexHtml, posts, { now }), posts, { now });
-  archiveHtml = applyIssueJsonLd(applyIssueMarkers(archiveHtml, posts, { now }), posts, { now });
 
-  const featured = jobs.slice(0, 6);
-  indexHtml = replaceMarked(indexHtml, "<!-- jobs:start -->", "<!-- jobs:end -->", jobCards(featured, 6));
+  const featured = FEATURED_SLUGS.map((slug) => jobs.find((job) => job.slug === slug)).filter(Boolean);
+  for (const job of jobs) {
+    if (featured.length >= 6) break;
+    if (!featured.includes(job)) featured.push(job);
+  }
   indexHtml = replaceMarked(
     indexHtml,
-    "<!-- stats:start -->",
-    "<!-- stats:end -->",
-    `<div class="kpi" role="listitem"><strong data-count="${open.length}">${open.length}</strong><span>Public issues</span></div>
-          <div class="kpi" role="listitem"><strong data-count="${jobs.length}">${jobs.length}</strong><span>Parsed postings</span></div>
-          <div class="kpi" role="listitem"><strong data-count="30" data-suffix=" days">30 days</strong><span>Then an issue opens</span></div>`
+    "<!-- jobs:start -->",
+    "<!-- jobs:end -->",
+    featured.slice(0, 6).map((job) => renderHomeJobCard(job)).join("\n          ")
   );
+  indexHtml = indexHtml
+    .replace(/(Browse all )\d+( roles)/, `$1${jobs.length}$2`)
+    .replace(/(View all )\d+( pilot jobs)/, `$1${jobs.length}$2`);
   const familyCounts = new Map();
   for (const job of jobs) {
     for (const slug of job.aircraftFamilies || []) {
       familyCounts.set(slug, (familyCounts.get(slug) || 0) + 1);
     }
   }
-  const topFamilies = [...familyCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const pills = topFamilies
-    .map(([slug]) => {
+  const rankedFamilies = [...familyCounts.entries()].sort((a, b) => b[1] - a[1]);
+  const topFamilies = rankedFamilies.slice(0, 6);
+  // Keep the homepage's hand-picked pill row (it includes Challenger and Falcon) while those families still have postings.
+  const pillFamilies = HOME_PILL_FAMILIES.filter((slug) => familyCounts.has(slug)).map((slug) => [slug, familyCounts.get(slug)]);
+  if (!pillFamilies.length) pillFamilies.push(...topFamilies);
+  const pills = pillFamilies
+    .map(([slug, count]) => {
       const family = AIRCRAFT_FAMILIES.find((item) => item.slug === slug);
-      return `<a class="pill" href="/aircraft/${slug}/">${escapeHtml(family ? family.name : slug)}</a>`;
+      return `<a class="pill" href="/aircraft/${slug}/">${escapeHtml(family ? family.name : slug)} <span>${count}</span></a>`;
     })
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- aircraft:start -->", "<!-- aircraft:end -->", pills);
   const bandCopy = {
     "low-time": {
       hours: "200–1,000 hours",
-      copy: "Instruction, pipeline, SIC, and first turbine seats when the published minimums fit.",
+      copy: "Instruction, survey, SIC, and first turbine seats for pilots building hours.",
     },
     "middle-time": {
       hours: "1,001–2,000 hours",
-      copy: "More multi-engine or turbine time. Type ratings may be preferred. Read the employer requirements.",
+      copy: "Multi-engine, turbine SIC, and growing-hours flight department roles.",
     },
     "high-time": {
       hours: "2,001+ hours",
-      copy: "Captain, PIC, and senior operator seats. Many ask for ATP, type time, or both.",
+      copy: "Captain, PIC, type-rated, and senior corporate or charter seats.",
     },
   };
   const bandCards = ["low-time", "middle-time", "high-time"]
@@ -299,13 +330,12 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
       const count = jobs.filter((job) => job.band === slug).length;
       const label = slug === "low-time" ? "Low Time" : slug === "middle-time" ? "Middle Time" : "High Time";
       const meta = bandCopy[slug];
-      return `<article class="glass-card reveal">
-            <p class="kicker">${meta.hours}</p>
+      return `<a class="glass-card home-band-card reveal" href="/time-bands/${slug}/">
+            <span class="band-kicker">${meta.hours}</span>
             <h3>${label}</h3>
+            <p class="glass-meta"><strong>${count}</strong> open roles</p>
             <p>${meta.copy}</p>
-            <p class="glass-meta"><strong data-count="${count}">${count}</strong> public postings</p>
-            <a href="/time-bands/${slug}/">${label} jobs</a>
-          </article>`;
+          </a>`;
     })
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- bands:start -->", "<!-- bands:end -->", bandCards);
@@ -318,37 +348,8 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- aircraft-bento:start -->", "<!-- aircraft-bento:end -->", bento);
   await writeFile(indexPath, indexHtml);
-  await writeFile(archivePath, archiveHtml);
 
   const crumbsHome = { name: "Home", url: `${SITE}/` };
-
-  await writePage(
-    root,
-    "criteria/index.html",
-    landing(
-      "Tarmac Time Criteria — How Jobs Are Ranked",
-      "Tarmac Time sorts jobs by Low Time, Middle Time, and High Time, and links each listing to the original employer page.",
-      `${SITE}/criteria/`,
-      "criteria",
-      `      <section class="page-hero prose">
-        <p class="kicker">How the letter works</p>
-        <h1>Tarmac Time criteria</h1>
-        <p>Every job is categorized by the flight experience the employer actually requires.</p>
-        <div class="card-grid">
-          <article class="panel"><h2>Low Time</h2><p>200–1,000 hours. Built for pilots actively building time.</p><p><a href="/time-bands/low-time/">Low-time jobs</a></p></article>
-          <article class="panel"><h2>Middle Time</h2><p>1,001–2,000 hours. Real experience and a wider set of seats.</p><p><a href="/time-bands/middle-time/">Middle-time jobs</a></p></article>
-          <article class="panel"><h2>High Time</h2><p>2,001+ hours. Captain, type-rated, and senior operator roles.</p><p><a href="/time-bands/high-time/">High-time jobs</a></p></article>
-        </div>
-        <h2>Sourced links</h2>
-        <p>Each listing names the employer and points to the original application page. Tarmac Time does not blur companies, hide the apply link behind a signup wall, or pin sponsored rows above the list.</p>
-        <h2>Independence</h2>
-        <p>Tarmac Time is a newsletter and a public archive of jobs that appeared in published issues. It is not an employer, a recruiter, or a hiring agency. Older public issues may describe roles that have since closed. Verify every listing on the employer site.</p>
-        <p><a href="/issue/tarmac-time-criteria/">Read the original criteria issue</a></p>
-${signupHtml()}
-      </section>`,
-      [crumbsHome, { name: "Criteria", url: `${SITE}/criteria/` }]
-    )
-  );
 
   const bands = [
     { slug: "low-time", name: "Low Time", hours: "200–1,000 hours", copy: "Low-time listings are the seats written for pilots who are still building hours: instruction, pipeline, SIC, and first turbine roles when the employer says the minimums fit." },
@@ -367,7 +368,7 @@ ${signupHtml()}
       `      <section class="page-hero">
         <p class="kicker">Flight experience</p>
         <h1>Time bands</h1>
-        <p class="lede" style="margin-left:0">The letter uses three bands so a pilot can skip seats that ask for hours they do not yet have.</p>
+        <p class="lede" style="margin-left:0">Tarmac Time uses three bands so a pilot can skip seats that ask for hours they do not yet have.</p>
         <div class="card-grid">
           ${bands.map((band) => `<article class="panel"><h2>${band.name}</h2><p>${band.hours}</p><p>${band.copy}</p><p><a href="/time-bands/${band.slug}/">${band.name} jobs</a></p></article>`).join("")}
         </div>
@@ -383,16 +384,16 @@ ${signupHtml()}
       `time-bands/${band.slug}/index.html`,
       landing(
         `${band.name} Pilot Jobs — Tarmac Time`,
-        `${band.name} business aviation jobs from public Tarmac Time issues. ${band.hours}.`,
+        `${band.name} business aviation jobs with named employers and direct Sourced apply links. ${band.hours}.`,
         `${SITE}/time-bands/${band.slug}/`,
         "bands",
         `      <section class="page-hero">
           <p class="kicker">${escapeHtml(band.hours)}</p>
           <h1>${escapeHtml(band.name)} jobs</h1>
           <p class="lede" style="margin-left:0">${escapeHtml(band.copy)}</p>
-          <p class="muted">${matches.length} posting${matches.length === 1 ? "" : "s"} parsed from public issues. Verify each role on the employer site.</p>
+          <p class="muted">${matches.length} posting${matches.length === 1 ? "" : "s"} on the board. Verify each role on the employer site.</p>
           <div class="job-grid">${jobCards(matches, 50) || "<p>No public postings in this band yet.</p>"}</div>
-          <p><a href="/jobs/?band=${band.slug}">Filter the job board</a> · <a href="/criteria/">Read the criteria</a></p>
+          <p><a href="/jobs/?band=${band.slug}">Filter the job board</a></p>
         </section>`,
         [crumbsHome, { name: "Time bands", url: `${SITE}/time-bands/` }, { name: band.name, url: `${SITE}/time-bands/${band.slug}/` }]
       )
@@ -412,7 +413,7 @@ ${signupHtml()}
         `      <section class="page-hero">
           <p class="kicker">Operation type</p>
           <h1>Part 135 jobs</h1>
-          <p class="lede" style="margin-left:0">These public listings mention Part 135 in the published letter. Other jobs may be Part 135 without saying so. Check the employer page.</p>
+          <p class="lede" style="margin-left:0">These public listings mention a Part 135 operation. Other jobs may be Part 135 without saying so. Check the employer page.</p>
           <div class="job-grid">${jobCards(part135, 50)}</div>
         </section>`,
         [crumbsHome, { name: "Jobs", url: `${SITE}/jobs/` }, { name: "Part 135", url: `${SITE}/jobs/part-135/` }]
@@ -430,13 +431,13 @@ ${signupHtml()}
       `aircraft/${family.slug}/index.html`,
       landing(
         `${family.name} Pilot Jobs — Tarmac Time`,
-        `${family.name} pilot jobs parsed from public Tarmac Time issues.`,
+        `${family.name} pilot jobs with named employers and direct Sourced apply links.`,
         `${SITE}/aircraft/${family.slug}/`,
         "jobs",
         `      <section class="page-hero">
           <p class="kicker">Aircraft</p>
           <h1>${escapeHtml(family.name)} jobs</h1>
-          <p class="lede" style="margin-left:0">${matches.length} public posting${matches.length === 1 ? "" : "s"} mention${matches.length === 1 ? "s" : ""} ${escapeHtml(family.name)}. These come from issues older than 30 days. Verify on the employer site.</p>
+          <p class="lede" style="margin-left:0">${matches.length} public posting${matches.length === 1 ? "" : "s"} mention${matches.length === 1 ? "s" : ""} ${escapeHtml(family.name)}. Verify on the employer site.</p>
           <div class="job-grid">${jobCards(matches, 50)}</div>
           <p><a href="/aircraft/">All aircraft pages</a> · <a href="/jobs/?aircraft=${family.slug}">Filter the board</a></p>
         </section>`,
@@ -451,11 +452,11 @@ ${signupHtml()}
       "aircraft/index.html",
       landing(
         "Business Aviation Jobs by Aircraft — Tarmac Time",
-        "Aircraft pages generated only from real public Tarmac Time job listings.",
+        "Aircraft pages generated only from real Tarmac Time pilot job listings.",
         `${SITE}/aircraft/`,
         "jobs",
         `      <section class="page-hero">
-          <p class="kicker">From public issues</p>
+          <p class="kicker">Aircraft families</p>
           <h1>Jobs by aircraft</h1>
           <p class="lede" style="margin-left:0">Each page exists because at least one public listing named that aircraft family.</p>
           <div class="card-grid">
@@ -494,12 +495,12 @@ ${signupHtml()}
         <p>Business aviation hiring is easier to read when the listing is honest about hours, the seat, and the operator. Tarmac Time groups public jobs by the experience the employer requires, then sends you to the original page.</p>
         <h2>Start with the band that matches your logbook</h2>
         <p>Low Time on Tarmac Time means 200–1,000 hours. That band often includes flight instruction, pipeline patrol, and some SIC seats. Read the hours line before the aircraft name. A King Air or jet title can still be a low-time listing if the employer’s minimums fit.</p>
-        <p><a href="/time-bands/low-time/">See current public low-time postings</a> and <a href="/criteria/">the ranking criteria</a>.</p>
+        <p><a href="/time-bands/low-time/">See current public low-time postings</a>.</p>
         <h2>Use the employer page, not a rumor</h2>
-        <p>Every public card names the operator when the letter named it, and the Sourced button opens the original listing. If pay, rotation, or Part 91 versus Part 135 is missing, the card says so or leaves the field off. Do not treat a public issue older than 30 days as proof the seat is still open.</p>
+        <p>Every public card names the operator when the listing named it, and the Sourced button opens the original listing. If pay, rotation, or Part 91 versus Part 135 is missing, the card says so or leaves the field off. Do not treat any listing as proof the seat is still open.</p>
         <h2>Build the hours the listing actually asks for</h2>
         <p>Instruction, survey, and SIC roles are common first steps because the published minimums are lower. Keep the certificates the listing names — commercial, instrument, CFI, multi-engine — current, and apply on the employer site.</p>
-${signupHtml({ title: "Get the next letter", lede: "New issues arrive every other week with named employers and direct Sourced links." })}
+${signupHtml({ title: "Get new openings by email", lede: "New pilot openings arrive every other week with named employers and direct Sourced links." })}
       </article>`,
       includeJoin: true,
     })
@@ -513,7 +514,6 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
         <td>${escapeHtml(job.employer)}</td>
         <td>${escapeHtml(job.payText)}</td>
         <td>${escapeHtml(formatIssueDate(job.issueDate))}</td>
-        <td><a href="/issue/${escapeHtml(job.issueSlug)}/">Issue</a></td>
       </tr>`
     )
     .join("\n");
@@ -521,17 +521,17 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
     root,
     "salaries/index.html",
     landing(
-      "Disclosed Pilot Pay from Public Issues — Tarmac Time",
-      "A table of pay figures that appeared in public Tarmac Time issues. No averages are invented.",
+      "Disclosed Pilot Pay — Tarmac Time",
+      "A table of pay figures that employers disclosed in Tarmac Time pilot job listings. No averages are invented.",
       `${SITE}/salaries/`,
       "",
       `      <section class="page-hero">
         <p class="kicker">Transparency</p>
         <h1>Disclosed pay</h1>
-        <p class="lede" style="margin-left:0">${paid.length} public posting${paid.length === 1 ? "" : "s"} stated a salary or hourly rate. Sign-on bonuses are left out of this table. These figures are copied from the published letter and may be stale. Verify on the employer site.</p>
+        <p class="lede" style="margin-left:0">${paid.length} public posting${paid.length === 1 ? "" : "s"} stated a salary or hourly rate. Sign-on bonuses are left out of this table. These figures are copied from the employer listing and may be stale. Verify on the employer site.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Role</th><th>Employer</th><th>Pay as listed</th><th>Issue date</th><th>Source</th></tr></thead>
+            <thead><tr><th>Role</th><th>Employer</th><th>Pay as listed</th><th>Date listed</th></tr></thead>
             <tbody>
               ${salaryRows || "<tr><td colspan=5>No disclosed salary figures in the current public issues.</td></tr>"}
             </tbody>
@@ -547,67 +547,10 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
   if (listed + directory.unnamed !== jobs.length) {
     throw new Error(`Operator directory covers ${listed + directory.unnamed} of ${jobs.length} postings.`);
   }
-  const contractUrl = `${SITE}/contract-jobs/`;
-  await writePage(
-    root,
-    "contract-jobs/index.html",
-    pageHtml({
-      title: "Contract Jobs — Tarmac Time",
-      description: "A dedicated feed for contract pilot flying is coming soon. No contract listings are published here yet.",
-      canonical: contractUrl,
-      robots: "noindex, follow",
-      current: "contract",
-      jsonLd: [breadcrumbLd([crumbsHome, { name: "Contract Jobs", url: contractUrl }])],
-      main: `      <section class="page-hero contract-page">
-          <p class="kicker">Coming soon</p>
-          <h1>Contract Jobs</h1>
-          <p class="lede" style="margin-left:0">A dedicated feed for contract pilot flying is coming soon. This page does not list openings, rates, or a launch date.</p>
-          <p class="contract-links"><a href="/jobs/">Browse public jobs</a> · <a href="/operators/">Operator directory</a></p>
-${signupHtml({ title: "Join the list", lede: "Join the list to hear when Contract Jobs opens" })}
-        </section>`,
-    })
-  );
-
-  const operatorsUrl = `${SITE}/operators/`;
-  const operatorsTitle = "Business Aviation Operator Directory — Tarmac Time";
-  const operatorsDescription = `${directory.operators.length} operators and employers named in public Tarmac Time issues, with published bases, aircraft, and links to the source issue.`;
-  await writePage(
-    root,
-    "operators/index.html",
-    pageHtml({
-      title: operatorsTitle,
-      description: operatorsDescription,
-      canonical: operatorsUrl,
-      current: "operators",
-      jsonLd: [
-        operatorsLd({
-          operators: directory.operators,
-          canonical: operatorsUrl,
-          title: operatorsTitle,
-          description: operatorsDescription,
-          site: SITE,
-        }),
-        breadcrumbLd([crumbsHome, { name: "Operators", url: operatorsUrl }]),
-      ],
-      main: `${renderOperatorsMain({
-        ...directory,
-        postingCount: jobs.length,
-        issueCount: open.length,
-        formatDate: formatIssueDate,
-        aircraftPages: new Set(aircraftPages.map((family) => family.slug)),
-      })}
-${signupHtml({ title: "Get the next letter", lede: "New issues arrive every other week with named employers and direct Sourced links." })}`,
-      extraScripts: ["/operators.js"],
-    })
-  );
-
   const lastmod = usable.length ? usable[0].publish_date.slice(0, 10) : "";
   const urls = [
     `${SITE}/`,
     `${SITE}/jobs/`,
-    `${SITE}/archive/`,
-    `${SITE}/operators/`,
-    `${SITE}/criteria/`,
     `${SITE}/time-bands/`,
     `${SITE}/time-bands/low-time/`,
     `${SITE}/time-bands/middle-time/`,
@@ -618,7 +561,6 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
   if (part135.length) urls.push(`${SITE}/jobs/part-135/`);
   if (aircraftPages.length >= 2) urls.push(`${SITE}/aircraft/`);
   for (const family of aircraftPages) urls.push(`${SITE}/aircraft/${family.slug}/`);
-  for (const post of open) urls.push(`${SITE}/issue/${post.slug}/`);
   const uniqueUrls = [...new Set(urls)];
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -632,7 +574,13 @@ ${signupHtml({ title: "Get the next letter", lede: "New issues arrive every othe
 }
 
 export async function loadOfflinePosts(root) {
-  const archive = await readFile(path.join(root, "archive", "index.html"), "utf8");
+  try {
+    const stored = JSON.parse(await readFile(path.join(root, "data", "posts.json"), "utf8"));
+    if (Array.isArray(stored) && stored.length) return stored;
+  } catch {
+    // Fall back to the homepage list below if the stored list is missing.
+  }
+  const archive = await readFile(path.join(root, "index.html"), "utf8");
   const posts = [];
   // The visible list shows a day only. The JSON-LD next to it keeps the exact publication time.
   const listLd = archive.match(/id="issue-list-jsonld">([\s\S]*?)<\/script>/);
