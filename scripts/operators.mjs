@@ -181,9 +181,7 @@ function operatorCard(operator, { formatDate, aircraftPages }) {
     .map((item) => `<p class="op-pay"><span>Pay listed</span> ${escapeHtml(item.title)}: ${escapeHtml(item.text)}</p>`)
     .join("");
   const bonus = operator.bonus ? `<p class="op-pay"><span>Bonus listed</span> ${escapeHtml(operator.bonus)}</p>` : "";
-  const issues = operator.issues
-    .map((issue) => `<li><a href="/issue/${escapeHtml(issue.slug)}/">${escapeHtml(issue.title)}</a></li>`)
-    .join("");
+  const issues = operator.issues.map((issue) => `<li>${escapeHtml(issue.title)}</li>`).join("");
   return `            <article class="glass-card op-card" id="${operator.slug}" data-name="${escapeHtml(operator.name)}" data-count="${operator.count}" data-seen="${escapeHtml(operator.lastSeen)}" data-ops="${escapeHtml(operator.operations.join("|"))}" data-aircraft="${escapeHtml(operator.aircraft.map((item) => item.slug).join("|"))}" data-pay="${operator.pay.length ? "1" : ""}" data-search="${escapeHtml(search)}">
               <div class="op-head"><h2>${escapeHtml(operator.name)}</h2><span class="op-count">${plural(operator.count, "posting")}</span></div>
               ${operator.aliases.length ? `<p class="op-alias">Also listed as ${escapeHtml(operator.aliases.join(", "))}</p>` : ""}
@@ -207,11 +205,10 @@ export function renderOperatorsMain({ operators, unnamed, postingCount, issueCou
   return `      <section class="page-hero operators-page">
           <p class="kicker">Flight department directory</p>
           <h1>Operators</h1>
-          <p class="lede op-lede">Every operator and employer named in Tarmac Time’s public archive: issues older than 30 days. Newer postings go to <a href="#join">the newsletter</a> first. A listed role may have closed.</p>${unnamedNote}
+          <p class="lede op-lede">Every operator and employer named in published Tarmac Time issues. Newer postings go to <a href="#join">the newsletter</a> first. A listed role may have closed.</p>${unnamedNote}
           <div class="kpi-strip" role="list">
             <div class="kpi" role="listitem"><strong>${operators.length}</strong><span>Operators</span></div>
             <div class="kpi" role="listitem"><strong>${postingCount}</strong><span>Public postings</span></div>
-            <div class="kpi" role="listitem"><strong>${issueCount}</strong><span>Public issues</span></div>
           </div>
           <form class="op-filters" id="operator-filters" role="search" hidden>
             <div class="op-fields">

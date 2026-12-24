@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Writes the public issue list into the homepage and archive, sitemap.xml,
-// and a static page for every issue published more than 30 days ago.
+// Rebuilds data/jobs.json, the homepage job sections, the operator directory,
+// the SEO landing pages, and sitemap.xml from issues published more than 30 days ago.
+// Past-issue pages (/archive/ and /issue/<slug>/) and /contract-jobs/ are no longer published.
 //
 // The worker's /posts list has titles, dates, and slugs only. Full HTML comes
 // from the beehiiv API (expand free_rss_content → data.content.free.rss),
@@ -764,6 +765,11 @@ async function loadPosts(root) {
 async function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const posts = await loadPosts(root);
+  // Keep the committed fallback list current now that /archive/ no longer stores it.
+  if (Array.isArray(posts) && posts.length) {
+    
+    await writeFile(path.join(root, "data", "posts.json"), JSON.stringify(posts, null, 2) + "\n");
+  }
   const now = Date.now();
   const usable = normalizePosts(posts);
   const open = usable.filter((post) => isPublicIssue(post, now));
@@ -779,11 +785,10 @@ async function main() {
 
   const { generateSite } = await import("./generate-site.mjs");
   const result = await generateSite(root, posts, bodies, now);
-  await removeStaleIssues(path.join(root, "issue"), new Set(open.map((post) => post.slug)));
 
   const gated = usable.length - result.open;
   console.log(
-    `Wrote ${result.open} open ${result.open === 1 ? "issue" : "issues"}, ` +
+    `Parsed ${result.open} public ${result.open === 1 ? "issue" : "issues"}, ` +
       `${result.jobs} parsed postings, ${result.operators} operators, and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
   );
 }

@@ -5,8 +5,7 @@ import test from "node:test";
 const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");
 const jobsJs = await readFile(new URL("../jobs.js", import.meta.url), "utf8");
 const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const criteria = await readFile(new URL("../criteria/index.html", import.meta.url), "utf8");
-const issue = await readFile(new URL("../issue/from-vision-jets-to-king-airs-this-week-s-pilot-jobs/index.html", import.meta.url), "utf8");
+const citation = await readFile(new URL("../aircraft/citation/index.html", import.meta.url), "utf8");
 
 test("jobs board ships a locked default and an unlock modal", () => {
   assert.match(jobsPage, /Subscribe free to reveal employer names and direct Sourced apply links/);
@@ -27,12 +26,11 @@ test("jobs board ships a locked default and an unlock modal", () => {
   assert.match(jobsJs, /emptyUnlock\.hidden = unlocked\(\)/);
 });
 
-test("SEO landing pages and public issues stay unblurred", () => {
+test("SEO landing pages stay unblurred", () => {
   assert.doesNotMatch(home, /Subscribe free to reveal employer names/);
-  assert.doesNotMatch(criteria, /is-locked/);
-  assert.match(issue, /class="job-employer"/);
-  assert.doesNotMatch(issue, /Unlock to apply/);
-  assert.match(issue, />Sourced</);
+  assert.match(citation, /class="job-employer"/);
+  assert.doesNotMatch(citation, /Unlock to apply/);
+  assert.match(citation, />Sourced</);
 });
 
 test("homepage hero drops the duplicate tagline and uses a short search placeholder", () => {
