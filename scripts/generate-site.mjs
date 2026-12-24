@@ -23,7 +23,6 @@ const FEATURED_SLUGS = [
   "pc-24-captain-jet-aviation",
   "challenger-300-captain-priester-aviation",
 ];
-const HOME_PILL_FAMILIES = ["citation", "pc-12", "caravan", "king-air", "gulfstream", "challenger", "falcon"];
 
 function renderHomeJobCard(job) {
   const location = job.location || "";
@@ -290,25 +289,6 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     "<!-- jobs:end -->",
     featured.slice(0, 6).map((job) => renderHomeJobCard(job)).join("\n          ")
   );
-  indexHtml = indexHtml.replace(/(View all )\d+( pilot jobs)/, `$1${jobs.length}$2`);
-  const familyCounts = new Map();
-  for (const job of jobs) {
-    for (const slug of job.aircraftFamilies || []) {
-      familyCounts.set(slug, (familyCounts.get(slug) || 0) + 1);
-    }
-  }
-  const rankedFamilies = [...familyCounts.entries()].sort((a, b) => b[1] - a[1]);
-  const topFamilies = rankedFamilies.slice(0, 6);
-  // Keep the homepage's hand-picked pill row (it includes Challenger and Falcon) while those families still have postings.
-  const pillFamilies = HOME_PILL_FAMILIES.filter((slug) => familyCounts.has(slug)).map((slug) => [slug, familyCounts.get(slug)]);
-  if (!pillFamilies.length) pillFamilies.push(...topFamilies);
-  const pills = pillFamilies
-    .map(([slug, count]) => {
-      const family = AIRCRAFT_FAMILIES.find((item) => item.slug === slug);
-      return `<a class="pill" href="/aircraft/${slug}/">${escapeHtml(family ? family.name : slug)} <span>${count}</span></a>`;
-    })
-    .join("\n          ");
-  indexHtml = replaceMarked(indexHtml, "<!-- aircraft:start -->", "<!-- aircraft:end -->", pills);
   const bandCopy = {
     "low-time": {
       hours: "200–1,000 hours",
@@ -325,26 +305,16 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
   };
   const bandCards = ["low-time", "middle-time", "high-time"]
     .map((slug) => {
-      const count = jobs.filter((job) => job.band === slug).length;
       const label = slug === "low-time" ? "Low Time" : slug === "middle-time" ? "Middle Time" : "High Time";
       const meta = bandCopy[slug];
       return `<a class="glass-card home-band-card reveal" href="/time-bands/${slug}/">
             <span class="band-kicker">${meta.hours}</span>
             <h3>${label}</h3>
-            <p class="glass-meta"><strong>${count}</strong> open roles</p>
             <p>${meta.copy}</p>
           </a>`;
     })
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- bands:start -->", "<!-- bands:end -->", bandCards);
-  const bento = topFamilies
-    .map(([slug, count]) => {
-      const family = AIRCRAFT_FAMILIES.find((item) => item.slug === slug);
-      const name = family ? family.name : slug;
-      return `<a class="glass-card reveal" href="/aircraft/${slug}/"><h3>${escapeHtml(name)}</h3><p class="glass-meta"><strong>${count}</strong> public postings</p></a>`;
-    })
-    .join("\n          ");
-  indexHtml = replaceMarked(indexHtml, "<!-- aircraft-bento:start -->", "<!-- aircraft-bento:end -->", bento);
   await writeFile(indexPath, indexHtml);
 
   const crumbsHome = { name: "Home", url: `${SITE}/` };

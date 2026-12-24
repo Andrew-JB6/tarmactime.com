@@ -13,20 +13,31 @@ const board = JSON.parse(await read("data/jobs.json"));
 
 test("homepage drops the three-step section and keeps What is Tarmac Time", () => {
   assert.match(home, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
-  assert.match(home, /Direct employer links/);
-  assert.match(home, /Built for every time band/);
-  assert.match(home, /Free email alerts, optional/);
+  assert.match(home, /Keeping it simple/);
+  assert.match(home, /Pick your flight time\. Go straight to the employer\./);
+  assert.match(home, /Every posting and employer link is open\. No locks\. No paywalls\. No forced sign-ups\./);
+  assert.match(home, /Pick your flight time/);
+  assert.match(home, /Nothing is locked/);
+  assert.match(home, /Straight to the employer/);
   assert.doesNotMatch(home, /Three steps from search to application/);
   assert.doesNotMatch(home, /home-about-how|home-how-steps|home-step-card|id="how"/);
   assert.doesNotMatch(css, /home-about-how|home-how-steps|home-step-card/);
   assert.doesNotMatch(generateSite, /Three steps from search to application|home-about-how/);
 });
 
-test("Browse all roles stays uncounted in HTML and the refresh generator", () => {
+test("homepage browse stays on flight time, with uncounted CTAs the generator will not refill", () => {
+  assert.match(home, /<h2 id="browse-heading">Browse by flight time<\/h2>/);
+  assert.match(home, /<a class="btn btn-gold" href="\/jobs\/">View all pilot jobs →<\/a>/);
   assert.match(home, /<a class="text-link home-section-link" href="\/jobs\/">Browse all roles →<\/a>/);
-  assert.doesNotMatch(home, /Browse all \d+ roles/);
-  assert.doesNotMatch(generateSite, /Browse all/);
-  assert.match(generateSite, /\(View all \)\\d\+\( pilot jobs\)/);
+  assert.doesNotMatch(home, /Browse by flight time &amp; aircraft|aircraft families|home-quick-browse|aircraft:start/);
+  assert.doesNotMatch(home, /View all \d+ pilot jobs|Browse all \d+ roles|All \d+ aircraft/);
+  assert.doesNotMatch(home, /<strong>\d+<\/strong> open roles/);
+  assert.doesNotMatch(home, /\d+ open roles/);
+  assert.doesNotMatch(generateSite, /View all |Browse all|aircraft:start|HOME_PILL_FAMILIES|open roles/);
+  const bandsAt = home.indexOf('id="bands"');
+  const aboutAt = home.indexOf('id="about"');
+  const featuredAt = home.indexOf('id="featured-jobs"');
+  assert.ok(bandsAt > 0 && bandsAt < aboutAt && aboutAt < featuredAt);
 });
 
 test("jet intro plays once per session and return visits skip it before paint", () => {

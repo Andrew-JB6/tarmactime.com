@@ -96,19 +96,25 @@ test("#home-start has the jobs-first hero and What is Tarmac Time section, with 
   assert.match(body, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
   const about = body.slice(body.indexOf('id="about"'), body.indexOf('id="featured-jobs"'));
   const ledes = [...about.matchAll(/<p class="lede home-about-lede">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
-  assert.deepEqual(ledes, ["A free pilot job board with named operators and direct apply links. No recruiters, no locked cards, no account needed."]);
+  assert.deepEqual(ledes, ["Every posting and employer link is open. No locks. No paywalls. No forced sign-ups."]);
+  assert.match(about, /<p class="home-about-statement">Pick your flight time\. Go straight to the employer\.<\/p>/);
   const blurbs = [...about.matchAll(/<article class="glass-card home-pillar-card reveal">[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
-  assert.deepEqual(blurbs, ["Real operator names and direct Sourced URLs.", "Low, middle, and high-time roles in one place.", "Browse free. Subscribe only for inbox drops."]);
+  assert.deepEqual(blurbs, ["Low, middle, or high time. Then apply.", "Unlike other job boards, jobs stay fully open.", "Named operators. Direct apply links."]);
   assert.doesNotMatch(about, /Three steps from search to application|home-about-how|home-how-steps|home-step-card|id="how"/);
   assert.doesNotMatch(home, /Three steps from search to application/);
   for (const line of blurbs) assert.ok(line.split(/\s+/).length <= 10, line);
-  assert.match(body, /Direct employer links/);
-  assert.match(body, /Built for every time band/);
-  assert.match(body, /Free email alerts, optional/);
+  assert.match(body, /Keeping it simple/);
+  assert.match(body, /Pick your flight time/);
+  assert.match(body, /Nothing is locked/);
+  assert.match(body, /Straight to the employer/);
+  assert.match(body, /Browse by flight time/);
+  assert.doesNotMatch(body, /Browse by flight time &amp; aircraft|aircraft families|home-quick-browse/);
+  assert.match(body, /View all pilot jobs/);
+  assert.doesNotMatch(body, /View all \d+ pilot jobs/);
   assert.match(body, /Browse all roles/);
   assert.doesNotMatch(body, /Browse all \d+ roles/);
   assert.doesNotMatch(body, /maintenance|flight attendant|<dialog/i);
-  const order = ["home-jobs-hero", 'id="about"', 'id="featured-jobs"', 'id="bands"', 'id="join"'].map((key) => body.indexOf(key));
+  const order = ["home-jobs-hero", 'id="bands"', 'id="about"', 'id="featured-jobs"', 'id="join"'].map((key) => body.indexOf(key));
   for (let i = 1; i < order.length; i += 1) assert.ok(order[i - 1] >= 0 && order[i - 1] < order[i], "order " + i);
   assert.equal((body.match(/class="job-card home-job-card/g) || []).length, 6);
   assert.equal((body.match(/>Sourced<\/a>/g) || []).length, 6);
@@ -148,7 +154,9 @@ test("top bar hides on the opening jet screen and returns at #home-start", async
 test("no locked, blurred, or gated job cards remain anywhere", async () => {
   const lockPattern = /(?<!un)(?<!Opa-)(?<!no )lock(?!up)(?!ed cards)|unlock modal|unlock to|is-locked|is-locked|employer-blur|job-lock|jobs-lock|data-unlock|<dialog|gate\.js|Subscribe free to reveal|Reveal employer/i;
   for (const page of await sitePages()) {
-    const html = await readFile(page, "utf8");
+    const html = (await readFile(page, "utf8"))
+      .replaceAll("No locks.", "")
+      .replaceAll("Nothing is locked", "");
     assert.doesNotMatch(html, lockPattern, page.pathname);
   }
   for (const file of ["jobs.js", "home.js", "join.js", "nav.js"]) {
