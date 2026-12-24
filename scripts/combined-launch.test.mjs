@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import { access, readdir, readFile } from "node:fs/promises";
+import test from "node:test";
+import { groupOperators } from "./operators.mjs";
+
+const root = new URL("../", import.meta.url);
+const read = (rel) => readFile(new URL(rel, root), "utf8");
+const home = await read("index.html");
+const jobsPage = await read("jobs/index.html");
+const jobsJs = await read("jobs.js");
+const board = JSON.parse(await read("data/jobs.json"));
+const personalHost = ["andrew", "brecht.com"].join("");
+
+async function sitePages(dir = root) {
+  const pages = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || ["node_modules", "worker", "scripts", "data", "assets"].includes(entry.name)) continue;
+    if (entry.isDirectory()) pages.push(...(await sitePages(new URL(`${entry.name}/`, dir))));
+    else if (entry.name.endsWith(".html")) pages.push(new URL(entry.name, dir));
+  }
+  return pages;
+}
+
+function navLinks(html, cls) {
+  const nav = html.match(new RegExp(`<nav class="${cls}"[\\s\\S]*?</nav>`));
+  if (!nav) return null;
+  return [...nav[0].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+}
+
+test("deleted reader, latest shortcut, and their gate script stay gone", async () => {
+  for (const gone of ["issue", "latest", "gate.js", "archive", "contract-jobs", "operators", "criteria", "operators.js"]) {
+    await assert.rejects(access(new URL(gone, root)), { code: "ENOENT" }, gone);
+  }
+  const sitemap = await read("sitemap.xml");
+  assert.doesNotMatch(sitemap, /\/(issue|latest|archive|contract-jobs|operators|criteria)\//);
+});
+
+test("header nav and footer links are exactly Jobs, Time Bands, Subscribe on every page", async () => {
+  const pages = await sitePages();
+  assert.ok(pages.length >= 31, "pages " + pages.length);
+  for (const page of pages) {
+    const html = await readFile(page, "utf8");
+    assert.deepEqual(navLinks(html, "site-nav"), ["Jobs", "Time Bands", "Subscribe"], page.pathname);
+    assert.deepEqual(navLinks(html, "footer-links"), ["Jobs", "Time Bands", "Subscribe"], page.pathname);
+    const credits = [...html.matchAll(/<p class="credit">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+    assert.deepEqual(credits, ["© 2026 Tarmac Time"], page.pathname);
+    assert.doesNotMatch(html, /Created by Andrew Brecht|Tarmac Time,? LLC|®/, page.pathname);
+    assert.equal(html.toLowerCase().includes(personalHost), false, page.pathname);
+    assert.doesNotMatch(html, /href="[^"]*\/(operators|criteria|archive|contract-jobs|issue|latest)(\/|\?|")/, page.pathname);
+    assert.doesNotMatch(html, /gate\.js/, page.pathname);
+    assert.doesNotMatch(html, /source issue/i, page.pathname);
+    assert.doesNotMatch(html, /\bfrom\b[^<]{0,60}\bissues?\b/i, page.pathname);
+    assert.doesNotMatch(html, /<p class="job-fresh">From /, page.pathname);
+  }
+});
+
+test("job card renderers no longer print issue dates", async () => {
+  const { renderJobCard } = await import("./parse-issue.mjs");
+  const card = renderJobCard(board.jobs[0], { dateLabel: "Jul 21, 2026" });
+  assert.match(card, /<p class="job-fresh">Verify on employer site<\/p>/);
+  assert.doesNotMatch(card, /From /);
+  assert.match(jobsJs, /<p class="job-fresh">Verify on employer site<\/p>/);
+  assert.doesNotMatch(jobsJs, /issue · Verify|Source issue/);
+  assert.match(jobsPage, /Every listing names the operator and links directly to their application page\./);
+  assert.doesNotMatch(jobsPage, /published Tarmac Time issues/);
+});
+
+test("hero subline and metadata are jobs-first", () => {
+  assert.match(home, /Direct pilot jobs from real operators\. Every listing names the employer, published base, and direct application page\./);
+  assert.doesNotMatch(home, /curated letter|Public issues|public issues/i);
+  assert.match(home, /<title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator<\/title>/);
+});
+
+test("#home-start has the jobs-first hero, KPI strip, and What is Tarmac Time section", () => {
+  const body = home.slice(home.indexOf('id="home-start"'), home.indexOf("</main>"));
+  const jobs = board.jobs;
+  const open = jobs.length;
+  const employers = new Set(jobs.map((job) => job.employer)).size;
+  const low = jobs.filter((job) => job.band === "low-time").length;
+  const paid = jobs.filter((job) => job.payText && job.payUnit !== "bonus").length;
+  assert.equal(groupOperators(jobs).operators.length, employers);
+  assert.ok(body.includes(`>Browse ${open} open roles<`));
+  assert.ok(body.includes(`href="/jobs/?band=Low%20Time">Low-time roles (${low})<`));
+  assert.match(body, /<form class="search-bar home-jobs-search" action="\/jobs\/" method="get"/);
+  assert.ok(body.includes(`<strong data-count="${open}">${open}</strong><span>Open roles</span>`));
+  assert.ok(body.includes(`<strong data-count="${employers}">${employers}</strong><span>Employers</span>`));
+  assert.ok(body.includes(`<strong data-count="${low}">${low}</strong><span>Low-time roles</span>`));
+  assert.ok(body.includes(`<strong data-count="${paid}">${paid}</strong><span>With disclosed pay</span>`));
+  assert.match(body, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
+  assert.match(body, /Direct employer links/);
+  assert.match(body, /Built for every time band/);
+  assert.match(body, /Free email alerts, optional/);
+  assert.match(body, /Filter for your hours and aircraft/);
+  assert.match(body, /Review base, requirements, and disclosed pay/);
+  assert.match(body, /Apply directly on the operator's site/);
+  assert.doesNotMatch(body, /maintenance|flight attendant|<dialog/i);
+  const order = ["home-jobs-hero", "home-jobs-kpis", 'id="about"', 'id="featured-jobs"', 'id="bands"', 'id="join"'].map((key) => body.indexOf(key));
+  for (let i = 1; i < order.length; i += 1) assert.ok(order[i - 1] >= 0 && order[i - 1] < order[i], "order " + i);
+  assert.equal((body.match(/class="job-card home-job-card/g) || []).length, 6);
+  assert.equal((body.match(/>Sourced<\/a>/g) || []).length, 6);
+  assert.match(body, /<label for="first-name">First name<\/label>/);
+  assert.doesNotMatch(body, /Optional<\/span>/);
+  assert.doesNotMatch(body, /name="first_name"[^>]*required/);
+});
+
+test("jobs board accepts band=Low Time links", () => {
+  assert.match(jobsJs, /state\.band = normalizeBand\(p\.get\("band"\) \|\| ""\)/);
+  assert.match(jobsJs, /key === "low" \|\| key === "low-time"/);
+});

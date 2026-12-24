@@ -8,7 +8,6 @@ const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const citation = await readFile(new URL("../aircraft/citation/index.html", import.meta.url), "utf8");
 
 const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-const archive = await readFile(new URL("../archive/index.html", import.meta.url), "utf8");
 const board = JSON.parse(await readFile(new URL("../data/jobs.json", import.meta.url), "utf8"));
 const lockPattern = /unlock|is-locked|employer-blur|job-lock|jobs-lock|jobs-unlock|data-unlock|Subscribe free to reveal|Reveal employer|once the board is unlocked|<dialog/i;
 
@@ -39,8 +38,10 @@ test("jobs board always renders the employer name and a direct Sourced apply lin
   }
 });
 
-test("archive keeps its 30-day issue gate", () => {
-  assert.match(archive, /<script src="\/gate\.js" defer><\/script>/);
+test("the subscriber gate script is gone with the reader", async () => {
+  const { access } = await import("node:fs/promises");
+  await assert.rejects(access(new URL("../gate.js", import.meta.url)), { code: "ENOENT" });
+  assert.doesNotMatch(home, /gate\.js/);
 });
 
 test("SEO landing pages stay unblurred", () => {
@@ -132,7 +133,8 @@ test("homepage leads with jobs-first intro, unlocked featured cards, and seconda
   const homeBody = home.slice(startIdx, endIdx);
   assert.match(homeBody, /Pilot jobs, sourced straight from the operator\./);
   assert.match(homeBody, /href="\/jobs\/"[^>]*>Browse 93 open roles</);
-  assert.match(homeBody, /href="\/operators\/"[^>]*>Explore 83 operators</);
+  assert.match(homeBody, /href="\/jobs\/\?band=Low%20Time"[^>]*>Low-time roles \(39\)</);
+  assert.doesNotMatch(homeBody, /\/operators\//);
   assert.equal((homeBody.match(/class="job-card home-job-card/g) || []).length, 6);
   assert.doesNotMatch(homeBody, /is-locked|Unlock to apply/);
   assert.doesNotMatch(homeBody, /href="\/(archive|issue|issues|contract-jobs)\//);

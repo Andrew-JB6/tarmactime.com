@@ -1,6 +1,6 @@
 # Tarmac Time
 
-A one-page site for [Tarmac Time](https://tarmactime.com), a letter, sent every other week, for pilots and aviation professionals in business aviation.
+The site for [Tarmac Time](https://tarmactime.com), a free pilot job board for business aviation with an optional email list sent every other week.
 
 The page is static HTML and CSS. GitHub Pages serves it from the root of `main`. Joining the list posts to a Cloudflare Worker, which creates the beehiiv subscription. The API key and publication id are Worker secrets and are not in this repository.
 
@@ -59,15 +59,11 @@ Apex `A` records, all four:
 
 `www` is a `CNAME` to `andrew-jb6.github.io`.
 
-## Latest issue
-
-`https://tarmactime.com/latest` is a short address for the newest published issue. GitHub Pages serves `latest/index.html`, which sends people to the Cloudflare Worker at `/latest`. The worker looks up the newest confirmed beehiiv post that is already live on the web and redirects there. If that lookup fails, it sends people to `https://tarmactime.beehiiv.com/`.
-
 ## Search
 
-The homepage, `/jobs/`, time-band, aircraft, and resource pages are public. Past issues (`/archive/` and the public `/issue/<slug>/` pages), `/contract-jobs/`, `/operators/`, and `/criteria/` have been removed. An issue published more than 30 days ago is still parsed for its job listings, but no public issue page is written. `/issue/` (the subscriber reader, addressed with `?id=`) and `/latest/` stay `noindex`.
+The homepage, `/jobs/`, time-band, aircraft, and resource pages are public. Past issues (`/archive/` and the public `/issue/<slug>/` pages), `/contract-jobs/`, `/operators/`, and `/criteria/` have been removed. An issue published more than 30 days ago is still parsed for its job listings, but no public issue page is written. The unlinked `/issue/` subscriber reader and the `/latest/` shortcut have also been removed, along with `gate.js`, which only the reader used. The homepage leads with pilot jobs, then a "What is Tarmac Time?" overview, and ends with an optional email signup.
 
-`scripts/build-public-pages.mjs` reads the public list at `https://tarmactime-signup.tarmactime.workers.dev/posts` and saves it to `data/posts.json`, which stands in for that list if the request fails. That list does not include issue bodies. For each issue older than 30 days, the script asks the beehiiv API for `free_rss_content` (`data.content.free.rss`). If the API key is missing, the script rebuilds from the issue HTML committed in `data/issue-sources/`. It writes `data/jobs.json`, the SEO landing pages, and `sitemap.xml`. It does not write `/archive/`, `/issue/<slug>/`, `/contract-jobs/`, `/operators/`, or `/criteria/`.
+`scripts/build-public-pages.mjs` reads the public list at `https://tarmactime-signup.tarmactime.workers.dev/posts` and saves it to `data/posts.json`, which stands in for that list if the request fails. That list does not include issue bodies. For each issue older than 30 days, the script asks the beehiiv API for `free_rss_content` (`data.content.free.rss`). If the API key is missing, the script rebuilds from the issue HTML committed in `data/issue-sources/`. It writes `data/jobs.json`, the SEO landing pages, and `sitemap.xml`. It does not write `/archive/`, `/issue/<slug>/`, `/contract-jobs/`, `/operators/`, or `/criteria/`, and it never writes `/issue/` or `/latest/`.
 
 The API key is `BEEHIIV_API_KEY`, the same key already stored as a Worker secret. Add it as a repository Actions secret so the daily job can keep publishing issues as they age past 30 days. `BEEHIIV_PUBLICATION_ID` is optional; if it is unset the script uses `pub_90708af4-4ca0-4fe3-a057-1d9707d0aa06`.
 

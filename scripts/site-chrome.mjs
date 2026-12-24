@@ -46,18 +46,15 @@ export function footerHtml() {
         </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
-          <a href="/time-bands/">Time bands</a>
-          <a href="/aircraft/">Aircraft</a>
-          <a href="/resources/low-time-business-aviation/">Low-time guide</a>
-          <a href="/salaries/">Disclosed pay</a>
-          <a href="https://www.instagram.com/tarmac.time/" target="_blank" rel="noopener noreferrer">@tarmac.time</a>
+          <a href="/time-bands/">Time Bands</a>
+          <a href="/#join">Subscribe</a>
         </nav>
         <p class="credit">© 2026 Tarmac Time</p>
       </div>
     </footer>`;
 }
 
-export function signupHtml({ title = "Join the list", lede = "New issues arrive every other week. Named employers, direct Sourced links, and jobs sorted by time." } = {}) {
+export function signupHtml({ title = "Join the list", lede = "Get new pilot openings by email every other week. Named employers, direct Sourced links, and jobs sorted by time." } = {}) {
   return `      <section class="signup" id="join" aria-labelledby="join-title">
         <h2 id="join-title">${escapeHtml(title)}</h2>
         <p class="lede">${escapeHtml(lede)}</p>
@@ -94,7 +91,6 @@ export function pageHtml({
   main,
   extraScripts = [],
   includeJoin = true,
-  includeGate = false,
 }) {
   const ld = jsonLd
     .map((block, index) => {
@@ -105,7 +101,6 @@ export function pageHtml({
     })
     .join("\n");
   const scripts = [
-    includeGate ? '    <script src="/gate.js" defer></script>' : "",
     includeJoin ? '    <script src="/join.js" defer></script>' : "",
     '    <script src="/nav.js" defer></script>',
     ...extraScripts.map((src) => `    <script src="${src}" defer></script>`),

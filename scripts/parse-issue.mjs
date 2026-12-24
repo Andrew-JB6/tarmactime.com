@@ -446,7 +446,6 @@ function renderLinks(line, publicSlugs) {
 }
 
 export function renderJobCard(job, options = {}) {
-  const dateLabel = options.dateLabel || "";
   const loc = [job.location, job.icao].filter(Boolean).join(" · ") || "Base not listed";
   const pay = job.payText ? job.payText : "Pay not listed";
   const badges = [
@@ -469,7 +468,7 @@ export function renderJobCard(job, options = {}) {
       ${job.hoursText ? `<p class="job-hours">${escapeHtml(job.hoursText)}</p>` : ""}
       ${reqs ? `<ul class="job-reqs">${reqs}</ul>` : ""}
       <p class="job-pay">${escapeHtml(pay)}</p>
-      <p class="job-fresh">From ${escapeHtml(dateLabel || "public issue")} · Verify on employer site</p>
+      <p class="job-fresh">Verify on employer site</p>
       <div class="job-actions">
         ${apply}
       </div>

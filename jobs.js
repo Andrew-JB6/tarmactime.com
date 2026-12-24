@@ -16,12 +16,20 @@
   function paramsFromUrl() {
     var p = new URLSearchParams(location.search);
     state.q = [p.get("q") || "", p.get("base") || "", p.get("aircraft_q") || ""].filter(Boolean).join(" ");
-    state.band = p.get("band") || "";
+    state.band = normalizeBand(p.get("band") || "");
     state.op = p.get("op") || "";
     state.aircraft = p.get("aircraft") || "";
     state.seat = p.get("seat") || "";
     state.state = p.get("state") || "";
     state.pay = p.get("pay") === "1";
+  }
+
+  function normalizeBand(value) {
+    var key = String(value).trim().toLowerCase().replace(/[\s_]+/g, "-");
+    if (key === "low" || key === "low-time") return "low-time";
+    if (key === "middle" || key === "mid" || key === "middle-time" || key === "mid-time") return "middle-time";
+    if (key === "high" || key === "high-time") return "high-time";
+    return key;
   }
 
   function writeUrl() {
@@ -122,9 +130,7 @@
       '<p class="job-pay">' +
       escapeHtml(job.payText || "Pay not listed") +
       "</p>" +
-      '<p class="job-fresh">From ' +
-      escapeHtml(formatDate(job.issueDate)) +
-      " issue · Verify on employer site</p>" +
+      '<p class="job-fresh">Verify on employer site</p>' +
       '<div class="job-actions">' +
       apply +
       "</div></article>"

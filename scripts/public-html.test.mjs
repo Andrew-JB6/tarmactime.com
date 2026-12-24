@@ -7,8 +7,6 @@ import { groupOperators, postingAircraft, postingBase, postingOperations } from 
 const personalHost = ["andrew", "brecht.com"].join("");
 
 const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const issue = await readFile(new URL("../issue/index.html", import.meta.url), "utf8");
-const latest = await readFile(new URL("../latest/index.html", import.meta.url), "utf8");
 const missing = await readFile(new URL("../404.html", import.meta.url), "utf8");
 const robots = await readFile(new URL("../robots.txt", import.meta.url), "utf8");
 const sitemap = await readFile(new URL("../sitemap.xml", import.meta.url), "utf8");
@@ -22,8 +20,8 @@ function jsonLdBlocks(html) {
 }
 
 test("homepage is crawlable and the signup form is intact", () => {
-  assert.match(home, /<title>Tarmac Time — Business Aviation Pilot Jobs &amp; Careers<\/title>/);
-  assert.match(home, /Named employers/);
+  assert.match(home, /<title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator<\/title>/);
+  assert.match(home, /<span class="hero-word">Named<\/span>/);
   assert.match(home, /alt="Tarmac Time, business aviation careers"/);
   assert.match(home, /action="\/jobs\/"/);
   assert.match(home, /id="join-form"/);
@@ -60,9 +58,11 @@ test("homepage is crawlable and the signup form is intact", () => {
   assert.equal(home.toLowerCase().includes(personalHost), false);
 });
 
-test("the gated reader and latest shortcut stay noindex", () => {
-  assert.match(issue, /<meta name="robots" content="noindex"/);
-  assert.match(latest, /<meta name="robots" content="noindex"/);
+test("the unlinked issue reader and latest shortcut are removed, and 404 stays noindex", async () => {
+  const { access } = await import("node:fs/promises");
+  for (const gone of ["../issue", "../latest", "../gate.js"]) {
+    await assert.rejects(access(new URL(gone, import.meta.url)), { code: "ENOENT" }, gone);
+  }
   assert.match(missing, /<meta name="robots" content="noindex"/);
   assert.match(missing, /<h1>That page is not <em>on the list\.<\/em><\/h1>/);
   assert.match(missing, /href="\/"/);
@@ -82,7 +82,7 @@ test("robots and sitemap name the public pages", () => {
   assert.doesNotMatch(sitemap, /\/latest\//);
   assert.equal(favicon.subarray(0, 4).toString("hex"), "00000100");
   assert.match(join, /https:\/\/tarmactime-signup\.tarmactime\.workers\.dev\//);
-  for (const html of [home, issue, latest, missing]) {
+  for (const html of [home, missing]) {
     assert.match(html, /© 2026 Tarmac Time/);
     assert.doesNotMatch(html, /Created by Andrew Brecht/);
     assert.equal(html.toLowerCase().includes(personalHost), false);
@@ -286,19 +286,16 @@ test("the daily refresh commits the jobs data", async () => {
 
 test("past issues, contract jobs, operators, and criteria are removed from every page", async () => {
   const { access } = await import("node:fs/promises");
-  for (const gone of ["../archive", "../contract-jobs", "../operators", "../criteria", "../operators.js"]) {
+  for (const gone of ["../archive", "../contract-jobs", "../operators", "../criteria", "../operators.js", "../issue", "../latest", "../gate.js"]) {
     await assert.rejects(access(new URL(gone, import.meta.url)), { code: "ENOENT" }, gone);
   }
-  const issueEntries = await readdir(new URL("../issue", import.meta.url), { withFileTypes: true });
-  assert.deepEqual(issueEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name), []);
   assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\/|\/operators\/|\/criteria\//);
   assert.equal((sitemap.match(/<loc>/g) || []).length, 30);
   for (const sitePage of await sitePages()) {
     const html = await readFile(sitePage, "utf8");
     assert.doesNotMatch(html, /href="\/(?:archive|contract-jobs|operators|criteria)\/?/, sitePage.pathname);
-    assert.doesNotMatch(html, /href="\/issue\/(?!\?id=latest")/, sitePage.pathname);
+    assert.doesNotMatch(html, /href="[^"]*\/(?:issue|latest)(?:\/|\?|")/, sitePage.pathname);
     assert.doesNotMatch(html, /Contract Jobs|>Issues<|>Operators<|>Criteria<|Source issue|nav-soon|operator directory/, sitePage.pathname);
-    if (sitePage.pathname.endsWith("/issue/index.html") || sitePage.pathname.endsWith("/latest/index.html")) continue;
     for (const nav of html.match(/<nav class="(?:site-nav|footer-links)"[\s\S]*?<\/nav>/g) || []) {
       assert.match(nav, /href="\/jobs\/"/, sitePage.pathname);
       assert.match(nav, /href="\/time-bands\/"/, sitePage.pathname);
@@ -353,8 +350,4 @@ test("first name stays optional and the label no longer says Optional", async ()
       assert.doesNotMatch(html, /name="first_name"[^>]*required/, page.pathname);
     }
   }
-  const gate = await readFile(new URL("../gate.js", import.meta.url), "utf8");
-  assert.match(gate, /First name<\/label>/);
-  assert.doesNotMatch(gate, /First name <span>Optional<\/span>/);
-  assert.match(gate, /id="gate-name"/);
 });
