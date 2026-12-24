@@ -91,3 +91,13 @@ test("homepage wires the takeoff frames and posters", async () => {
   assert.doesNotMatch(homeJs, /canvas\.style\.opacity/);
   assert.doesNotMatch(homeJs, /cutout|vortices|empty-runway/);
 });
+
+test("takeoff jet holds on frame 1 until the first scroll", async () => {
+  const homeJs = await (await import("node:fs/promises")).readFile(new URL("../home.js", import.meta.url), "utf8");
+  // The taxi-up must not autoplay on load.
+  assert.doesNotMatch(homeJs, /^\s*taxiPlaying = true;\s*\n\s*preloadFrames\(\);/m);
+  // Before any scroll the target is frame 1.
+  assert.match(homeJs, /\} else if \(!scrollTakenOver\) \{\s*\/\/[^\n]*\n\s*targetFrame = 0;/);
+  // The first scroll starts the taxi-up.
+  assert.match(homeJs, /if \(!scrollTakenOver\) \{\s*\/\/[^\n]*\n\s*scrollTakenOver = true;\s*taxiPlaying = true;\s*taxiElapsed = 0;/);
+});
