@@ -54,7 +54,7 @@ test("SEO landing pages stay unblurred", () => {
 test("homepage hero drops the duplicate tagline and uses a short search placeholder", () => {
   assert.doesNotMatch(home, /class="kicker">Business aviation careers/);
   assert.match(home, /placeholder="Title, employer, ICAO"/);
-  assert.match(home, /hero-lede/);
+  assert.doesNotMatch(home, /hero-lede/);
 });
 
 test("homepage wires the takeoff frames and posters", async () => {
@@ -132,8 +132,8 @@ test("homepage leads with jobs-first intro, unlocked featured cards, and seconda
   const endIdx = home.indexOf("</main>");
   const homeBody = home.slice(startIdx, endIdx);
   assert.match(homeBody, /Pilot jobs, sourced straight from the operator\./);
-  assert.match(homeBody, /href="\/jobs\/"[^>]*>Browse 93 open roles</);
-  assert.match(homeBody, /href="\/jobs\/\?band=Low%20Time"[^>]*>Low-time roles \(39\)</);
+  assert.match(homeBody, /href="\/jobs\/"[^>]*>Open positions<\/a>/);
+  assert.doesNotMatch(homeBody, /Browse 93 open roles|Low-time roles \(39\)|home-jobs-cta-secondary/);
   assert.doesNotMatch(homeBody, /\/operators\//);
   assert.equal((homeBody.match(/class="job-card home-job-card/g) || []).length, 6);
   assert.doesNotMatch(homeBody, /is-locked|Unlock to apply/);

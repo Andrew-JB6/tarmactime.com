@@ -1518,8 +1518,13 @@ a.badge:hover {
 }
 
 .home-jobs-cta-primary {
-  padding: 0.85rem 1.65rem;
+  padding: 0.85rem 2.1rem;
   font-weight: 500;
+}
+
+.home-jobs-ctas .home-jobs-cta-primary:only-child {
+  min-width: 13rem;
+  text-align: center;
 }
 
 .home-jobs-cta-secondary {
@@ -1923,4 +1928,18 @@ a.badge:hover {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-light);
+}
+
+.takeoff-copy h1 .hero-wordmark {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(3rem, 7vw, 5.25rem);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+@media (max-width: 680px) {
+  .takeoff-copy h1 .hero-wordmark {
+    font-size: clamp(2.6rem, 13vw, 3.4rem);
+  }
 }

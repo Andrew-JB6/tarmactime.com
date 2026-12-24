@@ -305,8 +305,6 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     ].join("\n          ")
   );
   indexHtml = indexHtml
-    .replace(/(href="\/jobs\/"[^>]*>Browse )\d+( open roles<)/, `$1${jobs.length}$2`)
-    .replace(/(href="\/jobs\/\?band=Low%20Time"[^>]*>Low-time roles \()\d+(\)<)/, `$1${lowTime}$2`)
     .replace(/(Browse all )\d+( roles)/, `$1${jobs.length}$2`)
     .replace(/(View all )\d+( pilot jobs)/, `$1${jobs.length}$2`);
   const familyCounts = new Map();

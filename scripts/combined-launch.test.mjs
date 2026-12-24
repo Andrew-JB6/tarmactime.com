@@ -66,7 +66,13 @@ test("job card renderers no longer print issue dates", async () => {
 });
 
 test("hero subline and metadata are jobs-first", () => {
-  assert.match(home, /Direct pilot jobs from real operators\. Every listing names the employer, published base, and direct application page\./);
+  const heroCopy = home.match(/<div class="takeoff-copy">([\s\S]*?)<\/div>/)[1];
+  assert.match(heroCopy, /<h1><span class="hero-word hero-wordmark">Tarmac Time<\/span><\/h1>/);
+  assert.doesNotMatch(heroCopy, /<p\b|hero-lede/);
+  assert.equal(heroCopy.replace(/<[^>]+>/g, "").trim(), "Tarmac Time");
+  assert.doesNotMatch(home, /Named employers|Direct pilot jobs from real operators/);
+  assert.match(home, /class="skip-intro" href="#home-start">Skip intro</);
+  assert.match(home, /class="takeoff-cue">Scroll to take off/);
   assert.doesNotMatch(home, /curated letter|Public issues|public issues/i);
   assert.match(home, /<title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator<\/title>/);
 });
@@ -79,14 +85,24 @@ test("#home-start has the jobs-first hero, KPI strip, and What is Tarmac Time se
   const low = jobs.filter((job) => job.band === "low-time").length;
   const paid = jobs.filter((job) => job.payText && job.payUnit !== "bonus").length;
   assert.equal(groupOperators(jobs).operators.length, employers);
-  assert.ok(body.includes(`>Browse ${open} open roles<`));
-  assert.ok(body.includes(`href="/jobs/?band=Low%20Time">Low-time roles (${low})<`));
+  const ctas = body.match(/<div class="home-jobs-ctas">([\s\S]*?)<\/div>/)[1];
+  assert.equal((ctas.match(/<a\b/g) || []).length, 1);
+  assert.match(ctas, /^\s*<a class="btn btn-gold home-jobs-cta-primary" href="\/jobs\/">Open positions<\/a>\s*$/);
+  assert.doesNotMatch(body, /Browse \d+ open roles|Low-time roles \(\d+\)|home-jobs-cta-secondary/);
   assert.match(body, /<form class="search-bar home-jobs-search" action="\/jobs\/" method="get"/);
   assert.ok(body.includes(`<strong data-count="${open}">${open}</strong><span>Open roles</span>`));
   assert.ok(body.includes(`<strong data-count="${employers}">${employers}</strong><span>Employers</span>`));
   assert.ok(body.includes(`<strong data-count="${low}">${low}</strong><span>Low-time roles</span>`));
   assert.ok(body.includes(`<strong data-count="${paid}">${paid}</strong><span>With disclosed pay</span>`));
   assert.match(body, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
+  const about = body.slice(body.indexOf('id="about"'), body.indexOf('id="featured-jobs"'));
+  const ledes = [...about.matchAll(/<p class="lede home-about-lede">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+  assert.deepEqual(ledes, ["A free pilot job board with named operators and direct apply links. No recruiters, no locked cards, no account needed."]);
+  const blurbs = [...about.matchAll(/<article class="glass-card home-pillar-card reveal">[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+  assert.deepEqual(blurbs, ["Real operator names and direct Sourced URLs.", "Low, middle, and high-time roles in one place.", "Browse free. Subscribe only for inbox drops."]);
+  const steps = [...about.matchAll(/<li class="glass-card home-step-card reveal">[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+  assert.deepEqual(steps, ["Filter by hours, aircraft, or base.", "Check minimums and any disclosed pay.", "Apply straight on the operator's site."]);
+  for (const line of [...blurbs, ...steps]) assert.ok(line.split(/\s+/).length <= 10, line);
   assert.match(body, /Direct employer links/);
   assert.match(body, /Built for every time band/);
   assert.match(body, /Free email alerts, optional/);
