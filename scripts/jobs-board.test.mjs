@@ -51,10 +51,12 @@ test("SEO landing pages stay unblurred", () => {
   assert.match(citation, />Sourced</);
 });
 
-test("homepage hero drops the duplicate tagline and uses a short search placeholder", () => {
+test("homepage hero drops the duplicate tagline and has no search bar", () => {
   assert.doesNotMatch(home, /class="kicker">Business aviation careers/);
-  assert.match(home, /placeholder="Title, employer, ICAO"/);
+  assert.doesNotMatch(home, /placeholder="Title, employer, ICAO"/);
+  assert.doesNotMatch(home, /home-jobs-search|Search jobs/);
   assert.doesNotMatch(home, /hero-lede/);
+  assert.match(jobsPage, /placeholder="Title, employer, ICAO"/);
 });
 
 test("homepage wires the takeoff frames and posters", async () => {

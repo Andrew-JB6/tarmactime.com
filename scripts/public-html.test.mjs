@@ -23,7 +23,8 @@ test("homepage is crawlable and the signup form is intact", () => {
   assert.match(home, /<title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator<\/title>/);
   assert.match(home, /<span class="hero-word hero-wordmark">Tarmac Time<\/span>/);
   assert.match(home, /alt="Tarmac Time, business aviation careers"/);
-  assert.match(home, /action="\/jobs\/"/);
+  assert.match(home, /href="\/jobs\/">Open positions<\/a>/);
+  assert.doesNotMatch(home, /home-jobs-search|action="\/jobs\/"/);
   assert.match(home, /id="join-form"/);
   assert.match(home, /name="email"/);
   assert.match(home, /src="\/join\.js"/);

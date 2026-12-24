@@ -89,7 +89,7 @@ test("#home-start has the jobs-first hero and What is Tarmac Time section, with 
   assert.equal((ctas.match(/<a\b/g) || []).length, 1);
   assert.match(ctas, /^\s*<a class="btn btn-gold home-jobs-cta-primary" href="\/jobs\/">Open positions<\/a>\s*$/);
   assert.doesNotMatch(body, /Browse \d+ open roles|Low-time roles \(\d+\)|home-jobs-cta-secondary/);
-  assert.match(body, /<form class="search-bar home-jobs-search" id="home-jobs-search" action="\/jobs\/" method="get"/);
+  assert.doesNotMatch(body, /home-jobs-search|id="home-jobs-search"|Search jobs|All flight times|class="search-bar/);
   assert.doesNotMatch(body, /kpi-strip|home-jobs-kpis|class="kpi"|data-count|stats:start|stats:end/);
   assert.doesNotMatch(home, /kpi-strip|home-jobs-kpis/);
   assert.doesNotMatch(body, /<span>(Open roles|Employers|Low-time roles|With disclosed pay)<\/span>/);
