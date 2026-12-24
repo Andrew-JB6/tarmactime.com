@@ -23,34 +23,30 @@ const FEATURED_SLUGS = [
   "pc-24-captain-jet-aviation",
   "challenger-300-captain-priester-aviation",
 ];
-const HOME_PILL_FAMILIES = ["citation", "pc-12", "caravan", "king-air", "gulfstream", "challenger", "falcon"];
 
 function renderHomeJobCard(job) {
   const location = job.location || "";
   const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
-  const loc = [location, icao].filter(Boolean).join(" · ") || "Base not listed";
-  const badges = [
-    job.bandLabel ? `<span class="badge badge-band">${escapeHtml(job.bandLabel)}</span>` : "",
-    job.operation ? `<span class="badge">${escapeHtml(job.operation)}</span>` : "",
-    ...(job.aircraftNames || []).map((name) => `<span class="badge">${escapeHtml(name)}</span>`),
-  ].filter(Boolean);
+  const loc = [location, icao].filter(Boolean).join(" · ");
   const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
   const apply = job.applyUrl
     ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
     : `<span class="muted">Apply link not listed</span>`;
-  return `<article class="job-card home-job-card reveal" data-job="${escapeHtml(job.slug)}">
-            <div class="job-card-top">
-              <p class="job-employer">${escapeHtml(job.employer)}</p>
-              <h3 class="job-title">${escapeHtml(job.title)}</h3>
-            </div>
-            <p class="job-meta">${escapeHtml(loc)}</p>
-            <div class="badge-row">${badges.join("")}</div>
-            ${job.hoursText ? `<p class="home-job-hours">${escapeHtml(job.hoursText)}</p>` : ""}
-            <div class="home-job-footer">
-              <p class="home-job-pay${disclosed ? " is-disclosed" : ""}">${escapeHtml(disclosed ? job.payText : "Direct operator listing")}</p>
-              ${apply}
-            </div>
-          </article>`;
+  const lines = [
+    `<article class="job-card home-job-card reveal" data-job="${escapeHtml(job.slug)}">`,
+    `            <div class="job-card-top">`,
+    `              <p class="job-employer">${escapeHtml(job.employer)}</p>`,
+    `              <h3 class="job-title">${escapeHtml(job.title)}</h3>`,
+    `            </div>`,
+  ];
+  if (loc) lines.push(`            <p class="job-meta">${escapeHtml(loc)}</p>`);
+  if (job.bandLabel) lines.push(`            <p class="home-job-band">${escapeHtml(job.bandLabel)}</p>`);
+  lines.push(`            <div class="home-job-footer">`);
+  if (disclosed) lines.push(`              <p class="home-job-pay is-disclosed">${escapeHtml(job.payText)}</p>`);
+  lines.push(`              ${apply}`);
+  lines.push(`            </div>`);
+  lines.push(`          </article>`);
+  return lines.join("\n");
 }
 
 function replaceMarked(html, start, end, inner) {
@@ -290,25 +286,6 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     "<!-- jobs:end -->",
     featured.slice(0, 6).map((job) => renderHomeJobCard(job)).join("\n          ")
   );
-  indexHtml = indexHtml.replace(/(View all )\d+( pilot jobs)/, `$1${jobs.length}$2`);
-  const familyCounts = new Map();
-  for (const job of jobs) {
-    for (const slug of job.aircraftFamilies || []) {
-      familyCounts.set(slug, (familyCounts.get(slug) || 0) + 1);
-    }
-  }
-  const rankedFamilies = [...familyCounts.entries()].sort((a, b) => b[1] - a[1]);
-  const topFamilies = rankedFamilies.slice(0, 6);
-  // Keep the homepage's hand-picked pill row (it includes Challenger and Falcon) while those families still have postings.
-  const pillFamilies = HOME_PILL_FAMILIES.filter((slug) => familyCounts.has(slug)).map((slug) => [slug, familyCounts.get(slug)]);
-  if (!pillFamilies.length) pillFamilies.push(...topFamilies);
-  const pills = pillFamilies
-    .map(([slug, count]) => {
-      const family = AIRCRAFT_FAMILIES.find((item) => item.slug === slug);
-      return `<a class="pill" href="/aircraft/${slug}/">${escapeHtml(family ? family.name : slug)} <span>${count}</span></a>`;
-    })
-    .join("\n          ");
-  indexHtml = replaceMarked(indexHtml, "<!-- aircraft:start -->", "<!-- aircraft:end -->", pills);
   const bandCopy = {
     "low-time": {
       hours: "200–1,000 hours",
@@ -325,26 +302,16 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
   };
   const bandCards = ["low-time", "middle-time", "high-time"]
     .map((slug) => {
-      const count = jobs.filter((job) => job.band === slug).length;
       const label = slug === "low-time" ? "Low Time" : slug === "middle-time" ? "Middle Time" : "High Time";
       const meta = bandCopy[slug];
       return `<a class="glass-card home-band-card reveal" href="/time-bands/${slug}/">
             <span class="band-kicker">${meta.hours}</span>
             <h3>${label}</h3>
-            <p class="glass-meta"><strong>${count}</strong> open roles</p>
             <p>${meta.copy}</p>
           </a>`;
     })
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- bands:start -->", "<!-- bands:end -->", bandCards);
-  const bento = topFamilies
-    .map(([slug, count]) => {
-      const family = AIRCRAFT_FAMILIES.find((item) => item.slug === slug);
-      const name = family ? family.name : slug;
-      return `<a class="glass-card reveal" href="/aircraft/${slug}/"><h3>${escapeHtml(name)}</h3><p class="glass-meta"><strong>${count}</strong> public postings</p></a>`;
-    })
-    .join("\n          ");
-  indexHtml = replaceMarked(indexHtml, "<!-- aircraft-bento:start -->", "<!-- aircraft-bento:end -->", bento);
   await writeFile(indexPath, indexHtml);
 
   const crumbsHome = { name: "Home", url: `${SITE}/` };

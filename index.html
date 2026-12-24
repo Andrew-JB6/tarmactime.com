@@ -6,7 +6,7 @@
     <title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator</title>
     <meta
       name="description"
-      content="Pilot jobs sourced straight from the operator: 93 open roles across business aviation with named employers and direct Sourced apply links. Free email alerts optional."
+      content="Pilot jobs sourced straight from the operator. Pick your flight time and apply on the employer site. Every posting is open. Free email alerts optional."
     />
     <link rel="canonical" href="https://tarmactime.com/" />
     <meta name="robots" content="index, follow" />
@@ -23,7 +23,7 @@
     <meta property="og:title" content="Tarmac Time — Pilot Jobs Sourced Straight from the Operator" />
     <meta
       property="og:description"
-      content="Pilot jobs sourced straight from the operator: 93 open roles across business aviation with named employers and direct Sourced apply links. Free email alerts optional."
+      content="Pilot jobs sourced straight from the operator. Pick your flight time and apply on the employer site. Every posting is open. Free email alerts optional."
     />
     <meta property="og:url" content="https://tarmactime.com/" />
     <meta property="og:image" content="https://tarmactime.com/og-thumbnail-1200x630.png" />
@@ -36,7 +36,7 @@
     <meta name="twitter:title" content="Tarmac Time — Pilot Jobs Sourced Straight from the Operator" />
     <meta
       name="twitter:description"
-      content="Pilot jobs sourced straight from the operator: 93 open roles across business aviation with named employers and direct Sourced apply links. Free email alerts optional."
+      content="Pilot jobs sourced straight from the operator. Pick your flight time and apply on the employer site. Every posting is open. Free email alerts optional."
     />
     <meta name="twitter:image" content="https://tarmactime.com/og-thumbnail-1200x630.png" />
 
@@ -116,15 +116,8 @@
     <script>
       document.documentElement.classList.add("js");
       // Hide the top bar on the opening jet screen before first paint; home.js reveals it at #home-start.
-      // After this tab has already entered the site, skip the jet intro before the hero can paint.
       (function () {
-        var skipIntro = false;
-        try {
-          skipIntro = sessionStorage.getItem("tarmac-intro-seen") === "1";
-        } catch (e) {}
-        if (skipIntro) {
-          document.documentElement.classList.add("intro-skipped");
-        } else if (!location.hash || location.hash === "#main" || location.hash === "#top") {
+        if (!location.hash || location.hash === "#main" || location.hash === "#top" || location.hash === "#home-start") {
           document.documentElement.classList.add("intro-at-top");
         }
       })();
@@ -136,7 +129,6 @@
     <header class="site-header">
       <div class="site-header-inner">
         <a class="nav-brand" href="/" aria-label="Tarmac Time home">
-          <img class="nav-mark" src="/assets/logo-mark.svg" width="44" height="44" alt="" />
           <span class="nav-wordmark">Tarmac Time</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -183,46 +175,69 @@
           <div class="takeoff-copy">
             <h1><span class="hero-word hero-wordmark">Tarmac Time</span></h1>
           </div>
-          <div class="takeoff-foot">
-            <a class="skip-intro" href="#home-start">Skip intro</a>
-            <p class="takeoff-cue">Scroll to take off<span aria-hidden="true"></span></p>
-          </div>
         </div>
       </section>
 
       <div class="home-body" id="home-start">
       <section class="section home-start-panel home-jobs-hero" aria-labelledby="home-jobs-heading">
         <div class="home-jobs-intro">
-          <p class="home-jobs-eyebrow">Direct operator listings</p>
           <h2 id="home-jobs-heading" class="home-jobs-title">Pilot jobs, sourced straight from the operator.</h2>
-          <p class="lede home-jobs-lede">Real business aviation openings sorted by flight time, airframe, and operation type — with named employers and direct apply links, no recruiter clutter.</p>
+          <p class="lede home-jobs-lede">Pick your flight time. Go straight to the employer. Every job is open.</p>
           <div class="home-jobs-ctas">
             <a class="btn btn-gold home-jobs-cta-primary" href="/jobs/">Open positions</a>
           </div>
         </div>
       </section>
 
+      <section class="section home-jobs-browse" id="bands" aria-labelledby="browse-heading">
+        <div class="home-section-head">
+          <div>
+            <h2 id="browse-heading">Browse by flight time</h2>
+            <p class="lede home-section-lede">Low, middle, or high time. Pick the band that fits your logbook.</p>
+          </div>
+        </div>
+        <div class="bento-grid home-bands-grid">
+          <!-- bands:start -->
+          <a class="glass-card home-band-card reveal" href="/time-bands/low-time/">
+            <span class="band-kicker">200–1,000 hours</span>
+            <h3>Low Time</h3>
+            <p>Instruction, survey, SIC, and first turbine seats for pilots building hours.</p>
+          </a>
+          <a class="glass-card home-band-card reveal" href="/time-bands/middle-time/">
+            <span class="band-kicker">1,001–2,000 hours</span>
+            <h3>Middle Time</h3>
+            <p>Multi-engine, turbine SIC, and growing-hours flight department roles.</p>
+          </a>
+          <a class="glass-card home-band-card reveal" href="/time-bands/high-time/">
+            <span class="band-kicker">2,001+ hours</span>
+            <h3>High Time</h3>
+            <p>Captain, PIC, type-rated, and senior corporate or charter seats.</p>
+          </a>
+          <!-- bands:end -->
+        </div>
+        <div class="home-jobs-more">
+          <a class="btn btn-gold" href="/jobs/">View all pilot jobs →</a>
+        </div>
+      </section>
+
       <section class="section home-about" id="about" aria-labelledby="about-heading">
         <div class="home-about-intro">
-          <p class="home-jobs-eyebrow">About Tarmac Time</p>
           <h2 id="about-heading">What is Tarmac Time?</h2>
-          <p class="lede home-about-lede">A free pilot job board with named operators and direct apply links. No recruiters, no locked cards, no account needed.</p>
+          <p class="home-about-statement">Pick your flight time. Go straight to the employer.</p>
+          <p class="lede home-about-lede">Every posting and employer link is open. No locks. No paywalls. No forced sign-ups.</p>
         </div>
         <div class="bento-grid home-about-pillars">
           <article class="glass-card home-pillar-card reveal">
-            <span class="step-num">Direct</span>
-            <h3>Direct employer links</h3>
-            <p>Real operator names and direct Sourced URLs.</p>
+            <h3>Pick your flight time</h3>
+            <p>Low, middle, or high time. Then apply.</p>
           </article>
           <article class="glass-card home-pillar-card reveal">
-            <span class="step-num">Every level</span>
-            <h3>Built for every time band</h3>
-            <p>Low, middle, and high-time roles in one place.</p>
+            <h3>Nothing is locked</h3>
+            <p>Unlike other job boards, jobs stay fully open.</p>
           </article>
           <article class="glass-card home-pillar-card reveal">
-            <span class="step-num">Free</span>
-            <h3>Free email alerts, optional</h3>
-            <p>Browse free. Subscribe only for inbox drops.</p>
+            <h3>Straight to the employer</h3>
+            <p>Named operators. Direct apply links.</p>
           </article>
         </div>
       </section>
@@ -230,9 +245,7 @@
       <section class="section home-jobs-featured" id="featured-jobs" aria-labelledby="featured-jobs-heading">
         <div class="home-section-head">
           <div>
-            <p class="home-jobs-eyebrow">Live board preview</p>
             <h2 id="featured-jobs-heading">What’s hiring right now</h2>
-            <p class="lede home-section-lede">Unlocked employer names and direct Sourced apply links across every flight-time band.</p>
           </div>
           <a class="text-link home-section-link" href="/jobs/">Browse all roles →</a>
         </div>
@@ -243,9 +256,7 @@
               <p class="job-employer">Berry Aviation</p>
               <h3 class="job-title">Pilot First Officer EMB-120</h3>
             </div>
-            <p class="job-meta">Base not listed</p>
-            <div class="badge-row"><span class="badge badge-band">Low Time</span><span class="badge">Embraer</span></div>
-            <p class="home-job-hours">Total: 500 hrs</p>
+            <p class="home-job-band">Low Time</p>
             <div class="home-job-footer">
               <p class="home-job-pay is-disclosed">$70,000 - $90,000/year</p>
               <a class="btn btn-gold home-job-apply" href="https://www.berryaviation.com/job-listings/" target="_blank" rel="noopener noreferrer">Sourced</a>
@@ -257,10 +268,8 @@
               <h3 class="job-title">Survey Pilot (208 Fleet)</h3>
             </div>
             <p class="job-meta">Huntsville, AL</p>
-            <div class="badge-row"><span class="badge badge-band">Low Time</span><span class="badge">Caravan</span></div>
-            <p class="home-job-hours">Total: 600 hrs</p>
+            <p class="home-job-band">Low Time</p>
             <div class="home-job-footer">
-              <p class="home-job-pay">Direct operator listing</p>
               <a class="btn btn-gold home-job-apply" href="https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8071757e-a623-4507-bb3d-1f2ff6f09760&amp;ccId=9201783484139_3&amp;lang=en_US&amp;jobId=946523&amp;jwId=9201783484139_1" target="_blank" rel="noopener noreferrer">Sourced</a>
             </div>
           </article>
@@ -270,10 +279,8 @@
               <h3 class="job-title">Gulfstream G200 SIC</h3>
             </div>
             <p class="job-meta">Austin, TX</p>
-            <div class="badge-row"><span class="badge badge-band">Middle Time</span><span class="badge">Gulfstream</span></div>
-            <p class="home-job-hours">Total: 1,500 hrs</p>
+            <p class="home-job-band">Middle Time</p>
             <div class="home-job-footer">
-              <p class="home-job-pay">Direct operator listing</p>
               <a class="btn btn-gold home-job-apply" href="https://jobs.jobvite.com/jetlinx/job/octcAfwb" target="_blank" rel="noopener noreferrer">Sourced</a>
             </div>
           </article>
@@ -283,10 +290,8 @@
               <h3 class="job-title">PC-12 / Bush Pilot</h3>
             </div>
             <p class="job-meta">Juneau, AK</p>
-            <div class="badge-row"><span class="badge badge-band">Middle Time</span><span class="badge">Part 135</span><span class="badge">PC-12</span></div>
-            
+            <p class="home-job-band">Middle Time</p>
             <div class="home-job-footer">
-              <p class="home-job-pay">Direct operator listing</p>
               <a class="btn btn-gold home-job-apply" href="https://d1o0i0v5q5lp8h.cloudfront.net/alasea/live/assets/available_positions/details/pilots-pc12.pdf" target="_blank" rel="noopener noreferrer">Sourced</a>
             </div>
           </article>
@@ -296,8 +301,7 @@
               <h3 class="job-title">PC-24 Captain</h3>
             </div>
             <p class="job-meta">DuPage Airport (KDPA), West Chicago, IL</p>
-            <div class="badge-row"><span class="badge badge-band">High Time</span><span class="badge">PC-24</span></div>
-            
+            <p class="home-job-band">High Time</p>
             <div class="home-job-footer">
               <p class="home-job-pay is-disclosed">$160,000 to $185,000/year</p>
               <a class="btn btn-gold home-job-apply" href="https://jobs.jetaviation.com/job/West-Chicago-Captain-PC-24-DuPage%2C-Illinois-%28KDPA%29-IL-60185/1361951857/" target="_blank" rel="noopener noreferrer">Sourced</a>
@@ -309,8 +313,7 @@
               <h3 class="job-title">Challenger 300 Captain</h3>
             </div>
             <p class="job-meta">Dallas (DAL), TX</p>
-            <div class="badge-row"><span class="badge badge-band">High Time</span><span class="badge">Challenger</span></div>
-            
+            <p class="home-job-band">High Time</p>
             <div class="home-job-footer">
               <p class="home-job-pay is-disclosed">$195,000- $210,000/year</p>
               <a class="btn btn-gold home-job-apply" href="https://www.priesterav.com/about/careers/" target="_blank" rel="noopener noreferrer">Sourced</a>
@@ -319,65 +322,14 @@
           <!-- jobs:end -->
         </div>
         <div class="home-jobs-more">
-          <a class="btn btn-gold" href="/jobs/">View all 93 pilot jobs →</a>
+          <a class="btn btn-gold" href="/jobs/">View all pilot jobs →</a>
         </div>
       </section>
-
-      <section class="section home-jobs-browse" id="bands" aria-labelledby="browse-heading">
-        <div class="home-section-head">
-          <div>
-            <p class="home-jobs-eyebrow">Explore categories</p>
-            <h2 id="browse-heading">Browse by flight time &amp; aircraft</h2>
-            <p class="lede home-section-lede">Jump straight into the hour band, airframe, or pay data that fits your logbook.</p>
-          </div>
-          <a class="text-link home-section-link" href="/aircraft/">All 20 aircraft families →</a>
-        </div>
-        <div class="bento-grid home-bands-grid">
-          <!-- bands:start -->
-          <a class="glass-card home-band-card reveal" href="/time-bands/low-time/">
-            <span class="band-kicker">200–1,000 hours</span>
-            <h3>Low Time</h3>
-            <p class="glass-meta"><strong>39</strong> open roles</p>
-            <p>Instruction, survey, SIC, and first turbine seats for pilots building hours.</p>
-          </a>
-          <a class="glass-card home-band-card reveal" href="/time-bands/middle-time/">
-            <span class="band-kicker">1,001–2,000 hours</span>
-            <h3>Middle Time</h3>
-            <p class="glass-meta"><strong>20</strong> open roles</p>
-            <p>Multi-engine, turbine SIC, and growing-hours flight department roles.</p>
-          </a>
-          <a class="glass-card home-band-card reveal" href="/time-bands/high-time/">
-            <span class="band-kicker">2,001+ hours</span>
-            <h3>High Time</h3>
-            <p class="glass-meta"><strong>34</strong> open roles</p>
-            <p>Captain, PIC, type-rated, and senior corporate or charter seats.</p>
-          </a>
-          <!-- bands:end -->
-        </div>
-
-        <div class="home-quick-browse" aria-label="Browse by operation, aircraft, and tools">
-          <div class="pill-row home-jobs-pills">
-            <a class="pill" href="/jobs/part-135/">Part 135 <span>4</span></a>
-            <!-- aircraft:start -->
-            <a class="pill" href="/aircraft/citation/">Citation <span>8</span></a>
-          <a class="pill" href="/aircraft/pc-12/">PC-12 <span>8</span></a>
-          <a class="pill" href="/aircraft/caravan/">Caravan <span>6</span></a>
-          <a class="pill" href="/aircraft/king-air/">King Air <span>5</span></a>
-          <a class="pill" href="/aircraft/gulfstream/">Gulfstream <span>5</span></a>
-          <a class="pill" href="/aircraft/challenger/">Challenger <span>3</span></a>
-          <a class="pill" href="/aircraft/falcon/">Falcon <span>1</span></a>
-            <!-- aircraft:end -->
-            <a class="pill pill-accent" href="/salaries/">Salaries &amp; Pay <span>9</span></a>
-          </div>
-        </div>
-      </section>
-
 
       <section class="signup wrap home-cta home-jobs-newsletter" id="join" aria-labelledby="join-title">
         <div class="home-newsletter-copy">
-          <p class="home-jobs-eyebrow">Optional weekly digest</p>
           <h2 id="join-title">Want the weekly drop in your inbox?</h2>
-          <p class="lede">Optional weekly digest of newly sourced roles — free, unsubscribe anytime. Every listing stays open on the board either way.</p>
+          <p class="lede">Optional. Every listing stays open on the board either way.</p>
         </div>
         <form id="join-form" class="join-form" method="post" novalidate>
           <div class="hp" aria-hidden="true">
