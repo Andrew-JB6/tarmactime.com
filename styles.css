@@ -1466,3 +1466,362 @@ a.badge:hover {
 .operators-page + .signup {
   width: min(72rem, calc(100% - 2rem));
 }
+
+/* =========================================================
+   Jobs-first homepage intro (#home-start)
+   Scoped cleanly so non-home pages never shift visually.
+   ========================================================= */
+
+.home-jobs-hero {
+  padding-top: clamp(2.75rem, 6vw, 4.5rem);
+  padding-bottom: 1.5rem;
+}
+
+.home-jobs-intro {
+  max-width: 50rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-jobs-eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.home-jobs-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.35rem, 4.8vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+
+.home-jobs-lede {
+  margin: 1rem auto 0;
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+}
+
+.home-jobs-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.65rem;
+}
+
+.home-jobs-cta-primary {
+  padding: 0.85rem 1.65rem;
+  font-weight: 500;
+}
+
+.home-jobs-cta-secondary {
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.72);
+  border: 1px solid rgba(201, 162, 74, 0.42);
+  color: var(--cream);
+}
+
+.home-jobs-cta-secondary:hover {
+  background: rgba(201, 162, 74, 0.14);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+}
+
+.home-page .home-start-panel .search-bar.home-jobs-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.05fr) minmax(0, 0.95fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 0.55rem;
+  border-radius: 999px;
+  background: rgba(22, 20, 17, 0.88);
+  border: 1px solid rgba(201, 162, 74, 0.34);
+  box-shadow: inset 0 1px 0 rgba(239, 230, 212, 0.1), 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+.home-page .home-start-panel .search-bar.home-jobs-search input,
+.home-page .home-start-panel .search-bar.home-jobs-search select {
+  width: 100%;
+  min-width: 0;
+  height: 2.85rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 74, 0.18);
+  background: rgba(11, 11, 11, 0.72);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.home-page .home-start-panel .search-bar.home-jobs-search select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.35rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23e0bc6c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+}
+
+.home-page .home-start-panel .search-bar.home-jobs-search button {
+  height: 2.85rem;
+  padding-inline: 1.45rem;
+  white-space: nowrap;
+}
+
+.home-jobs-kpis {
+  margin-top: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-jobs-kpis .kpi {
+  text-align: center;
+  background: rgba(20, 20, 20, 0.72);
+}
+
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.home-section-head h2 {
+  margin: 0;
+}
+
+.home-section-lede {
+  margin: 0.45rem 0 0;
+  max-width: 44rem;
+}
+
+.home-section-link {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  padding-bottom: 0.2rem;
+}
+
+.home-jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-job-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.15rem;
+  gap: 0.55rem;
+}
+
+.home-job-card .job-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.home-job-card .job-employer {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.home-job-card .job-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--cream);
+}
+
+.home-job-card .job-meta {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.home-job-card .badge-band {
+  border-color: rgba(201, 162, 74, 0.45);
+  color: var(--gold-light);
+}
+
+.home-job-hours {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--cream);
+}
+
+.home-job-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(201, 162, 74, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.home-job-pay {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.home-job-pay.is-disclosed {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.home-job-apply {
+  padding: 0.48rem 1.05rem;
+  font-size: 0.86rem;
+  flex-shrink: 0;
+}
+
+.home-jobs-more {
+  margin-top: 1.6rem;
+  text-align: center;
+}
+
+.home-band-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.home-quick-browse {
+  margin-top: 1.25rem;
+}
+
+.home-jobs-pills {
+  justify-content: flex-start;
+  gap: 0.55rem;
+}
+
+.home-jobs-pills .pill span {
+  margin-left: 0.35rem;
+  color: var(--gold-light);
+  font-size: 0.82em;
+  font-weight: 500;
+}
+
+.home-jobs-pills .pill-accent {
+  border-color: rgba(201, 162, 74, 0.45);
+  background: rgba(201, 162, 74, 0.08);
+}
+
+.home-step-card .step-num {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.home-page .home-jobs-newsletter {
+  margin-top: 2.25rem;
+  margin-bottom: 3rem;
+  padding: clamp(1.5rem, 2.8vw, 2.1rem) clamp(1.25rem, 3vw, 2.5rem);
+  background: linear-gradient(180deg, rgba(22, 20, 17, 0.88), rgba(20, 20, 20, 0.82));
+  border: 1px solid rgba(201, 162, 74, 0.22);
+  border-top: 2px solid rgba(201, 162, 74, 0.5);
+  text-align: center;
+}
+
+.home-newsletter-copy {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.home-page .home-jobs-newsletter h2 {
+  margin: 0.15rem 0 0.4rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+
+.home-page .home-jobs-newsletter .lede {
+  margin: 0 auto 1.35rem;
+  font-size: 0.95rem;
+}
+
+.home-page .home-jobs-newsletter .join-form {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.home-page .home-jobs-newsletter .join-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  text-align: left;
+}
+
+.home-page .home-jobs-newsletter .join-fields button {
+  height: 2.85rem;
+  padding-inline: 1.5rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .home-jobs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-page .home-start-panel .search-bar.home-jobs-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 1rem;
+    padding: 0.75rem;
+  }
+
+  .home-page .home-start-panel .search-bar.home-jobs-search input,
+  .home-page .home-start-panel .search-bar.home-jobs-search button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page .home-jobs-newsletter .join-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .home-jobs-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-jobs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-page .home-start-panel .search-bar.home-jobs-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-jobs-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-jobs-ctas .btn {
+    text-align: center;
+  }
+}

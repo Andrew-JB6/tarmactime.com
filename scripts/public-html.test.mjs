@@ -38,7 +38,7 @@ test("homepage is crawlable and the signup form is intact", () => {
   assert.doesNotMatch(home, /First name <span>Optional<\/span>/);
   assert.match(home, /id="company"/);
   assert.match(home, /id="join-status"/);
-  assert.ok(home.indexOf('id="join"') < home.indexOf("home-start-panel"));
+  assert.ok(home.indexOf("home-start-panel") < home.indexOf('id="join"'));
   assert.doesNotMatch(home, /href="\/archive\/"/);
   assert.doesNotMatch(home, /beehiiv\.com\/p\//);
 
