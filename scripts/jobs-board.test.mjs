@@ -139,7 +139,10 @@ test("homepage leads with jobs-first intro, unlocked featured cards, and seconda
   assert.doesNotMatch(homeBody, /is-locked|Unlock to apply/);
   assert.doesNotMatch(homeBody, /href="\/(archive|issue|issues|contract-jobs)\//);
   assert.ok(homeBody.indexOf('id="featured-jobs"') < homeBody.indexOf('id="join"'));
-  assert.ok(homeBody.indexOf('id="how"') < homeBody.indexOf('id="join"'));
+  assert.ok(homeBody.indexOf('id="about"') < homeBody.indexOf('id="join"'));
+  assert.doesNotMatch(homeBody, /Three steps from search to application|id="how"/);
+  assert.match(homeBody, /Browse all roles/);
+  assert.doesNotMatch(homeBody, /Browse all \d+ roles/);
   assert.match(homeBody, /<label for="first-name">First name<\/label>/);
   assert.doesNotMatch(homeBody, /Optional<\/span>/);
 });

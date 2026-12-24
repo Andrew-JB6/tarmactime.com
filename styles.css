@@ -1543,7 +1543,7 @@ a.badge:hover {
 
 .home-page .home-start-panel .search-bar.home-jobs-search {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.05fr) minmax(0, 0.95fr) auto;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.25fr) minmax(0, 1fr) auto;
   gap: 0.55rem;
   align-items: center;
   margin-top: 2rem;
@@ -1576,6 +1576,11 @@ a.badge:hover {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23e0bc6c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.95rem center;
+}
+
+.home-page .home-start-panel .search-bar.home-jobs-search select option {
+  color: #0b0b0b;
+  background: #efe6d4;
 }
 
 .home-page .home-start-panel .search-bar.home-jobs-search button {
@@ -1721,16 +1726,6 @@ a.badge:hover {
   background: rgba(201, 162, 74, 0.08);
 }
 
-.home-step-card .step-num {
-  display: inline-block;
-  margin-bottom: 0.35rem;
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
 .home-page .home-jobs-newsletter {
   margin-top: 2.25rem;
   margin-bottom: 3rem;
@@ -1851,8 +1846,7 @@ a.badge:hover {
   margin-top: 2rem;
 }
 
-.home-pillar-card .step-num,
-.home-step-card .how-index {
+.home-pillar-card .step-num {
   display: inline-block;
   margin-bottom: 0.35rem;
   font-size: 0.74rem;
@@ -1862,8 +1856,7 @@ a.badge:hover {
   color: var(--gold-light);
 }
 
-.home-pillar-card h3,
-.home-step-card h4 {
+.home-pillar-card h3 {
   margin: 0 0 0.45rem;
   font-family: var(--serif);
   font-size: 1.45rem;
@@ -1871,41 +1864,9 @@ a.badge:hover {
   color: var(--cream);
 }
 
-.home-pillar-card p,
-.home-step-card p {
+.home-pillar-card p {
   margin: 0;
   color: var(--muted);
-}
-
-.home-about-how {
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
-  border-top: 1px solid rgba(201, 162, 74, 0.18);
-  text-align: center;
-}
-
-.home-about-how-title {
-  margin: 0 0 1.35rem;
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  font-weight: 600;
-  color: var(--cream);
-}
-
-.home-how-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  text-align: left;
-}
-
-@media (max-width: 760px) {
-  .home-how-steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .home-band-card .band-kicker {
@@ -1941,6 +1902,16 @@ html.js.intro-at-top body.home-page .site-header {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* Return visits skip the jet intro and land on #home-start with the top bar visible. */
+html.intro-skipped .takeoff-intro,
+html.intro-skipped .scroll-progress {
+  display: none !important;
+}
+
+html.intro-skipped #home-start {
+  scroll-margin-top: 5.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

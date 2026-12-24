@@ -89,7 +89,7 @@ test("#home-start has the jobs-first hero and What is Tarmac Time section, with 
   assert.equal((ctas.match(/<a\b/g) || []).length, 1);
   assert.match(ctas, /^\s*<a class="btn btn-gold home-jobs-cta-primary" href="\/jobs\/">Open positions<\/a>\s*$/);
   assert.doesNotMatch(body, /Browse \d+ open roles|Low-time roles \(\d+\)|home-jobs-cta-secondary/);
-  assert.match(body, /<form class="search-bar home-jobs-search" action="\/jobs\/" method="get"/);
+  assert.match(body, /<form class="search-bar home-jobs-search" id="home-jobs-search" action="\/jobs\/" method="get"/);
   assert.doesNotMatch(body, /kpi-strip|home-jobs-kpis|class="kpi"|data-count|stats:start|stats:end/);
   assert.doesNotMatch(home, /kpi-strip|home-jobs-kpis/);
   assert.doesNotMatch(body, /<span>(Open roles|Employers|Low-time roles|With disclosed pay)<\/span>/);
@@ -99,15 +99,14 @@ test("#home-start has the jobs-first hero and What is Tarmac Time section, with 
   assert.deepEqual(ledes, ["A free pilot job board with named operators and direct apply links. No recruiters, no locked cards, no account needed."]);
   const blurbs = [...about.matchAll(/<article class="glass-card home-pillar-card reveal">[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
   assert.deepEqual(blurbs, ["Real operator names and direct Sourced URLs.", "Low, middle, and high-time roles in one place.", "Browse free. Subscribe only for inbox drops."]);
-  const steps = [...about.matchAll(/<li class="glass-card home-step-card reveal">[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
-  assert.deepEqual(steps, ["Filter by hours, aircraft, or base.", "Check minimums and any disclosed pay.", "Apply straight on the operator's site."]);
-  for (const line of [...blurbs, ...steps]) assert.ok(line.split(/\s+/).length <= 10, line);
+  assert.doesNotMatch(about, /Three steps from search to application|home-about-how|home-how-steps|home-step-card|id="how"/);
+  assert.doesNotMatch(home, /Three steps from search to application/);
+  for (const line of blurbs) assert.ok(line.split(/\s+/).length <= 10, line);
   assert.match(body, /Direct employer links/);
   assert.match(body, /Built for every time band/);
   assert.match(body, /Free email alerts, optional/);
-  assert.match(body, /Filter for your hours and aircraft/);
-  assert.match(body, /Review base, requirements, and disclosed pay/);
-  assert.match(body, /Apply directly on the operator's site/);
+  assert.match(body, /Browse all roles/);
+  assert.doesNotMatch(body, /Browse all \d+ roles/);
   assert.doesNotMatch(body, /maintenance|flight attendant|<dialog/i);
   const order = ["home-jobs-hero", 'id="about"', 'id="featured-jobs"', 'id="bands"', 'id="join"'].map((key) => body.indexOf(key));
   for (let i = 1; i < order.length; i += 1) assert.ok(order[i - 1] >= 0 && order[i - 1] < order[i], "order " + i);
@@ -128,6 +127,8 @@ test("top bar hides on the opening jet screen and returns at #home-start", async
   const css = await read("styles.css");
   // Set before first paint only when scripts run and the URL has no in-page target.
   assert.match(home, /document\.documentElement\.classList\.add\("js"\);[\s\S]*?classList\.add\("intro-at-top"\)/);
+  assert.match(home, /sessionStorage\.getItem\("tarmac-intro-seen"\)/);
+  assert.match(home, /classList\.add\("intro-skipped"\)/);
   assert.match(home, /if \(!location\.hash \|\| location\.hash === "#main"/);
   // home.js toggles it from the #home-start position on every scroll update.
   assert.match(homeJs, /root\.classList\.toggle\("intro-at-top", onIntro\)/);
