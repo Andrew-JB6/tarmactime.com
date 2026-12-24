@@ -9,10 +9,4 @@
     });
   }
 
-  // Inner pages count as entering the site, so the homepage jet intro stays skipped.
-  if (!document.body.classList.contains("home-page")) {
-    try {
-      sessionStorage.setItem("tarmac-intro-seen", "1");
-    } catch (e) {}
-  }
 })();

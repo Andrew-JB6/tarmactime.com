@@ -28,11 +28,6 @@ function renderHomeJobCard(job) {
   const location = job.location || "";
   const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
   const loc = [location, icao].filter(Boolean).join(" · ") || "Base not listed";
-  const badges = [
-    job.bandLabel ? `<span class="badge badge-band">${escapeHtml(job.bandLabel)}</span>` : "",
-    job.operation ? `<span class="badge">${escapeHtml(job.operation)}</span>` : "",
-    ...(job.aircraftNames || []).map((name) => `<span class="badge">${escapeHtml(name)}</span>`),
-  ].filter(Boolean);
   const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
   const apply = job.applyUrl
     ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
@@ -43,7 +38,7 @@ function renderHomeJobCard(job) {
               <h3 class="job-title">${escapeHtml(job.title)}</h3>
             </div>
             <p class="job-meta">${escapeHtml(loc)}</p>
-            <div class="badge-row">${badges.join("")}</div>
+            ${job.bandLabel ? `<p class="home-job-band">${escapeHtml(job.bandLabel)}</p>` : ""}
             ${job.hoursText ? `<p class="home-job-hours">${escapeHtml(job.hoursText)}</p>` : ""}
             <div class="home-job-footer">
               <p class="home-job-pay${disclosed ? " is-disclosed" : ""}">${escapeHtml(disclosed ? job.payText : "Direct operator listing")}</p>

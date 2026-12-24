@@ -71,8 +71,7 @@ test("hero subline and metadata are jobs-first", () => {
   assert.doesNotMatch(heroCopy, /<p\b|hero-lede/);
   assert.equal(heroCopy.replace(/<[^>]+>/g, "").trim(), "Tarmac Time");
   assert.doesNotMatch(home, /Named employers|Direct pilot jobs from real operators/);
-  assert.match(home, /class="skip-intro" href="#home-start">Skip intro</);
-  assert.match(home, /class="takeoff-cue">Scroll to take off/);
+  assert.doesNotMatch(home, /Skip intro|Scroll to take off|skip-intro|takeoff-cue/);
   assert.doesNotMatch(home, /curated letter|Public issues|public issues/i);
   assert.match(home, /<title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator<\/title>/);
 });
@@ -103,7 +102,6 @@ test("#home-start has the jobs-first hero and What is Tarmac Time section, with 
   assert.doesNotMatch(about, /Three steps from search to application|home-about-how|home-how-steps|home-step-card|id="how"/);
   assert.doesNotMatch(home, /Three steps from search to application/);
   for (const line of blurbs) assert.ok(line.split(/\s+/).length <= 10, line);
-  assert.match(body, /Keeping it simple/);
   assert.match(body, /Pick your flight time/);
   assert.match(body, /Nothing is locked/);
   assert.match(body, /Straight to the employer/);
@@ -133,22 +131,19 @@ test("top bar hides on the opening jet screen and returns at #home-start", async
   const css = await read("styles.css");
   // Set before first paint only when scripts run and the URL has no in-page target.
   assert.match(home, /document\.documentElement\.classList\.add\("js"\);[\s\S]*?classList\.add\("intro-at-top"\)/);
-  assert.match(home, /sessionStorage\.getItem\("tarmac-intro-seen"\)/);
-  assert.match(home, /classList\.add\("intro-skipped"\)/);
+  assert.doesNotMatch(home, /tarmac-intro-seen|intro-skipped/);
   assert.match(home, /if \(!location\.hash \|\| location\.hash === "#main"/);
-  // home.js toggles it from the #home-start position on every scroll update.
-  assert.match(homeJs, /root\.classList\.toggle\("intro-at-top", onIntro\)/);
-  assert.match(homeJs, /homeStart\.getBoundingClientRect\(\)\.top > revealAt/);
+  assert.match(homeJs, /root\.classList\.add\("intro-at-top"\)/);
   assert.match(homeJs, /header\.setAttribute\("inert", ""\)/);
   assert.match(homeJs, /header\.setAttribute\("aria-hidden", "true"\)/);
   assert.match(homeJs, /updateIntroHeader\(\);/);
+  assert.match(homeJs, /HOLD_MS = 2500/);
   // Hidden state only applies with JS, only on the homepage, and disables pointer events.
   assert.match(css, /html\.js\.intro-at-top body\.home-page \.site-header \{[\s\S]*?opacity: 0;[\s\S]*?visibility: hidden;[\s\S]*?pointer-events: none;/);
   assert.doesNotMatch(css, /(^|\n)\.intro-at-top[^{]*\.site-header/);
   assert.doesNotMatch(css, /body:not\(\.home-page\)[^{]*\.site-header[^}]*opacity: 0/);
-  // The opening title and bottom cue stay.
   assert.match(home, /<h1><span class="hero-word hero-wordmark">Tarmac Time<\/span><\/h1>/);
-  assert.match(home, /class="skip-intro" href="#home-start">Skip intro</);
+  assert.doesNotMatch(home, /Skip intro|Scroll to take off/);
 });
 
 test("no locked, blurred, or gated job cards remain anywhere", async () => {

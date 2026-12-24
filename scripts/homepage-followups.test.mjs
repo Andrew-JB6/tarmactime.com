@@ -13,7 +13,6 @@ const board = JSON.parse(await read("data/jobs.json"));
 
 test("homepage drops the three-step section and keeps What is Tarmac Time", () => {
   assert.match(home, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
-  assert.match(home, /Keeping it simple/);
   assert.match(home, /Pick your flight time\. Go straight to the employer\./);
   assert.match(home, /Every posting and employer link is open\. No locks\. No paywalls\. No forced sign-ups\./);
   assert.match(home, /Pick your flight time/);
@@ -40,18 +39,20 @@ test("homepage browse stays on flight time, with uncounted CTAs the generator wi
   assert.ok(bandsAt > 0 && bandsAt < aboutAt && aboutAt < featuredAt);
 });
 
-test("jet intro plays once per session and return visits skip it before paint", () => {
-  assert.match(home, /sessionStorage\.getItem\("tarmac-intro-seen"\)/);
-  assert.match(home, /classList\.add\("intro-skipped"\)/);
-  assert.match(css, /html\.intro-skipped \.takeoff-intro/);
-  assert.match(homeJs, /sessionStorage\.setItem\(INTRO_SEEN_KEY, "1"\)/);
-  assert.match(homeJs, /introSkipped/);
-  assert.match(homeJs, /if \(introSkipped\) \{[\s\S]*?applyIntroSkip\(\);[\s\S]*?\} else if \(reduce\)/);
+test("jet intro plays on every homepage load and then locks to #home-start", () => {
+  assert.doesNotMatch(home, /tarmac-intro-seen|intro-skipped|Skip intro|Scroll to take off|skip-intro|takeoff-cue/);
+  assert.doesNotMatch(homeJs, /tarmac-intro-seen|intro-skipped|sessionStorage/);
+  assert.doesNotMatch(navJs, /tarmac-intro-seen|sessionStorage/);
+  assert.match(css, /html\.intro-complete \.takeoff-intro/);
+  assert.match(homeJs, /HOLD_MS = 2500/);
+  assert.match(homeJs, /holdTimer = window\.setTimeout\(startIntroMotion, HOLD_MS\)/);
+  assert.match(homeJs, /function finishIntro\(/);
+  assert.match(homeJs, /root\.classList\.add\("intro-complete"\)/);
+  assert.match(homeJs, /location\.reload\(\)/);
   assert.match(homeJs, /preloadFrames\(\);/);
-  assert.match(navJs, /sessionStorage\.setItem\("tarmac-intro-seen", "1"\)/);
-  assert.match(navJs, /home-page/);
-  assert.match(homeJs, /a\.nav-brand\[href="\/"\]/);
   assert.match(home, /<a class="nav-brand" href="\/"/);
+  assert.doesNotMatch(home, /nav-mark/);
+  assert.doesNotMatch(home, /Direct operator listings|About Tarmac Time|Live board preview|>Explore</);
 });
 
 test("homepage has no search bar and jobs board still filters by band query params", async () => {
