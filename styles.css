@@ -415,6 +415,19 @@ h2 em {
 
 .join-form button {
   width: 100%;
+  min-height: 3.15rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+}
+
+#join {
+  scroll-margin-top: 5.75rem;
+}
+
+.signup .lede {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 .field label {
