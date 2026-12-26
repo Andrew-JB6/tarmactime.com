@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
 
 const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");
 const jobsJs = await readFile(new URL("../jobs.js", import.meta.url), "utf8");
@@ -152,4 +153,68 @@ test("homepage leads with jobs-first intro, unlocked featured cards, and seconda
   assert.doesNotMatch(homeBody, /Browse all \d+ roles/);
   assert.match(homeBody, /<label for="first-name">First name<\/label>/);
   assert.doesNotMatch(homeBody, /Optional<\/span>/);
+});
+
+function uniqueSorted(values) {
+  return [...new Set(values.filter(Boolean))].sort();
+}
+
+function isSelectableState(value) {
+  return /^[A-Z]{2}$/.test(String(value || ""));
+}
+
+function isSelectableSeat(value) {
+  return Boolean(value) && !/^contract(?:\s+pilot)?$/i.test(String(value).trim());
+}
+
+test("jobs filter sidebar drops Operation and keeps aircraft query values as slugs", () => {
+  assert.doesNotMatch(jobsPage, /filter-op|All operations|>Operation</);
+  assert.doesNotMatch(jobsJs, /filter-op|fillSelect\(\s*"filter-op"/);
+  assert.match(jobsPage, /id="filter-aircraft"/);
+  assert.match(jobsPage, /id="filter-seat"/);
+  assert.match(jobsPage, /id="filter-state"/);
+  assert.match(jobsJs, /state\.op = p\.get\("op"\) \|\| ""/);
+  assert.match(jobsJs, /if \(state\.op && job\.operation !== state\.op\) return false/);
+  assert.match(jobsJs, /if \(state\.aircraft\) p\.set\("aircraft", state\.aircraft\)/);
+});
+
+test("Aircraft Family options use the shared display labels and stay derived from jobs.json", () => {
+  const families = uniqueSorted(board.jobs.flatMap((job) => job.aircraftFamilies || []));
+  assert.ok(families.length >= 1);
+  for (const slug of families) {
+    const family = AIRCRAFT_FAMILIES.find((item) => item.slug === slug);
+    assert.ok(family, slug);
+    assert.match(jobsJs, new RegExp(`(?:"${slug}"|${slug}): "${family.name}"`));
+    assert.notEqual(family.name, slug);
+  }
+  assert.match(jobsJs, /aircraftLabel/);
+  assert.match(jobsJs, /fillSelect\(\s*"filter-aircraft"[\s\S]*aircraftLabel/);
+  assert.match(jobsJs, /job\.aircraftFamilies \|\| \[\]/);
+});
+
+test("Seat filter omits Contract Pilot while remaining seats stay selectable", () => {
+  const seats = uniqueSorted(board.jobs.map((job) => job.seat).filter(isSelectableSeat));
+  assert.deepEqual(seats, ["Captain", "Chief Pilot", "First Officer", "Instructor"]);
+  assert.ok(board.jobs.some((job) => /^contract(?:\s+pilot)?$/i.test(job.seat || "")));
+  assert.equal(board.jobs.length, 93);
+  assert.match(jobsJs, /isSelectableSeat/);
+  assert.match(jobsJs, /contract\(\?:\\s\+pilot\)\?/);
+  assert.doesNotMatch(jobsPage, /Contract Pilot/);
+});
+
+test("State filter lists only two-letter codes that have at least one posting", () => {
+  const states = uniqueSorted(board.jobs.map((job) => job.state).filter(isSelectableState));
+  assert.ok(states.length >= 1);
+  for (const code of states) {
+    assert.ok(board.jobs.some((job) => job.state === code), code);
+  }
+  assert.equal(
+    board.jobs.some((job) => job.state && !isSelectableState(job.state)),
+    false
+  );
+  assert.ok(board.jobs.some((job) => !job.state));
+  assert.match(jobsJs, /isSelectableState/);
+  assert.match(jobsJs, /\^\[A-Z\]\{2\}\$/);
+  assert.match(jobsJs, /job\.state/);
+  assert.doesNotMatch(jobsJs, /STATE_NAMES|All locations/);
 });

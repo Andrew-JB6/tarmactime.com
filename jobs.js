@@ -12,6 +12,34 @@
     pay: false,
   };
   var jobs = [];
+  var AIRCRAFT_LABELS = {
+    "king-air": "King Air",
+    citation: "Citation",
+    challenger: "Challenger",
+    gulfstream: "Gulfstream",
+    "pc-12": "PC-12",
+    "pc-24": "PC-24",
+    caravan: "Caravan",
+    learjet: "Learjet",
+    hawker: "Hawker",
+    phenom: "Phenom",
+    "vision-jet": "Vision Jet",
+    falcon: "Falcon",
+    embraer: "Embraer",
+    cessna: "Cessna",
+    beaver: "Beaver",
+    casa: "CASA",
+    "dash-8": "Dash 8",
+    crj: "CRJ",
+    boeing: "Boeing",
+    sabre: "Sabre",
+    global: "Global",
+  };
+  var BAND_LABELS = {
+    "low-time": "Low Time",
+    "middle-time": "Middle Time",
+    "high-time": "High Time",
+  };
 
   function paramsFromUrl() {
     var p = new URLSearchParams(location.search);
@@ -143,7 +171,23 @@
     return Array.from(new Set(values.filter(Boolean))).sort();
   }
 
-  function fillSelect(id, values, current) {
+  function aircraftLabel(slug) {
+    return AIRCRAFT_LABELS[slug] || slug;
+  }
+
+  function bandLabel(band) {
+    return BAND_LABELS[band] || band;
+  }
+
+  function isSelectableState(value) {
+    return /^[A-Z]{2}$/.test(String(value || ""));
+  }
+
+  function isSelectableSeat(value) {
+    return Boolean(value) && !/^contract(?:\s+pilot)?$/i.test(String(value).trim());
+  }
+
+  function fillSelect(id, values, current, labelFor) {
     var el = document.getElementById(id);
     if (!el) return;
     var keep = el.querySelector("option") ? el.querySelector("option").outerHTML : "";
@@ -151,7 +195,8 @@
       keep +
       values
         .map(function (value) {
-          return '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + "</option>";
+          var label = labelFor ? labelFor(value) : value;
+          return '<option value="' + escapeHtml(value) + '">' + escapeHtml(label) + "</option>";
         })
         .join("");
     el.value = current || "";
@@ -162,9 +207,9 @@
     if (!chips) return;
     var items = [];
     if (state.q) items.push(["q", "Search: " + state.q]);
-    if (state.band) items.push(["band", state.band]);
+    if (state.band) items.push(["band", bandLabel(state.band)]);
     if (state.op) items.push(["op", state.op]);
-    if (state.aircraft) items.push(["aircraft", state.aircraft]);
+    if (state.aircraft) items.push(["aircraft", aircraftLabel(state.aircraft)]);
     if (state.seat) items.push(["seat", state.seat]);
     if (state.state) items.push(["state", state.state]);
     if (state.pay) items.push(["pay", "Pay listed only"]);
@@ -203,7 +248,6 @@
     form.addEventListener("input", function () {
       state.q = document.getElementById("filter-q").value.trim();
       state.band = document.getElementById("filter-band").value;
-      state.op = document.getElementById("filter-op").value;
       state.aircraft = document.getElementById("filter-aircraft").value;
       state.seat = document.getElementById("filter-seat").value;
       state.state = document.getElementById("filter-state").value;
@@ -235,7 +279,6 @@
   function syncForm() {
     document.getElementById("filter-q").value = state.q;
     document.getElementById("filter-band").value = state.band;
-    document.getElementById("filter-op").value = state.op;
     document.getElementById("filter-aircraft").value = state.aircraft;
     document.getElementById("filter-seat").value = state.seat;
     document.getElementById("filter-state").value = state.state;
@@ -256,15 +299,18 @@
           jobs.flatMap(function (job) {
             return job.aircraftFamilies || [];
           })
-        ),
-        state.aircraft
+        ).sort(function (a, b) {
+          return aircraftLabel(a).localeCompare(aircraftLabel(b));
+        }),
+        state.aircraft,
+        aircraftLabel
       );
       fillSelect(
         "filter-seat",
         unique(
           jobs.map(function (job) {
             return job.seat;
-          })
+          }).filter(isSelectableSeat)
         ),
         state.seat
       );
@@ -273,18 +319,9 @@
         unique(
           jobs.map(function (job) {
             return job.state;
-          })
+          }).filter(isSelectableState)
         ),
         state.state
-      );
-      fillSelect(
-        "filter-op",
-        unique(
-          jobs.map(function (job) {
-            return job.operation;
-          })
-        ),
-        state.op
       );
       syncForm();
       bind();
