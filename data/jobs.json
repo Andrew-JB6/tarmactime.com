@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T23:06:42.280Z",
+  "generatedAt": "2026-12-28T23:07:14.830Z",
   "publicIssueCount": 15,
-  "postingCount": 20,
+  "postingCount": 19,
   "jobs": [
     {
       "title": "First Officer, PC-12",
@@ -331,51 +331,6 @@
       "alsoListedIn": []
     },
     {
-      "title": "Citation 560XL First Officer",
-      "employer": "SkyShare",
-      "location": "Salt Lake City, UT",
-      "state": "UT",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "citation"
-      ],
-      "aircraftNames": [
-        "Citation"
-      ],
-      "aircraftModel": "Citation",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1500,
-      "hoursText": "Total: 1,500 hrs",
-      "requirements": [
-        "Total: 1,500 hrs",
-        "Multi-Engine: 200 hrs",
-        "Turbine: 100 hrs",
-        "Instrument: 100 hrs",
-        "Cross-Country: 200 hrs"
-      ],
-      "certs": [
-        "Instrument: 100 hrs"
-      ],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/44340AAAC01BB643C7F3E4071DBACA03/jobs/184521",
-      "applyLabel": "Sourced",
-      "issueId": "post_934da6f0-42de-4c10-ac36-19ce7a5b95a7",
-      "issueSlug": "tarmac-time-vol-005",
-      "issueTitle": "Tarmac Time Vol. #005",
-      "issueDate": "2026-06-27T18:36:42.000Z",
-      "slug": "citation-560xl-first-officer-skyshare",
-      "id": "citation-560xl-first-officer-skyshare",
-      "alsoListedIn": []
-    },
-    {
       "title": "Challenger 300 SIC",
       "employer": "FlightWorks, Inc.",
       "location": "Atlanta, GA",
@@ -503,30 +458,23 @@
       "alsoListedIn": []
     },
     {
-      "title": "SB Intern, First Officer (PC-24)",
-      "employer": "Northwell Health",
-      "location": "Lake Success, NY",
-      "state": "NY",
+      "title": "First Officer",
+      "employer": "Private Jets, Inc.",
+      "location": "",
+      "state": "",
       "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
+      "band": "low-time",
+      "bandLabel": "Low Time",
       "operation": "",
-      "aircraftFamilies": [
-        "pc-24"
-      ],
-      "aircraftNames": [
-        "PC-24"
-      ],
-      "aircraftModel": "PC-24",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
       "seat": "First Officer",
       "rotation": "",
-      "minHours": 1200,
-      "hoursText": "Total: 1,200 hrs",
+      "minHours": 1000,
+      "hoursText": "Total: 1,000 hrs",
       "requirements": [
-        "Total: 1,200 hrs",
-        "PIC: 500 hrs",
-        "Turbine: 200 hrs",
-        "Multi-Engine: 100 hrs"
+        "Total: 1,000 hrs"
       ],
       "certs": [],
       "notes": "",
@@ -534,14 +482,14 @@
       "payMin": null,
       "payMax": null,
       "payUnit": "",
-      "applyUrl": "https://jobs.northwell.edu/job-3/23412229/sb-intern-first-officer-lake-success-ny/",
+      "applyUrl": "https://www.privatejetsinc.com/careers/first-officer",
       "applyLabel": "Sourced",
-      "issueId": "post_25b68ce3-34b0-4a77-96f3-53acda96810b",
-      "issueSlug": "10pilotjobsopen",
-      "issueTitle": "10 Open Pilot Jobs (As low as 350 hours!)",
-      "issueDate": "2026-06-21T17:33:29.000Z",
-      "slug": "sb-intern-first-officer-pc-24-northwell-health",
-      "id": "sb-intern-first-officer-pc-24-northwell-health",
+      "issueId": "post_934da6f0-42de-4c10-ac36-19ce7a5b95a7",
+      "issueSlug": "tarmac-time-vol-005",
+      "issueTitle": "Tarmac Time Vol. #005",
+      "issueDate": "2026-06-27T18:36:42.000Z",
+      "slug": "first-officer-private-jets-inc",
+      "id": "first-officer-private-jets-inc",
       "alsoListedIn": []
     },
     {
@@ -778,42 +726,45 @@
       ]
     },
     {
-      "title": "Jet First Officer",
-      "employer": "Aero Charter",
+      "title": "Flight Instructor",
+      "employer": "Aero City Group",
       "location": "",
       "state": "",
       "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
+      "band": "low-time",
+      "bandLabel": "Low Time",
       "operation": "",
       "aircraftFamilies": [],
       "aircraftNames": [],
       "aircraftModel": "",
-      "seat": "First Officer",
+      "seat": "Instructor",
       "rotation": "",
-      "minHours": 1000,
-      "hoursText": "Total: 1,000+ hrs",
+      "minHours": null,
+      "hoursText": "",
       "requirements": [
-        "Total: 1,000+ hrs",
-        "PIC: 500+",
-        "Salary Range: $75,000.00 per year",
-        "No benefits listed"
+        "No listing, only an application portal"
       ],
       "certs": [],
       "notes": "",
-      "payText": "$75,000.00/year",
-      "payMin": 75000,
-      "payMax": 75000,
-      "payUnit": "year",
-      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/98256111F39EC572F11C0AF29B7AD83A/jobs/457060",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://aerocitygroup.com/careers/flight-instructor/",
       "applyLabel": "Sourced",
-      "issueId": "post_6a90af31-4496-4ecd-be17-b95987667c14",
-      "issueSlug": "tarmac-time-003",
-      "issueTitle": "Tarmac Time #003",
-      "issueDate": "2026-06-06T16:20:47.000Z",
-      "slug": "jet-first-officer-aero-charter",
-      "id": "jet-first-officer-aero-charter",
-      "alsoListedIn": []
+      "issueId": "post_701f0748-696c-4c4c-8a52-e8ca2468ffb4",
+      "issueSlug": "low-time-pilot-jobs",
+      "issueTitle": "LOW TIME PILOT JOB RECAP",
+      "issueDate": "2026-06-14T15:00:00.000Z",
+      "slug": "flight-instructor-aero-city-group",
+      "id": "flight-instructor-aero-city-group",
+      "alsoListedIn": [
+        {
+          "slug": "tarmac-time-003",
+          "date": "2026-06-06T16:20:47.000Z",
+          "title": "Tarmac Time #003"
+        }
+      ]
     },
     {
       "title": "Learjet 45 Captain",
