@@ -44,7 +44,7 @@ jobs:
           # Ask each employer page whether the job is still there, and take down the ones that are gone.
           CHECK_LINKS: "1"
           # Days an issue stays with subscribers before its jobs reach the board. "0" posts them at once.
-          ISSUE_DELAY_DAYS: "30"
+          ISSUE_DELAY_DAYS: "0"
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
         run: node scripts/build-public-pages.mjs
