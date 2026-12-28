@@ -1996,3 +1996,41 @@ html.intro-complete #home-start {
     transition: none;
   }
 }
+
+.home-creator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  margin-top: 2.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.home-creator-photo {
+  flex: none;
+  width: 8.5rem;
+  height: 8.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-creator-copy {
+  max-width: 32rem;
+}
+
+.home-creator-copy h2 {
+  margin: 0 0 0.4rem;
+}
+
+.home-creator-copy p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .home-creator {
+    flex-direction: column;
+    text-align: center;
+  }
+}
