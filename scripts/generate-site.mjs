@@ -1,7 +1,8 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
 import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
+import { isListed, readStatus, refreshStatus, statusKey, writeStatus } from "./job-status.mjs";
 import { groupOperators } from "./operators.mjs";
 import { breadcrumbLd, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
@@ -23,6 +24,8 @@ const FEATURED_SLUGS = [
   "pc-24-captain-jet-aviation",
   "challenger-300-captain-priester-aviation",
 ];
+
+const EMPTY_GRID = `<p>No open postings here right now. <a href="/jobs/">See every open job</a>.</p>`;
 
 function renderHomeJobCard(job) {
   const location = job.location || "";
@@ -233,8 +236,19 @@ async function writePage(root, rel, html) {
   await writeFile(file, html);
 }
 
-function landing(title, description, canonical, current, main, crumbs) {
+async function exists(root, rel) {
+  return access(path.join(root, rel)).then(() => true, () => false);
+}
+
+// Links labelled like an apply button. An issue full of them with no parsed jobs means
+// the newsletter layout changed and the parser no longer reads it.
+function applyLinkCount(html) {
+  return (html.match(/>\s*(?:<[^>]+>\s*)*(?:view job|apply(?: here| now)?)\s*</gi) || []).length;
+}
+
+function landing(title, description, canonical, current, main, crumbs, robots) {
   return pageHtml({
+    robots,
     title,
     description,
     canonical,
@@ -245,7 +259,7 @@ function landing(title, description, canonical, current, main, crumbs) {
   });
 }
 
-export async function generateSite(root, posts, bodies, now = Date.now()) {
+export async function generateSite(root, posts, bodies, now = Date.now(), { checkLinks = false } = {}) {
   const usable = normalizePosts(posts);
   const open = usable.filter((post) => isPublicIssue(post, now));
   const publicSlugs = new Set(open.map((post) => post.slug));
@@ -262,7 +276,28 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
     allJobs.push(...parsed.jobs);
   }
 
-  const jobs = uniqueJobs(allJobs);
+  const unreadable = parsedIssues
+    .filter(({ parsed, clean }) => !parsed.jobs.length && applyLinkCount(clean) >= 3)
+    .map(({ post }) => post.slug);
+
+  const everyJob = uniqueJobs(allJobs);
+  // The same title and employer can appear in two issues under different links.
+  const slugs = new Set();
+  for (const job of everyJob) {
+    const base = job.slug;
+    for (let n = 2; slugs.has(job.slug); n += 1) job.slug = `${base}-${n}`;
+    job.id = job.slug;
+    slugs.add(job.slug);
+  }
+  let status = await readStatus(root);
+  if (checkLinks) {
+    status = await refreshStatus(everyJob, status, now);
+    await writeStatus(root, status);
+  }
+  const jobs = everyJob.filter((job) => isListed(job, status[statusKey(job)], now));
+  if (everyJob.length && !jobs.length) {
+    throw new Error("Every posting would be taken down, so the site was left as it was.");
+  }
   const payload = {
     generatedAt: new Date(now).toISOString(),
     publicIssueCount: open.length,
@@ -366,7 +401,7 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
   }
 
   const part135 = jobs.filter((job) => job.operation === "Part 135");
-  if (part135.length) {
+  if (part135.length || (await exists(root, "jobs/part-135/index.html"))) {
     await writePage(
       root,
       "jobs/part-135/index.html",
@@ -379,9 +414,10 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
           <p class="kicker">Operation type</p>
           <h1>Part 135 jobs</h1>
           <p class="lede" style="margin-left:0">These public listings mention a Part 135 operation. Other jobs may be Part 135 without saying so. Check the employer page.</p>
-          <div class="job-grid">${jobCards(part135, 50)}</div>
+          <div class="job-grid">${jobCards(part135, 50) || EMPTY_GRID}</div>
         </section>`,
-        [crumbsHome, { name: "Jobs", url: `${SITE}/jobs/` }, { name: "Part 135", url: `${SITE}/jobs/part-135/` }]
+        [crumbsHome, { name: "Jobs", url: `${SITE}/jobs/` }, { name: "Part 135", url: `${SITE}/jobs/part-135/` }],
+        part135.length ? undefined : "noindex, follow"
       )
     );
   }
@@ -389,8 +425,9 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
   const aircraftPages = [];
   for (const family of AIRCRAFT_FAMILIES) {
     const matches = jobs.filter((job) => (job.aircraftFamilies || []).includes(family.slug));
-    if (!matches.length) continue;
-    aircraftPages.push({ ...family, count: matches.length });
+    // A page that exists stays up without its closed jobs, so old links and search results still work.
+    if (!matches.length && !(await exists(root, `aircraft/${family.slug}/index.html`))) continue;
+    if (matches.length) aircraftPages.push({ ...family, count: matches.length });
     await writePage(
       root,
       `aircraft/${family.slug}/index.html`,
@@ -403,10 +440,11 @@ export async function generateSite(root, posts, bodies, now = Date.now()) {
           <p class="kicker">Aircraft</p>
           <h1>${escapeHtml(family.name)} jobs</h1>
           <p class="lede" style="margin-left:0">${matches.length} public posting${matches.length === 1 ? "" : "s"} mention${matches.length === 1 ? "s" : ""} ${escapeHtml(family.name)}. Verify on the employer site.</p>
-          <div class="job-grid">${jobCards(matches, 50)}</div>
+          <div class="job-grid">${jobCards(matches, 50) || EMPTY_GRID}</div>
           <p><a href="/aircraft/">All aircraft pages</a> · <a href="/jobs/?aircraft=${family.slug}">Filter the board</a></p>
         </section>`,
-        [crumbsHome, { name: "Aircraft", url: `${SITE}/aircraft/` }, { name: family.name, url: `${SITE}/aircraft/${family.slug}/` }]
+        [crumbsHome, { name: "Aircraft", url: `${SITE}/aircraft/` }, { name: family.name, url: `${SITE}/aircraft/${family.slug}/` }],
+        matches.length ? undefined : "noindex, follow"
       )
     );
   }
@@ -535,7 +573,7 @@ ${signupHtml({ title: "Get new openings by email", lede: "New pilot openings arr
     `</urlset>\n`;
   await writeFile(path.join(root, "sitemap.xml"), sitemap);
 
-  return { open: open.length, jobs: jobs.length, aircraft: aircraftPages.length, paid: paid.length, operators: directory.operators.length };
+  return { open: open.length, jobs: jobs.length, removed: everyJob.length - jobs.length, unreadable, aircraft: aircraftPages.length, paid: paid.length, operators: directory.operators.length };
 }
 
 export async function loadOfflinePosts(root) {

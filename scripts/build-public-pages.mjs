@@ -9,12 +9,15 @@
 // Set BEEHIIV_API_KEY (and optionally BEEHIIV_PUBLICATION_ID) for that request.
 // ISSUE_BODIES_JSON can stand in for the API when replaying saved HTML.
 
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const POSTS_URL = "https://tarmactime-signup.tarmactime.workers.dev/posts";
-export const PUBLIC_ISSUE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+// Days an issue belongs to subscribers before its jobs reach the public board. 0 posts them at once.
+const DELAY_DAYS = process.env.ISSUE_DELAY_DAYS ? Number(process.env.ISSUE_DELAY_DAYS) : 30;
+if (!(DELAY_DAYS >= 0)) throw new Error("ISSUE_DELAY_DAYS must be a number of days.");
+export const PUBLIC_ISSUE_AGE_MS = DELAY_DAYS * 24 * 60 * 60 * 1000;
 export const DEFAULT_PUBLICATION_ID = "pub_90708af4-4ca0-4fe3-a057-1d9707d0aa06";
 
 const SITE = "https://tarmactime.com";
@@ -784,13 +787,21 @@ async function main() {
   }
 
   const { generateSite } = await import("./generate-site.mjs");
-  const result = await generateSite(root, posts, bodies, now);
+  const result = await generateSite(root, posts, bodies, now, {
+    checkLinks: process.env.CHECK_LINKS === "1",
+  });
 
   const gated = usable.length - result.open;
   console.log(
     `Parsed ${result.open} public ${result.open === 1 ? "issue" : "issues"}, ` +
-      `${result.jobs} parsed postings, ${result.operators} operators, and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
+      `${result.jobs} open postings, ${result.removed} taken down, ${result.operators} operators, and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
   );
+  if (result.unreadable.length) {
+    console.warn(`No jobs could be read from: ${result.unreadable.join(", ")}`);
+    if (process.env.GITHUB_OUTPUT) {
+      await appendFile(process.env.GITHUB_OUTPUT, `unreadable=${result.unreadable.join(" ")}\n`);
+    }
+  }
 }
 
 const entry = process.argv[1] ? path.resolve(process.argv[1]) : "";

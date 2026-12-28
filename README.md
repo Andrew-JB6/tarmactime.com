@@ -71,6 +71,15 @@ GitHub Actions runs that script every day, and when `main` changes the script or
 
 `robots.txt` keeps the GitHub Pages content-signal comments, allows crawling, and names `https://tarmactime.com/sitemap.xml`.
 
+## How jobs come and go
+
+Nothing here uses AI, so the daily refresh costs no tokens.
+
+- **New jobs** come from the newsletter. Write each one as `Title — Employer · City, ST (KXXX). 1,500 TT, ATP. Starting base $124,000. · Apply`, with "Apply" or "View job" linked, or in the older `Title | Employer | City` layout. Jobs under "Beyond the Cockpit" are left off the pilot board.
+- **The delay** before an issue's jobs reach the board is `ISSUE_DELAY_DAYS` in `.github/workflows/refresh-issues.yml`. It is 0, so jobs post at the next daily refresh. Mentions of 30 days above describe the script's default when that setting is absent.
+- **Closed jobs** come down after the employer's page says so on two separate days. A posting whose page cannot be confirmed comes down 45 days after it was last in an issue. One the employer's page still confirms stays up. The limits are at the top of `scripts/job-status.mjs`, and the last answer for each job is in `data/job-status.json`.
+- **If the newsletter layout changes** and an issue's jobs cannot be read, the workflow run fails and names the issue, and GitHub notifies the owner.
+
 ## Test
 
 ```bash

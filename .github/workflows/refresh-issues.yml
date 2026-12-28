@@ -10,6 +10,7 @@ on:
       - "scripts/build-public-pages.mjs"
       - "scripts/generate-site.mjs"
       - "scripts/parse-issue.mjs"
+      - "scripts/job-status.mjs"
       - "scripts/operators.mjs"
       - "scripts/site-chrome.mjs"
       - "index.html"
@@ -35,10 +36,15 @@ jobs:
           node-version: "22"
 
       - name: Check the page builder
-        run: node --test scripts/build-public-pages.test.mjs scripts/public-html.test.mjs scripts/jobs-board.test.mjs
+        run: node --test scripts/build-public-pages.test.mjs scripts/public-html.test.mjs scripts/jobs-board.test.mjs scripts/freshness.test.mjs
 
       - name: Rebuild the jobs data, landing pages, and sitemap
+        id: build
         env:
+          # Ask each employer page whether the job is still there, and take down the ones that are gone.
+          CHECK_LINKS: "1"
+          # Days an issue stays with subscribers before its jobs reach the board. "0" posts them at once.
+          ISSUE_DELAY_DAYS: "0"
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
         run: node scripts/build-public-pages.mjs
@@ -54,3 +60,12 @@ jobs:
           fi
           git commit -m "Refresh the public jobs data and sitemap."
           git push origin HEAD
+
+      # A failed run emails the repository owner. The site itself has already been updated above.
+      - name: Report issues the parser could not read
+        if: steps.build.outputs.unreadable != ''
+        env:
+          UNREADABLE: ${{ steps.build.outputs.unreadable }}
+        run: |
+          echo "::error::No jobs could be read from: $UNREADABLE. The newsletter layout probably changed; update scripts/parse-issue.mjs."
+          exit 1
