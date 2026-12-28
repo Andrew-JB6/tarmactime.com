@@ -69,7 +69,7 @@ test("the unlinked issue reader and latest shortcut are removed, and 404 stays n
   assert.match(missing, /href="\/"/);
 });
 
-test("robots and sitemap name the public pages", () => {
+test("robots and sitemap name the public pages", async () => {
   assert.match(robots, /content signals/);
   assert.match(robots, /User-agent: \*/);
   assert.match(robots, /Allow: \//);
@@ -77,7 +77,11 @@ test("robots and sitemap name the public pages", () => {
   assert.match(robots, /Sitemap: https:\/\/tarmactime\.com\/sitemap\.xml/);
   assert.match(sitemap, /<loc>https:\/\/tarmactime\.com\/<\/loc>/);
   assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\/|\/operators\/|\/criteria\//);
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 30);
+  const locs = [...sitemap.matchAll(/<loc>https:\/\/tarmactime\.com\/([^<]*)<\/loc>/g)].map((match) => match[1]);
+  assert.ok(locs.length >= 8);
+  for (const loc of locs) {
+    assert.doesNotMatch(await readFile(new URL(`../${loc}index.html`, import.meta.url), "utf8"), /content="noindex/, loc);
+  }
   assert.doesNotMatch(sitemap, /<loc>https:\/\/tarmactime\.com\/issue\/<\/loc>/);
   assert.doesNotMatch(sitemap, /\/issue\/\?/);
   assert.doesNotMatch(sitemap, /\/latest\//);
@@ -142,7 +146,7 @@ test("operator facts ignore pilot requirements and look-alike words", () => {
 test("operator grouping still accounts for every public posting", () => {
   const { operators, unnamed } = groupOperators(board.jobs);
   assert.equal(operators.reduce((sum, operator) => sum + operator.count, 0) + unnamed, board.postingCount);
-  assert.equal(operators.length, 83);
+  assert.equal(operators.length, new Set(board.jobs.map((job) => job.employer)).size);
 });
 
 test("every page keeps the exact footer credit", async () => {
@@ -219,26 +223,34 @@ test("archive tags follow the letter, and the two duplicate employers collapse",
   assert.deepEqual(revolution[0].employerListedAs, ["Revolution Flight LLC"]);
   assert.equal(revolution[0].alsoListedIn.length, 1);
 
-  const cessna = await readFile(new URL("../aircraft/cessna/index.html", import.meta.url), "utf8");
-  const falcon = await readFile(new URL("../aircraft/falcon/index.html", import.meta.url), "utf8");
-  const learjet = await readFile(new URL("../aircraft/learjet/index.html", import.meta.url), "utf8");
-  const crj = await readFile(new URL("../aircraft/crj/index.html", import.meta.url), "utf8");
-  assert.doesNotMatch(cessna, /Island Air Service/);
-  assert.match(cessna, /A2G International/);
-  assert.doesNotMatch(falcon, /Thrust Flight/);
-  assert.match(falcon, /Globus Medical/);
-  assert.match(learjet, /AirNet II/);
-  assert.match(crj, /Contour Aviation/);
-  const grouped = groupOperators(board.jobs).operators;
+  // Checked on the stored spring and summer issues, because the live board changes every day.
+  const stored = uniqueJobs(
+    (
+      await Promise.all(
+        JSON.parse(await readFile(new URL("../data/posts.json", import.meta.url), "utf8"))
+          .filter((post) => post.publish_date < "2026-08-01")
+          .map(async (post) =>
+            parseIssueHtml(await readFile(new URL(`../data/issue-sources/${post.slug}.html`, import.meta.url), "utf8"), post).jobs
+          )
+      )
+    ).flat()
+  );
+  assert.equal(stored.length, 93);
+  const employersFor = (family) => stored.filter((job) => job.aircraftFamilies.includes(family)).map((job) => job.employer);
+  assert.ok(!employersFor("cessna").includes("Island Air Service"));
+  assert.ok(employersFor("cessna").includes("A2G International"));
+  assert.ok(!employersFor("falcon").some((name) => /Thrust Flight/.test(name)));
+  assert.ok(employersFor("falcon").includes("Globus Medical"));
+  assert.ok(employersFor("learjet").includes("AirNet II"));
+  assert.ok(employersFor("crj").includes("Contour Aviation"));
+  const grouped = groupOperators(stored).operators;
+  assert.equal(grouped.length, 83);
   assert.ok(grouped.some((operator) => operator.name === "Revolution Geosystems" && operator.aliases.includes("Revolution Flight LLC")));
   assert.ok(grouped.some((operator) => operator.name === "Priester Aviation" && operator.aliases.includes("George J. Priester Aviation")));
-  assert.equal(board.postingCount, 93);
-  assert.equal(board.jobs.filter((job) => /Revolution/.test(job.employer)).length, 1);
-  assert.equal(board.jobs.filter((job) => job.employer === "Priester Aviation").length, 2);
-  assert.equal(board.jobs.some((job) => job.employer === "George J. Priester Aviation"), false);
-  const salaries = await readFile(new URL("../salaries/index.html", import.meta.url), "utf8");
-  assert.match(salaries, /\$195,000- \$210,000\/year/);
-  assert.match(salaries, /Priester Aviation/);
+  assert.equal(stored.filter((job) => /Revolution/.test(job.employer)).length, 1);
+  assert.equal(stored.filter((job) => job.employer === "Priester Aviation").length, 2);
+  assert.equal(stored.some((job) => job.employer === "George J. Priester Aviation"), false);
+  assert.ok(stored.some((job) => job.payText === "$195,000- $210,000/year"));
 });
 
 test("aircraft pages use singular mentions for a single posting", async () => {
@@ -246,14 +258,12 @@ test("aircraft pages use singular mentions for a single posting", async () => {
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
   assert.ok(pages.length > 1);
-  let singular = 0;
   for (const slug of pages) {
     const html = await readFile(new URL(`../aircraft/${slug}/index.html`, import.meta.url), "utf8");
     const line = html.match(/<p class="lede"[^>]*>(\d+) public posting(s?) (mention|mentions) /);
     assert.ok(line, slug);
     const count = Number(line[1]);
     if (count === 1) {
-      singular += 1;
       assert.equal(line[2], "", slug);
       assert.equal(line[3], "mentions", slug);
     } else {
@@ -263,11 +273,6 @@ test("aircraft pages use singular mentions for a single posting", async () => {
     assert.doesNotMatch(html, /\b1 public posting mention /, slug);
     assert.doesNotMatch(html, /\b1 public postings\b/, slug);
   }
-  assert.ok(singular >= 1);
-  const falcon = await readFile(new URL("../aircraft/falcon/index.html", import.meta.url), "utf8");
-  const crj = await readFile(new URL("../aircraft/crj/index.html", import.meta.url), "utf8");
-  assert.match(falcon, /1 public posting mentions Falcon\./);
-  assert.match(crj, /1 public posting mentions CRJ\./);
 });
 
 test("the jobs board no longer ships the unlock modal styles", async () => {
@@ -291,7 +296,6 @@ test("past issues, contract jobs, operators, and criteria are removed from every
     await assert.rejects(access(new URL(gone, import.meta.url)), { code: "ENOENT" }, gone);
   }
   assert.doesNotMatch(sitemap, /\/archive\/|\/issue\/|\/contract-jobs\/|\/operators\/|\/criteria\//);
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 30);
   for (const sitePage of await sitePages()) {
     const html = await readFile(sitePage, "utf8");
     assert.doesNotMatch(html, /href="\/(?:archive|contract-jobs|operators|criteria)\/?/, sitePage.pathname);
@@ -306,9 +310,7 @@ test("past issues, contract jobs, operators, and criteria are removed from every
   const jobsJs = await readFile(new URL("../jobs.js", import.meta.url), "utf8");
   assert.doesNotMatch(jobsPage, /Public issue archive|older than 30 days/);
   assert.doesNotMatch(jobsJs, /Source issue/);
-  assert.equal(board.postingCount, 93);
-  assert.equal(board.jobs.length, 93);
-  assert.equal(groupOperators(board.jobs).operators.length, 83);
+  assert.equal(board.jobs.length, board.postingCount);
 });
 
 test("every internal link, script, stylesheet, and image on the site resolves", async () => {

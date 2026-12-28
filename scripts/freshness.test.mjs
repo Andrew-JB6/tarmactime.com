@@ -1,0 +1,104 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { parseIssueHtml, uniqueJobs } from "./parse-issue.mjs";
+import { checkUrl, classify, isListed, nextEntry, postingId, refreshStatus, statusKey } from "./job-status.mjs";
+
+const DAY = 24 * 60 * 60 * 1000;
+const NOW = Date.parse("2026-12-28T12:00:00.000Z");
+const line = (heading, details, href = "https://example.com/jobs/12345") =>
+  `<p><b>${heading}</b> · ${details} · <a href="${href}">Apply</a></p>`;
+
+test("one-line postings are read, with band, base, hours, and pay", () => {
+  const { jobs } = parseIssueHtml(
+    `<h2>Low Time | 200–1,000 hours</h2>` +
+      line("First Officer, PC-12 — Example Air", "Boston (BOS) or Portland (PDX). 700–1,100 TT, 1st class medical. $33.50 per flight hour ($30,000 a year).") +
+      `<h2>Mid-career</h2>` +
+      line("SIC, Challenger 300 — Sample Jets", "St. Louis, MO (KSTL), 1,500 TT, $124k–$160k") +
+      `<h2>Beyond the Cockpit</h2>` +
+      line("Flight Attendant — Example Air", "Boston, MA. $52,000 a year.") +
+      `<h2>Business Aviation Update</h2><p><b>News.</b> Text. Source: <a href="https://example.com/n">AIN</a>.</p>`,
+    { id: "a" }
+  );
+  assert.equal(jobs.length, 2);
+  const [first, second] = jobs;
+  assert.deepEqual(
+    [first.title, first.employer, first.location, first.band, first.seat, first.minHours, first.payText],
+    ["First Officer, PC-12", "Example Air", "Boston (BOS) or Portland (PDX)", "low-time", "First Officer", 700, "$33.50/hour"]
+  );
+  assert.deepEqual(
+    [second.location, second.state, second.icao, second.band, second.minHours, second.payMin, second.payMax, second.payUnit],
+    ["St. Louis, MO (KSTL)", "MO", "KSTL", "middle-time", 1500, 124000, 160000, "year"]
+  );
+});
+
+test("a list without headings takes its band from the hours, or none", () => {
+  const { jobs } = parseIssueHtml(
+    `<p>Every opening this week.</p>` +
+      line("Captain, Learjet 45 — Example Air", "Ypsilanti, MI (YIP)") +
+      line("PIC, Global 5000 — Sample Jets", "Opa-locka, FL. 4,000 TT")
+  );
+  assert.deepEqual(jobs.map((job) => job.band), ["", "high-time"]);
+});
+
+test("one posting reworded in a later issue is listed once", () => {
+  const job = (issueId, issueDate, title, applyUrl, seat = "Captain") => ({
+    issueId, issueDate, title, applyUrl, seat, employer: "Example Air", aircraftFamilies: ["learjet"], slug: title,
+  });
+  const jobs = uniqueJobs([
+    job("b", "2026-12-20T00:00:00Z", "PIC, Learjet 45", "https://recruiting.paylocity.com/recruiting/jobs/Details/4121717/Example/Learjet"),
+    job("a", "2026-05-20T00:00:00Z", "Learjet 45 Captain", "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4121717"),
+    job("a", "2026-05-20T00:00:00Z", "Learjet 45 SIC", "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4121717", "First Officer"),
+  ]);
+  assert.deepEqual(jobs.map((item) => item.title), ["PIC, Learjet 45", "Learjet 45 SIC"]);
+  assert.equal(jobs[0].issueDate, "2026-12-20T00:00:00Z");
+});
+
+test("Workday postings are checked at the address that answers without JavaScript", () => {
+  assert.equal(
+    checkUrl("https://acme.wd12.myworkdayjobs.com/en-US/Careers/details/Pilot_JR2685?q=pilot"),
+    "https://acme.wd12.myworkdayjobs.com/wday/cxs/acme/Careers/job/Pilot_JR2685"
+  );
+  assert.equal(postingId("https://example.com/careers/"), "");
+});
+
+test("a page is open, closed, or unknown", () => {
+  const base = { applyUrl: "https://example.com/jobs/12345", title: "Citation XLS SIC", status: 200 };
+  const open = "<h1>Second in Command - Citation XLS</h1>";
+  assert.equal(classify({ ...base, body: open }), "open");
+  assert.equal(classify({ ...base, status: 404 }), "closed");
+  assert.equal(classify({ ...base, status: 403 }), "unknown");
+  assert.equal(classify({ ...base, status: 503 }), "unknown");
+  assert.equal(classify({ ...base, body: open + "<p>This job is no longer available.</p>" }), "closed");
+  assert.equal(classify({ ...base, body: open + "<script>var t='This job is no longer available'</script>" }), "open");
+  assert.equal(classify({ ...base, body: "<div id=app></div>" }), "unknown");
+  assert.equal(classify({ ...base, body: open, finalUrl: "https://example.com/jobs" }), "unknown");
+  assert.equal(classify({ ...base, applyUrl: "https://example.com/careers", body: open }), "unknown");
+});
+
+test("a posting comes down after two closed days, and one bad day does not count", () => {
+  const job = { issueDate: new Date(NOW - 5 * DAY).toISOString() };
+  let entry = nextEntry(undefined, "closed", NOW);
+  assert.ok(isListed(job, entry, NOW));
+  entry = nextEntry(entry, "closed", NOW + 60 * 1000);
+  assert.ok(isListed(job, entry, NOW), "two runs on one day count once");
+  const down = nextEntry(entry, "closed", NOW + DAY);
+  assert.ok(!isListed(job, down, NOW + DAY));
+  assert.ok(isListed(job, nextEntry(down, "open", NOW + 2 * DAY), NOW + 2 * DAY), "a reopened posting returns");
+});
+
+test("old postings stay only while the employer page confirms them", () => {
+  const job = { issueDate: new Date(NOW - 200 * DAY).toISOString() };
+  assert.ok(!isListed(job, undefined, NOW));
+  const entry = nextEntry(undefined, "open", NOW);
+  assert.ok(isListed(job, entry, NOW));
+  const outage = nextEntry(entry, "unknown", NOW + 3 * DAY);
+  assert.ok(isListed(job, outage, NOW + 3 * DAY));
+  assert.ok(!isListed(job, outage, NOW + 8 * DAY));
+});
+
+test("a network failure is unknown, and dropped postings leave the file", async () => {
+  const job = { title: "Pilot", applyUrl: "https://example.com/jobs/12345", seat: "", issueDate: new Date(NOW).toISOString() };
+  const status = await refreshStatus([job], { gone: {} }, NOW, async () => { throw new Error("offline"); });
+  assert.deepEqual(Object.keys(status), [statusKey(job)]);
+  assert.equal(status[statusKey(job)].result, "unknown");
+});

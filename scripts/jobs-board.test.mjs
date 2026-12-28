@@ -30,8 +30,7 @@ test("jobs board always renders the employer name and a direct Sourced apply lin
   assert.match(jobsJs, /'<a class="btn btn-gold" href="' \+\s*escapeHtml\(job\.applyUrl\) \+\s*'" target="_blank" rel="noopener noreferrer">Sourced<\/a>'/);
   assert.match(jobsJs, /parts\.push\(job\.employer\)/);
   assert.doesNotMatch(jobsJs, /if \(unlocked\(\)\)|open \?|data-unlock|<button type="button" class="btn btn-gold"/);
-  assert.equal(board.jobs.length, 93);
-  assert.equal(new Set(board.jobs.map((job) => job.employer)).size, 83);
+  assert.ok(board.jobs.length > 0);
   for (const job of board.jobs) {
     assert.ok(job.employer, job.slug);
     assert.match(job.applyUrl || "", /^https?:\/\//, job.slug);
@@ -135,7 +134,7 @@ test("homepage leads with jobs-first intro, unlocked featured cards, and seconda
   const homeBody = home.slice(startIdx, endIdx);
   assert.match(homeBody, /Pilot jobs, sourced straight from the operator\./);
   assert.match(homeBody, /href="\/jobs\/"[^>]*>Open positions<\/a>/);
-  assert.doesNotMatch(homeBody, /Browse 93 open roles|Low-time roles \(39\)|home-jobs-cta-secondary/);
+  assert.doesNotMatch(homeBody, /Browse \d+ open roles|Low-time roles \(\d+\)|home-jobs-cta-secondary/);
   assert.doesNotMatch(homeBody, /\/operators\//);
   assert.equal((homeBody.match(/class="job-card home-job-card/g) || []).length, 6);
   assert.doesNotMatch(homeBody, /is-locked|Unlock to apply/);

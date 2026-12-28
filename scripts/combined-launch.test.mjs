@@ -158,7 +158,7 @@ test("no locked, blurred, or gated job cards remain anywhere", async () => {
     assert.doesNotMatch(await read(file), /unlock|is-locked|employer-blur|gate\.js|<dialog/i, file);
   }
   await assert.rejects(access(new URL("gate.js", root)), { code: "ENOENT" });
-  assert.equal(board.jobs.length, 93);
+  assert.equal(board.jobs.length, board.postingCount);
   for (const job of board.jobs) {
     assert.ok(job.employer && job.employer !== "Not listed", job.slug);
     assert.match(job.applyUrl || "", /^https?:\/\//, job.slug);

@@ -96,7 +96,8 @@
   }
 
   function card(job) {
-    var loc = [job.location, job.icao].filter(Boolean).join(" · ") || "Base not listed";
+    var icao = (job.location || "").indexOf(job.icao) === -1 ? job.icao : "";
+    var loc = [job.location, icao].filter(Boolean).join(" · ") || "Base not listed";
     var badges = [job.bandLabel, job.operation]
       .concat(job.aircraftNames || [])
       .concat(job.seat ? [job.seat] : [])
