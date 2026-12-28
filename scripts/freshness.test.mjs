@@ -59,6 +59,8 @@ test("Workday postings are checked at the address that answers without JavaScrip
     "https://acme.wd12.myworkdayjobs.com/wday/cxs/acme/Careers/job/Pilot_JR2685"
   );
   assert.equal(postingId("https://example.com/careers/"), "");
+  assert.equal(postingId("https://example.com/careers/current-career-opportunities"), "");
+  assert.equal(postingId("https://example.com/jobs/pic-citation-xls-3/"), "pic-citation-xls-3");
 });
 
 test("a page is open, closed, or unknown", () => {
@@ -72,6 +74,11 @@ test("a page is open, closed, or unknown", () => {
   assert.equal(classify({ ...base, body: open + "<script>var t='This job is no longer available'</script>" }), "open");
   assert.equal(classify({ ...base, body: "<div id=app></div>" }), "unknown");
   assert.equal(classify({ ...base, body: open, finalUrl: "https://example.com/jobs" }), "unknown");
+  assert.equal(classify({ ...base, body: "FILLED - Citation XLS SIC" }), "closed");
+  assert.equal(classify({ ...base, body: "<p>The job listing no longer exists.</p>" }), "closed");
+  const paycom = { ...base, applyUrl: "https://www.paycomonline.net/v4/ats/web.php/portal/AB/jobs/12345" };
+  assert.equal(classify({ ...paycom, body: open }), "unknown");
+  assert.equal(classify({ ...paycom, body: open + '<script>{"datePosted":"2026-12-01"}</script>12345' }), "open");
   assert.equal(classify({ ...base, applyUrl: "https://example.com/careers", body: open }), "unknown");
 });
 

@@ -19,6 +19,9 @@ const STATUS_FILE = path.join("data", "job-status.json");
 const CLOSED_TEXT = new RegExp(
   [
     "no longer accepting applications",
+    "(?:job|position|posting|listing) no longer exists",
+    "job does not exist",
+    "^\\W*filled\\s*[-–—:]",
     "(?:job|position|posting|listing|requisition|opportunity|role)(?: you[^.]{0,40})? (?:is|has been|was) (?:no longer (?:available|active|open|posted)|closed|filled|expired|removed)",
     "(?:job|position|posting|listing) has expired",
     "(?:job|position|posting|page) (?:could not be|cannot be|was not|not) found",
@@ -46,7 +49,10 @@ export function postingId(applyUrl) {
   const ids = `${url.pathname}${url.search}`.match(/\d{4,}/g) || [];
   if (ids.length) return ids.sort((a, b) => b.length - a.length)[0];
   const code = url.pathname.match(/\/(?:job|apply)\/([A-Za-z0-9]{8,12})(?:\/|$)/);
-  return code ? code[1] : "";
+  if (code) return code[1];
+  // A page named for one posting: /jobs/pic-citation-xls-3/ but not /careers/current-openings/.
+  const named = url.pathname.match(/\/(?:jobs?|careers?|o)\/([a-z0-9]+(?:-[a-z0-9]+)+)\/?$/i);
+  return named && !/opening|opportunit|position|listing|careers/i.test(named[1]) ? named[1] : "";
 }
 
 // A page confirms a posting when it carries most of the words in the title.
@@ -78,6 +84,8 @@ export function classify({ applyUrl, finalUrl = applyUrl, status, body = "", tit
   const id = postingId(applyUrl);
   if (!id) return "unknown";
   if (CLOSED_TEXT.test(text)) return "closed";
+  // Paycom keeps the title of a closed posting but drops its posting data.
+  if (new URL(applyUrl).hostname.endsWith("paycomonline.net") && !body.includes('"datePosted"')) return "unknown";
   if (!mentionsTitle(text, title)) return "unknown";
   // Sent from one posting to a general page that merely lists similar jobs.
   if (!`${finalUrl}`.includes(id) && !body.includes(id)) return "unknown";
