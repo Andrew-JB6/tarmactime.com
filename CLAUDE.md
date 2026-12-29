@@ -261,7 +261,8 @@ scripts/*.test.mjs               Site tests
 worker/src/index.js              Signup Worker
 worker/wrangler.toml             Worker name tarmactime-signup
 worker/test/*.js                 Worker tests (mocked fetch)
-.github/workflows/refresh-issues.yml
+.github/workflows/refresh-issues.yml   Daily jobs refresh
+.github/workflows/tests.yml            Full test suite on every pull request
 ```
 
 There is no root `package.json`. The site is static HTML/CSS/JS. Node 22 is what GitHub Actions uses.
@@ -317,7 +318,13 @@ Visitor-facing errors stay generic. A filled honeypot returns success and does n
 
 ## GitHub Actions
 
-Only workflow: `.github/workflows/refresh-issues.yml` (`Refresh public jobs data`).
+### Tests
+
+`.github/workflows/tests.yml` (`Tests`) runs the full test suite on every pull request. It can only read the repository and uses no secrets. Do not merge while it is failing.
+
+### Refresh public jobs data
+
+`.github/workflows/refresh-issues.yml` (`Refresh public jobs data`).
 
 Triggers:
 
