@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 import { groupOperators } from "./operators.mjs";
@@ -54,15 +55,56 @@ test("header nav and footer links are exactly Jobs, Time Bands, Subscribe on eve
   }
 });
 
-test("job card renderers no longer print issue dates", async () => {
+const fullJob = {
+  slug: "captain-example",
+  title: "Captain, Citation",
+  employer: "Example Aviation",
+  location: "Phoenix, AZ",
+  icao: "KPHX",
+  bandLabel: "Middle Time",
+  operation: "Part 91",
+  aircraftNames: ["Citation"],
+  seat: "Captain",
+  hoursText: "3,000 TT",
+  requirements: ["ATP"],
+  payText: "$150,000",
+  payUnit: "year",
+  applyUrl: "https://example.com/apply",
+};
+const bareJob = { slug: "pilot-example", title: "Pilot", employer: "Example Aviation", applyUrl: "https://example.com/apply" };
+
+async function cardRenderers() {
   const { renderJobCard } = await import("./parse-issue.mjs");
-  const card = renderJobCard(board.jobs[0], { dateLabel: "Jul 21, 2026" });
-  assert.match(card, /<p class="job-fresh">Verify on employer site<\/p>/);
-  assert.doesNotMatch(card, /From /);
-  assert.match(jobsJs, /<p class="job-fresh">Verify on employer site<\/p>/);
-  assert.doesNotMatch(jobsJs, /issue · Verify|Source issue/);
+  const source = ["escapeHtml", "payDisclosed", "card"].map((name) => {
+    const found = jobsJs.match(new RegExp(`  function ${name}\\([\\s\\S]*?\\n  }`));
+    assert.ok(found, name);
+    return found[0];
+  });
+  return { page: renderJobCard, board: new Function(`${source.join("\n")}\nreturn card;`)() };
+}
+
+const cardText = (html) => html.replace(/<[^>]+>/g, "\n").split("\n").map((line) => line.trim()).filter(Boolean);
+
+test("every job card shows only employer, title, location, band, disclosed pay, and Sourced", async () => {
+  for (const [name, render] of Object.entries(await cardRenderers())) {
+    assert.deepEqual(
+      cardText(render(fullJob)),
+      ["Example Aviation", "Captain, Citation", "Phoenix, AZ · KPHX", "Middle Time", "$150,000", "Sourced"],
+      name
+    );
+    assert.deepEqual(cardText(render(bareJob)), ["Example Aviation", "Pilot", "Sourced"], name);
+    assert.doesNotMatch(render({ ...fullJob, payUnit: "bonus" }), /150,000/, name);
+    assert.match(render(fullJob), /href="https:\/\/example\.com\/apply" target="_blank" rel="noopener noreferrer">Sourced</, name);
+  }
+  assert.doesNotMatch(jobsJs, /Base not listed|Pay not listed|Verify on employer site|issue · Verify|Source issue/);
   assert.match(jobsPage, /Every listing names the operator and links directly to their application page\./);
   assert.doesNotMatch(jobsPage, /published Tarmac Time issues/);
+});
+
+test("the jobs.js version tag on the jobs page matches the file", () => {
+  // Cloudflare and browsers keep jobs.js for hours, so a changed file needs a new address.
+  const tag = createHash("sha1").update(`blob ${Buffer.byteLength(jobsJs)}\0${jobsJs}`).digest("hex").slice(0, 8);
+  assert.ok(jobsPage.includes(`src="/jobs.js?v=${tag}"`), `jobs.js changed: set its tag in jobs/index.html to ?v=${tag}`);
 });
 
 test("hero subline and metadata are jobs-first", () => {

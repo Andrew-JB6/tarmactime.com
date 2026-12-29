@@ -550,35 +550,31 @@ function renderLinks(line, publicSlugs) {
   });
 }
 
-export function renderJobCard(job, options = {}) {
-  const icao = (job.location || "").includes(job.icao) ? "" : job.icao;
-  const loc = [job.location, icao].filter(Boolean).join(" · ") || "Base not listed";
-  const pay = job.payText ? job.payText : "Pay not listed";
-  const badges = [
-    job.bandLabel,
-    job.operation,
-    ...(job.aircraftNames || []),
-    job.seat,
-  ].filter(Boolean);
-  const reqs = (job.requirements || []).slice(0, 6).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+// The one card for the homepage and every landing page. card() in jobs.js draws the same fields.
+// A field the employer did not give is left out, with no filler in its place.
+export function renderJobCard(job, { reveal = false } = {}) {
+  const location = job.location || "";
+  const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
+  const loc = [location, icao].filter(Boolean).join(" · ");
+  const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
   const apply = job.applyUrl
-    ? `<a class="btn btn-gold" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
+    ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
     : `<span class="muted">Apply link not listed</span>`;
-  return `<article class="job-card" data-job="${escapeHtml(job.slug)}">
-      <div class="job-card-top">
-        <h3 class="job-title">${escapeHtml(job.title)}</h3>
-        <p class="job-employer">${escapeHtml(job.employer)}</p>
-      </div>
-      <p class="job-meta">${escapeHtml(loc)}</p>
-      <div class="badge-row">${badges.map((badge) => `<span class="badge">${escapeHtml(badge)}</span>`).join("")}</div>
-      ${job.hoursText ? `<p class="job-hours">${escapeHtml(job.hoursText)}</p>` : ""}
-      ${reqs ? `<ul class="job-reqs">${reqs}</ul>` : ""}
-      <p class="job-pay">${escapeHtml(pay)}</p>
-      <p class="job-fresh">Verify on employer site</p>
-      <div class="job-actions">
-        ${apply}
-      </div>
-    </article>`;
+  const lines = [
+    `<article class="job-card home-job-card${reveal ? " reveal" : ""}" data-job="${escapeHtml(job.slug)}">`,
+    `            <div class="job-card-top">`,
+    `              <p class="job-employer">${escapeHtml(job.employer)}</p>`,
+    `              <h3 class="job-title">${escapeHtml(job.title)}</h3>`,
+    `            </div>`,
+  ];
+  if (loc) lines.push(`            <p class="job-meta">${escapeHtml(loc)}</p>`);
+  if (job.bandLabel) lines.push(`            <p class="home-job-band">${escapeHtml(job.bandLabel)}</p>`);
+  lines.push(`            <div class="home-job-footer">`);
+  if (disclosed) lines.push(`              <p class="home-job-pay is-disclosed">${escapeHtml(job.payText)}</p>`);
+  lines.push(`              ${apply}`);
+  lines.push(`            </div>`);
+  lines.push(`          </article>`);
+  return lines.join("\n");
 }
 
 export function renderParsedIssue(parsed, post, options = {}) {
@@ -602,7 +598,7 @@ export function renderParsedIssue(parsed, post, options = {}) {
     if (section.type === "jobs") {
       if (!section.jobs.length) continue;
       const band = BANDS[section.band] || { label: section.title, hours: "" };
-      const cards = section.jobs.map((job) => renderJobCard(job, { dateLabel })).join("\n");
+      const cards = section.jobs.map((job) => renderJobCard(job)).join("\n");
       parts.push(`<section class="issue-section" id="${escapeHtml(section.band || "jobs")}">
         <h2>${escapeHtml(band.label)}${band.hours ? ` <span>${escapeHtml(band.hours)}</span>` : ""}</h2>
         <div class="job-grid">${cards}</div>

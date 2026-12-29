@@ -55,7 +55,7 @@ test("jet intro plays on every homepage load and then locks to #home-start", () 
   assert.doesNotMatch(home, /Direct operator listings|About Tarmac Time|Live board preview|>Explore</);
   assert.doesNotMatch(home, /Unlocked employer names and direct Sourced apply links/);
   assert.doesNotMatch(home, /Direct operator listing|Pay not listed|Base not listed|home-job-hours/);
-  assert.match(generateSite, /home-job-pay is-disclosed/);
+  assert.match(generateSite, /renderJobCard\(job, \{ reveal: true \}\)/);
   assert.doesNotMatch(generateSite, /Direct operator listing/);
 });
 
