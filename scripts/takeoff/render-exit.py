@@ -14,10 +14,12 @@ import sys
 import cv2
 import numpy as np
 
+from timeline import FPS, SPEED
+
 shape, master, matte_png, plate_npy, ground_npz, out = sys.argv[1:7]
 tall = shape == "tall"
-FPS = 60
 W, H = 1920, 1080
+# Times and speeds below are at the natural rate; SPEED is applied to the clock.
 SECONDS = 3.6 if tall else 3.1
 # The jet's speed on the master's last frame, so the hand-off has no visible join.
 RISE, GROW = 57.0, 0.05
@@ -33,7 +35,7 @@ sides = {
     name: {k: ground[f"{name}_{k}"] for k in ("x0", "loop", "n", "w", "dy", "join")}
     for name in ("left", "middle", "right")
 }
-horizon, horizon_speed = float(ground["horizon"]), float(ground["horizon_speed"])
+horizon, horizon_speed = float(ground["horizon"]), float(ground["horizon_speed"]) / SPEED
 alpha = cv2.imread(matte_png, 0).astype(np.float32)[..., None] / 255
 plate = np.load(plate_npy).astype(np.float32)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -163,11 +165,11 @@ while len(raw := reader.stdout.read(W * H * 6)) == W * H * 6:
     n += 1
 
 jet = np.dstack([last * alpha, alpha])
-for n in range(1, round(SECONDS * FPS) + 1):
-    t = n / FPS
+for n in range(1, round(SECONDS / SPEED * FPS) + 1):
+    t = n / FPS * SPEED
     frame = place_scene(scene(n, t))
     # Half-frame shutter, eased in so the first exit frame matches the sharp last one.
-    shutter = 0.5 / FPS * min(t / 0.5, 1)
+    shutter = 0.5 / FPS * SPEED * min(t / 0.5, 1)
     layer = np.zeros((out_h, out_w, 4), np.float32)
     for k in range(BLUR_STEPS):
         m = jet_matrix(max(0, t + shutter * ((k + 0.5) / BLUR_STEPS - 0.5)))

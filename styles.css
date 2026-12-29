@@ -874,7 +874,7 @@ html.motion-ready .takeoff-stage {
   z-index: 3;
   background: #0b0b0b;
   opacity: 0;
-  transition: opacity 800ms cubic-bezier(0.45, 0, 0.55, 1);
+  transition: opacity 550ms cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 .takeoff-stage.is-fading .takeoff-blackout {
@@ -888,7 +888,7 @@ html.motion-ready .takeoff-stage {
   margin: 0 auto;
   padding-top: clamp(74px, 9.5vh, 100px);
   text-align: center;
-  transition: opacity 600ms ease, transform 900ms ease-out;
+  transition: opacity 400ms ease, transform 600ms ease-out;
 }
 
 .takeoff-stage.is-rotating .takeoff-copy {

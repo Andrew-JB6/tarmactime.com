@@ -17,6 +17,6 @@ wait
 for size in 1080p tall; do
   still() { ffmpeg -v error -y -i "$out/takeoff-$size.mp4" -vf "select=eq(n\,$1),scale=in_color_matrix=bt709:in_range=tv,format=rgb24" -frames:v 1 "${@:3}" "$2"; }
   still 0 "$out/takeoff-$size-poster.webp" -quality 92
-  still 110 "$out/takeoff-$size-still.webp" -quality 88
+  still 73 "$out/takeoff-$size-still.webp" -quality 88
 done
 ffmpeg -v error -y -i "$out/takeoff-1080p-poster.webp" -q:v 4 "$out/takeoff-1080p-poster.jpg"

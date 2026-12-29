@@ -13,8 +13,8 @@
   var STALL_MS = 1500;
   var LEAVE_MS = 520;
   // Seconds into the clip when the nose lifts, and before its end when the empty runway fades to black.
-  var ROTATE_AT = 1.75;
-  var FADE_BEFORE_END = 0.8;
+  var ROTATE_AT = 1.15;
+  var FADE_BEFORE_END = 0.55;
   var HURRY_RATE = 1.75;
   var ticking = false;
   var introStarted = false;
