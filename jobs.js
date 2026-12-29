@@ -34,6 +34,7 @@
     boeing: "Boeing",
     sabre: "Sabre",
     global: "Global",
+    hondajet: "HondaJet",
   };
   var BAND_LABELS = {
     "low-time": "Low Time",
