@@ -61,7 +61,7 @@ Apex `A` records, all four:
 
 ## Search
 
-The homepage, `/jobs/`, time-band, aircraft, and resource pages are public. Past issues (`/archive/` and the public `/issue/<slug>/` pages), `/contract-jobs/`, `/operators/`, and `/criteria/` have been removed. An issue published more than 30 days ago is still parsed for its job listings, but no public issue page is written. The unlinked `/issue/` subscriber reader and the `/latest/` shortcut have also been removed, along with `gate.js`, which only the reader used. The homepage leads with pilot jobs and an Open positions link, then a "What is Tarmac Time?" overview, and ends with an optional email signup. Search and filters live on `/jobs/`.
+The homepage, `/jobs/`, time-band, aircraft, and resource pages are public. Past issues (`/archive/` and the public `/issue/<slug>/` pages), `/contract-jobs/`, `/operators/`, and `/criteria/` have been removed. An issue published more than 30 days ago is still parsed for its job listings, but no public issue page is written. The unlinked `/issue/` subscriber reader and the `/latest/` shortcut have also been removed, along with `gate.js`, which only the reader used. The homepage leads with pilot jobs and an Open positions link, then browse-by-flight-time cards, a "What is Tarmac Time?" overview, a short featured-jobs preview, and an optional email signup. Search and filters live on `/jobs/`.
 
 `scripts/build-public-pages.mjs` reads the public list at `https://tarmactime-signup.tarmactime.workers.dev/posts` and saves it to `data/posts.json`, which stands in for that list if the request fails. That list does not include issue bodies. For each issue older than 30 days, the script asks the beehiiv API for `free_rss_content` (`data.content.free.rss`). If the API key is missing, the script rebuilds from the issue HTML committed in `data/issue-sources/`. It writes `data/jobs.json`, the SEO landing pages, and `sitemap.xml`. It does not write `/archive/`, `/issue/<slug>/`, `/contract-jobs/`, `/operators/`, or `/criteria/`, and it never writes `/issue/` or `/latest/`.
 
@@ -70,6 +70,15 @@ The API key is `BEEHIIV_API_KEY`, the same key already stored as a Worker secret
 GitHub Actions runs that script every day, and when `main` changes the script or those pages. The workflow commits the result to `main`. In the repository settings, Actions needs permission to write to `main`. You can also run the workflow by hand from the Actions tab.
 
 `robots.txt` keeps the GitHub Pages content-signal comments, allows crawling, and names `https://tarmactime.com/sitemap.xml`.
+
+## How jobs come and go
+
+Nothing here uses AI, so the daily refresh costs no tokens.
+
+- **New jobs** come from the newsletter. Write each one as `Title — Employer · City, ST (KXXX). 1,500 TT, ATP. Starting base $124,000. · Apply`, with "Apply" or "View job" linked, or in the older `Title | Employer | City` layout. Jobs under "Beyond the Cockpit" are left off the pilot board.
+- **The delay** before an issue's jobs reach the board is `ISSUE_DELAY_DAYS` in `.github/workflows/refresh-issues.yml`. It is 0, so jobs post at the next daily refresh. Mentions of 30 days above describe the script's default when that setting is absent.
+- **Closed jobs** come down after the employer's page says so on two separate days. A posting whose page cannot be confirmed comes down 45 days after it was last in an issue. One the employer's page still confirms stays up. The limits are at the top of `scripts/job-status.mjs`, and the last answer for each job is in `data/job-status.json`.
+- **If the newsletter layout changes** and an issue's jobs cannot be read, the workflow run fails and names the issue, and GitHub notifies the owner.
 
 ## Test
 

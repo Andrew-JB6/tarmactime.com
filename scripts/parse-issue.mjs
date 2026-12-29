@@ -26,7 +26,7 @@ const AIRCRAFT_FAMILIES = [
   { slug: "vision-jet", name: "Vision Jet", re: /\bvision jet\b|\bsf50\b/i },
   // "Falcon Field" is an airport, not a Dassault Falcon.
   { slug: "falcon", name: "Falcon", re: /\bfalcon\b(?!\s+field)/i },
-  { slug: "embraer", name: "Embraer", re: /\bemb-?\d+\b|\bembraer\b/i },
+  { slug: "embraer", name: "Embraer", re: /\bemb-?\d+\b|\bembraer\b|\berj-?\d+\b/i },
   // A Cherokee is a Piper, so it is not a Cessna.
   { slug: "cessna", name: "Cessna", re: /\bcessna\b|\bc-?172\b|\bc-?337\b|\bc-?414\b|\bskymaster\b/i },
   { slug: "beaver", name: "Beaver", re: /\bbeaver\b|\bdhc-?2\b/i },
@@ -35,7 +35,8 @@ const AIRCRAFT_FAMILIES = [
   { slug: "crj", name: "CRJ", re: /\bcrj-?\d{0,3}\b/i },
   { slug: "boeing", name: "Boeing", re: /\bb737\b|\bboeing\b/i },
   { slug: "sabre", name: "Sabre", re: /\bsabre\b/i },
-  { slug: "global", name: "Global", re: /\bglobal\s?\d{3,4}\b/i },
+  { slug: "global", name: "Global", re: /\bglobal\s?\d{3,4}\b|\bbombardier global\b/i },
+  { slug: "hondajet", name: "HondaJet", re: /\bhonda\s?jet\b|\bha-?420\b/i },
 ];
 
 const STATE_NAMES = {
@@ -53,6 +54,7 @@ const STATE_NAMES = {
 };
 
 const APPLY_LABEL = /^(apply|apply here|career page|apply now)$/i;
+const INLINE_APPLY_LABEL = /^(view job|view posting|apply|apply here|apply now)$/i;
 
 export function decodeEntities(value) {
   return String(value)
@@ -135,6 +137,10 @@ function detectSection(line) {
   if (/^high time\b/i.test(text) && text.length < 60 && !/total hours/i.test(text)) {
     return { type: "jobs", band: "high-time", title: "High Time" };
   }
+  // Headings used by the holiday issues, which name the bands in words.
+  if (/^for those building time$/i.test(text)) return { type: "jobs", band: "low-time", title: "Low Time" };
+  if (/^mid-?career$/i.test(text)) return { type: "jobs", band: "middle-time", title: "Middle Time" };
+  if (/^senior seats$/i.test(text)) return { type: "jobs", band: "high-time", title: "High Time" };
   if (/how (we |i )?rank jobs|how jobs are ranked|tarmac time criteria/i.test(text)) {
     return { type: "criteria", title: "How jobs are ranked" };
   }
@@ -173,6 +179,60 @@ function splitTitle(raw) {
     employer: parts[1] || "",
     location: parts.slice(2).join(" · "),
   };
+}
+
+// Issues since November 2026 put a whole posting on one line:
+//   Title — Employer · City, ST (KXXX), 1,500 TT, $89k–$125k · View job
+//   Title — Employer · City, ST. 1,500 TT, ATP. Starting base $124,000. · Apply
+export function parseInlineJob(line) {
+  const link = extractLinks(line).find((item) => INLINE_APPLY_LABEL.test(item.label) && /^https?:/i.test(item.href));
+  if (!link) return null;
+  const [heading, ...rest] = lineText(line).split(/\s+·\s+/);
+  const dash = heading.lastIndexOf(" — ");
+  if (dash < 1 || heading.length > 160 || !rest.length) return null;
+  if (INLINE_APPLY_LABEL.test(rest[rest.length - 1])) rest.pop();
+  const details = rest.join(". ").trim();
+  // "City, ST (KXXX)" when there is one. Otherwise everything before the first sentence or number.
+  const place =
+    details.match(/^[^$]{2,60}?,\s*[A-Z]{2}\b(?:\s*\([^)]*\))?/) ||
+    details.match(/^.+?(?=,\s+\$?\d|\.\s+[A-Z\d$]|\.?$)/);
+  const location = place ? place[0].trim() : "";
+  const items = details
+    .slice(place ? place[0].length : 0)
+    .split(/(?<=[a-z0-9)]|[A-Z]{2})\.\s+(?=[A-Z0-9$])/)
+    .map((item) => item.replace(/^[\s,.;]+|[\s,.;]+$/g, ""))
+    .filter((item) => item && !/^pay not listed$/i.test(item));
+  const requirements = [];
+  let payLine = "";
+  for (const sentence of items) {
+    for (const item of sentence.split(/,\s+/)) {
+      if (!item || /^aircraft$/i.test(item)) continue;
+      if (/\$\s*\d/.test(item)) payLine = payLine || item;
+      else requirements.push(item.replace(/^and\s+/i, ""));
+    }
+  }
+  return {
+    title: heading.slice(0, dash).trim(),
+    employer: heading.slice(dash + 3).trim(),
+    location,
+    requirements,
+    payLine: payLine
+      .replace(/\$\s*(\d+)k\b/gi, "$$$1,000")
+      .replace(/\/\s*hr\b|\ban hour\b/gi, "/hour"),
+    applyUrl: stripUtm(link.href),
+  };
+}
+
+// "1,500 TT" and "700–1,100 TT". The lower figure is the minimum.
+function parseTotalTime(text) {
+  const match = text.match(/\b(\d[\d,]*)(?:\s*[–-]\s*\d[\d,]*)?\+?\s*TT\b/);
+  return match ? Number(match[1].replace(/,/g, "")) : null;
+}
+
+function bandForHours(hours) {
+  if (hours == null) return "";
+  if (hours <= 1000) return "low-time";
+  return hours <= 2000 ? "middle-time" : "high-time";
 }
 
 function looksLikePlace(text) {
@@ -246,7 +306,7 @@ function parseOperation(text) {
 
 function parseSeat(title) {
   if (/\bchief pilot\b/i.test(title)) return "Chief Pilot";
-  const captain = /\bcaptain\b|\bpic\b/i.test(title);
+  const captain = /\bcaptain\b|\bpic\b|\bpilot[- ]in[- ]command\b/i.test(title);
   const firstOfficer = /\bfirst officer\b|\bfo\b|\bsic\b|\bsecond[- ]in[- ]command\b|\bco-?pilot\b/i.test(title);
   // A title that names both seats does not say which one this card is.
   if (captain && firstOfficer) return "";
@@ -337,6 +397,51 @@ export function parseIssueHtml(html, post = {}) {
     if (section && (section.type !== "jobs" || text.length < 90)) {
       pushSection();
       current = { type: section.type, title: section.title, band: section.band || "", lines: [], jobs: [] };
+      i += 1;
+      continue;
+    }
+
+    // Beyond the Cockpit and the news section are not pilot jobs.
+    const inline = ["jobs", "intro"].includes(current.type) ? parseInlineJob(raw) : null;
+    if (inline) {
+      const { title, employer, location, requirements, payLine, applyUrl } = inline;
+      const blob = [title, location, ...requirements].join(" · ");
+      const loc = parseLocation(location, "");
+      const pay = parsePay(payLine ? `Salary: ${payLine}` : "");
+      const aircraft = parseAircraft(blob);
+      const minHours = parseTotalTime(requirements.join(" · "));
+      const band = current.band || bandForHours(minHours);
+      const job = {
+        title,
+        employer,
+        location: loc.location,
+        state: loc.state,
+        icao: loc.icao,
+        band,
+        bandLabel: band ? BANDS[band].label : "",
+        operation: parseOperation(blob),
+        aircraftFamilies: aircraft.map((item) => item.slug),
+        aircraftNames: aircraft.map((item) => item.name),
+        aircraftModel: aircraft[0] ? aircraft[0].name : "",
+        seat: parseSeat(title),
+        rotation: parseRotation(blob),
+        minHours,
+        hoursText: requirements.find((item) => /\bTT\b/.test(item)) || "",
+        requirements,
+        certs: certsFrom(requirements),
+        notes: "",
+        ...pay,
+        applyUrl,
+        applyLabel: "Sourced",
+        issueId: post.id || "",
+        issueSlug: post.slug || "",
+        issueTitle: post.title || "",
+        issueDate: post.publish_date || "",
+      };
+      job.slug = jobSlug(job, usedSlugs);
+      job.id = job.slug;
+      current.jobs.push(job);
+      jobs.push(job);
       i += 1;
       continue;
     }
@@ -446,7 +551,8 @@ function renderLinks(line, publicSlugs) {
 }
 
 export function renderJobCard(job, options = {}) {
-  const loc = [job.location, job.icao].filter(Boolean).join(" · ") || "Base not listed";
+  const icao = (job.location || "").includes(job.icao) ? "" : job.icao;
+  const loc = [job.location, icao].filter(Boolean).join(" · ") || "Base not listed";
   const pay = job.payText ? job.payText : "Pay not listed";
   const badges = [
     job.bandLabel,
@@ -536,11 +642,27 @@ function mergeJob(primary, secondary) {
   return merged;
 }
 
+// Paylocity prints one posting under several addresses; the number identifies it.
+export function postingKey(applyUrl) {
+  const paylocity = String(applyUrl || "").match(/recruiting\.paylocity\.com\/recruiting\/jobs\/details\/(\d+)/i);
+  return paylocity ? `paylocity:${paylocity[1]}` : applyUrl || "";
+}
+
 export function uniqueJobs(jobs) {
   const seen = new Map();
+  // A later issue may reword a title ("Citation XLS SIC", "Second-in-Command, Citation XLS+").
+  // The same link, seat, and aircraft in two different issues is one posting.
+  const reworded = new Map();
   for (const job of jobs) {
-    const key =
-      (job.applyUrl || "") + "|" + job.title.toLowerCase() + "|" + canonicalEmployer(job.employer).toLowerCase();
+    const url = postingKey(job.applyUrl);
+    let key = url + "|" + job.title.toLowerCase() + "|" + canonicalEmployer(job.employer).toLowerCase();
+    const families = (job.aircraftFamilies || []).join(",");
+    const loose = url && job.seat && families ? `${url}|${job.seat}|${families}` : "";
+    if (loose && !seen.has(key)) {
+      const known = reworded.get(loose);
+      if (known && known.issueId !== job.issueId) key = known.key;
+      else if (!known) reworded.set(loose, { key, issueId: job.issueId });
+    }
     const prev = seen.get(key);
     if (!prev) {
       seen.set(key, { ...job, alsoListedIn: [] });

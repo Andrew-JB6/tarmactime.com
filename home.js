@@ -8,17 +8,16 @@
   var stage = document.querySelector(".takeoff-stage");
   var canvas = document.querySelector(".takeoff-canvas");
   var copy = document.querySelector(".takeoff-copy");
-  var foot = document.querySelector(".takeoff-foot");
   var blackout = document.querySelector(".takeoff-blackout");
   var homeStart = document.getElementById("home-start");
   var FRAME_COUNT = 62;
   var TAXI_END = 27;
   var TAXI_MS = 1500;
+  var HOLD_MS = 2500;
+  var CLIMB_MS = 1700;
   var DAMPING_MS = 75;
   var CATCH_UP_FPS = 60;
   var FADE_START = 0.65;
-  // The whole frame drifts up evenly across the scrolled climb, scaled about the runway horizon.
-  // Keep it linear: the footage already climbs at a constant rate, so easing here reads as a speed-up.
   var MOMENTUM_SCALE = 0.05;
   var MOMENTUM_LIFT = 0.025;
   var HORIZON_Y = 424 / 576;
@@ -31,54 +30,18 @@
   var taxiPlaying = false;
   var taxiElapsed = 0;
   var lastTick = 0;
-  var scrollTakenOver = false;
+  var introStarted = false;
+  var introComplete = false;
+  var climbPlaying = false;
+  var climbElapsed = 0;
+  var scrollBoost = 0;
+  var holdTimer = 0;
   var pointerX = window.innerWidth / 2;
   var pointerY = window.innerHeight / 3;
   var pointerQueued = false;
   var ctx = canvas ? canvas.getContext("2d") : null;
-  var INTRO_SEEN_KEY = "tarmac-intro-seen";
-  var introSkipped = root.classList.contains("intro-skipped");
+  var touchStartY = 0;
 
-  function markIntroSeen() {
-    try {
-      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-    } catch (e) {}
-  }
-
-  function introAlreadySeen() {
-    try {
-      return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function applyIntroSkip() {
-    introSkipped = true;
-    root.classList.add("intro-skipped");
-    root.classList.remove("intro-at-top");
-    markIntroSeen();
-    if (header) {
-      header.removeAttribute("aria-hidden");
-      header.removeAttribute("inert");
-    }
-  }
-
-  function skipIntroAndShowStart(keepJoinHash) {
-    applyIntroSkip();
-    if (keepJoinHash && location.hash === "#join") {
-      var join = document.getElementById("join");
-      if (join) join.scrollIntoView();
-      updateScroll();
-      return;
-    }
-    window.scrollTo(0, 0);
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-    updateScroll();
-  }
-
-  // Phones keep the lighter 1024x576 frames; screens wider than 768px get 1920x1080.
-  // Decided once at load so a resize or rotation never downloads a second frame set.
   var desktopFrames = window.matchMedia("(min-width: 769px)").matches;
   function frameSrc(index) {
     var dir = desktopFrames ? "/assets/takeoff-1080p/f-" : "/assets/takeoff/f-";
@@ -96,38 +59,64 @@
     });
   }
 
-  function setFinalCounts() {
-    document.querySelectorAll("[data-count]").forEach(function (node) {
-      var target = Number(node.getAttribute("data-count"));
-      var suffix = node.getAttribute("data-suffix") || "";
-      if (!Number.isFinite(target)) return;
-      node.textContent = String(target) + suffix;
-    });
+  function lockIntroScroll() {
+    root.classList.add("intro-playing");
+    root.classList.add("intro-at-top");
+    if (header) {
+      header.setAttribute("aria-hidden", "true");
+      header.setAttribute("inert", "");
+    }
   }
 
-  function countUp(node) {
-    if (node.dataset.counted === "1") return;
-    node.dataset.counted = "1";
-    var target = Number(node.getAttribute("data-count"));
-    var suffix = node.getAttribute("data-suffix") || "";
-    if (!Number.isFinite(target) || reduce) {
-      node.textContent = String(target) + suffix;
-      return;
+  function finishIntro() {
+    if (introComplete) return;
+    introComplete = true;
+    introStarted = true;
+    taxiPlaying = false;
+    climbPlaying = false;
+    if (holdTimer) {
+      window.clearTimeout(holdTimer);
+      holdTimer = 0;
     }
-    var start = performance.now();
-    function frame(now) {
-      var t = Math.min(1, (now - start) / 900);
-      var eased = 1 - Math.pow(1 - t, 3);
-      node.textContent = String(Math.round(target * eased)) + suffix;
-      if (t < 1) requestAnimationFrame(frame);
+    root.classList.add("intro-leaving");
+    root.classList.remove("intro-at-top");
+    if (header) {
+      header.removeAttribute("aria-hidden");
+      header.removeAttribute("inert");
     }
-    requestAnimationFrame(frame);
+    if (blackout) blackout.style.opacity = "0";
+    window.setTimeout(function () {
+      root.classList.remove("intro-playing");
+      root.classList.remove("intro-leaving");
+      root.classList.add("intro-complete");
+      window.scrollTo(0, 0);
+      if (location.hash === "#join") {
+        var join = document.getElementById("join");
+        if (join) join.scrollIntoView();
+      } else if (location.hash && location.hash !== "#main" && location.hash !== "#top") {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      updateScroll();
+    }, reduce ? 0 : 320);
   }
 
-  function introProgress() {
-    if (!intro || introSkipped) return 0;
-    var max = Math.max(1, intro.offsetHeight - window.innerHeight);
-    return Math.min(1, Math.max(0, (window.scrollY - intro.offsetTop) / max));
+  function startIntroMotion() {
+    if (introStarted || introComplete || reduce) return;
+    introStarted = true;
+    taxiPlaying = true;
+    taxiElapsed = 0;
+    climbPlaying = false;
+    climbElapsed = 0;
+    if (holdTimer) {
+      window.clearTimeout(holdTimer);
+      holdTimer = 0;
+    }
+    requestDraw();
+  }
+
+  function climbProgress() {
+    var auto = Math.min(1, climbElapsed / CLIMB_MS);
+    return Math.min(1, Math.max(auto, scrollBoost));
   }
 
   function resizeCanvas() {
@@ -153,15 +142,34 @@
     var image = frames[rounded];
     var width = stage.clientWidth;
     var height = stage.clientHeight;
-    var cover = Math.max(width / image.naturalWidth, height / image.naturalHeight) * 1.16;
+    var portrait = height > width;
+    var cover = portrait
+      ? Math.min((width * 0.98) / image.naturalWidth, (height * 0.62) / image.naturalHeight)
+      : Math.max(width / image.naturalWidth, height / image.naturalHeight) * 1.16;
     var baseHeight = image.naturalHeight * cover;
-    var zoom = 1 + MOMENTUM_SCALE * momentum;
+    var zoom = portrait ? 1 : 1 + MOMENTUM_SCALE * momentum;
     var drawWidth = image.naturalWidth * cover * zoom;
     var drawHeight = baseHeight * zoom;
     var dx = (width - drawWidth) * 0.5;
-    var dy = -baseHeight * (HORIZON_Y * (zoom - 1) + MOMENTUM_LIFT * momentum);
-    ctx.clearRect(0, 0, width, height);
+    var dy = portrait
+      ? (height - drawHeight) * 0.58
+      : -baseHeight * (HORIZON_Y * (zoom - 1) + MOMENTUM_LIFT * momentum);
+    ctx.fillStyle = "#0b0b0b";
+    ctx.fillRect(0, 0, width, height);
     ctx.drawImage(image, dx, dy, drawWidth, drawHeight);
+    if (portrait) {
+      var fade = Math.max(36, drawHeight * 0.22);
+      var topFade = ctx.createLinearGradient(0, dy, 0, dy + fade);
+      topFade.addColorStop(0, "rgba(11,11,11,1)");
+      topFade.addColorStop(1, "rgba(11,11,11,0)");
+      ctx.fillStyle = topFade;
+      ctx.fillRect(0, dy, width, fade);
+      var botFade = ctx.createLinearGradient(0, dy + drawHeight - fade, 0, dy + drawHeight);
+      botFade.addColorStop(0, "rgba(11,11,11,0)");
+      botFade.addColorStop(1, "rgba(11,11,11,1)");
+      ctx.fillStyle = botFade;
+      ctx.fillRect(0, dy + drawHeight - fade, width, fade);
+    }
     drawnFrame = key;
     canvas.dataset.frame = String(rounded + 1);
     canvas.dataset.momentum = momentum.toFixed(3);
@@ -192,17 +200,24 @@
     var dt = lastTick ? Math.min(50, now - lastTick) : 1000 / 60;
     lastTick = now;
     if (taxiPlaying) targetFrame = taxiTarget(taxiElapsed + dt);
+    else if (climbPlaying) targetFrame = TAXI_END + climbProgress() * (FRAME_COUNT - 1 - TAXI_END);
     var delta = targetFrame - displayedFrame;
     var step = delta * (1 - Math.exp(-dt / DAMPING_MS));
-    // Scrolling mid-taxi leaves a long way to catch up; play those frames instead of skipping them.
     if (displayedFrame < TAXI_END) step = Math.min(step, (CATCH_UP_FPS * dt) / 1000);
     var next = Math.abs(delta) < 0.05 ? targetFrame : displayedFrame + step;
     displayedFrame = holdForDecode(next);
-    // The taxi clock waits for frames that are still downloading, so a slow network never skips ahead.
     if (taxiPlaying && displayedFrame === next) taxiElapsed += dt;
+    if (climbPlaying && displayedFrame === next) climbElapsed += dt;
     drawFrame(displayedFrame);
-    if (taxiPlaying && taxiElapsed >= TAXI_MS && displayedFrame === TAXI_END) taxiPlaying = false;
-    if (displayedFrame !== targetFrame || taxiPlaying) {
+    if (taxiPlaying && taxiElapsed >= TAXI_MS && displayedFrame >= TAXI_END - 0.05) {
+      taxiPlaying = false;
+      climbPlaying = true;
+    }
+    if (climbPlaying && climbProgress() >= 1 && displayedFrame >= FRAME_COUNT - 1.05) {
+      climbPlaying = false;
+      finishIntro();
+    }
+    if (!introComplete && (displayedFrame !== targetFrame || taxiPlaying || climbPlaying)) {
       requestAnimationFrame(tickFrames);
     } else {
       drawing = false;
@@ -211,7 +226,7 @@
   }
 
   function requestDraw() {
-    if (drawing || reduce) return;
+    if (drawing || reduce || introComplete) return;
     drawing = true;
     requestAnimationFrame(tickFrames);
   }
@@ -254,60 +269,44 @@
       });
   }
 
-  function updateIntro(progress) {
-    if (!intro || reduce || introSkipped) return;
-    if (progress > 0.001) {
-      if (!scrollTakenOver) {
-        // First scroll: start the 1.5 s taxi-up from frame 1 (it used to autoplay on load).
-        scrollTakenOver = true;
-        taxiPlaying = true;
-        taxiElapsed = 0;
-      }
-      if (!taxiPlaying || progress * (FRAME_COUNT - 1 - TAXI_END) > 0.5) {
-        // Once the taxi-up has finished, or the scroll is already past it, the scroll drives the climb.
-        taxiPlaying = false;
-        targetFrame = TAXI_END + progress * (FRAME_COUNT - 1 - TAXI_END);
-      }
-    } else if (scrollTakenOver && !taxiPlaying) {
-      // Back at the top after the taxi-up finished: rest on the end of the taxi, as before.
-      targetFrame = TAXI_END;
-    } else if (!scrollTakenOver) {
-      // Before any scroll the jet stays on frame 1.
-      targetFrame = 0;
+  function updateIntroVisuals() {
+    if (!intro || reduce || introComplete) return;
+    var progress = 0;
+    if (climbPlaying || displayedFrame > TAXI_END) {
+      progress = Math.max(0, (displayedFrame - TAXI_END) / (FRAME_COUNT - 1 - TAXI_END));
     }
-    requestDraw();
     var copyFade = progress <= 0.04 ? 0 : Math.min(1, (progress - 0.04) / 0.22);
     if (copy) {
       copy.style.opacity = String(1 - copyFade);
       copy.style.transform = "translateY(" + (-28 * copyFade).toFixed(2) + "px)";
       copy.style.filter = "blur(" + (6 * copyFade).toFixed(2) + "px)";
     }
-    if (foot) foot.style.opacity = String(1 - copyFade);
     var fade = Math.max(0, Math.min(1, (progress - FADE_START) / (1 - FADE_START)));
     var black = 0.5 - 0.5 * Math.cos(Math.PI * fade);
     if (blackout) blackout.style.opacity = String(black);
   }
 
-  // The opening jet screen has no top bar. It fades back in once #home-start arrives
-  // (scrolling through the takeoff, Skip intro, or a /#join link). The class lives on
-  // <html>, which only gets "js" when scripts run, so without JS the bar stays visible.
+  function advanceFromUser(amount) {
+    if (introComplete || reduce) return;
+    if (!introStarted) startIntroMotion();
+    if (climbPlaying || (!taxiPlaying && introStarted)) {
+      scrollBoost = Math.min(1, scrollBoost + Math.max(0.04, amount));
+      climbPlaying = true;
+      requestDraw();
+    }
+  }
+
   function updateIntroHeader() {
     if (!header || !homeStart) return;
-    if (introSkipped) {
-      applyIntroSkip();
-      return;
-    }
-    var revealAt = (header.offsetHeight || 69) + 32;
-    var onIntro = homeStart.getBoundingClientRect().top > revealAt;
-    if (!onIntro) markIntroSeen();
-    root.classList.toggle("intro-at-top", onIntro);
-    if (onIntro) {
-      header.setAttribute("aria-hidden", "true");
-      header.setAttribute("inert", "");
-    } else {
+    if (introComplete) {
       header.removeAttribute("aria-hidden");
       header.removeAttribute("inert");
+      root.classList.remove("intro-at-top");
+      return;
     }
+    root.classList.add("intro-at-top");
+    header.setAttribute("aria-hidden", "true");
+    header.setAttribute("inert", "");
   }
 
   function updateScroll() {
@@ -315,13 +314,17 @@
     var y = window.scrollY || 0;
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var frost = homeStart ? homeStart.getBoundingClientRect().top <= 140 : y > 40;
-    if (header) header.classList.toggle("is-frosted", frost);
+    if (header) header.classList.toggle("is-frosted", frost && introComplete);
     updateIntroHeader();
     if (progressBar) progressBar.style.transform = "scaleX(" + Math.min(1, y / max) + ")";
-    updateIntro(introProgress());
+    updateIntroVisuals();
   }
 
   function onScroll() {
+    if (!introComplete) {
+      window.scrollTo(0, 0);
+      return;
+    }
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(updateScroll);
@@ -341,26 +344,23 @@
     requestAnimationFrame(applyPointer);
   }
 
-  if (introSkipped) {
-    applyIntroSkip();
-    revealAll();
-    setFinalCounts();
-  } else if (reduce) {
+  if (reduce) {
     root.classList.add("reduce-motion");
+    finishIntro();
     revealAll();
-    setFinalCounts();
   } else {
     root.classList.add("motion-ready");
+    lockIntroScroll();
     document.querySelectorAll(".hero-word").forEach(function (word, index) {
       word.style.transitionDelay = index * 68 + "ms";
     });
     requestAnimationFrame(function () {
       root.classList.add("hero-in");
     });
-    // taxiPlaying stays false until the first scroll, so the jet holds on frame 1 when the page loads.
     preloadFrames();
     resizeCanvas();
     requestDraw();
+    holdTimer = window.setTimeout(startIntroMotion, HOLD_MS);
   }
 
   if ("IntersectionObserver" in window && !reduce) {
@@ -369,8 +369,6 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
-          entry.target.querySelectorAll("[data-count]").forEach(countUp);
-          if (entry.target.hasAttribute("data-count")) countUp(entry.target);
           observer.unobserve(entry.target);
         });
       },
@@ -379,46 +377,70 @@
     document.querySelectorAll(".home-page .job-card, .home-page .issue-link, .home-page .home-cta").forEach(function (node) {
       node.classList.add("reveal");
     });
-    document.querySelectorAll(".reveal, .kpi-strip").forEach(function (node) {
+    document.querySelectorAll(".reveal").forEach(function (node) {
       observer.observe(node);
     });
     window.setTimeout(function () {
       document.querySelectorAll(".reveal:not(.is-in)").forEach(function (node) {
         node.classList.add("is-in");
-        node.querySelectorAll("[data-count]").forEach(countUp);
       });
-      document.querySelectorAll(".kpi-strip [data-count]").forEach(countUp);
     }, 2400);
   } else {
     revealAll();
-    setFinalCounts();
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener(
+    "wheel",
+    function (event) {
+      if (introComplete) return;
+      event.preventDefault();
+      advanceFromUser(Math.min(0.18, Math.abs(event.deltaY) / 900));
+    },
+    { passive: false }
+  );
+  window.addEventListener(
+    "touchstart",
+    function (event) {
+      if (introComplete || !event.touches[0]) return;
+      touchStartY = event.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    "touchmove",
+    function (event) {
+      if (introComplete || !event.touches[0]) return;
+      event.preventDefault();
+      var dy = touchStartY - event.touches[0].clientY;
+      if (Math.abs(dy) > 8) advanceFromUser(Math.min(0.16, Math.abs(dy) / 700));
+    },
+    { passive: false }
+  );
+  window.addEventListener("keydown", function (event) {
+    if (introComplete) return;
+    if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      advanceFromUser(0.12);
+    }
+  });
   window.addEventListener("resize", function () {
-    if (!introSkipped) resizeCanvas();
+    if (!introComplete) resizeCanvas();
     updateScroll();
   });
   window.addEventListener("orientationchange", function () {
-    if (!introSkipped) resizeCanvas();
+    if (!introComplete) resizeCanvas();
     updateScroll();
   });
-  window.addEventListener("pageshow", function () {
-    if (introAlreadySeen() || introSkipped) skipIntroAndShowStart(true);
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) location.reload();
   });
   document.querySelectorAll('a.nav-brand[href="/"], a.footer-lockup[href="/"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
-      if (!introAlreadySeen() && root.classList.contains("intro-at-top")) return;
       event.preventDefault();
-      skipIntroAndShowStart();
+      location.reload();
     });
   });
-  var skipIntroLink = document.querySelector(".skip-intro");
-  if (skipIntroLink) {
-    skipIntroLink.addEventListener("click", function () {
-      markIntroSeen();
-    });
-  }
   updateScroll();
 
   if (finePointer && !reduce) {
