@@ -15,16 +15,6 @@ import {
   sanitizeIssueHtml,
 } from "./build-public-pages.mjs";
 
-// Homepage featured cards, kept stable across daily refreshes while each posting is still listed.
-const FEATURED_SLUGS = [
-  "pilot-first-officer-emb-120-berry-aviation",
-  "survey-pilot-208-fleet-revolution-geosystems",
-  "gulfstream-g200-sic-jet-linx",
-  "pc-12-bush-pilot-alaska-seaplanes",
-  "pc-24-captain-jet-aviation",
-  "challenger-300-captain-priester-aviation",
-];
-
 const EMPTY_GRID = `<p>No open postings here right now. <a href="/jobs/">See every open job</a>.</p>`;
 
 function replaceMarked(html, start, end, inner) {
@@ -285,16 +275,12 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
   const indexPath = path.join(root, "index.html");
   let indexHtml = await readFile(indexPath, "utf8");
 
-  const featured = FEATURED_SLUGS.map((slug) => jobs.find((job) => job.slug === slug)).filter(Boolean);
-  for (const job of jobs) {
-    if (featured.length >= 6) break;
-    if (!featured.includes(job)) featured.push(job);
-  }
+  // jobs runs from the newest issue to the oldest, so the homepage shows the six newest open jobs.
   indexHtml = replaceMarked(
     indexHtml,
     "<!-- jobs:start -->",
     "<!-- jobs:end -->",
-    featured.slice(0, 6).map((job) => renderJobCard(job, { reveal: true })).join("\n          ")
+    jobs.slice(0, 6).map((job) => renderJobCard(job, { reveal: true })).join("\n          ")
   );
   const bandCopy = {
     "low-time": {
