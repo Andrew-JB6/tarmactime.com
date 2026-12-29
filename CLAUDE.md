@@ -91,16 +91,7 @@ Keep ultra-clean. Every job card on the site shows only:
 
 Never show filler such as `Direct operator listing`, `Pay not listed`, `Base not listed`, `Verify on employer site`, badges, requirement lists, or hours lines. `renderJobCard()` in `scripts/parse-issue.mjs` draws the homepage and landing-page cards. `card()` in `jobs.js` draws the same fields on `/jobs/`. Change both together.
 
-Pinned featured slugs on the homepage, in order:
-
-1. `pilot-first-officer-emb-120-berry-aviation`
-2. `survey-pilot-208-fleet-revolution-geosystems`
-3. `gulfstream-g200-sic-jet-linx`
-4. `pc-12-bush-pilot-alaska-seaplanes`
-5. `pc-24-captain-jet-aviation`
-6. `challenger-300-captain-priester-aviation`
-
-If a pinned slug is missing from `data/jobs.json`, the generator fills from remaining jobs until there are 6 cards. On Dec 28, 2026 all six pinned jobs had closed, so every card was a fill-in.
+The homepage shows the six newest open jobs, picked automatically at each refresh. No jobs are pinned.
 
 ### Newsletter form
 
@@ -221,7 +212,7 @@ Current tracker tabs: `Overview`, `Weekly Log`, `Newsletter Issues`, `Acquisitio
 
 ### Social growth tracking (future)
 
-Add a `Social Growth` tab to the Google Sheet once Andrew specifies handles (Instagram `@tarmac.time`, LinkedIn, X, and any others).
+Add a `Social Growth` tab to the Google Sheet. Track Instagram `@tarmac.time` only. There is no X account.
 
 ## Repository layout
 
