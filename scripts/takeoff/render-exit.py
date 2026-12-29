@@ -20,15 +20,15 @@ shape, master, matte_png, plate_npy, ground_npz, out = sys.argv[1:7]
 tall = shape == "tall"
 W, H = 1920, 1080
 # Times and speeds below are at the natural rate; SPEED is applied to the clock.
-SECONDS = 2.8 if tall else 2.45
+SECONDS = 2.25 if tall else 2.0
 # The jet's speed on the master's last frame, so the hand-off has no visible join.
 RISE, GROW = 57.0, 0.05
 RISE_MORE, GROW_MORE, POWER = (125.0, 0.014, 2.6) if tall else (53.0, 0.018, 2.6)
-CLIMB = 1.5  # how much faster than that the jet climbs away; the runway and camera are unaffected
+CLIMB = 2.2  # how much faster than that the jet climbs away; the runway and camera are unaffected
 CLIMB_RAMP = 0.25  # seconds to build up to it, so the hand-off stays smooth
 TILT_SETTLE = 0.6 if tall else 1.1  # seconds for the upward tilt to ease off
 CENTER = (959.0, 500.0)
-BLUR_STEPS = 6
+BLUR_STEPS = 16
 PAGE = 11 / 255  # #0b0b0b
 
 ground = np.load(ground_npz)
