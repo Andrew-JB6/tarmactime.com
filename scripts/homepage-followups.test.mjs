@@ -72,3 +72,16 @@ test("homepage has no search bar and jobs board still filters by band query para
   assert.match(jobsJs, /if \(state\.band && job\.band !== state\.band\) return false/);
   assert.ok(board.jobs.some((job) => job.band === "low-time"));
 });
+
+test("one pill style covers every Sourced button", () => {
+  const rule = css.match(/\n\.home-job-footer \.home-job-apply \{([\s\S]*?)\n\}/)[1];
+  assert.match(rule, /border: 1px solid var\(--gold\);/);
+  assert.match(rule, /border-radius: 999px;/);
+  assert.match(rule, /background: transparent;/);
+  assert.match(rule, /\n  color: var\(--gold\);/);
+  assert.match(rule, /transition: background-color 0\.2s ease, color 0\.2s ease;/);
+  const filled = css.match(/\.home-job-apply:hover,\n[^{]*:focus-visible,\n[^{]*:active \{([\s\S]*?)\}/)[1];
+  assert.match(filled, /background: var\(--gold\);\s*color: var\(--ink\);/);
+  assert.match(css, /--gold: #c9a24a;/);
+  assert.match(css, /--ink: #0b0b0b;/);
+});

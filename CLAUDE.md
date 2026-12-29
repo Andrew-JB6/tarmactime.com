@@ -91,6 +91,8 @@ Keep ultra-clean. Every job card on the site shows only:
 
 Never show filler such as `Direct operator listing`, `Pay not listed`, `Base not listed`, `Verify on employer site`, badges, requirement lists, or hours lines. `renderJobCard()` in `scripts/parse-issue.mjs` draws the homepage and landing-page cards. `card()` in `jobs.js` draws the same fields on `/jobs/`. Change both together.
 
+Every `Sourced` button looks the same on every page: a pill with a gold `#C9A24A` outline and gold text. On hover, keyboard focus, and tap it fills gold with black `#0B0B0B` text over 0.2s. The one rule for it is `.home-job-footer .home-job-apply` at the end of `styles.css`.
+
 The homepage shows the six newest open jobs, picked automatically at each refresh. No jobs are pinned.
 
 ### Newsletter form
