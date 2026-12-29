@@ -100,17 +100,17 @@
     />
     <link
       rel="preload"
-      href="/assets/takeoff-720p-poster.webp"
+      href="/assets/takeoff-tall-poster.webp"
       as="image"
       type="image/webp"
-      media="(max-width: 768px)"
+      media="(orientation: portrait)"
     />
     <link
       rel="preload"
       href="/assets/takeoff-1080p-poster.webp"
       as="image"
       type="image/webp"
-      media="(min-width: 769px)"
+      media="(orientation: landscape)"
     />
     <link rel="stylesheet" href="/styles.css?v=20261229" />
     <script>
@@ -146,8 +146,8 @@
           <div class="takeoff-media">
             <picture>
               <source
-                media="(prefers-reduced-motion: reduce) and (max-width: 768px)"
-                srcset="/assets/takeoff-720p-still.webp"
+                media="(prefers-reduced-motion: reduce) and (orientation: portrait)"
+                srcset="/assets/takeoff-tall-still.webp"
                 type="image/webp"
               />
               <source
@@ -155,13 +155,13 @@
                 srcset="/assets/takeoff-1080p-still.webp"
                 type="image/webp"
               />
-              <source media="(max-width: 768px)" srcset="/assets/takeoff-720p-poster.webp" type="image/webp" />
+              <source media="(orientation: portrait)" srcset="/assets/takeoff-tall-poster.webp" type="image/webp" />
               <source srcset="/assets/takeoff-1080p-poster.webp" type="image/webp" />
               <img
                 class="takeoff-poster"
-                src="/assets/takeoff-720p-poster.jpg"
-                width="1280"
-                height="720"
+                src="/assets/takeoff-1080p-poster.jpg"
+                width="1920"
+                height="1080"
                 alt="Head-on business jet on a wet night runway"
               />
             </picture>

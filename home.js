@@ -7,13 +7,14 @@
   var stage = document.querySelector(".takeoff-stage");
   var video = document.querySelector(".takeoff-video");
   var homeStart = document.getElementById("home-start");
+  var upright = window.matchMedia("(orientation: portrait)");
   var HOLD_MS = 2500;
   var BUFFER_WAIT_MS = 2500;
   var STALL_MS = 1500;
   var LEAVE_MS = 520;
-  // Clip times, in seconds: the nose lifts, then the fade to black before the clip ends at 3.6.
+  // Seconds into the clip when the nose lifts, and before its end when the empty runway fades to black.
   var ROTATE_AT = 1.75;
-  var FADE_AT = 2.75;
+  var FADE_BEFORE_END = 0.8;
   var HURRY_RATE = 1.75;
   var ticking = false;
   var introStarted = false;
@@ -115,7 +116,7 @@
   function followClip() {
     if (introComplete) return;
     if (video.currentTime >= ROTATE_AT) stage.classList.add("is-rotating");
-    if (video.currentTime >= FADE_AT) stage.classList.add("is-fading");
+    if (video.currentTime >= video.duration - FADE_BEFORE_END) stage.classList.add("is-fading");
     requestAnimationFrame(followClip);
   }
 
@@ -135,9 +136,9 @@
       watchForStall();
       if (!document.hidden && video.paused && !video.ended) video.play().catch(finishIntro);
     });
-    video.src = window.matchMedia("(min-width: 769px)").matches
-      ? "/assets/takeoff-1080p.mp4"
-      : "/assets/takeoff-720p.mp4";
+    video.src = upright.matches ? "/assets/takeoff-tall.mp4" : "/assets/takeoff-1080p.mp4";
+    // The two clips are framed differently, so turning the phone mid-intro goes to the jobs.
+    if (upright.addEventListener) upright.addEventListener("change", finishIntro);
     video.preload = "auto";
     video.load();
   }

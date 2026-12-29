@@ -845,22 +845,15 @@ html.motion-ready .takeoff-stage {
   opacity: 1;
 }
 
-/* Upright screens show the whole jet, feathered into the black above and below. */
+/* Upright screens get a tall clip: the 16:9 scene sits 58% down, with open sky above for the climb-out. */
 @media (orientation: portrait) {
   .takeoff-media {
-    top: 58%;
+    top: auto;
+    bottom: calc(42% - 23.64vw);
     left: 0;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 9;
-    transform: translateY(-58%);
-  }
-
-  .takeoff-media::after {
-    content: "";
-    position: absolute;
-    inset: -1px 0;
-    background: linear-gradient(180deg, #0b0b0b 0%, rgba(11, 11, 11, 0) 22%, rgba(11, 11, 11, 0) 78%, #0b0b0b 100%);
+    aspect-ratio: 1080 / 1796;
   }
 }
 
