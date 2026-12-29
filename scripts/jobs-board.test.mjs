@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
 
 const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");
 const jobsJs = await readFile(new URL("../jobs.js", import.meta.url), "utf8");
@@ -151,4 +152,51 @@ test("homepage leads with jobs-first intro, unlocked featured cards, and seconda
   assert.doesNotMatch(homeBody, /Browse all \d+ roles/);
   assert.match(homeBody, /<label for="first-name">First name<\/label>/);
   assert.doesNotMatch(homeBody, /Optional<\/span>/);
+});
+
+// These run before every daily refresh, so they check the board's code and not which jobs happen to be open.
+function boardFunction(name) {
+  const source = jobsJs.match(new RegExp(`  function ${name}\\([\\s\\S]*?\\n  }`));
+  assert.ok(source, name);
+  return new Function(`${source[0]}\nreturn ${name};`)();
+}
+
+test("jobs filter sidebar drops Operation and keeps aircraft query values as slugs", () => {
+  assert.doesNotMatch(jobsPage, /filter-op|All operations|>Operation</);
+  assert.doesNotMatch(jobsJs, /filter-op/);
+  assert.match(jobsPage, /id="filter-aircraft"/);
+  assert.match(jobsPage, /id="filter-seat"/);
+  assert.match(jobsPage, /id="filter-state"/);
+  assert.match(jobsJs, /state\.op = p\.get\("op"\) \|\| ""/);
+  assert.match(jobsJs, /if \(state\.op && job\.operation !== state\.op\) return false/);
+  assert.match(jobsJs, /if \(state\.aircraft\) p\.set\("aircraft", state\.aircraft\)/);
+});
+
+test("every aircraft family the parser knows has the same display label on the board", () => {
+  for (const { slug, name } of AIRCRAFT_FAMILIES) {
+    assert.match(jobsJs, new RegExp(`(?:"${slug}"|\\b${slug}): "${name}"`), slug);
+  }
+  assert.match(jobsJs, /fillSelect\(\s*"filter-aircraft"[\s\S]*?state\.aircraft,\s*aircraftLabel\s*\)/);
+});
+
+test("Seat filter omits Contract Pilot while other seats stay selectable", () => {
+  const isSelectableSeat = boardFunction("isSelectableSeat");
+  for (const seat of ["Captain", "Chief Pilot", "First Officer", "Instructor"]) {
+    assert.equal(isSelectableSeat(seat), true, seat);
+  }
+  for (const seat of ["Contract", "Contract Pilot", "contract pilot", "", undefined]) {
+    assert.equal(isSelectableSeat(seat), false, String(seat));
+  }
+  assert.match(jobsJs, /return job\.seat;\s*\}\)\.filter\(isSelectableSeat\)/);
+  assert.doesNotMatch(jobsPage, /Contract Pilot/);
+});
+
+test("State filter is built from open postings and lists only two-letter codes", () => {
+  const isSelectableState = boardFunction("isSelectableState");
+  for (const code of ["AZ", "TX", "ON"]) assert.equal(isSelectableState(code), true, code);
+  for (const value of ["", undefined, "Texas", "tx", "AZ, CA", "Base not listed"]) {
+    assert.equal(isSelectableState(value), false, String(value));
+  }
+  assert.match(jobsJs, /return job\.state;\s*\}\)\.filter\(isSelectableState\)/);
+  assert.doesNotMatch(jobsJs, /STATE_NAMES|All locations/);
 });
