@@ -1,7 +1,7 @@
 """Cut the jet out of the master's last frame and rebuild the runway behind it.
 
 Usage: cut-jet.py <last-frame-16bit.png> <matte.png> <plate.npy>
-The outline below is hand-traced for this one frame.
+The outline below is hand-traced for this one frame, on a view 6% larger than the frame itself.
 """
 
 import sys
@@ -66,15 +66,20 @@ polys = [
 m = np.zeros((H, W), np.uint8)
 
 
+def at(x, y):
+    # From the traced view to the frame.
+    return round((x - 960) / 1.06 + 960), round((y + 150 - 795) / 1.06 + 795)
+
+
 def dr(ps):
-    cv2.fillPoly(m, [np.int32([(x, y + 150) for x, y in ps])], 255)
+    cv2.fillPoly(m, [np.int32([at(x, y) for x, y in ps])], 255)
 
 
 for p in polys:
     dr(p)
     dr([(2 * CX - x, y) for x, y in p])
 for cx in (812, 2 * CX - 812):
-    cv2.ellipse(m, (int(cx), 341 + 150), (44, 39), 0, 0, 360, 255, -1)
+    cv2.ellipse(m, at(cx, 341), (41, 37), 0, 0, 360, 255, -1)
 k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
 gc = np.full((H, W), cv2.GC_BGD, np.uint8)
 gc[cv2.dilate(m, k(7)) > 0] = cv2.GC_PR_BGD
@@ -90,8 +95,6 @@ al = cv2.GaussianBlur(r, (0, 0), 0.9)
 cv2.imwrite(sys.argv[2], al)
 # plate: harmonic fill beneath a generous mask (above the horizon), coarse to fine
 hole = cv2.dilate(m, k(25)) > 0
-f = im.copy()
-lv = [(f, hole)]
 
 
 def fill(f, h):

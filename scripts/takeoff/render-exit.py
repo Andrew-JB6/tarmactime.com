@@ -1,68 +1,113 @@
-"""Continue the takeoff from the master's last frame: the jet climbs over the camera and out of shot.
+"""Finish the takeoff: the jet keeps climbing out of shot while the camera keeps tracking back.
 
-Usage: render-exit.py <wide|tall> <last-frame-16bit.png> <matte.png> <plate.npy> <master.mkv> <out.mkv>
-"wide" writes only the exit, to append to the master. "tall" writes the whole clip for upright
-screens: the 16:9 scene feathered into the page black, with open sky above it for the jet to climb through.
+The camera never zooms. The runway comes from render-ground.py, so its lights recede at the same
+rate from the first frame to the last, and the jet leaves at the speed it already has, gathering pace.
+
+Usage: render-exit.py <wide|tall> <master.mkv> <matte.png> <plate.npy> <ground.npz> <out.mkv>
+Both shapes write the whole clip. "tall" is for upright screens: the 16:9 scene feathered into the
+page black, with open sky above it for the jet to climb through.
 """
+
 import subprocess
 import sys
 
 import cv2
 import numpy as np
 
-shape, last_png, matte_png, plate_npy, master, out = sys.argv[1:7]
+shape, master, matte_png, plate_npy, ground_npz, out = sys.argv[1:7]
 tall = shape == "tall"
 FPS = 60
 W, H = 1920, 1080
-SECONDS = 2.7 if tall else 2.2
+SECONDS = 3.6 if tall else 3.1
 # The jet's speed on the master's last frame, so the hand-off has no visible join.
-RISE, GROW = 156.0, 0.064
-RISE_MORE, GROW_MORE, POWER = (374.0, 0.095, 2.6) if tall else (190.0, 0.174, 2.6)
-CENTER = (958.5, 480.0)
-HORIZON = 795.0
-FLOW = 0.10  # how fast the runway keeps streaming past, per second
-BLUR_STEPS = 8
+RISE, GROW = 57.0, 0.05
+RISE_MORE, GROW_MORE, POWER = (125.0, 0.014, 2.6) if tall else (53.0, 0.018, 2.6)
+TILT_SETTLE = 0.6 if tall else 1.1  # seconds for the upward tilt to ease off
+CENTER = (959.0, 500.0)
+BLUR_STEPS = 6
 PAGE = 11 / 255  # #0b0b0b
-SKY = 1.1  # open sky above the scene, in scene widths
 
-last = cv2.imread(last_png, -1).astype(np.float32) / 65535
+ground = np.load(ground_npz)
+top_row = int(ground["top"])
+sides = {
+    name: {k: ground[f"{name}_{k}"] for k in ("x0", "loop", "n", "w", "dy", "join")}
+    for name in ("left", "middle", "right")
+}
+horizon, horizon_speed = float(ground["horizon"]), float(ground["horizon_speed"])
 alpha = cv2.imread(matte_png, 0).astype(np.float32)[..., None] / 255
-jet = np.dstack([last * alpha, alpha])
 plate = np.load(plate_npy).astype(np.float32)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 
-scale = 1080 / W if tall else 1.0
+
+def ease(x):
+    x = np.clip(x, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+# Runway below, sky above, meeting just over the row of lights.
+ground_mask = ease((yy - (horizon - 32)) / 14)[..., None]
+under_jet = (np.exp(-(((xx - CENTER[0]) / 330) ** 2)) * ease((yy - horizon - 8) / 40))[..., None]
+# Smear the lights' own glow out of the sky just above them; the runway footage brings its own.
+smear = cv2.GaussianBlur(plate, (0, 0), sigmaX=70, sigmaY=3)
+near = ease((yy - (horizon - 80)) / 40)[..., None]
+sky = plate * (1 - near) + smear * near
+clear = cv2.GaussianBlur(cv2.GaussianBlur(sky, (0, 0), 60), (0, 0), sigmaX=420, sigmaY=20)
+
 out_w = 1080 if tall else W
 scene_h = 608 if tall else H
 out_h = 1796 if tall else H
+scale = out_w / W
 top = out_h - scene_h
 
-sky = np.clip((HORIZON - 5 - yy) / 60, 0, 1)[..., None]
-water = np.clip((yy - HORIZON - 8) / 40, 0, 1)
-thin = cv2.GaussianBlur(plate, (0, 0), 45)
-base_sky = np.minimum(thin, 0.5 * thin + 0.03)
-under_jet = (np.exp(-(((xx - CENTER[0]) / 330) ** 2)) * water)[..., None]
+
+# The two rows of lights and the middle each loop on their own.
+middle = ease((235 - np.abs(xx - CENTER[0])) / 50)[..., None]
+part_mask = {
+    "left": (xx < 960)[..., None] * (1 - middle),
+    "middle": middle,
+    "right": (xx >= 960)[..., None] * (1 - middle),
+}
 
 
-def runway(t):
+def full(side, image16):
+    canvas = np.zeros((H, W, 3), np.float32)
+    x0 = int(side["x0"])
+    canvas[top_row:, x0 : x0 + image16.shape[1]] = image16.astype(np.float32) / 65535
+    return canvas
+
+
+def move(image, dy):
+    return cv2.warpAffine(
+        image, np.float64([[1, 0, 0], [0, 1, dy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE
+    )
+
+
+def tilt(t):
+    return horizon_speed * TILT_SETTLE * (1 - np.exp(-t / TILT_SETTLE))
+
+
+def scene(n, t):
     settle = 1 - np.exp(-((t / 0.9) ** 2))
-    # Mist thins out and drops once the jet stops feeding it.
-    image = plate * (1 - sky * settle * 0.85) + base_sky * sky * settle * 0.85
-    image = image * (1 - 0.6 * under_jet * settle)
-    zoom = 1 + FLOW * t
-    ripple = min(t / 0.4, 1) * water
-    mx = (xx - CENTER[0]) / zoom + CENTER[0] + ripple * 1.6 * np.sin(yy / 5.0 + t * 11)
-    my = (yy - HORIZON) / zoom + HORIZON + ripple * 1.0 * np.sin(yy / 9.0 - t * 14)
-    return cv2.remap(image, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    # Mist drifts back with the runway and disperses once the jet stops feeding it.
+    back = 1 - 0.07 * t * ease(t / 1.2)
+    m = np.float64([[back, 0, CENTER[0] * (1 - back)], [0, back, horizon * (1 - back)]])
+    mist = cv2.warpAffine(
+        sky * (1 - settle) + clear * 0.8 * settle, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101
+    )
+    runway = sum(full(s, s["loop"][n % len(s["loop"])]) * part_mask[name] for name, s in sides.items())
+    runway = runway * (1 - 0.55 * under_jet * settle)
+    return move(mist * (1 - ground_mask) + runway * ground_mask, tilt(t))
 
 
 def jet_matrix(t):
     s = np.exp(GROW * t + GROW_MORE * t**POWER)
     y = CENTER[1] - RISE * t - RISE_MORE * t**POWER
-    return np.float64([
-        [s * scale, 0, (CENTER[0] - s * CENTER[0]) * scale],
-        [0, s * scale, (y - s * CENTER[1]) * scale + top],
-    ])
+    return np.float64(
+        [
+            [s * scale, 0, (CENTER[0] - s * CENTER[0]) * scale],
+            [0, s * scale, (y - s * CENTER[1]) * scale + top],
+        ]
+    )
 
 
 def place_scene(image):
@@ -70,30 +115,57 @@ def place_scene(image):
         return image
     image = cv2.resize(image, (out_w, scene_h), interpolation=cv2.INTER_AREA)
     v = (np.arange(scene_h, dtype=np.float32) + 0.5) / scene_h
-    smooth = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
-    fade = (smooth(v / 0.16) * smooth((1 - v) / 0.24))[:, None, None]
+    fade = (ease(v / 0.16) * ease((1 - v) / 0.2))[:, None, None]
     canvas = np.full((out_h, out_w, 3), PAGE, np.float32)
     canvas[top:] = np.maximum(image * fade, PAGE)
     return canvas
 
 
 encoder = subprocess.Popen(
-    ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr48le", "-s", f"{out_w}x{out_h}",
-     "-r", str(FPS), "-i", "-", "-c:v", "ffv1", "-pix_fmt", "gbrp16le", out],
+    [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "bgr48le",
+        "-s",
+        f"{out_w}x{out_h}",
+        "-r",
+        str(FPS),
+        "-i",
+        "-",
+        "-c:v",
+        "ffv1",
+        "-pix_fmt",
+        "gbrp16le",
+        out,
+    ],
     stdin=subprocess.PIPE,
 )
 write = lambda image: encoder.stdin.write((np.clip(image, 0, 1) * 65535 + 0.5).astype(np.uint16).tobytes())
 
-if tall:
-    reader = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-i", master, "-f", "rawvideo", "-pix_fmt", "bgr48le", "-"], stdout=subprocess.PIPE
-    )
-    while len(raw := reader.stdout.read(W * H * 6)) == W * H * 6:
-        write(place_scene(np.frombuffer(raw, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535))
+reader = subprocess.Popen(
+    ["ffmpeg", "-v", "error", "-i", master, "-f", "rawvideo", "-pix_fmt", "bgr48le", "-"], stdout=subprocess.PIPE
+)
+n = 0
+while len(raw := reader.stdout.read(W * H * 6)) == W * H * 6:
+    last = np.frombuffer(raw, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535
+    image = last
+    for name, side in sides.items():
+        for k in np.flatnonzero(side["n"] == n):
+            dy = -float(side["dy"][k])
+            w = move((ground_mask * part_mask[name]).astype(np.float32), dy)[..., None] * side["w"][k]
+            image = image * (1 - w) + move(full(side, side["join"][k]), dy) * w
+    write(place_scene(image))
+    n += 1
 
+jet = np.dstack([last * alpha, alpha])
 for n in range(1, round(SECONDS * FPS) + 1):
     t = n / FPS
-    frame = place_scene(runway(t))
+    frame = place_scene(scene(n, t))
     # Half-frame shutter, eased in so the first exit frame matches the sharp last one.
     shutter = 0.5 / FPS * min(t / 0.5, 1)
     layer = np.zeros((out_h, out_w, 4), np.float32)

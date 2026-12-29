@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Encode the homepage takeoff clips and stills from the lossless renders.
-# Usage: encode.sh <master.mkv> <wide-exit.mkv> <tall.mkv>
-# (render-master.py, then cut-jet.py on its last frame, then render-exit.py wide and tall)
+# Usage: encode.sh <wide.mkv> <tall.mkv>
+# (render-master.py, cut-jet.py on its last frame, render-ground.py, then render-exit.py wide and tall)
 set -euo pipefail
 out="$(cd "$(dirname "$0")/../.." && pwd)/assets"
 # Smooth the 8-bit steps in the night sky, then dither back down so they stay smooth.
@@ -9,8 +9,8 @@ clean="deband=1thr=0.012:2thr=0.012:3thr=0.012:range=20:blur=1,scale=out_color_m
 h264=(-c:v libx264 -preset slow -profile:v high -level 4.2 -refs 4 -aq-mode 3 -g 60 -an -movflags +faststart
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv)
 
-ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v][1:v]concat=n=2:v=1,$clean" "${h264[@]}" -crf 18 "$out/takeoff-1080p.mp4" &
-ffmpeg -v error -y -i "$3" -vf "$clean" "${h264[@]}" -crf 20 "$out/takeoff-tall.mp4" &
+ffmpeg -v error -y -i "$1" -vf "$clean" "${h264[@]}" -crf 20 "$out/takeoff-1080p.mp4" &
+ffmpeg -v error -y -i "$2" -vf "$clean" "${h264[@]}" -crf 20 "$out/takeoff-tall.mp4" &
 wait
 
 # Stills come from the clips themselves so the poster and the first video frame match.
