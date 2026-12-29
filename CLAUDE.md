@@ -53,10 +53,12 @@ Implemented in `index.html`, `home.js`, and `styles.css`.
 
 - Loads on every `/` visit: reload, logo click, and return from `/jobs/`. Logo and footer lockup clicks call `location.reload()`. `pageshow` with `event.persisted` also reloads.
 - Intro copy is only `Tarmac Time`. No `Skip intro`. No `Scroll to take off`.
-- Holds ~2.5s (`HOLD_MS = 2500` in `home.js`), then auto-rolls. Early scroll, wheel, touch, or arrow/space/enter also starts takeoff.
+- Holds ~2.5s on the still (`HOLD_MS = 2500` in `home.js`), then plays. Early scroll, wheel, touch, or arrow/space/enter also starts takeoff; continued scrolling speeds the clip up.
 - Collapses onto `#home-start` with zero black dead space. After `intro-complete`, the intro is `display: none`. Scroll-up cannot restore the jet.
-- Mobile portrait fits the full jet (`object-fit: contain`) blended into `#0B0B0B`.
-- Frames: 62 files. Phones use `/assets/takeoff/f-001.webp` … `f-062.webp`. Desktop (`min-width: 769px`) uses `/assets/takeoff-1080p/`.
+- Upright screens fit the full jet (16:9 box, full width) feathered into `#0B0B0B`.
+- The takeoff is a muted inline 60fps H.264 clip, 3.6s: `/assets/takeoff-720p.mp4` on phones, `/assets/takeoff-1080p.mp4` from `min-width: 769px`. The matching `-poster.webp` is the clip's first frame, and both share the `.takeoff-media` box so the hand-off never moves the jet. If playback is refused, stalls, or fails to load, the intro moves on to the jobs.
+- The clips are built by `scripts/takeoff/render-master.py` and `scripts/takeoff/encode.sh` from the 62 stills in `assets/takeoff-1080p/`. The page does not load those stills. If you change the clip's timing, update `ROTATE_AT` and `FADE_AT` in `home.js`.
+- Bump the `?v=` on `home.js` and `styles.css` in `index.html` when the intro changes, so cached copies match the page.
 - `prefers-reduced-motion: reduce` skips the animation and finishes immediately.
 
 ### Homepage simplicity

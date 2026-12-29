@@ -100,19 +100,19 @@
     />
     <link
       rel="preload"
-      href="/assets/takeoff-poster.webp"
+      href="/assets/takeoff-720p-poster.webp"
       as="image"
       type="image/webp"
       media="(max-width: 768px)"
     />
     <link
       rel="preload"
-      href="/assets/takeoff-1080p/takeoff-poster.webp"
+      href="/assets/takeoff-1080p-poster.webp"
       as="image"
       type="image/webp"
       media="(min-width: 769px)"
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=20261229" />
     <script>
       document.documentElement.classList.add("js");
       // Hide the top bar on the opening jet screen before first paint; home.js reveals it at #home-start.
@@ -143,33 +143,30 @@
     <main id="main">
       <section class="takeoff-intro" aria-label="Business jet takeoff">
         <div class="takeoff-stage">
-          <picture>
-            <source
-              media="(prefers-reduced-motion: reduce) and (max-width: 768px)"
-              srcset="/assets/takeoff/f-028.webp"
-              type="image/webp"
-            />
-            <source
-              media="(prefers-reduced-motion: reduce)"
-              srcset="/assets/takeoff-1080p/f-028.webp"
-              type="image/webp"
-            />
-            <source
-              media="(max-width: 768px)"
-              srcset="/assets/takeoff-poster.webp"
-              type="image/webp"
-            />
-            <source srcset="/assets/takeoff-1080p/takeoff-poster.webp" type="image/webp" />
-            <source media="(min-width: 769px)" srcset="/assets/takeoff-1080p/takeoff-poster.jpg" />
-            <img
-              class="takeoff-poster"
-              src="/assets/takeoff-poster.jpg"
-              width="1280"
-              height="720"
-              alt="Head-on business jet on a wet night runway"
-            />
-          </picture>
-          <canvas class="takeoff-canvas" aria-hidden="true"></canvas>
+          <div class="takeoff-media">
+            <picture>
+              <source
+                media="(prefers-reduced-motion: reduce) and (max-width: 768px)"
+                srcset="/assets/takeoff-720p-still.webp"
+                type="image/webp"
+              />
+              <source
+                media="(prefers-reduced-motion: reduce)"
+                srcset="/assets/takeoff-1080p-still.webp"
+                type="image/webp"
+              />
+              <source media="(max-width: 768px)" srcset="/assets/takeoff-720p-poster.webp" type="image/webp" />
+              <source srcset="/assets/takeoff-1080p-poster.webp" type="image/webp" />
+              <img
+                class="takeoff-poster"
+                src="/assets/takeoff-720p-poster.jpg"
+                width="1280"
+                height="720"
+                alt="Head-on business jet on a wet night runway"
+              />
+            </picture>
+            <video class="takeoff-video" muted playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
+          </div>
           <div class="takeoff-scrim" aria-hidden="true"></div>
           <div class="takeoff-blackout" aria-hidden="true"></div>
           <div class="takeoff-copy">
@@ -379,6 +376,6 @@
     </footer>
     <script src="/join.js" defer></script>
     <script src="/nav.js" defer></script>
-    <script src="/home.js" defer></script>
+    <script src="/home.js?v=20261229" defer></script>
   </body>
 </html>
