@@ -1,6 +1,6 @@
 # Social job-post kit
 
-Builds the approved v2 Instagram/LinkedIn job card (1080×1350) and captions from `data/jobs.json`. Nothing in this folder publishes a post.
+Builds the approved v2 Instagram/LinkedIn job card (1080×1350) and captions from `data/jobs.json`. `make-post.mjs` never publishes. The daily workflow does, through `publish.mjs`: see [PUBLISHING.md](PUBLISHING.md).
 
 ## Dependency
 
@@ -50,4 +50,4 @@ Match the approved Jet Linx card: photo fade, `Employer · City, ST`, sentence-c
 
 ## Posted log
 
-`social/posted.json` records jobs already published so the picker never repeats one. Seeded with the Dec 22–25, 2026 posts.
+`social/posted.json` records jobs already published so the picker never repeats one. Automated posts also carry `results` with each platform's post ID and link. Seeded with the Dec 22–25, 2026 posts.
