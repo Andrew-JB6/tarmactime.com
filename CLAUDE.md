@@ -210,6 +210,22 @@ DNS currently held on the zone (proxied unless noted):
 
 Current tracker tabs: `Overview`, `Weekly Log`, `Newsletter Issues`, `Acquisition Sources`, `Website & Search`. There is no `Social Growth` tab yet.
 
+## Social posts
+
+Claude Code owns job-post creation. Clark, a separate Grok Bot agent, owns follows, audience growth, and LinkedIn outreach.
+
+Ask Claude Code: `make today's Instagram post`. The skill is `.claude/skills/instagram-post/SKILL.md`. The kit lives in `social/`. Full usage is in `social/README.md`.
+
+- Instagram is jobs only: one Sourced job post per day, 11:00 AM Arizona time (MST, UTC-7).
+- Card design is the approved v2 layout (Dec 29, 2026): 1080×1350, photo fade, `Employer · City, ST`, sentence-case title, gold pay line only when pay is disclosed, 1–2 detail lines, gold `TARMACTIME.COM` wordmark. No Sourced tag, pills, icons, or frame. Fonts: Outfit and Cormorant Garamond. Colors: `#0B0B0B`, `#EFE6D4`, `#C9A24A`, white.
+- Render with `node social/make-post.mjs` (next unposted open job, newest first) or `--id <job-id>`. Needs Google Chrome or Chromium. Output: `social/out/<date>-<slug>.png` plus Instagram and LinkedIn captions.
+- Re-verify the employer apply link the day of posting with `scripts/job-status.mjs`. Never link FlightHired, FlyHire, BestPilotJobs, AeroScout, or another aggregator.
+- Instagram captions end, in order, with `Save this, and tag a pilot who should see it.` then `We only repost publicly listed openings. Tarmac Time is not an employer or recruiter — apply through the original listing.` then hashtags. Write the apply URL out; Instagram links are not tappable.
+- Never invent jobs, pay, or requirements. Use only `data/jobs.json` and the live employer page.
+- `social/posted.json` logs published jobs so the same listing is never posted twice. Log only after Andrew publishes.
+- Show Andrew the card and captions for review. Never post or schedule from this repo.
+- `@tarmac.time` is an Instagram Business account with no Facebook Page linked. Future auto-publishing should use the Instagram API with Instagram Login. Do not build publishing until Andrew asks.
+
 ## Open work and next priorities
 
 ### Social growth tracking (future)
@@ -251,6 +267,8 @@ scripts/operators.mjs            Groups operators; used during generation, no pu
 scripts/site-chrome.mjs          Shared header, footer, signup, page shell
 scripts/html-utils.mjs           Escape / slug / JSON-LD helpers
 scripts/*.test.mjs               Site tests
+social/                          Instagram/LinkedIn job-post kit (card, captions, photos, posted log)
+.claude/skills/instagram-post/   Claude Code skill for the daily job post
 worker/src/index.js              Signup Worker
 worker/wrangler.toml             Worker name tarmactime-signup
 worker/test/*.js                 Worker tests (mocked fetch)
@@ -344,7 +362,7 @@ Full local test suite (mocked `fetch`; does not call Beehiiv or subscribe an add
 node --test worker/test/*.js scripts/*.test.mjs
 ```
 
-This is 79 tests as of Dec 28, 2026, all passing.
+This includes the social kit tests in `scripts/social-kit.test.mjs`.
 
 Rebuild:
 
@@ -386,3 +404,4 @@ Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.t
 - Never commit `.env`, `.dev.vars`, Beehiiv keys, Worker secrets, or analytics tokens. `.gitignore` already covers `.env`, `.env.*`, and `.dev.vars`.
 - After UI changes, check desktop and mobile, including `/`, `/jobs/`, `/#join`, and a generated landing page.
 - Run `node --test worker/test/*.js scripts/*.test.mjs` before considering work done.
+- For social posts, follow the Social posts section and `.claude/skills/instagram-post/SKILL.md`. Never publish from this repository.
