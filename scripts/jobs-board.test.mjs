@@ -59,39 +59,41 @@ test("homepage hero drops the duplicate tagline and has no search bar", () => {
   assert.match(jobsPage, /placeholder="Title, employer, ICAO"/);
 });
 
-test("homepage wires the takeoff frames and posters", async () => {
-  const { readdir, stat } = await import("node:fs/promises");
-  const frames = (await readdir(new URL("../assets/takeoff", import.meta.url))).sort();
-  assert.equal(frames.length, 62);
-  assert.equal(frames[0], "f-001.webp");
-  assert.equal(frames[61], "f-062.webp");
-  for (const name of frames) {
-    const info = await stat(new URL(`../assets/takeoff/${name}`, import.meta.url));
+test("homepage wires the takeoff video and posters", async () => {
+  const { stat } = await import("node:fs/promises");
+  const homeJs = await readFile(new URL("../home.js", import.meta.url), "utf8");
+  const files = [
+    "takeoff-1080p.mp4",
+    "takeoff-1080p-poster.webp",
+    "takeoff-1080p-poster.jpg",
+    "takeoff-1080p-still.webp",
+    "takeoff-tall.mp4",
+    "takeoff-tall-poster.webp",
+    "takeoff-tall-still.webp",
+  ];
+  for (const name of files) {
+    const info = await stat(new URL(`../assets/${name}`, import.meta.url));
     assert.ok(info.size > 1000, name);
+    assert.ok(home.includes(`/assets/${name}`) || homeJs.includes(`/assets/${name}`), `${name} is used`);
   }
-  const webp = await stat(new URL("../assets/takeoff-poster.webp", import.meta.url));
-  const jpg = await stat(new URL("../assets/takeoff-poster.jpg", import.meta.url));
-  assert.equal(webp.size, 20150);
-  assert.equal(jpg.size, 59803);
+  // Every takeoff file the page asks for is one of the files checked above.
+  for (const [, name] of (home + homeJs).matchAll(/\/assets\/(takeoff[^"\s]*)/g)) {
+    assert.ok(files.includes(name), name);
+  }
   assert.match(home, /class="takeoff-intro"/);
-  assert.match(home, /class="takeoff-canvas"/);
-  assert.match(home, /srcset="\/assets\/takeoff-poster\.webp"/);
-  assert.match(home, /srcset="\/assets\/takeoff\/f-028\.webp"/);
-  assert.match(home, /src="\/assets\/takeoff-poster\.jpg"/);
+  // Phones only play a clip by itself when it is muted and inline.
+  assert.match(home, /<video class="takeoff-video" muted playsinline /);
+  assert.match(home, /src="\/assets\/takeoff-1080p-poster\.jpg"/);
   assert.match(home, /id="home-start"/);
-  assert.match(home, /id="home-start"/);
-  assert.match(home, /src="\/home\.js"/);
+  assert.match(home, /src="\/home\.js\?v=\d+"/);
   assert.doesNotMatch(home, /hero-tarmac-loop\.mp4/);
   assert.doesNotMatch(home, /hero-tarmac-poster\.jpg/);
   assert.doesNotMatch(home, /BUSINESS AVIATION CAREERS/);
-  const homeJs = await (await import("node:fs/promises")).readFile(new URL("../home.js", import.meta.url), "utf8");
-  assert.match(homeJs, /\/assets\/takeoff\/f-/);
-  assert.match(homeJs, /FRAME_COUNT = 62/);
-  assert.match(homeJs, /TAXI_END = 27/);
-  assert.match(homeJs, /TAXI_MS = 1500/);
-  assert.match(homeJs, /FADE_START = 0\.65/);
-  assert.match(homeJs, /targetFrame = TAXI_END \+ climbProgress\(\) \* \(FRAME_COUNT - 1 - TAXI_END\)/);
-  assert.doesNotMatch(homeJs, /canvas\.style\.opacity/);
+  // The intro must never trap a visitor: a refused, stalled or broken clip moves on to the jobs.
+  assert.match(homeJs, /playing\.catch\(finishIntro\)/);
+  assert.match(homeJs, /stallTimer = window\.setTimeout\(finishIntro, STALL_MS\)/);
+  assert.match(homeJs, /video\.addEventListener\("error", function \(\) \{\s*if \(introStarted\) finishIntro\(\);/);
+  assert.match(homeJs, /if \(!video \|\| video\.error\) \{\s*finishIntro\(\);/);
   assert.doesNotMatch(homeJs, /cutout|vortices|empty-runway/);
 });
 
@@ -105,11 +107,11 @@ test("takeoff jet holds on frame 1, then autoplays after 2.5s or an early scroll
   assert.doesNotMatch(homeJs, /tarmac-intro-seen|intro-skipped|scrollTakenOver/);
 });
 
-test("desktop gets 1080p takeoff frames and phones keep the lighter set", async () => {
+test("desktop gets the 1080p takeoff and upright phones get the lighter tall one", async () => {
   const { readdir, stat } = await import("node:fs/promises");
-  const frames = (await readdir(new URL("../assets/takeoff-1080p", import.meta.url)))
-    .filter((name) => /^f-\d{3}\.webp$/.test(name))
-    .sort();
+  const homeJs = await readFile(new URL("../home.js", import.meta.url), "utf8");
+  // The stills the clips are built from.
+  const frames = (await readdir(new URL("../assets/takeoff-1080p", import.meta.url))).sort();
   assert.equal(frames.length, 62);
   assert.equal(frames[0], "f-001.webp");
   assert.equal(frames[61], "f-062.webp");
@@ -117,16 +119,19 @@ test("desktop gets 1080p takeoff frames and phones keep the lighter set", async 
     const info = await stat(new URL(`../assets/takeoff-1080p/${name}`, import.meta.url));
     assert.ok(info.size > 1000, name);
   }
-  await stat(new URL("../assets/takeoff-1080p/takeoff-poster.webp", import.meta.url));
-  await stat(new URL("../assets/takeoff-1080p/takeoff-poster.jpg", import.meta.url));
-  // Poster preloads are split by the same 768px breakpoint, so each screen fetches one poster.
-  assert.match(home, /rel="preload"[\s\S]*?takeoff-poster\.webp"[\s\S]*?media="\(max-width: 768px\)"/);
-  assert.match(home, /href="\/assets\/takeoff-1080p\/takeoff-poster\.webp"[\s\S]*?media="\(min-width: 769px\)"/);
-  assert.match(home, /media="\(max-width: 768px\)"\s*srcset="\/assets\/takeoff-poster\.webp"/);
-  assert.match(home, /<source srcset="\/assets\/takeoff-1080p\/takeoff-poster\.webp" type="image\/webp" \/>/);
-  const homeJs = await readFile(new URL("../home.js", import.meta.url), "utf8");
-  assert.match(homeJs, /matchMedia\("\(min-width: 769px\)"\)\.matches/);
-  assert.match(homeJs, /desktopFrames \? "\/assets\/takeoff-1080p\/f-" : "\/assets\/takeoff\/f-"/);
+  const wide = await stat(new URL("../assets/takeoff-1080p.mp4", import.meta.url));
+  const tall = await stat(new URL("../assets/takeoff-tall.mp4", import.meta.url));
+  assert.ok(tall.size < wide.size, "the phone clip is the lighter one");
+  assert.ok(wide.size < 8_000_000, "the desktop clip stays quick to load");
+  // Poster preloads are split by orientation, like the clips, so each screen fetches one poster.
+  const preloads = home.match(/<link\b[^>]*rel="preload"[^>]*takeoff[^>]*>/g) || [];
+  assert.equal(preloads.length, 2);
+  assert.match(preloads[0], /takeoff-tall-poster\.webp"[\s\S]*media="[^"]*\(orientation: portrait\)/);
+  assert.match(preloads[1], /takeoff-1080p-poster\.webp"[\s\S]*media="[^"]*\(orientation: landscape\)/);
+  assert.match(home, /<source media="\(orientation: portrait\)" srcset="\/assets\/takeoff-tall-poster\.webp" type="image\/webp" \/>/);
+  assert.match(home, /<source srcset="\/assets\/takeoff-1080p-poster\.webp" type="image\/webp" \/>/);
+  assert.match(homeJs, /upright = window\.matchMedia\("\(orientation: portrait\)"\)/);
+  assert.match(homeJs, /upright\.matches \? "\/assets\/takeoff-tall\.mp4" : "\/assets\/takeoff-1080p\.mp4"/);
 });
 
 test("homepage leads with jobs-first intro, unlocked featured cards, and secondary newsletter", () => {

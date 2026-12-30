@@ -251,7 +251,7 @@ CNAME                      tarmactime.com
 .nojekyll
 favicon.ico, favicon-32.png, favicon-512.png
 og-thumbnail-1200x630.png
-assets/                    Logos, takeoff frames, creator photo
+assets/                    Logos, takeoff clips and the stills they are built from, creator photo
 data/jobs.json             Generated public board
 data/posts.json            Committed Beehiiv post list fallback
 data/issue-sources/        Sanitized HTML for public issues

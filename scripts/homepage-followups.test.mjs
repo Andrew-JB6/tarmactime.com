@@ -49,7 +49,8 @@ test("jet intro plays on every homepage load and then locks to #home-start", () 
   assert.match(homeJs, /function finishIntro\(/);
   assert.match(homeJs, /root\.classList\.add\("intro-complete"\)/);
   assert.match(homeJs, /location\.reload\(\)/);
-  assert.match(homeJs, /preloadFrames\(\);/);
+  assert.match(homeJs, /^    loadTakeoff\(\);$/m);
+  assert.match(homeJs, /video\.addEventListener\("ended", finishIntro\)/);
   assert.match(home, /<a class="nav-brand" href="\/"/);
   assert.doesNotMatch(home, /nav-mark/);
   assert.doesNotMatch(home, /Direct operator listings|About Tarmac Time|Live board preview|>Explore</);
