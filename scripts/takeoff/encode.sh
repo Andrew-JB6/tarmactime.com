@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Encode the homepage takeoff clips and stills from the lossless renders.
 # Usage: encode.sh <wide.mkv> <tall.mkv>
-# (render-master.py, cut-jet.py on its last frame, render-ground.py, then render-exit.py wide and tall)
+# (render-master.py for the master and the climb, cut-jet.py on its last frame, render-ground.py, then render-exit.py wide and tall)
 set -euo pipefail
 out="$(cd "$(dirname "$0")/../.." && pwd)/assets"
 # Smooth the 8-bit steps in the night sky, then dither back down so they stay smooth.

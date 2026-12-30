@@ -6,6 +6,8 @@ their real duration, retimes the clip so the jet rolls from a standstill, and
 fills in the in-between frames with RIFE.
 
 Usage: render-master.py <frames-dir> <rife-v4-model-dir> <out.mkv> [part parts]
+       render-master.py <frames-dir> <rife-v4-model-dir> <climb.mkv> climb
+"climb" renders the frames after liftoff on the jet's own, quicker clock (see timeline.py).
 Needs: ffmpeg, opencv-python-headless, rife-ncnn-vulkan-python-tntwise, and the
 models from https://github.com/nihui/rife-ncnn-vulkan.
 """
@@ -17,9 +19,11 @@ import cv2
 import numpy as np
 from rife_ncnn_vulkan_python import Rife
 
-from timeline import FPS, source, stamps, total
+from timeline import FPS, jet_source, source, stamps
 
 frames_dir, model, out = sys.argv[1:4]
+climb = sys.argv[4:] == ["climb"]
+moments = jet_source if climb else source
 part, parts = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (0, 1)
 
 cache = {}
@@ -59,10 +63,10 @@ encoder = subprocess.Popen(
     ],
     stdin=subprocess.PIPE,
 )
-lo, hi = total * part // parts, total * (part + 1) // parts
+lo, hi = len(moments) * part // parts, len(moments) * (part + 1) // parts
 for n in range(lo, hi):
-    i = min(int(np.searchsorted(stamps, source[n], side="right")) - 1, 60)
-    mix = float((source[n] - stamps[i]) / (stamps[i + 1] - stamps[i]))
+    i = min(int(np.searchsorted(stamps, moments[n], side="right")) - 1, 60)
+    mix = float((moments[n] - stamps[i]) / (stamps[i + 1] - stamps[i]))
     if mix < 0.01:
         image = frame(i)
     elif mix > 0.99:

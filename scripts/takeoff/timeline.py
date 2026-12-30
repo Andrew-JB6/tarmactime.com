@@ -22,3 +22,12 @@ def _travel(x):
 
 
 source = _travel(_t) / _travel(_t[-1:])[0] * stamps[-1]
+
+# From the moment the wheels lift, the jet runs ahead of the runway, building smoothly to CLIMB times
+# its pace in the footage just as the footage of it runs out. The runway and camera never change pace.
+CLIMB = 2.2
+CLIMB_FRAMES = 25  # frames spent building up to it
+LIFTOFF = total - 1 - round(CLIMB_FRAMES * (1 + CLIMB) / 2)
+_p = np.arange(1, CLIMB_FRAMES + 1) / CLIMB_FRAMES
+_ahead = LIFTOFF + CLIMB_FRAMES * (_p + (CLIMB - 1) * (_p**3 - _p**4 / 2))
+jet_source = np.interp(_ahead, np.arange(total), source)

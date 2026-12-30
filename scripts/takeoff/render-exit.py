@@ -1,9 +1,10 @@
 """Finish the takeoff: the jet keeps climbing out of shot while the camera keeps tracking back.
 
 The camera never zooms. The runway comes from render-ground.py, so its lights recede at the same
-rate from the first frame to the last, and the jet leaves at the speed it already has, gathering pace.
+rate from the first frame to the last. From liftoff the jet runs on its own quicker clock (timeline.py),
+so it gathers pace in one smooth sweep from the runway to the top of the frame.
 
-Usage: render-exit.py <wide|tall> <master.mkv> <matte.png> <plate.npy> <ground.npz> <out.mkv>
+Usage: render-exit.py <wide|tall> <master.mkv> <climb.mkv> <matte.png> <plate.npy> <ground.npz> <out.mkv>
 Both shapes write the whole clip. "tall" is for upright screens: the 16:9 scene feathered into the
 page black, with open sky above it for the jet to climb through.
 """
@@ -14,18 +15,16 @@ import sys
 import cv2
 import numpy as np
 
-from timeline import FPS, SPEED
+from timeline import CLIMB, CLIMB_FRAMES, FPS, LIFTOFF, SPEED
 
-shape, master, matte_png, plate_npy, ground_npz, out = sys.argv[1:7]
+shape, master, climb, matte_png, plate_npy, ground_npz, out = sys.argv[1:8]
 tall = shape == "tall"
 W, H = 1920, 1080
 # Times and speeds below are at the natural rate; SPEED is applied to the clock.
-SECONDS = 2.25 if tall else 2.0
-# The jet's speed on the master's last frame, so the hand-off has no visible join.
-RISE, GROW = 57.0, 0.05
-RISE_MORE, GROW_MORE, POWER = (125.0, 0.014, 2.6) if tall else (53.0, 0.018, 2.6)
-CLIMB = 2.2  # how much faster than that the jet climbs away; the runway and camera are unaffected
-CLIMB_RAMP = 0.25  # seconds to build up to it, so the hand-off stays smooth
+SECONDS = 2.05 if tall else 1.75
+# The jet's speed away from the horizon at the end of the footage, so the hand-off has no visible join.
+RISE, GROW = 143.0, 0.05
+RISE_MORE, GROW_MORE, POWER = (152.0, 0.017, 2.4) if tall else (75.0, 0.025, 2.2)
 TILT_SETTLE = 0.6 if tall else 1.1  # seconds for the upward tilt to ease off
 CENTER = (959.0, 500.0)
 BLUR_STEPS = 16
@@ -48,8 +47,10 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
-# Runway below, sky above, meeting just over the row of lights.
-ground_mask = ease((yy - (horizon - 32)) / 14)[..., None]
+# Runway below, sky above, meeting just over the row of lights, and lower in the middle where the
+# wheels are close to the ground.
+middle = ease((235 - np.abs(xx - CENTER[0])) / 50)[..., None]
+ground_mask = ease((yy[..., None] - (horizon - 32 + 14 * middle)) / 14)
 under_jet = (np.exp(-(((xx - CENTER[0]) / 330) ** 2)) * ease((yy - horizon - 8) / 40))[..., None]
 # Smear the lights' own glow out of the sky just above them; the runway footage brings its own.
 smear = cv2.GaussianBlur(plate, (0, 0), sigmaX=70, sigmaY=3)
@@ -65,7 +66,6 @@ top = out_h - scene_h
 
 
 # The two rows of lights and the middle each loop on their own.
-middle = ease((235 - np.abs(xx - CENTER[0])) / 50)[..., None]
 part_mask = {
     "left": (xx < 960)[..., None] * (1 - middle),
     "middle": middle,
@@ -90,6 +90,41 @@ def tilt(t):
     return horizon_speed * TILT_SETTLE * (1 - np.exp(-t / TILT_SETTLE))
 
 
+horizons = ground["horizons"]
+end = len(horizons) - 1  # the master's last frame
+
+
+def drop(n):
+    """How far the horizon has moved from where it is on the master's last frame."""
+    return float(horizons[n]) - horizon if n <= end else tilt((n - end) / FPS * SPEED)
+
+
+def joined(n, image):
+    """A frame of the master with the endless runway faded in over its last moments."""
+    for name, side in sides.items():
+        for k in np.flatnonzero(side["n"] == n):
+            dy = -float(side["dy"][k])
+            w = move((ground_mask * part_mask[name]).astype(np.float32), dy)[..., None] * side["w"][k]
+            image = image * (1 - w) + move(full(side, side["join"][k]), dy) * w
+    return image
+
+
+def runway(n):
+    if n <= end:
+        return runways[n]
+    n -= end
+    return move(
+        sum(full(s, s["loop"][n % len(s["loop"])]) * part_mask[name] for name, s in sides.items()), drop(n + end)
+    )
+
+
+def over_runway(n, above, shade=0):
+    """Put the sky, and anything in it, over the runway of output frame n."""
+    mask = move(ground_mask.astype(np.float32), drop(n))[..., None]
+    dark = move(under_jet.astype(np.float32), drop(n))[..., None] * shade
+    return above * (1 - mask) + runway(n) * (1 - dark) * mask
+
+
 def scene(n, t):
     settle = 1 - np.exp(-((t / 0.9) ** 2))
     # Mist drifts back with the runway and disperses once the jet stops feeding it.
@@ -98,15 +133,14 @@ def scene(n, t):
     mist = cv2.warpAffine(
         sky * (1 - settle) + clear * 0.8 * settle, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101
     )
-    runway = sum(full(s, s["loop"][n % len(s["loop"])]) * part_mask[name] for name, s in sides.items())
-    runway = runway * (1 - 0.55 * under_jet * settle)
-    return move(mist * (1 - ground_mask) + runway * ground_mask, tilt(t))
+    return over_runway(n, move(mist, drop(n)), 0.55 * settle)
 
 
 def jet_matrix(t):
-    t = CLIMB * t - (CLIMB - 1) * CLIMB_RAMP * (1 - np.exp(-t / CLIMB_RAMP))
+    drop_now = np.interp(handoff + t / SPEED * FPS, np.arange(len(drops)), drops)
+    t = CLIMB * t
     s = np.exp(GROW * t + GROW_MORE * t**POWER)
-    y = CENTER[1] - RISE * t - RISE_MORE * t**POWER
+    y = CENTER[1] - RISE * t - RISE_MORE * t**POWER + drop_now
     return np.float64(
         [
             [s * scale, 0, (CENTER[0] - s * CENTER[0]) * scale],
@@ -152,25 +186,33 @@ encoder = subprocess.Popen(
 )
 write = lambda image: encoder.stdin.write((np.clip(image, 0, 1) * 65535 + 0.5).astype(np.uint16).tobytes())
 
-reader = subprocess.Popen(
-    ["ffmpeg", "-v", "error", "-i", master, "-f", "rawvideo", "-pix_fmt", "bgr48le", "-"], stdout=subprocess.PIPE
-)
-n = 0
-while len(raw := reader.stdout.read(W * H * 6)) == W * H * 6:
-    last = np.frombuffer(raw, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535
-    image = last
-    for name, side in sides.items():
-        for k in np.flatnonzero(side["n"] == n):
-            dy = -float(side["dy"][k])
-            w = move((ground_mask * part_mask[name]).astype(np.float32), dy)[..., None] * side["w"][k]
-            image = image * (1 - w) + move(full(side, side["join"][k]), dy) * w
-    write(place_scene(image))
-    n += 1
+
+def read(path):
+    reader = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "bgr48le", "-"], stdout=subprocess.PIPE
+    )
+    while len(raw := reader.stdout.read(W * H * 6)) == W * H * 6:
+        yield np.frombuffer(raw, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535
+
+
+handoff = LIFTOFF + CLIMB_FRAMES  # last output frame that shows the jet from the footage
+frames = round(SECONDS / SPEED * FPS)
+drops = [drop(n) for n in range(handoff + frames + 3)]
+runways = {}
+for n, image in enumerate(read(master)):
+    if n <= LIFTOFF:
+        write(place_scene(image))
+    else:
+        runways[n] = joined(n, image)
+
+for k, last in enumerate(read(climb)):
+    n = LIFTOFF + 1 + k
+    write(place_scene(over_runway(n, move(last, drops[n] - (float(ground["climb_horizons"][k]) - horizon)))))
 
 jet = np.dstack([last * alpha, alpha])
-for n in range(1, round(SECONDS / SPEED * FPS) + 1):
+for n in range(1, frames + 1):
     t = n / FPS * SPEED
-    frame = place_scene(scene(n, t))
+    frame = place_scene(scene(handoff + n, t))
     # Half-frame shutter, eased in so the first exit frame matches the sharp last one.
     shutter = 0.5 / FPS * SPEED * min(t / 0.5, 1)
     layer = np.zeros((out_h, out_w, 4), np.float32)

@@ -16,7 +16,7 @@ import cv2
 import numpy as np
 from rife_ncnn_vulkan_python import Rife
 
-from timeline import FPS, source, stamps
+from timeline import FPS, jet_source, source, stamps
 
 frames_dir, model, out = sys.argv[1:4]
 TOP = 560  # first row kept; everything below holds the runway
@@ -162,6 +162,11 @@ EARLY_AT = stamps[37:46]
 EARLY_DY = [24.5, 22.5, 20.5, 17, 14.5, 11.5, 7.5, 4.5, 0]
 
 
+def horizon_at(s):
+    tilting = stamps[LEFT_FIRST - 1]
+    return height(max(s, tilting)) - (np.interp(s, EARLY_AT, EARLY_DY) if s < tilting else 0)
+
+
 def ease(x):
     x = np.clip(x, 0, 1)
     return x * x * (3 - 2 * x)
@@ -188,6 +193,8 @@ def matched(image, target, side):
 
 pack = lambda image: np.clip(image * 65535, 0, 65535).astype(np.uint16)
 saved = {"top": TOP, "horizon": height(END), "horizon_speed": horizon_speed}
+# Where the horizon sits in each frame of the master, and of the climb.
+saved |= {"horizons": [horizon_at(s) for s in source], "climb_horizons": [horizon_at(s) for s in jet_source]}
 parts = {
     "left": Side(LEFT, LEFT_FIRST, (0, 960)),
     "middle": Middle(),
