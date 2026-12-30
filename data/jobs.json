@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:34:54.596Z",
+  "generatedAt": "2026-12-30T22:10:36.097Z",
   "publicIssueCount": 19,
   "postingCount": 38,
   "jobs": [
@@ -282,8 +282,8 @@
       "location": "Ypsilanti, MI (YIP)",
       "state": "MI",
       "icao": "",
-      "band": "",
-      "bandLabel": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
       "operation": "",
       "aircraftFamilies": [
         "learjet"
@@ -294,8 +294,8 @@
       "aircraftModel": "Learjet",
       "seat": "Captain",
       "rotation": "2-weeks-on/2-weeks-off",
-      "minHours": null,
-      "hoursText": "",
+      "minHours": 2000,
+      "hoursText": "2,000+ total time",
       "requirements": [],
       "certs": [],
       "notes": "Kalitta Charters is hiring a Learjet 45 PIC at their Willow Run base on a 2-weeks-on/2-weeks-off rotation — you'll need 2,000+ total time, 1,000+ multi-engine, and a PIC LR-JET/LR-45 type is preferred. More info on the application!",
@@ -362,8 +362,8 @@
       "location": "Phoenix, AZ (PHX)",
       "state": "AZ",
       "icao": "",
-      "band": "",
-      "bandLabel": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
       "operation": "",
       "aircraftFamilies": [
         "pc-12"
@@ -374,11 +374,13 @@
       "aircraftModel": "PC-12",
       "seat": "Captain",
       "rotation": "",
-      "minHours": null,
-      "hoursText": "",
+      "minHours": 1200,
+      "hoursText": "1200 total time",
       "requirements": [],
-      "certs": [],
-      "notes": "",
+      "certs": [
+        "Cutter Aviation is hiring a PIC for a PC-12 based out of their Phoenix Sky Harbor location — preferred requirements are 1200 total time, 500 cross country, and 75 instrument. 24/7 year round ability and willingness to be available. More info on the application!"
+      ],
+      "notes": "Cutter Aviation is hiring a PIC for a PC-12 based out of their Phoenix Sky Harbor location — preferred requirements are 1200 total time, 500 cross country, and 75 instrument. 24/7 year round ability and willingness to be available. More info on the application!",
       "payText": "",
       "payMin": null,
       "payMax": null,
@@ -391,7 +393,13 @@
       "issueDate": "2026-12-17T16:00:00.000Z",
       "slug": "pic-pc-12-cutter-aviation",
       "id": "pic-pc-12-cutter-aviation",
-      "alsoListedIn": []
+      "alsoListedIn": [
+        {
+          "slug": "tarmac-time-vol-001",
+          "date": "2026-05-23T17:15:54.000Z",
+          "title": "Tarmac Time Vol #001"
+        }
+      ]
     },
     {
       "title": "SIC, Challenger 350",

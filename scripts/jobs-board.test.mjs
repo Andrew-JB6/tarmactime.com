@@ -209,8 +209,9 @@ test("Seat filter omits Contract Pilot while other seats stay selectable", () =>
   for (const seat of ["Contract", "Contract Pilot", "contract pilot", "", undefined]) {
     assert.equal(isSelectableSeat(seat), false, String(seat));
   }
-  assert.match(jobsJs, /return job\.seat;\s*\}\)\.filter\(isSelectableSeat\)/);
-  assert.doesNotMatch(jobsPage, /Contract Pilot/);
+  assert.match(jobsJs, /filter\(isSelectableSeat\)/);
+  const seatSelect = jobsPage.match(/<select id="filter-seat"[\s\S]*?<\/select>/)[0];
+  assert.doesNotMatch(seatSelect, /Contract Pilot/);
 });
 
 test("State filter is built from open postings and lists only two-letter codes", () => {

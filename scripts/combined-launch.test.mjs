@@ -75,7 +75,7 @@ const bareJob = { slug: "pilot-example", title: "Pilot", employer: "Example Avia
 
 async function cardRenderers() {
   const { renderJobCard } = await import("./parse-issue.mjs");
-  const source = ["escapeHtml", "payDisclosed", "card"].map((name) => {
+  const source = ["escapeHtml", "payDisclosed", "haystack", "card"].map((name) => {
     const found = jobsJs.match(new RegExp(`  function ${name}\\([\\s\\S]*?\\n  }`));
     assert.ok(found, name);
     return found[0];

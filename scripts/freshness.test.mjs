@@ -40,6 +40,75 @@ test("a list without headings takes its band from the hours, or none", () => {
   assert.deepEqual(jobs.map((job) => job.band), ["", "high-time"]);
 });
 
+test("a later recap keeps the band an earlier issue already assigned", () => {
+  const jobs = uniqueJobs([
+    {
+      issueId: "old",
+      issueDate: "2026-05-23T00:00:00Z",
+      title: "Learjet 45 Captain",
+      employer: "Kalitta Charters",
+      seat: "Captain",
+      aircraftFamilies: ["learjet"],
+      applyUrl: "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4121717",
+      band: "high-time",
+      bandLabel: "High Time",
+      minHours: null,
+      hoursText: "",
+      requirements: [],
+      notes: "you'll need 2,000+ total time",
+      slug: "learjet-45-captain-kalitta-charters",
+    },
+    {
+      issueId: "new",
+      issueDate: "2026-12-17T00:00:00Z",
+      title: "Captain, Learjet 45",
+      employer: "Kalitta Charters",
+      seat: "Captain",
+      aircraftFamilies: ["learjet"],
+      applyUrl: "https://recruiting.paylocity.com/recruiting/jobs/Details/4121717/Kalitta-Charters-LLC/Learjet-45-Captain",
+      band: "",
+      bandLabel: "",
+      minHours: null,
+      hoursText: "",
+      requirements: [],
+      notes: "",
+      slug: "captain-learjet-45-kalitta-charters",
+    },
+  ]);
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].band, "high-time");
+  assert.equal(jobs[0].bandLabel, "High Time");
+
+  const moved = uniqueJobs([
+    {
+      issueId: "old",
+      issueDate: "2026-05-23T00:00:00Z",
+      title: "PC12 PIC",
+      employer: "Cutter Aviation",
+      seat: "Captain",
+      aircraftFamilies: ["pc-12"],
+      applyUrl: "https://cutteraviation.com/job-detail/?id=4161521",
+      band: "middle-time",
+      bandLabel: "Middle Time",
+      slug: "pc12-pic-cutter-aviation",
+    },
+    {
+      issueId: "new",
+      issueDate: "2026-12-17T00:00:00Z",
+      title: "PIC, PC-12",
+      employer: "Cutter Aviation",
+      seat: "Captain",
+      aircraftFamilies: ["pc-12"],
+      applyUrl: "https://recruiting.paylocity.com/recruiting/jobs/Details/4161521/Cutter-Holding-Co/PILOT---PC12-PIC",
+      band: "",
+      bandLabel: "",
+      slug: "pic-pc-12-cutter-aviation",
+    },
+  ]);
+  assert.equal(moved.length, 1);
+  assert.equal(moved[0].band, "middle-time");
+});
+
 test("one posting reworded in a later issue is listed once", () => {
   const job = (issueId, issueDate, title, applyUrl, seat = "Captain") => ({
     issueId, issueDate, title, applyUrl, seat, employer: "Example Air", aircraftFamilies: ["learjet"], slug: title,
