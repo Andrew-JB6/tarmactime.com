@@ -1623,12 +1623,6 @@ a.badge:hover {
   font-weight: 500;
 }
 
-.home-job-apply {
-  padding: 0.48rem 1.05rem;
-  font-size: 0.86rem;
-  flex-shrink: 0;
-}
-
 .home-jobs-more {
   margin-top: 1.6rem;
   text-align: center;
@@ -2034,5 +2028,35 @@ html.intro-complete #home-start {
   .home-creator {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* Every Sourced button, on every page. Last in the file so the homepage button rules do not change it. */
+.home-job-footer .home-job-apply {
+  flex-shrink: 0;
+  min-height: 2.8rem;
+  padding: 0.6rem 1.35rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.home-job-footer .home-job-apply:hover,
+.home-job-footer .home-job-apply:focus-visible,
+.home-job-footer .home-job-apply:active {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.home-job-footer .home-job-apply::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-job-footer .home-job-apply {
+    transition: none;
   }
 }

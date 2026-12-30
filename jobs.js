@@ -99,7 +99,7 @@
     if (state.aircraft && (job.aircraftFamilies || []).indexOf(state.aircraft) === -1) return false;
     if (state.seat && job.seat !== state.seat) return false;
     if (state.state && job.state !== state.state) return false;
-    if (state.pay && !job.payText) return false;
+    if (state.pay && !payDisclosed(job)) return false;
     return true;
   }
 
@@ -124,46 +124,35 @@
       .replace(/"/g, "&quot;");
   }
 
+  function payDisclosed(job) {
+    return Boolean(job.payText) && job.payUnit !== "bonus";
+  }
+
+  // Same fields as renderJobCard() in scripts/parse-issue.mjs. Anything the employer did not give is left out.
   function card(job) {
     var icao = (job.location || "").indexOf(job.icao) === -1 ? job.icao : "";
-    var loc = [job.location, icao].filter(Boolean).join(" · ") || "Base not listed";
-    var badges = [job.bandLabel, job.operation]
-      .concat(job.aircraftNames || [])
-      .concat(job.seat ? [job.seat] : [])
-      .filter(Boolean)
-      .map(function (badge) {
-        return '<span class="badge">' + escapeHtml(badge) + "</span>";
-      })
-      .join("");
+    var loc = [job.location, icao].filter(Boolean).join(" · ");
     var employer = '<p class="job-employer">' + escapeHtml(job.employer) + "</p>";
     var apply = "";
     if (!job.applyUrl) {
       apply = '<span class="muted">Apply link not listed</span>';
     } else {
       apply =
-        '<a class="btn btn-gold" href="' +
+        '<a class="btn btn-gold home-job-apply" href="' +
         escapeHtml(job.applyUrl) +
         '" target="_blank" rel="noopener noreferrer">Sourced</a>';
     }
     return (
-      '<article class="job-card">' +
-      '<div class="job-card-top"><h2 class="job-title">' +
-      escapeHtml(job.title) +
-      "</h2>" +
+      '<article class="job-card home-job-card">' +
+      '<div class="job-card-top">' +
       employer +
-      "</div>" +
-      '<p class="job-meta">' +
-      escapeHtml(loc) +
-      "</p>" +
-      '<div class="badge-row">' +
-      badges +
-      "</div>" +
-      (job.hoursText ? '<p class="job-hours">' + escapeHtml(job.hoursText) + "</p>" : "") +
-      '<p class="job-pay">' +
-      escapeHtml(job.payText || "Pay not listed") +
-      "</p>" +
-      '<p class="job-fresh">Verify on employer site</p>' +
-      '<div class="job-actions">' +
+      '<h2 class="job-title">' +
+      escapeHtml(job.title) +
+      "</h2></div>" +
+      (loc ? '<p class="job-meta">' + escapeHtml(loc) + "</p>" : "") +
+      (job.bandLabel ? '<p class="home-job-band">' + escapeHtml(job.bandLabel) + "</p>" : "") +
+      '<div class="home-job-footer">' +
+      (payDisclosed(job) ? '<p class="home-job-pay is-disclosed">' + escapeHtml(job.payText) + "</p>" : "") +
       apply +
       "</div></article>"
     );

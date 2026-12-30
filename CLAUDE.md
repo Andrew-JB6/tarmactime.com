@@ -80,9 +80,9 @@ Current `#home-start` order on `main`:
 
 `scripts/generate-site.mjs` rewrites only the `<!-- bands:start -->` / `<!-- bands:end -->` and `<!-- jobs:start -->` / `<!-- jobs:end -->` markers. Other homepage sections stay as committed in `index.html`.
 
-### Featured job cards on the homepage
+### Job cards (homepage, `/jobs/`, and generated landing pages)
 
-Keep ultra-clean. Show only:
+Keep ultra-clean. Every job card on the site shows only:
 
 - operator
 - role title
@@ -91,18 +91,11 @@ Keep ultra-clean. Show only:
 - pay (only when disclosed; `payUnit !== "bonus"`)
 - `Sourced` apply link
 
-Never show filler such as `Direct operator listing`, `Pay not listed`, `Base not listed`, or hours lines. `renderHomeJobCard()` in `scripts/generate-site.mjs` is the generator for these cards.
+Never show filler such as `Direct operator listing`, `Pay not listed`, `Base not listed`, `Verify on employer site`, badges, requirement lists, or hours lines. `renderJobCard()` in `scripts/parse-issue.mjs` draws the homepage and landing-page cards. `card()` in `jobs.js` draws the same fields on `/jobs/`. Change both together.
 
-Pinned featured slugs, in order:
+Every `Sourced` button looks the same on every page: a pill with a gold `#C9A24A` outline and gold text. On hover, keyboard focus, and tap it fills gold with black `#0B0B0B` text over 0.2s. The one rule for it is `.home-job-footer .home-job-apply` at the end of `styles.css`.
 
-1. `pilot-first-officer-emb-120-berry-aviation`
-2. `survey-pilot-208-fleet-revolution-geosystems`
-3. `gulfstream-g200-sic-jet-linx`
-4. `pc-12-bush-pilot-alaska-seaplanes`
-5. `pc-24-captain-jet-aviation`
-6. `challenger-300-captain-priester-aviation`
-
-If a pinned slug is missing from `data/jobs.json`, the generator fills from remaining jobs until there are 6 cards.
+The homepage shows the six newest open jobs, picked automatically at each refresh. No jobs are pinned.
 
 ### Newsletter form
 
@@ -116,19 +109,20 @@ If a pinned slug is missing from `data/jobs.json`, the generator fills from rema
 
 ## Current `main` snapshot
 
-Checked on `main` at `dfbf6cf` (`Refresh the public jobs data and sitemap.`):
+Checked on `main` at `f322e4f`, Dec 28, 2026:
 
-- `data/jobs.json`: `publicIssueCount` 15, `postingCount` 93, 83 employers, `generatedAt` `2026-12-28T21:45:37.977Z`
-- Low-time band currently has 39 postings
-- `sitemap.xml` has 30 URLs
-- `data/posts.json` is the committed Beehiiv post list fallback (19 posts: 15 public, 4 still inside the 30-day window)
-- `data/issue-sources/` holds 15 public issue HTML files used when `BEEHIIV_API_KEY` is unset
+- `data/jobs.json`: `publicIssueCount` 19, `postingCount` 47, 24 employers
+- 14 postings list no hours, so they have no time band and appear on no time-band page
+- `sitemap.xml` has 25 URLs
+- `data/posts.json` is the committed Beehiiv post list fallback
+- `data/issue-sources/` holds the public issue HTML files used when `BEEHIIV_API_KEY` is unset
+- `data/job-status.json` holds the last link check for each job
 
 These counts change when the daily refresh runs. Do not hard-code them into homepage CTAs.
 
 ## Public routes on `main`
 
-Indexable pages in `sitemap.xml` (30):
+Indexable pages in `sitemap.xml` (25; the count follows open jobs):
 
 | Path | Source |
 | --- | --- |
@@ -140,7 +134,7 @@ Indexable pages in `sitemap.xml` (30):
 | `/time-bands/middle-time/` | generated |
 | `/time-bands/high-time/` | generated |
 | `/aircraft/` | generated |
-| `/aircraft/<family>/` | generated for families with at least one posting |
+| `/aircraft/<family>/` | generated; a family with no open jobs keeps its page as `noindex` and leaves the sitemap |
 | `/resources/low-time-business-aviation/` | generated |
 | `/salaries/` | generated |
 
@@ -159,26 +153,17 @@ Time bands:
 - Middle Time: 1,001–2,000 hours
 - High Time: 2,001+ hours
 
-Aircraft family slugs currently generated: `king-air`, `citation`, `challenger`, `gulfstream`, `pc-12`, `pc-24`, `caravan`, `learjet`, `hawker`, `phenom`, `vision-jet`, `falcon`, `embraer`, `cessna`, `beaver`, `casa`, `dash-8`, `crj`, `boeing`, `sabre`. Family matching lives in `scripts/parse-issue.mjs` (`AIRCRAFT_FAMILIES`).
+Aircraft family slugs currently generated: `king-air`, `citation`, `challenger`, `gulfstream`, `pc-12`, `pc-24`, `caravan`, `learjet`, `hawker`, `phenom`, `vision-jet`, `falcon`, `embraer`, `cessna`, `beaver`, `casa`, `dash-8`, `crj`, `boeing`, `sabre`, `global`, `hondajet`. A new family also needs its label in `AIRCRAFT_LABELS` in `jobs.js`. Family matching lives in `scripts/parse-issue.mjs` (`AIRCRAFT_FAMILIES`).
 
-## `/jobs/` board (current `main`, not yet simplified)
+## `/jobs/` board
 
 `jobs/index.html` + `jobs.js` load `/data/jobs.json`.
 
-Filters today: Keyword, Time band, Operation, Aircraft family, Seat, State, Pay listed only.
+Filters: Keyword, Time band, Aircraft family, Seat, State, Pay listed only. Seat leaves out `Contract`. State lists only two-letter codes that have an open posting.
 
-Query params: `q`, `base`, `aircraft_q`, `band`, `op`, `aircraft`, `seat`, `state`, `pay=1`. Band aliases such as `Low Time` normalize to `low-time`.
+Query params: `q`, `base`, `aircraft_q`, `band`, `op`, `aircraft`, `seat`, `state`, `pay=1`. Band aliases such as `Low Time` normalize to `low-time`. There is no Operation dropdown, but `op` links still filter.
 
-Cards currently still show:
-
-- `Base not listed` when location and ICAO are empty
-- `Pay not listed` when pay is empty
-- badge rows (band, operation, aircraft names, seat)
-- hours lines
-- `Verify on employer site`
-- live `N postings` result count
-
-Aircraft-family filter values are currently the raw slugs from `job.aircraftFamilies` (for example `king-air`), not proper-case labels.
+Cards follow the job card rules above. The page also shows a live `N postings` count. Aircraft-family options show proper names such as `King Air`, and `?aircraft=` keeps the slug.
 
 ## Infrastructure, external IDs, and analytics
 
@@ -217,7 +202,7 @@ DNS currently held on the zone (proxied unless noted):
 ### Google Search Console
 
 - Property: `sc-domain:tarmactime.com`
-- Sitemap: `https://tarmactime.com/sitemap.xml` (30 URLs)
+- Sitemap: `https://tarmactime.com/sitemap.xml`
 
 ### Google Drive analytics setup
 
@@ -227,30 +212,27 @@ DNS currently held on the zone (proxied unless noted):
 
 Current tracker tabs: `Overview`, `Weekly Log`, `Newsletter Issues`, `Acquisition Sources`, `Website & Search`. There is no `Social Growth` tab yet.
 
+## Social posts
+
+Claude Code owns job-post creation. Clark, a separate Grok Bot agent, owns follows, audience growth, and LinkedIn outreach.
+
+Ask Claude Code: `make today's Instagram post`. The skill is `.claude/skills/instagram-post/SKILL.md`. The kit lives in `social/`. Full usage is in `social/README.md`.
+
+- Instagram is jobs only: one Sourced job post per day, 11:00 AM Arizona time (MST, UTC-7).
+- Card design is the approved v2 layout (Dec 29, 2026): 1080×1350, photo fade, `Employer · City, ST`, sentence-case title, gold pay line only when pay is disclosed, 1–2 detail lines, gold `TARMACTIME.COM` wordmark. No Sourced tag, pills, icons, or frame. Fonts: Outfit and Cormorant Garamond. Colors: `#0B0B0B`, `#EFE6D4`, `#C9A24A`, white.
+- Render with `node social/make-post.mjs` (next unposted open job, newest first) or `--id <job-id>`. Needs Google Chrome or Chromium. Output: `social/out/<date>-<slug>.png` plus Instagram and LinkedIn captions.
+- Re-verify the employer apply link the day of posting with `scripts/job-status.mjs`. Never link FlightHired, FlyHire, BestPilotJobs, AeroScout, or another aggregator.
+- Instagram captions end, in order, with `Save this, and tag a pilot who should see it.` then `We only repost publicly listed openings. Tarmac Time is not an employer or recruiter — apply through the original listing.` then hashtags. Write the apply URL out; Instagram links are not tappable.
+- Never invent jobs, pay, or requirements. Use only `data/jobs.json` and the live employer page.
+- `social/posted.json` logs published jobs so the same listing is never posted twice. Log only after Andrew publishes.
+- Show Andrew the card and captions for review. Never post or schedule from this repo.
+- `@tarmac.time` is an Instagram Business account with no Facebook Page linked. Future auto-publishing should use the Instagram API with Instagram Login. Do not build publishing until Andrew asks.
+
 ## Open work and next priorities
-
-### Open PR #13
-
-- URL: https://github.com/Andrew-JB6/tarmactime.com/pull/13
-- Branch: `cursor/jobs-filter-cleanup-6ee4`
-- Status: open, unmerged, waiting for review
-- Intent: clean up `/jobs/` filter options
-  - proper-case Aircraft Family labels
-  - remove the Operation dropdown
-  - remove `Contract Pilot` from the Seat dropdown
-  - limit the State dropdown to currently open postings
-
-Do not treat PR #13 as landed. `main` still has the Operation dropdown, slug aircraft labels, and a Seat list derived from every `job.seat` value, including `Contract` when present.
-
-### `/jobs/` card simplification (future)
-
-`/jobs/` cards still show `Base not listed`, `Pay not listed`, badges, hours, and `Verify on employer site`, plus live `N postings` counts and the aircraft-family filter. Candidate for the same minimal cleanup done on the homepage in merged PR #14 (`Simplify the homepage around flight-time browsing`).
-
-SEO landing pages generated by `scripts/parse-issue.mjs` `renderJobCard()` still use that fuller card, including `Base not listed` / `Pay not listed`.
 
 ### Social growth tracking (future)
 
-Add a `Social Growth` tab to the Google Sheet once Andrew specifies handles (Instagram `@tarmac.time`, LinkedIn, X, and any others).
+Add a `Social Growth` tab to the Google Sheet. Track Instagram `@tarmac.time` only. There is no X account.
 
 ## Repository layout
 
@@ -264,7 +246,7 @@ jobs.js                    Client-side jobs board
 styles.css                 Site-wide CSS, including homepage type/color/intro rules
 404.html                   Not-found page
 robots.txt
-sitemap.xml                Generated; 30 URLs
+sitemap.xml                Generated
 CNAME                      tarmactime.com
 .nojekyll
 favicon.ico, favicon-32.png, favicon-512.png
@@ -272,7 +254,8 @@ og-thumbnail-1200x630.png
 assets/                    Logos, takeoff frames, creator photo
 data/jobs.json             Generated public board
 data/posts.json            Committed Beehiiv post list fallback
-data/issue-sources/        Sanitized HTML for issues older than 30 days
+data/issue-sources/        Sanitized HTML for public issues
+data/job-status.json       Last link check for each job
 jobs/part-135/             Generated Part 135 landing page
 time-bands/                Generated time-band pages
 aircraft/                  Generated aircraft-family pages
@@ -280,15 +263,19 @@ resources/low-time-business-aviation/
 salaries/
 scripts/build-public-pages.mjs   Daily/public rebuild entry point
 scripts/generate-site.mjs        Writes jobs.json, homepage markers, SEO pages, sitemap
-scripts/parse-issue.mjs          Parses issue HTML into jobs and full job cards
+scripts/parse-issue.mjs          Parses issue HTML into jobs and draws the shared job card
+scripts/job-status.mjs           Checks employer links and takes closed jobs down
 scripts/operators.mjs            Groups operators; used during generation, no public /operators/ page
 scripts/site-chrome.mjs          Shared header, footer, signup, page shell
 scripts/html-utils.mjs           Escape / slug / JSON-LD helpers
 scripts/*.test.mjs               Site tests
+social/                          Instagram/LinkedIn job-post kit (card, captions, photos, posted log)
+.claude/skills/instagram-post/   Claude Code skill for the daily job post
 worker/src/index.js              Signup Worker
 worker/wrangler.toml             Worker name tarmactime-signup
 worker/test/*.js                 Worker tests (mocked fetch)
-.github/workflows/refresh-issues.yml
+.github/workflows/refresh-issues.yml   Daily jobs refresh
+.github/workflows/tests.yml            Full test suite on every pull request
 ```
 
 There is no root `package.json`. The site is static HTML/CSS/JS. Node 22 is what GitHub Actions uses.
@@ -298,13 +285,13 @@ There is no root `package.json`. The site is static HTML/CSS/JS. Node 22 is what
 Entry point:
 
 ```bash
-node scripts/build-public-pages.mjs
+ISSUE_DELAY_DAYS=0 node scripts/build-public-pages.mjs
 ```
 
 What it does:
 
 1. Fetches `https://tarmactime-signup.tarmactime.workers.dev/posts` and writes `data/posts.json`. If that request fails, it falls back to the committed `data/posts.json`.
-2. Treats an issue as public only when it is older than 30 days (`PUBLIC_ISSUE_AGE_MS`).
+2. Treats an issue as public once it is `ISSUE_DELAY_DAYS` old. The daily workflow sets `0`, so jobs post at the next refresh. **The script's own default is 30**, so set `ISSUE_DELAY_DAYS=0` when rebuilding locally or recent jobs drop off the board.
 3. Loads issue bodies:
    - If `BEEHIIV_API_KEY` or `ISSUE_BODIES_JSON` is set, fetches `free_rss_content` (`data.content.free.rss`) from the Beehiiv API. `BEEHIIV_PUBLICATION_ID` defaults to `pub_90708af4-4ca0-4fe3-a057-1d9707d0aa06`.
    - If the API key is missing, rebuilds from `data/issue-sources/`.
@@ -314,6 +301,7 @@ What it does:
    - homepage band cards and featured job cards
    - `/time-bands/`, `/aircraft/`, `/jobs/part-135/`, `/resources/low-time-business-aviation/`, `/salaries/`
    - `sitemap.xml`
+   - with `CHECK_LINKS=1` (set in the workflow), `data/job-status.json`, and it takes closed jobs down as described in `README.md`
 5. Does **not** write `/archive/`, `/issue/<slug>/`, `/contract-jobs/`, `/operators/`, `/criteria/`, `/issue/`, or `/latest/`.
 
 `scripts/operators.mjs` still groups operators so generation can assert every posting is accounted for. It does not publish an Operators page.
@@ -343,7 +331,13 @@ Visitor-facing errors stay generic. A filled honeypot returns success and does n
 
 ## GitHub Actions
 
-Only workflow: `.github/workflows/refresh-issues.yml` (`Refresh public jobs data`).
+### Tests
+
+`.github/workflows/tests.yml` (`Tests`) runs the full test suite on every pull request. It can only read the repository and uses no secrets. Do not merge while it is failing.
+
+### Refresh public jobs data
+
+`.github/workflows/refresh-issues.yml` (`Refresh public jobs data`).
 
 Triggers:
 
@@ -353,9 +347,12 @@ Triggers:
 
 Steps:
 
-1. `node --test scripts/build-public-pages.test.mjs scripts/public-html.test.mjs scripts/jobs-board.test.mjs`
-2. `node scripts/build-public-pages.mjs` with Actions secrets `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID`
+1. `node --test scripts/build-public-pages.test.mjs scripts/public-html.test.mjs scripts/jobs-board.test.mjs scripts/freshness.test.mjs`
+2. `node scripts/build-public-pages.mjs` with `CHECK_LINKS=1`, `ISSUE_DELAY_DAYS=0`, and Actions secrets `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID`
 3. Commit `index.html sitemap.xml jobs data time-bands aircraft resources salaries` if anything changed, message `Refresh the public jobs data and sitemap.`
+4. Fail, and so email the owner, if an issue's jobs could not be read
+
+These tests run before every refresh, so they must not depend on which jobs are open. A failure stops the daily update.
 
 Actions needs permission to write to `main`. The workflow CI subset is smaller than the full local test command below.
 
@@ -367,12 +364,12 @@ Full local test suite (mocked `fetch`; does not call Beehiiv or subscribe an add
 node --test worker/test/*.js scripts/*.test.mjs
 ```
 
-On current `main` this is 66 tests. Last handoff run: 66 passed, 0 failed.
+This includes the social kit tests in `scripts/social-kit.test.mjs`.
 
 Rebuild:
 
 ```bash
-node scripts/build-public-pages.mjs
+ISSUE_DELAY_DAYS=0 node scripts/build-public-pages.mjs
 ```
 
 Without `BEEHIIV_API_KEY`, the script prints that it is rebuilding from committed HTML.
@@ -380,7 +377,7 @@ Without `BEEHIIV_API_KEY`, the script prints that it is rebuilding from committe
 Idempotent rebuild check:
 
 ```bash
-node scripts/build-public-pages.mjs
+ISSUE_DELAY_DAYS=0 node scripts/build-public-pages.mjs
 git diff -- index.html sitemap.xml jobs time-bands aircraft resources salaries
 ```
 
@@ -398,6 +395,8 @@ Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.t
 
 ## Working rules for future changes
 
+- **Ask Andrew before pushing anything straight to `main`.** This includes urgent fixes. Work on a branch and open a pull request.
+- **Always bump the `jobs.js` version tag when `jobs.js` changes.** In `jobs/index.html`, set `/jobs.js?v=<tag>` to the first 8 characters of `git hash-object jobs.js`, in the same change. Cloudflare and browsers keep the old file for up to 4 hours, and an old script on a new page can leave the board empty. A test in `scripts/combined-launch.test.mjs` fails and prints the right tag if it is missed.
 - Keep the product pilots-only and jobs-first.
 - Keep every posting unlocked, named, and linked with `Sourced`.
 - Preserve footer, nav, homepage intro, featured-card, and newsletter rules above.
@@ -407,3 +406,4 @@ Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.t
 - Never commit `.env`, `.dev.vars`, Beehiiv keys, Worker secrets, or analytics tokens. `.gitignore` already covers `.env`, `.env.*`, and `.dev.vars`.
 - After UI changes, check desktop and mobile, including `/`, `/jobs/`, `/#join`, and a generated landing page.
 - Run `node --test worker/test/*.js scripts/*.test.mjs` before considering work done.
+- For social posts, follow the Social posts section and `.claude/skills/instagram-post/SKILL.md`. Never publish from this repository.

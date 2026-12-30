@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T23:22:10.830Z",
+  "generatedAt": "2026-12-30T00:30:10.552Z",
   "publicIssueCount": 19,
-  "postingCount": 47,
+  "postingCount": 41,
   "jobs": [
     {
       "title": "Second-in-Command, Caravan amphibian",
@@ -277,49 +277,6 @@
       "alsoListedIn": []
     },
     {
-      "title": "Captain, Gulfstream 650",
-      "employer": "Jet Aviation",
-      "location": "Opa-locka, FL",
-      "state": "FL",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "gulfstream"
-      ],
-      "aircraftNames": [
-        "Gulfstream"
-      ],
-      "aircraftModel": "Gulfstream",
-      "seat": "Captain",
-      "rotation": "",
-      "minHours": 3500,
-      "hoursText": "3,500 TT",
-      "requirements": [
-        "3,500 TT",
-        "1,500 PIC",
-        "ATP and 1st class medical"
-      ],
-      "certs": [
-        "ATP and 1st class medical"
-      ],
-      "notes": "",
-      "payText": "$300,000–$350,000/year",
-      "payMin": 300000,
-      "payMax": 350000,
-      "payUnit": "year",
-      "applyUrl": "https://jobs.jetaviation.com/job/Opa-locka-Captain-Gulfstream-650-%28Opa-Locka%2C-FL%29-FL-89080/1377168857/",
-      "applyLabel": "Sourced",
-      "issueId": "post_7784501c-18e2-4b48-864f-b974637e8f9c",
-      "issueSlug": "seaplanes-to-global-8000-seat",
-      "issueTitle": "From Seaplanes to a Global 8000 Seat",
-      "issueDate": "2026-12-22T16:00:00.000Z",
-      "slug": "captain-gulfstream-650-jet-aviation",
-      "id": "captain-gulfstream-650-jet-aviation",
-      "alsoListedIn": []
-    },
-    {
       "title": "Captain, Learjet 45",
       "employer": "Kalitta Charters",
       "location": "Ypsilanti, MI (YIP)",
@@ -585,43 +542,6 @@
       "alsoListedIn": []
     },
     {
-      "title": "Lead PIC, Challenger 350",
-      "employer": "Jet Linx",
-      "location": "Gary, IN (GYY)",
-      "state": "IN",
-      "icao": "",
-      "band": "",
-      "bandLabel": "",
-      "operation": "",
-      "aircraftFamilies": [
-        "challenger"
-      ],
-      "aircraftNames": [
-        "Challenger"
-      ],
-      "aircraftModel": "Challenger",
-      "seat": "Captain",
-      "rotation": "",
-      "minHours": null,
-      "hoursText": "",
-      "requirements": [],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://careers.jetlinx.com/jobs/pic-challenger-350-gyy-based-aircraft/",
-      "applyLabel": "Sourced",
-      "issueId": "post_5fcc8658-7f3a-4179-95e4-ae02bc6b5f80",
-      "issueSlug": "missed-it-on-instagram-16-jobs",
-      "issueTitle": "Missed It on Instagram? 14 Jobs Still Open",
-      "issueDate": "2026-12-17T16:00:00.000Z",
-      "slug": "lead-pic-challenger-350-jet-linx",
-      "id": "lead-pic-challenger-350-jet-linx",
-      "alsoListedIn": []
-    },
-    {
       "title": "SIC, Gulfstream G-IVSP",
       "employer": "Wheels Up",
       "location": "Anchorage, AK (PANC)",
@@ -807,43 +727,6 @@
       "alsoListedIn": []
     },
     {
-      "title": "Co-Pilot, Global 5000",
-      "employer": "Jet Aviation",
-      "location": "Henderson, NV",
-      "state": "NV",
-      "icao": "",
-      "band": "",
-      "bandLabel": "",
-      "operation": "",
-      "aircraftFamilies": [
-        "global"
-      ],
-      "aircraftNames": [
-        "Global"
-      ],
-      "aircraftModel": "Global",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": null,
-      "hoursText": "",
-      "requirements": [],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/Henderson-Co-Pilot-Global-5000-%28Henderson%2C-NV%29-NV-89052/1367677057/",
-      "applyLabel": "Sourced",
-      "issueId": "post_5fcc8658-7f3a-4179-95e4-ae02bc6b5f80",
-      "issueSlug": "missed-it-on-instagram-16-jobs",
-      "issueTitle": "Missed It on Instagram? 14 Jobs Still Open",
-      "issueDate": "2026-12-17T16:00:00.000Z",
-      "slug": "co-pilot-global-5000-jet-aviation",
-      "id": "co-pilot-global-5000-jet-aviation",
-      "alsoListedIn": []
-    },
-    {
       "title": "First Officer (SIC), PC-12",
       "employer": "Tradewind Aviation",
       "location": "West Harrison, NY (HPN)",
@@ -987,51 +870,6 @@
       "issueDate": "2026-12-10T16:00:00.000Z",
       "slug": "second-in-command-citation-x-jet-linx",
       "id": "second-in-command-citation-x-jet-linx",
-      "alsoListedIn": []
-    },
-    {
-      "title": "Second-in-Command, Citation Latitude",
-      "employer": "Jet Linx",
-      "location": "Wilmington, DE (KILG)",
-      "state": "DE",
-      "icao": "KILG",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "citation"
-      ],
-      "aircraftNames": [
-        "Citation"
-      ],
-      "aircraftModel": "Citation",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1500,
-      "hoursText": "1,500 TT",
-      "requirements": [
-        "1,500 TT",
-        "500 PIC",
-        "unrestricted ATP",
-        "1st class medical"
-      ],
-      "certs": [
-        "unrestricted ATP",
-        "1st class medical"
-      ],
-      "notes": "",
-      "payText": "$124,000–$160,000/year",
-      "payMin": 124000,
-      "payMax": 160000,
-      "payUnit": "year",
-      "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-latitude/",
-      "applyLabel": "Sourced",
-      "issueId": "post_c08a7e7e-1a86-4da9-982a-3fc8befed3b5",
-      "issueSlug": "citation-x-seats-shutdown-deadline",
-      "issueTitle": "Citation X Seats and a Shutdown Deadline",
-      "issueDate": "2026-12-10T16:00:00.000Z",
-      "slug": "second-in-command-citation-latitude-jet-linx",
-      "id": "second-in-command-citation-latitude-jet-linx",
       "alsoListedIn": []
     },
     {
@@ -1208,45 +1046,6 @@
       "issueDate": "2026-12-02T16:26:09.000Z",
       "slug": "second-in-command-phenom-300-solairus-aviation",
       "id": "second-in-command-phenom-300-solairus-aviation",
-      "alsoListedIn": []
-    },
-    {
-      "title": "Second-in-Command, Citation XLS",
-      "employer": "Jet Linx",
-      "location": "Omaha, NE",
-      "state": "NE",
-      "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "citation"
-      ],
-      "aircraftNames": [
-        "Citation"
-      ],
-      "aircraftModel": "Citation",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1500,
-      "hoursText": "1,500 TT",
-      "requirements": [
-        "1,500 TT"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "$89,000–$125,000/year",
-      "payMin": 89000,
-      "payMax": 125000,
-      "payUnit": "year",
-      "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-xls-3/",
-      "applyLabel": "Sourced",
-      "issueId": "post_2f2db7bc-122b-4f9f-9e53-c3a277892160",
-      "issueSlug": "tarmac-time-vol-009",
-      "issueTitle": "Holiday Hiring: Who's Got Seats Open",
-      "issueDate": "2026-12-02T16:26:09.000Z",
-      "slug": "second-in-command-citation-xls-jet-linx",
-      "id": "second-in-command-citation-xls-jet-linx",
       "alsoListedIn": []
     },
     {
@@ -1456,45 +1255,6 @@
       "issueDate": "2026-11-24T16:00:00.000Z",
       "slug": "sic-citation-xl-jet-linx",
       "id": "sic-citation-xl-jet-linx",
-      "alsoListedIn": []
-    },
-    {
-      "title": "SIC, Gulfstream G200",
-      "employer": "Jet Linx",
-      "location": "Dallas, TX",
-      "state": "TX",
-      "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "gulfstream"
-      ],
-      "aircraftNames": [
-        "Gulfstream"
-      ],
-      "aircraftModel": "Gulfstream",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1500,
-      "hoursText": "1,500 TT",
-      "requirements": [
-        "1,500 TT"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "$124,000–$160,000/year",
-      "payMin": 124000,
-      "payMax": 160000,
-      "payUnit": "year",
-      "applyUrl": "https://careers.jetlinx.com/jobs/sic-gulfstream-g200-2/",
-      "applyLabel": "Sourced",
-      "issueId": "post_3f5f31c3-e5b5-4055-aa33-3e8bc8cc4ae1",
-      "issueSlug": "happy-thanksgiving-from-tarmac-time",
-      "issueTitle": "Happy Thanksgiving from Tarmac Time",
-      "issueDate": "2026-11-24T16:00:00.000Z",
-      "slug": "sic-gulfstream-g200-jet-linx",
-      "id": "sic-gulfstream-g200-jet-linx",
       "alsoListedIn": []
     },
     {

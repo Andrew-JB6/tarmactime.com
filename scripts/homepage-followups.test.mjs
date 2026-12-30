@@ -55,7 +55,7 @@ test("jet intro plays on every homepage load and then locks to #home-start", () 
   assert.doesNotMatch(home, /Direct operator listings|About Tarmac Time|Live board preview|>Explore</);
   assert.doesNotMatch(home, /Unlocked employer names and direct Sourced apply links/);
   assert.doesNotMatch(home, /Direct operator listing|Pay not listed|Base not listed|home-job-hours/);
-  assert.match(generateSite, /home-job-pay is-disclosed/);
+  assert.match(generateSite, /renderJobCard\(job, \{ reveal: true \}\)/);
   assert.doesNotMatch(generateSite, /Direct operator listing/);
 });
 
@@ -71,4 +71,17 @@ test("homepage has no search bar and jobs board still filters by band query para
   assert.match(jobsJs, /state\.band = normalizeBand\(p\.get\("band"\) \|\| ""\)/);
   assert.match(jobsJs, /if \(state\.band && job\.band !== state\.band\) return false/);
   assert.ok(board.jobs.some((job) => job.band === "low-time"));
+});
+
+test("one pill style covers every Sourced button", () => {
+  const rule = css.match(/\n\.home-job-footer \.home-job-apply \{([\s\S]*?)\n\}/)[1];
+  assert.match(rule, /border: 1px solid var\(--gold\);/);
+  assert.match(rule, /border-radius: 999px;/);
+  assert.match(rule, /background: transparent;/);
+  assert.match(rule, /\n  color: var\(--gold\);/);
+  assert.match(rule, /transition: background-color 0\.2s ease, color 0\.2s ease;/);
+  const filled = css.match(/\.home-job-apply:hover,\n[^{]*:focus-visible,\n[^{]*:active \{([\s\S]*?)\}/)[1];
+  assert.match(filled, /background: var\(--gold\);\s*color: var\(--ink\);/);
+  assert.match(css, /--gold: #c9a24a;/);
+  assert.match(css, /--ink: #0b0b0b;/);
 });

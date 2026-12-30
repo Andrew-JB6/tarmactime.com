@@ -15,42 +15,7 @@ import {
   sanitizeIssueHtml,
 } from "./build-public-pages.mjs";
 
-// Homepage featured cards, kept stable across daily refreshes while each posting is still listed.
-const FEATURED_SLUGS = [
-  "pilot-first-officer-emb-120-berry-aviation",
-  "survey-pilot-208-fleet-revolution-geosystems",
-  "gulfstream-g200-sic-jet-linx",
-  "pc-12-bush-pilot-alaska-seaplanes",
-  "pc-24-captain-jet-aviation",
-  "challenger-300-captain-priester-aviation",
-];
-
 const EMPTY_GRID = `<p>No open postings here right now. <a href="/jobs/">See every open job</a>.</p>`;
-
-function renderHomeJobCard(job) {
-  const location = job.location || "";
-  const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
-  const loc = [location, icao].filter(Boolean).join(" · ");
-  const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
-  const apply = job.applyUrl
-    ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
-    : `<span class="muted">Apply link not listed</span>`;
-  const lines = [
-    `<article class="job-card home-job-card reveal" data-job="${escapeHtml(job.slug)}">`,
-    `            <div class="job-card-top">`,
-    `              <p class="job-employer">${escapeHtml(job.employer)}</p>`,
-    `              <h3 class="job-title">${escapeHtml(job.title)}</h3>`,
-    `            </div>`,
-  ];
-  if (loc) lines.push(`            <p class="job-meta">${escapeHtml(loc)}</p>`);
-  if (job.bandLabel) lines.push(`            <p class="home-job-band">${escapeHtml(job.bandLabel)}</p>`);
-  lines.push(`            <div class="home-job-footer">`);
-  if (disclosed) lines.push(`              <p class="home-job-pay is-disclosed">${escapeHtml(job.payText)}</p>`);
-  lines.push(`              ${apply}`);
-  lines.push(`            </div>`);
-  lines.push(`          </article>`);
-  return lines.join("\n");
-}
 
 function replaceMarked(html, start, end, inner) {
   const startAt = html.indexOf(start);
@@ -310,16 +275,12 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
   const indexPath = path.join(root, "index.html");
   let indexHtml = await readFile(indexPath, "utf8");
 
-  const featured = FEATURED_SLUGS.map((slug) => jobs.find((job) => job.slug === slug)).filter(Boolean);
-  for (const job of jobs) {
-    if (featured.length >= 6) break;
-    if (!featured.includes(job)) featured.push(job);
-  }
+  // jobs runs from the newest issue to the oldest, so the homepage shows the six newest open jobs.
   indexHtml = replaceMarked(
     indexHtml,
     "<!-- jobs:start -->",
     "<!-- jobs:end -->",
-    featured.slice(0, 6).map((job) => renderHomeJobCard(job)).join("\n          ")
+    jobs.slice(0, 6).map((job) => renderJobCard(job, { reveal: true })).join("\n          ")
   );
   const bandCopy = {
     "low-time": {

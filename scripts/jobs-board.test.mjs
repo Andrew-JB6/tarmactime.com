@@ -28,7 +28,7 @@ test("jobs board is fully unlocked: no lock, blur, or signup modal", () => {
 
 test("jobs board always renders the employer name and a direct Sourced apply link", () => {
   assert.match(jobsJs, /'<p class="job-employer">' \+ escapeHtml\(job\.employer\) \+ "<\/p>"/);
-  assert.match(jobsJs, /'<a class="btn btn-gold" href="' \+\s*escapeHtml\(job\.applyUrl\) \+\s*'" target="_blank" rel="noopener noreferrer">Sourced<\/a>'/);
+  assert.match(jobsJs, /'<a class="btn btn-gold home-job-apply" href="' \+\s*escapeHtml\(job\.applyUrl\) \+\s*'" target="_blank" rel="noopener noreferrer">Sourced<\/a>'/);
   assert.match(jobsJs, /parts\.push\(job\.employer\)/);
   assert.doesNotMatch(jobsJs, /if \(unlocked\(\)\)|open \?|data-unlock|<button type="button" class="btn btn-gold"/);
   assert.ok(board.jobs.length > 0);
