@@ -1,0 +1,108 @@
+name: Publish daily Instagram post
+
+on:
+  schedule:
+    # 11:00 AM in Arizona, which has no daylight saving. GitHub can start it some minutes late.
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: make the card and caption, post nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-publish
+  cancel-in-progress: false
+
+env:
+  COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+  COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID || vars.COMPOSIO_USER_ID }}
+  IG_USER_ID: ${{ secrets.IG_USER_ID }}
+  IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+  # Only main can post. A run from any other branch is a dry run.
+  DRY_RUN: ${{ inputs.dry_run == true || github.ref != 'refs/heads/main' }}
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The branch name, not the commit that started the run, so a re-run sees the latest posted.json.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Chrome is already on the runner. ffmpeg sharpens the card and makes the JPEG.
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+
+      - name: Pick the job and make the card
+        id: prepare
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node social/publish.mjs prepare --dry-run
+          else
+            node social/publish.mjs prepare
+          fi
+
+      - name: Save the dry-run card and caption
+        if: always() && steps.prepare.outputs.mode == 'dry'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-instagram-post
+          path: |
+            social/out/*
+            !social/out/.gitkeep
+
+      # Instagram fetches the card from a public address, so it is pushed first.
+      - name: Push the card and claim the job
+        id: claim
+        if: steps.prepare.outputs.mode == 'live'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- social/published social/posted.json
+          git diff --cached --quiet || git commit -m "Add today's Instagram job card."
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && pushed=1 && break
+            sleep 5
+          done
+          [ "$pushed" = "1" ]
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Post to Instagram
+        id: publish
+        if: steps.claim.outcome == 'success'
+        env:
+          JOB_ID: ${{ steps.prepare.outputs.id }}
+          IMAGE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.claim.outputs.sha }}/${{ steps.prepare.outputs.image }}
+        run: node social/publish.mjs publish --id "$JOB_ID" --image-url "$IMAGE_URL"
+
+      - name: Record the result
+        if: always() && steps.claim.outcome == 'success'
+        run: |
+          git add -A -- social/posted.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record today's Instagram post."
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      # A failed run emails the repository owner.
+      - name: Report a post that did not go through
+        if: steps.publish.outputs.status != '' && steps.publish.outputs.status != 'posted'
+        env:
+          STATUS: ${{ steps.publish.outputs.status }}
+        run: |
+          echo "::error::Instagram post $STATUS. See the log above and social/PUBLISHING.md."
+          exit 1

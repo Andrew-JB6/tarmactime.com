@@ -1,17 +1,25 @@
 ---
 name: instagram-post
-description: Make today's Tarmac Time Instagram and LinkedIn job post. Use when Andrew asks to make today's Instagram post, draft a job card, write captions, or prepare the daily @tarmac.time Sourced job. Picks a job, verifies the apply link, renders the approved v2 card, writes captions, and shows Andrew for review. Never publishes.
+description: Make today's Tarmac Time Instagram and LinkedIn job post. Use when Andrew asks to make today's Instagram post, draft a job card, write captions, or prepare the daily @tarmac.time Sourced job. Picks a job, verifies the apply link, renders the approved v2 card, writes captions, and shows Andrew for review. Never publishes; the daily GitHub workflow does that on its own.
 ---
 
 # Instagram job post
 
 Claude Code owns job-post creation. Clark, a separate Grok Bot agent, owns follows, audience growth, and LinkedIn outreach.
 
-Never post, schedule, or publish anything. Never invent jobs, pay, or requirements.
+## The automated post
+
+The GitHub workflow `Publish daily Instagram post` already posts one job a day to Instagram `@tarmac.time` at 11:00 AM Arizona time, once its secrets are set. See `social/PUBLISHING.md`. Use this skill when Andrew wants a particular job, a reworded caption, a LinkedIn post, or a listing the automation passed over.
+
+- Run `git pull` first: the workflow updates `social/posted.json` on `main`.
+- If today already has an entry in `social/posted.json`, tell Andrew before making another Instagram post.
+- A hand-made post logged with `--log` and merged to `main` before 11:00 AM replaces that day's automated post. If it is not on `main` by then, the workflow posts too.
+
+This skill itself never posts, schedules, or publishes anything. Do not run `social/publish.mjs publish` or start the workflow with `dry_run` off. Never invent jobs, pay, or requirements.
 
 ## Account note
 
-`@tarmac.time` is an Instagram Business account with no Facebook Page linked. Future auto-publishing should use the Instagram API with Instagram Login. Do not build publishing in this skill, and do not post.
+`@tarmac.time` is an Instagram Business account with no Facebook Page linked. The workflow reaches it through Composio, or the Instagram API with Instagram Login.
 
 ## When to run
 
