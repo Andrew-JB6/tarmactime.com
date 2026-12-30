@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { X_CLOSING_LINE, X_LIMIT, looksLikeLink, xCaption, xLength } from "../social/captions.mjs";
-import { checkInstagram, oauthHeader, platformStatus, publishInstagram, publishX, xIncludesUrl } from "../social/platforms.mjs";
-import { claimEntry, needsReview, pickJob, planDay, publishAll, recordResults, waitForImage } from "../social/publish.mjs";
+import { PublishError, checkInstagram, instagramStatus, publishInstagram } from "../social/instagram.mjs";
+import { attempt, claimEntry, needsReview, pickJob, postedToday, recordResult, waitForImage } from "../social/publish.mjs";
 
 const quiet = () => {};
 const job = {
@@ -25,7 +24,6 @@ const other = (id, extra = {}) => ({ ...job, id, slug: id, ...extra });
 
 const composio = { COMPOSIO_API_KEY: "ck", COMPOSIO_USER_ID: "user" };
 const graph = { IG_USER_ID: "178", IG_ACCESS_TOKEN: "token" };
-const x = { X_API_KEY: "k", X_API_SECRET: "ks", X_ACCESS_TOKEN: "t", X_ACCESS_SECRET: "ts" };
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status });
 function fakeFetch(routes) {
@@ -73,102 +71,43 @@ test("job picking skips the day when nothing qualifies", async () => {
   assert.equal(await pickJob([], { posts: [] }, { check, log: quiet }), null);
 });
 
-test("X caption ends with the bio line, has no link, and uses 2 or 3 hashtags", () => {
-  const caption = xCaption(job);
-  assert.ok(caption.endsWith(`\n${X_CLOSING_LINE}`));
-  assert.equal(X_CLOSING_LINE, "Apply via the link in our bio.");
-  assert.equal(looksLikeLink(caption), false);
-  assert.match(caption, /Citation XLS Captain at Jet Linx/);
-  assert.match(caption, /\$145,000–\$200,000\/year/);
-  assert.match(xCaption({ ...job, title: "Challenger 300 SIC" }), /^✈️ Challenger 300 SIC at Jet Linx\n/);
-  const tags = caption.match(/#\w+/g);
-  assert.ok(tags.length >= 2 && tags.length <= 3);
+test("Instagram without secrets is skipped, and Composio wins over the Graph API", () => {
+  const none = instagramStatus({});
+  assert.equal(none.ready, false);
+  assert.match(none.reason, /COMPOSIO_API_KEY, COMPOSIO_USER_ID/);
+  assert.equal(instagramStatus({ ...composio, COMPOSIO_USER_ID: " " }).ready, false);
+  assert.equal(instagramStatus(composio).via, "composio");
+  assert.equal(instagramStatus(graph).via, "graph");
+  assert.equal(instagramStatus({ ...graph, COMPOSIO_API_KEY: "ck" }).via, "graph");
+  assert.equal(instagramStatus({ ...composio, ...graph }).via, "composio");
 });
 
-test("X caption with a link uses the employer's own address", () => {
-  const caption = xCaption(job, { includeUrl: true });
-  assert.ok(caption.endsWith(`Apply: ${job.applyUrl}`));
-  assert.doesNotMatch(caption, /link in our bio/);
-  assert.throws(() => xCaption({ ...job, applyUrl: "https://flyhire.com/x" }, { includeUrl: true }), /employer/);
-  assert.equal(xIncludesUrl({}), false);
-  assert.equal(xIncludesUrl({ X_INCLUDE_URL: "false" }), false);
-  assert.equal(xIncludesUrl({ X_INCLUDE_URL: "true" }), true);
-});
-
-test("X caption leaves out undisclosed pay and drops whole facts to fit 280", () => {
-  assert.doesNotMatch(xCaption({ ...job, payText: "" }), /\$/);
-  assert.doesNotMatch(xCaption({ ...job, payText: "$10,000 bonus", payUnit: "bonus" }), /\$/);
-  const long = "ATP certificate with ".concat("many ratings and ".repeat(15), "a medical");
-  const caption = xCaption({ ...job, requirements: ["3,500 TT", long] });
-  assert.ok(xLength(caption) <= X_LIMIT);
-  assert.match(caption, /3,500 TT/);
-  assert.doesNotMatch(caption, /many ratings/);
-  const linked = xCaption({ ...job, requirements: ["3,500 TT", "ATP, see jetlinx.com"] });
-  assert.equal(looksLikeLink(linked), false);
-});
-
-test("X length counts links as 23 and emoji as 2", () => {
-  assert.equal(xLength("abc–"), 4);
-  assert.equal(xLength("🛩"), 2);
-  assert.equal(xLength(`a ${job.applyUrl}`), 25);
-});
-
-test("platforms without secrets are skipped, and Composio wins over the Graph API", () => {
-  const none = platformStatus({});
-  assert.equal(none.instagram.ready, false);
-  assert.match(none.instagram.reason, /COMPOSIO_API_KEY, COMPOSIO_USER_ID/);
-  assert.match(none.x.reason, /X_API_KEY/);
-  assert.equal(platformStatus({ ...x, X_ACCESS_SECRET: " " }).x.ready, false);
-  assert.equal(platformStatus(composio).instagram.via, "composio");
-  assert.equal(platformStatus(graph).instagram.via, "graph");
-  assert.equal(platformStatus({ ...graph, COMPOSIO_API_KEY: "ck" }).instagram.via, "graph");
-  assert.equal(platformStatus({ ...composio, ...graph }).instagram.via, "composio");
-});
-
-test("one platform failing or missing its secrets does not stop the other", async () => {
-  const lines = [];
-  const log = (line) => lines.push(line);
-  const publishers = {
-    instagram: async () => {
-      throw new Error("bad token");
-    },
-    x: async () => ({ id: "9", url: "https://x.com/TarmacTime/status/9" }),
-  };
-  const both = await publishAll({ platforms: ["instagram", "x"], status: platformStatus({ ...composio, ...x }), publishers, log });
-  assert.equal(both.instagram.status, "failed");
-  assert.deepEqual(both.x, { status: "posted", id: "9", url: "https://x.com/TarmacTime/status/9" });
-
-  const only = await publishAll({ platforms: ["x"], status: platformStatus(x), publishers, log });
-  assert.deepEqual(Object.keys(only), ["x"]);
-  assert.ok(lines.some((line) => /Skipping instagram: missing COMPOSIO_API_KEY/.test(line)));
-});
-
-test("a day has one job, and a second run only fills in what did not post", () => {
+test("a day has one post, whether automated or logged by hand", () => {
   const date = "2026-12-31";
-  const ready = ["instagram", "x"];
-  const entry = (instagram, xStatus) => ({
-    posts: [{ id: "a", date, results: { instagram: { status: instagram }, x: { status: xStatus } } }],
-  });
-  assert.equal(planDay({ posts: [] }, date, ready).action, "new");
-  assert.equal(planDay(entry("posted", "posted"), date, ready).action, "done");
-  assert.deepEqual(planDay(entry("posted", "failed"), date, ready).platforms, ["x"]);
-  assert.deepEqual(planDay(entry("posted", "skipped"), date, ready).platforms, ["x"]);
-  assert.equal(planDay(entry("posted", "skipped"), date, ["instagram"]).action, "done");
-  // These may already be live, so they are never sent again.
-  assert.equal(planDay(entry("unconfirmed", "pending"), date, ready).action, "done");
-  // Logged by hand after Andrew posted.
-  assert.equal(planDay({ posts: [{ id: "a", date }] }, date, ready).action, "done");
+  assert.equal(postedToday({ posts: [{ id: "a", date: "2026-12-30" }] }, date), null);
+  assert.equal(postedToday({ posts: [{ id: "a", date }] }, date).id, "a");
+  // A pending claim may already be live, so it also counts.
+  assert.equal(postedToday({ posts: [claimEntry(job, date)] }, date).id, job.id);
 });
 
-test("posted.json keeps post IDs, and a job that went nowhere is released", () => {
-  const posted = { posts: [{ id: "earlier" }, claimEntry(job, "2026-12-31", platformStatus(composio))] };
-  assert.deepEqual(posted.posts[1].results, { instagram: { status: "pending" }, x: { status: "skipped" } });
-  const good = { status: "posted", id: "1", url: "https://www.instagram.com/p/abc/" };
-  const saved = recordResults(posted, job.id, { instagram: good }).posts[1];
+test("posted.json keeps the post ID and link, and a failed job is released", async () => {
+  const posted = { posts: [{ id: "earlier" }, claimEntry(job, "2026-12-31")] };
+  assert.deepEqual(posted.posts[1].results, { instagram: { status: "pending" } });
+  const good = await attempt(async () => ({ id: "1", url: "https://www.instagram.com/p/abc/" }), quiet);
+  const saved = recordResult(posted, job.id, good).posts[1];
   assert.deepEqual(saved.platforms, ["instagram"]);
-  assert.deepEqual(saved.results.instagram, good);
-  assert.deepEqual(recordResults(posted, job.id, { instagram: { status: "failed" } }).posts, [{ id: "earlier" }]);
-  assert.equal(recordResults(posted, job.id, { instagram: { status: "unconfirmed" } }).posts.length, 2);
+  assert.deepEqual(saved.results.instagram, { status: "posted", id: "1", url: "https://www.instagram.com/p/abc/" });
+
+  const failed = await attempt(async () => assert.fail("bad token"), quiet);
+  assert.equal(failed.status, "failed");
+  assert.deepEqual(recordResult(posted, job.id, failed).posts, [{ id: "earlier" }]);
+
+  const lost = await attempt(async () => {
+    throw new PublishError("timed out", { unconfirmed: true });
+  }, quiet);
+  const kept = recordResult(posted, job.id, lost).posts[1];
+  assert.equal(kept.results.instagram.status, "unconfirmed");
+  assert.deepEqual(kept.platforms, []);
 });
 
 const composioRoutes = (username, publish) => [
@@ -224,24 +163,6 @@ test("Instagram Graph API waits for the container before publishing", async () =
   assert.equal(polls, 2);
   assert.ok(calls.every(({ url }) => url.startsWith("https://graph.instagram.com/")));
   assert.equal((await checkInstagram(graph, { fetchImpl })).id, "178");
-});
-
-test("X uploads the card and attaches it to the post", async () => {
-  const { calls, fetchImpl } = fakeFetch([
-    ["/2/media/upload", () => reply({ data: { id: "55" } })],
-    ["/2/tweets", () => reply({ data: { id: "99" } }, 201)],
-  ]);
-  const result = await publishX({ env: x, image: Buffer.from("jpg"), caption: "Hello", fetchImpl });
-  assert.deepEqual(calls[0].body, { media: "anBn", media_category: "tweet_image" });
-  assert.deepEqual(calls[1].body, { text: "Hello", media: { media_ids: ["55"] } });
-  assert.match(calls[1].options.headers.Authorization, /^OAuth oauth_consumer_key="k"/);
-  assert.deepEqual(result, { id: "99", url: "https://x.com/TarmacTime/status/99" });
-});
-
-test("OAuth 1.0a signature matches the RFC 5849 HMAC-SHA1 steps", () => {
-  // Expected value computed separately with openssl.
-  const header = oauthHeader({ method: "POST", url: "https://api.x.com/2/tweets", env: x }, { nonce: "abc", timestamp: 1700000000 });
-  assert.match(header, /oauth_signature="FI23v5rOuuDUogPktMVhC7WaayA%3D"/);
 });
 
 test("the card must be a public JPEG before Instagram is asked to fetch it", async () => {

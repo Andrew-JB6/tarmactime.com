@@ -10,7 +10,6 @@ Handoff guide for Claude Code on **Tarmac Time** (`https://tarmactime.com`). Fac
 - Every public posting names the employer and uses a direct **Sourced** apply link.
 - **Zero locks, zero paywalls, zero forced sign-ups.** Competitors named in positioning: FlightHired and BizJetJobs.
 - Focus **pilots only** for now. Do not add maintenance or flight-attendant popups. Do not restore Past Issues / Archive, a Contract Jobs tab, or Operators / Criteria pages.
-- X: `@TarmacTime` (the same daily job post).
 - Instagram: `@tarmac.time` (daily posts; job posts tagged `Sourced`). Profile URL used in homepage JSON-LD: `https://www.instagram.com/tarmac.time/`.
 - Newsletter archive on Beehiiv: `https://tarmactime.beehiiv.com/`.
 
@@ -217,13 +216,12 @@ Claude Code owns job-post creation. Clark, a separate Grok Bot agent, owns follo
 
 ### Automated daily post
 
-`.github/workflows/social-publish.yml` posts one Sourced job to Instagram `@tarmac.time` and X `@TarmacTime` every day at 11:00 AM Arizona time (cron `0 18 * * *`). Setup, secrets, dry runs, and recovery are in `social/PUBLISHING.md`.
+`.github/workflows/social-publish.yml` posts one Sourced job to Instagram `@tarmac.time` every day at 11:00 AM Arizona time (cron `0 18 * * *`). Setup, secrets, dry runs, and recovery are in `social/PUBLISHING.md`.
 
-- `social/publish.mjs` picks the job, renders the card, and records results. `social/platforms.mjs` talks to Composio, the Instagram Graph API, and X.
+- `social/publish.mjs` picks the job, renders the card, and records the result. `social/instagram.mjs` talks to Composio or the Instagram Graph API.
 - It takes the newest job not in `social/posted.json` whose apply link checks as `open` right then. `unknown` links are passed over because nobody is there to look. If nothing qualifies, the day is skipped.
-- Until a platform's secrets exist it is skipped. With no secrets at all, or from any branch but `main`, the run is a dry run.
+- Until the Instagram secrets exist, or from any branch but `main`, the run is a dry run.
 - Instagram goes through Composio, or the Instagram API with Instagram Login if only `IG_USER_ID` and `IG_ACCESS_TOKEN` are set. It accepts JPEG only, so a `.jpg` copy is committed beside each PNG.
-- X posts have no link by default and end with `Apply via the link in our bio.` A link raises the price from $0.015 to $0.20 a post. The repository variable `X_INCLUDE_URL` turns it on. Captions stay within 280 characters and 3 hashtags.
 - **Exception to the no-direct-push rule:** this workflow pushes `social/published/` and `social/posted.json` straight to `main`, the same way the daily jobs refresh pushes its files. It pushes nothing else.
 - The job is claimed in `social/posted.json` before posting, so a crash can never cause a double post. An `unconfirmed` or `pending` result may be live: check the account before posting again.
 
@@ -237,7 +235,7 @@ Ask Claude Code: `make today's Instagram post`. The skill is `.claude/skills/ins
 - Re-verify the employer apply link the day of posting with `scripts/job-status.mjs`. Never link FlightHired, FlyHire, BestPilotJobs, AeroScout, or another aggregator.
 - Instagram captions end, in order, with `Save this, and tag a pilot who should see it.` then `We only repost publicly listed openings. Tarmac Time is not an employer or recruiter — apply through the original listing.` then hashtags. Write the apply URL out; Instagram links are not tappable.
 - Never invent jobs, pay, or requirements. Use only `data/jobs.json` and the live employer page.
-- `social/posted.json` logs published jobs so the same listing is never posted twice. The workflow logs its own posts with per-platform IDs and links. Log a hand-made post only after Andrew publishes it.
+- `social/posted.json` logs published jobs so the same listing is never posted twice. The workflow logs its own posts with the Instagram post ID and link. Log a hand-made post only after Andrew publishes it.
 - For hand-made posts, show Andrew the card and captions for review. Never post or schedule from a Claude Code session; only the workflow publishes.
 - `@tarmac.time` is an Instagram Business account with no Facebook Page linked.
 - LinkedIn is not automated.
@@ -246,7 +244,7 @@ Ask Claude Code: `make today's Instagram post`. The skill is `.claude/skills/ins
 
 ### Social growth tracking (future)
 
-Add a `Social Growth` tab to the Google Sheet. Track Instagram `@tarmac.time` and X `@TarmacTime`.
+Add a `Social Growth` tab to the Google Sheet. Track Instagram `@tarmac.time` only.
 
 ## Repository layout
 
@@ -290,7 +288,7 @@ worker/src/index.js              Signup Worker
 worker/wrangler.toml             Worker name tarmactime-signup
 worker/test/*.js                 Worker tests (mocked fetch)
 .github/workflows/refresh-issues.yml   Daily jobs refresh
-.github/workflows/social-publish.yml   Daily Instagram and X job post
+.github/workflows/social-publish.yml   Daily Instagram job post
 .github/workflows/tests.yml            Full test suite on every pull request
 ```
 
@@ -372,9 +370,9 @@ These tests run before every refresh, so they must not depend on which jobs are 
 
 Actions needs permission to write to `main`. The workflow CI subset is smaller than the full local test command below.
 
-### Publish daily job post
+### Publish daily Instagram post
 
-`.github/workflows/social-publish.yml` (`Publish daily job post`). Cron `0 18 * * *`, plus `workflow_dispatch` with a `dry_run` input that is on by default. See Social posts above.
+`.github/workflows/social-publish.yml` (`Publish daily Instagram post`). Cron `0 18 * * *`, plus `workflow_dispatch` with a `dry_run` input that is on by default. See Social posts above.
 
 ## Commands and testing
 
@@ -426,4 +424,4 @@ Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.t
 - Never commit `.env`, `.dev.vars`, Beehiiv keys, Worker secrets, or analytics tokens. `.gitignore` already covers `.env`, `.env.*`, and `.dev.vars`.
 - After UI changes, check desktop and mobile, including `/`, `/jobs/`, `/#join`, and a generated landing page.
 - Run `node --test worker/test/*.js scripts/*.test.mjs` before considering work done.
-- For social posts, follow the Social posts section and `.claude/skills/instagram-post/SKILL.md`. Only the `Publish daily job post` workflow publishes. Never publish from a Claude Code session.
+- For social posts, follow the Social posts section and `.claude/skills/instagram-post/SKILL.md`. Only the `Publish daily Instagram post` workflow publishes. Never publish from a Claude Code session.

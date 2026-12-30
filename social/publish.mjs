@@ -1,28 +1,28 @@
 #!/usr/bin/env node
-// Daily auto-publishing, run by .github/workflows/social-publish.yml.
+// Daily Instagram auto-publishing, run by .github/workflows/social-publish.yml.
 //   prepare [--dry-run]                    Pick a job, render the card, claim it in posted.json
-//   publish --id <job-id> --image-url <u>  Post the claimed job and record the results
+//   publish --id <job-id> --image-url <u>  Post the claimed job and record the result
 // See social/PUBLISHING.md.
 
 import { spawnSync } from "node:child_process";
-import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkJob } from "../scripts/job-status.mjs";
 import { cardModel, photoForJob } from "./card.mjs";
-import { instagramCaption, xCaption } from "./captions.mjs";
+import { instagramCaption } from "./captions.mjs";
 import { ROOT, arizonaDate, assertPostable, findJob, readJobs, readPosted, unpostedJobs, writePosted } from "./jobs.mjs";
-import { checkInstagram, checkX, platformStatus, publishInstagram, publishX, readyPlatforms, xIncludesUrl } from "./platforms.mjs";
+import { checkInstagram, instagramStatus, publishInstagram } from "./instagram.mjs";
 import { photoExists, renderCard } from "./render.mjs";
 
 export const PUBLISHED_DIR = path.join("social", "published");
 const INSTAGRAM_CAPTION_LIMIT = 2200;
 const CHECK_BATCH = 5;
 
-export function captionsFor(job, env) {
-  const instagram = instagramCaption(job);
-  if (instagram.length > INSTAGRAM_CAPTION_LIMIT) throw new Error("Instagram caption is too long.");
-  return { instagram, x: xCaption(job, { includeUrl: xIncludesUrl(env) }) };
+export function captionFor(job) {
+  const caption = instagramCaption(job);
+  if (caption.length > INSTAGRAM_CAPTION_LIMIT) throw new Error("Instagram caption is too long.");
+  return caption;
 }
 
 // Listings that read badly without a person rewording them. They stay available to the skill.
@@ -35,11 +35,11 @@ export function needsReview(job) {
 
 // Newest first, like the skill. Nobody is there to open an unclear page, so only
 // a link confirmed "open" right now qualifies. "unknown" and "closed" are passed over.
-export async function pickJob(jobs, posted, { env = {}, check = checkJob, log = console.log } = {}) {
+export async function pickJob(jobs, posted, { check = checkJob, log = console.log } = {}) {
   const candidates = unpostedJobs(jobs, posted).filter((job) => {
     try {
       assertPostable(job);
-      captionsFor(job, env);
+      captionFor(job);
       const reason = needsReview(job);
       if (reason) throw new Error(`${reason}; post it by hand if you want it.`);
       return true;
@@ -59,21 +59,12 @@ export async function pickJob(jobs, posted, { env = {}, check = checkJob, log = 
   return null;
 }
 
-// One job a day. A second run on the same day only fills in platforms that definitely did not post.
-export function planDay(posted, date, ready) {
-  const entry = (posted.posts || []).find((post) => post.date === date);
-  if (!entry) return { action: "new", platforms: ready };
-  const platforms = entry.results
-    ? ready.filter((name) => ["failed", "skipped", undefined].includes(entry.results[name]?.status))
-    : [];
-  return platforms.length ? { action: "resume", entry, platforms } : { action: "done", entry, platforms };
+// One job a day. A post that definitely failed is taken back out of the log, so it can be tried again.
+export function postedToday(posted, date) {
+  return (posted.posts || []).find((post) => post.date === date) || null;
 }
 
-export function claimEntry(job, date, status) {
-  const results = {};
-  for (const [name, state] of Object.entries(status)) {
-    results[name] = state.ready ? { status: "pending" } : { status: "skipped" };
-  }
+export function claimEntry(job, date) {
   return {
     id: job.id,
     slug: job.slug,
@@ -82,53 +73,38 @@ export function claimEntry(job, date, status) {
     date,
     platforms: [],
     card: `${PUBLISHED_DIR}/${date}-${job.slug || job.id}.png`,
-    results,
+    results: { instagram: { status: "pending" } },
   };
 }
 
-// Records what happened. If nothing went out anywhere, the job is released so it can be tried again.
-export function recordResults(posted, id, results) {
-  const posts = [];
-  for (const entry of posted.posts || []) {
-    if (entry.id !== id) {
-      posts.push(entry);
-      continue;
-    }
-    const merged = { ...entry.results, ...results };
-    const platforms = Object.keys(merged).filter((name) => merged[name].status === "posted");
-    if (Object.values(merged).every(({ status }) => status === "failed" || status === "skipped")) continue;
-    posts.push({ ...entry, platforms, results: merged });
-  }
-  return { posts };
+export function recordResult(posted, id, result) {
+  const posts = (posted.posts || []).filter((entry) => entry.id !== id || result.status !== "failed");
+  return {
+    posts: posts.map((entry) =>
+      entry.id === id
+        ? { ...entry, platforms: result.status === "posted" ? ["instagram"] : [], results: { instagram: result } }
+        : entry
+    ),
+  };
 }
 
-// Each platform runs on its own, so one failure never stops the other.
-export async function publishAll({ platforms, status, publishers, log = console.log }) {
-  const results = {};
-  for (const [name, state] of Object.entries(status)) {
-    if (!state.ready) {
-      log(`Skipping ${name}: ${state.reason}.`);
-      continue;
-    }
-    if (!platforms.includes(name)) {
-      log(`Skipping ${name}: already handled today.`);
-      continue;
-    }
-    try {
-      const { id, url } = await publishers[name]();
-      results[name] = { status: "posted", id, url };
-      log(`Posted to ${name}: ${url || id}`);
-    } catch (error) {
-      results[name] = { status: error.unconfirmed ? "unconfirmed" : "failed", error: String(error.message).slice(0, 300) };
-      log(`::error::${name} ${results[name].status}: ${results[name].error.replace(/\s+/g, " ")}`);
-    }
+// Turns the outcome into a record instead of throwing, so it always reaches posted.json.
+export async function attempt(publisher, log = console.log) {
+  try {
+    const { id, url } = await publisher();
+    log(`Posted to Instagram: ${url || id}`);
+    return { status: "posted", id, url };
+  } catch (error) {
+    const status = error.unconfirmed ? "unconfirmed" : "failed";
+    const message = String(error.message).slice(0, 300);
+    log(`::error::Instagram ${status}: ${message.replace(/\s+/g, " ")}`);
+    return { status, error: message };
   }
-  return results;
 }
 
 export async function waitForImage(url, { fetchImpl = fetch, tries = 30, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
-  for (let attempt = 0; attempt < tries; attempt += 1) {
-    if (attempt) await sleep(5000);
+  for (let count = 0; count < tries; count += 1) {
+    if (count) await sleep(5000);
     try {
       const response = await fetchImpl(url, { method: "HEAD", signal: AbortSignal.timeout(15000) });
       if (response.status === 200 && /^image\/jpeg/.test(response.headers.get("content-type") || "")) return;
@@ -157,103 +133,69 @@ async function output(values) {
 }
 
 async function prepare(env, dryFlag) {
-  const status = platformStatus(env);
-  const ready = readyPlatforms(env);
-  for (const [name, state] of Object.entries(status)) {
-    console.log(state.ready ? `${name}: ready (${state.via})` : `${name}: will be skipped, ${state.reason}.`);
-  }
-  const dry = dryFlag || ready.length === 0;
-  if (dry) console.log(dryFlag ? "Dry run: nothing will be posted or committed." : "No platform has its secrets yet, so this is a dry run.");
+  const status = instagramStatus(env);
+  console.log(status.ready ? `Instagram: ready (${status.via})` : `Instagram: skipped, ${status.reason}.`);
+  const dry = dryFlag || !status.ready;
+  if (dry) console.log(dryFlag ? "Dry run: nothing will be posted or committed." : "The Instagram secrets are not set, so this is a dry run.");
 
   const date = arizonaDate();
   const [jobs, posted] = [await readJobs(), await readPosted()];
-  const plan = dry ? { action: "new" } : planDay(posted, date, ready);
-  if (plan.action === "done") {
-    console.log(`Today's job is already handled: ${plan.entry.id}.`);
+  const today = postedToday(posted, date);
+  if (!dry && today) {
+    console.log(`Today's job is already handled: ${today.id}.`);
     return output({ mode: "none" });
   }
 
-  let job;
-  if (plan.action === "resume") {
-    job = findJob(jobs, plan.entry.id);
-    if (!job || (await checkJob(job)) !== "open") {
-      console.log(`${plan.entry.id} is no longer confirmed open, so it will not go to ${plan.platforms.join(", ")}.`);
-      return output({ mode: "none" });
-    }
-    console.log(`Finishing today's job on ${plan.platforms.join(", ")}: ${job.id}`);
-  } else {
-    job = await pickJob(jobs, posted, { env });
-    if (!job) {
-      console.log("No unposted job with a confirmed open apply link. Skipping today.");
-      return output({ mode: "none" });
-    }
-    console.log(`Job: ${job.id}\nApply link confirmed open: ${job.applyUrl}`);
+  const job = await pickJob(jobs, posted);
+  if (!job) {
+    console.log("No unposted job with a confirmed open apply link. Skipping today.");
+    return output({ mode: "none" });
   }
+  console.log(`Job: ${job.id}\nApply link confirmed open: ${job.applyUrl}`);
 
   const base = `${date}-${job.slug || job.id}`;
   const dir = path.join(ROOT, dry ? path.join("social", "out") : PUBLISHED_DIR);
   const png = path.join(dir, `${base}.png`);
-  if (plan.action === "new") {
-    await mkdir(dir, { recursive: true });
-    const model = cardModel(job, photoForJob(job, photoExists));
-    // Headless Chrome sometimes stalls on a busy machine, so it gets a second try.
-    await renderCard(model, png).catch(() => renderCard(model, png));
-    writeJpeg(png, png.replace(/\.png$/, ".jpg"));
-    console.log(`Card: ${path.relative(ROOT, png)}`);
-  }
-  const captions = captionsFor(job, env);
-  console.log(`\n--- Instagram ---\n${captions.instagram}\n--- X ---\n${captions.x}\n`);
+  await mkdir(dir, { recursive: true });
+  const model = cardModel(job, photoForJob(job, photoExists));
+  // Headless Chrome sometimes stalls on a busy machine, so it gets a second try.
+  await renderCard(model, png).catch(() => renderCard(model, png));
+  writeJpeg(png, png.replace(/\.png$/, ".jpg"));
+  const caption = captionFor(job);
+  console.log(`Card: ${path.relative(ROOT, png)}\n\n--- Instagram ---\n${caption}`);
 
   if (dry) {
-    await writeFile(path.join(dir, `${base}-instagram.txt`), captions.instagram);
-    await writeFile(path.join(dir, `${base}-x.txt`), captions.x);
-    // Read-only account checks, so wrong keys show up before anything is live.
-    let bad = false;
-    for (const [name, check] of [["instagram", checkInstagram], ["x", checkX]]) {
-      if (!status[name].ready) continue;
+    await writeFile(path.join(dir, `${base}-instagram.txt`), caption);
+    // Read-only account check, so wrong keys show up before anything is live.
+    if (status.ready) {
       try {
-        console.log(`${name}: connected as ${(await check(env)).username}`);
+        console.log(`Instagram: connected as ${(await checkInstagram(env)).username}`);
       } catch (error) {
-        bad = true;
-        console.log(`::error::${name} check failed: ${error.message}`);
+        process.exitCode = 1;
+        console.log(`::error::Instagram check failed: ${error.message}`);
       }
     }
-    if (bad) process.exitCode = 1;
     return output({ mode: "dry" });
   }
 
-  if (plan.action === "new") {
-    // Claimed before posting: if a later step dies, the job is still never posted twice.
-    await writePosted({ posts: [...posted.posts, claimEntry(job, date, status)] });
-  }
-  return output({ mode: "live", id: job.id, image: path.posix.join("social/published", `${path.basename(plan.entry?.card || png, ".png")}.jpg`) });
+  // Claimed before posting: if a later step dies, the job is still never posted twice.
+  await writePosted({ posts: [...posted.posts, claimEntry(job, date)] });
+  return output({ mode: "live", id: job.id, image: `social/published/${base}.jpg` });
 }
 
 async function publish(env, id, imageUrl) {
   const posted = await readPosted();
   const entry = posted.posts.find((post) => post.id === id);
-  const job = assertPostable(findJob(await readJobs(), id));
-  if (!entry?.results || !imageUrl) throw new Error("Run prepare first, then pass --id and --image-url.");
-  const status = platformStatus(env);
-  const platforms = readyPlatforms(env).filter((name) =>
-    ["pending", "failed", "skipped", undefined].includes(entry.results[name]?.status)
-  );
-  const captions = captionsFor(job, env);
-  const results = await publishAll({
-    platforms,
-    status,
-    publishers: {
-      instagram: async () => {
-        await waitForImage(imageUrl);
-        return publishInstagram({ env, imageUrl, caption: captions.instagram });
-      },
-      x: async () =>
-        publishX({ env, caption: captions.x, image: await readFile(path.join(ROOT, entry.card.replace(/\.png$/, ".jpg"))) }),
-    },
+  if (entry?.results?.instagram?.status !== "pending" || !imageUrl) {
+    throw new Error("Run prepare first, then pass --id and --image-url.");
+  }
+  const result = await attempt(async () => {
+    const job = assertPostable(findJob(await readJobs(), id));
+    await waitForImage(imageUrl);
+    return publishInstagram({ env, imageUrl, caption: captionFor(job) });
   });
-  await writePosted(recordResults(posted, id, results));
-  const failed = Object.keys(results).filter((name) => results[name].status !== "posted");
-  await output({ failed: failed.join(" ") });
+  await writePosted(recordResult(posted, id, result));
+  await output({ status: result.status });
 }
 
 async function main(argv) {

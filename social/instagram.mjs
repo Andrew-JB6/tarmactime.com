@@ -1,49 +1,22 @@
-// Talks to Instagram (through Composio or the Instagram Graph API) and X.
+// Posts to Instagram, through Composio or the Instagram Graph API.
 // Every function takes a fetch implementation so the tests never reach a network.
 
-import { createHmac, randomBytes } from "node:crypto";
-
 export const INSTAGRAM_USERNAME = "tarmac.time";
-export const X_USERNAME = "TarmacTime";
 const COMPOSIO_API = "https://backend.composio.dev/api/v3.1/tools/execute";
 const INSTAGRAM_API = "https://graph.instagram.com/v27.0";
-const X_API = "https://api.x.com/2";
 const TIMEOUT = 120000;
-
-const X_SECRETS = ["X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET"];
 
 function missing(env, names) {
   return names.filter((name) => !String(env[name] || "").trim());
 }
 
-// Which route each platform would use, or why it is skipped.
-export function platformStatus(env) {
+// Which route Instagram would use, or why it is not ready.
+export function instagramStatus(env) {
   const composio = missing(env, ["COMPOSIO_API_KEY", "COMPOSIO_USER_ID"]);
   const graph = missing(env, ["IG_USER_ID", "IG_ACCESS_TOKEN"]);
-  const x = missing(env, X_SECRETS);
-  let instagram;
-  if (!composio.length) instagram = { ready: true, via: "composio" };
-  else if (!graph.length) instagram = { ready: true, via: "graph" };
-  else {
-    instagram = {
-      ready: false,
-      reason: `missing ${composio.join(", ")} (or, for the Graph API, ${graph.join(", ")})`,
-    };
-  }
-  return {
-    instagram,
-    x: x.length ? { ready: false, reason: `missing ${x.join(", ")}` } : { ready: true, via: "api" },
-  };
-}
-
-export function readyPlatforms(env) {
-  return Object.entries(platformStatus(env))
-    .filter(([, status]) => status.ready)
-    .map(([name]) => name);
-}
-
-export function xIncludesUrl(env) {
-  return /^(1|true|yes)$/i.test(String(env.X_INCLUDE_URL || "").trim());
+  if (!composio.length) return { ready: true, via: "composio" };
+  if (!graph.length) return { ready: true, via: "graph" };
+  return { ready: false, reason: `missing ${composio.join(", ")} (or, for the Graph API, ${graph.join(", ")})` };
 }
 
 // `unconfirmed` marks a publish call that may have gone through. It is never retried by itself.
@@ -87,8 +60,6 @@ function requireId(value, label, unconfirmed = false) {
   if (!value) throw new PublishError(`${label}: no id in the response`, { unconfirmed });
   return String(value);
 }
-
-// ---- Instagram ----
 
 function composioClient(env, fetchImpl) {
   const run = async (slug, args, options = {}) => {
@@ -157,7 +128,7 @@ function graphClient(env, fetchImpl, sleep) {
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function instagramClient(env, fetchImpl, sleep) {
-  return platformStatus(env).instagram.via === "composio"
+  return instagramStatus(env).via === "composio"
     ? composioClient(env, fetchImpl)
     : graphClient(env, fetchImpl, sleep);
 }
@@ -190,66 +161,4 @@ export async function publishInstagram({ env, imageUrl, caption, fetchImpl = fet
     log(`Instagram posted, but its link could not be read: ${error.message}`);
   }
   return { id, url };
-}
-
-// ---- X ----
-
-const encode = (value) =>
-  encodeURIComponent(value).replace(/[!'()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`);
-
-// OAuth 1.0a user context. JSON bodies are not part of the signature.
-export function oauthHeader(
-  { method, url, env },
-  { nonce = randomBytes(16).toString("hex"), timestamp = Math.floor(Date.now() / 1000) } = {}
-) {
-  const target = new URL(url);
-  const oauth = {
-    oauth_consumer_key: env.X_API_KEY.trim(),
-    oauth_nonce: nonce,
-    oauth_signature_method: "HMAC-SHA1",
-    oauth_timestamp: String(timestamp),
-    oauth_token: env.X_ACCESS_TOKEN.trim(),
-    oauth_version: "1.0",
-  };
-  const params = [...Object.entries(oauth), ...target.searchParams]
-    .map(([key, value]) => `${encode(key)}=${encode(value)}`)
-    .sort()
-    .join("&");
-  const base = [method.toUpperCase(), encode(`${target.origin}${target.pathname}`), encode(params)].join("&");
-  const key = `${encode(env.X_API_SECRET.trim())}&${encode(env.X_ACCESS_SECRET.trim())}`;
-  oauth.oauth_signature = createHmac("sha1", key).update(base).digest("base64");
-  return `OAuth ${Object.entries(oauth)
-    .map(([name, value]) => `${encode(name)}="${encode(value)}"`)
-    .join(", ")}`;
-}
-
-// Read-only. X bills one user read ($0.01), so only a dry run calls this.
-export async function checkX(env, { fetchImpl = fetch } = {}) {
-  const url = `${X_API}/users/me`;
-  const body = await request(fetchImpl, "X account", url, {
-    headers: { Authorization: oauthHeader({ method: "GET", url, env }) },
-  });
-  const username = body.data?.username;
-  if (String(username || "").toLowerCase() !== X_USERNAME.toLowerCase()) {
-    throw new PublishError(`X keys belong to "${username || "unknown"}", not "${X_USERNAME}"`);
-  }
-  return { id: body.data.id, username };
-}
-
-export async function publishX({ env, image, caption, fetchImpl = fetch }) {
-  const post = (label, url, body, options) =>
-    request(fetchImpl, label, url, jsonPost({ Authorization: oauthHeader({ method: "POST", url, env }) }, body), options);
-  const media = await post("X image upload", `${X_API}/media/upload`, {
-    media: Buffer.from(image).toString("base64"),
-    media_category: "tweet_image",
-  });
-  const mediaId = requireId(media.data?.id, "X image upload");
-  const tweet = await post(
-    "X post",
-    `${X_API}/tweets`,
-    { text: caption, media: { media_ids: [mediaId] } },
-    { publishes: true }
-  );
-  const id = requireId(tweet.data?.id, "X post", true);
-  return { id, url: `https://x.com/${X_USERNAME}/status/${id}` };
 }

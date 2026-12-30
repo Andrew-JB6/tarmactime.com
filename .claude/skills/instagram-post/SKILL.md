@@ -9,7 +9,7 @@ Claude Code owns job-post creation. Clark, a separate Grok Bot agent, owns follo
 
 ## The automated post
 
-The GitHub workflow `Publish daily job post` already posts one job a day to Instagram `@tarmac.time` and X `@TarmacTime` at 11:00 AM Arizona time, once its secrets are set. See `social/PUBLISHING.md`. Use this skill when Andrew wants a particular job, a reworded caption, a LinkedIn post, or a listing the automation passed over.
+The GitHub workflow `Publish daily Instagram post` already posts one job a day to Instagram `@tarmac.time` at 11:00 AM Arizona time, once its secrets are set. See `social/PUBLISHING.md`. Use this skill when Andrew wants a particular job, a reworded caption, a LinkedIn post, or a listing the automation passed over.
 
 - Run `git pull` first: the workflow updates `social/posted.json` on `main`.
 - If today already has an entry in `social/posted.json`, tell Andrew before making another Instagram post.

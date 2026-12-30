@@ -1,8 +1,8 @@
-// Caption builders for Instagram, LinkedIn, and X job posts.
+// Caption builders for Instagram and LinkedIn job posts.
 // Facts come only from the job record. Callers may enrich from the live
 // employer page after verifying the apply link; never invent pay or requirements.
 
-import { detailLines, formatPay, payDisclosed, shortLocation, splitTitle } from "./card.mjs";
+import { formatPay, payDisclosed, shortLocation, splitTitle } from "./card.mjs";
 
 export const INSTAGRAM_SAVE_LINE = "Save this, and tag a pilot who should see it.";
 export const DISCLAIMER =
@@ -153,64 +153,4 @@ export function linkedinCaption(job) {
     hashtags(job, "linkedin"),
     "",
   ].join("\n");
-}
-
-export const X_LIMIT = 280;
-export const X_CLOSING_LINE = "Apply via the link in our bio.";
-const X_URL_LENGTH = 23;
-const URL_RE = /https?:\/\/\S+/gi;
-// X turns a bare domain into a link, and a post with a link costs $0.20 instead of $0.015.
-const BARE_DOMAIN_RE = /\b[a-z0-9-]+\.(?:com|net|org|aero|io|co|jobs|us|edu|gov|info|biz|ai|app|careers)\b/i;
-
-export function looksLikeLink(text) {
-  return /https?:\/\//i.test(text) || BARE_DOMAIN_RE.test(text);
-}
-
-// X's weighted count: a link is 23, most Latin text and punctuation is 1, emoji and the rest are 2.
-export function xLength(text) {
-  const links = String(text).match(URL_RE) || [];
-  const rest = String(text).replace(URL_RE, "").normalize("NFC");
-  let length = links.length * X_URL_LENGTH;
-  for (const char of rest) {
-    const code = char.codePointAt(0);
-    const single =
-      code <= 4351 ||
-      (code >= 8192 && code <= 8205) ||
-      (code >= 8208 && code <= 8223) ||
-      (code >= 8242 && code <= 8247);
-    length += single ? 1 : 2;
-  }
-  return length;
-}
-
-export function xHashtags(job) {
-  const tags = ["pilotjobs", familyTag(job), seatTag(job) || "businessaviation"].filter(Boolean);
-  return [...new Set(tags)].slice(0, 3).map((tag) => `#${tag}`).join(" ");
-}
-
-// Facts that do not fit are dropped whole, never cut short, so nothing is misstated.
-export function xCaption(job, { includeUrl = false } = {}) {
-  if (!isDirectApplyLink(job.applyUrl)) {
-    throw new Error("X captions need the employer's own apply link.");
-  }
-  const details = detailLines(job);
-  // Least important last: these go first when the post is too long.
-  const optional = [
-    formatPay(job) ? String(job.payText).trim() : "",
-    shortLocation(job),
-    details[0] || "",
-    details[1] || "",
-  ].filter((line) => line && !looksLikeLink(line));
-  const closing = includeUrl ? `Apply: ${job.applyUrl.trim()}` : X_CLOSING_LINE;
-  // "Captain, Citation XLS" reads better turned around; any other title is used as printed.
-  const role = String(job.title || "").includes(",") ? rolePhrase(job) : job.title || rolePhrase(job);
-  const head = `✈️ ${role} at ${job.employer}`;
-  if (looksLikeLink(head)) throw new Error("X caption headline would turn into a link.");
-
-  for (let keep = optional.length; keep >= 0; keep -= 1) {
-    const facts = optional.slice(0, keep);
-    const caption = [head, ...(facts.length ? ["", ...facts] : []), "", xHashtags(job), "", closing].join("\n");
-    if (xLength(caption) <= X_LIMIT) return caption;
-  }
-  throw new Error(`X caption for ${job.id || job.slug} does not fit in ${X_LIMIT} characters.`);
 }
