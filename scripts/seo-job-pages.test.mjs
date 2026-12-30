@@ -67,6 +67,28 @@ test("sitemap lastmod is stored per URL and is not one shared issue date", () =>
   }
 });
 
+test("employer-listing overrides fill only missing hours and locations", async () => {
+  const { applyJobOverrides, readJobOverrides } = await import("./generate-site.mjs");
+  const overrides = await readJobOverrides(new URL("../", import.meta.url).pathname);
+  const filled = applyJobOverrides(
+    [
+      { slug: "sic-falcon-2000-easy-jet-linx", band: "", minHours: null, hoursText: "", location: "Teterboro, NJ" },
+      { slug: "hawker-hs-125-contract-pilot-sta-jets", band: "high-time", location: "", state: "" },
+      { slug: "already-set", band: "low-time", minHours: 500, hoursText: "500 TT", location: "Mesa, AZ", state: "AZ" },
+    ],
+    {
+      ...overrides,
+      "already-set": { hoursText: "9,999 hours", minHours: 9999, location: "Nowhere", state: "ZZ" },
+    }
+  );
+  assert.equal(filled[0].minHours, 2500);
+  assert.equal(filled[0].band, "high-time");
+  assert.equal(filled[1].location, "Costa Mesa, CA");
+  assert.equal(filled[1].state, "CA");
+  assert.equal(filled[2].hoursText, "500 TT");
+  assert.equal(filled[2].location, "Mesa, AZ");
+});
+
 test("validThrough follows the link-check window, not issue date plus 21 days", () => {
   const job = { issueDate: "2026-12-01T00:00:00.000Z" };
   const confirmed = jobValidThrough(job, { lastOpen: "2026-12-28T00:00:00.000Z" });

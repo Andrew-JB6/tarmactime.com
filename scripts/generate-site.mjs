@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
-import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES, jobPagePath } from "./parse-issue.mjs";
+import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES, BANDS, jobPagePath } from "./parse-issue.mjs";
 import {
   CONFIRMED_GRACE_DAYS,
   UNCONFIRMED_DAYS,
@@ -218,7 +218,6 @@ ${jsonForScript(breadcrumbLd([
     <header class="site-header">
       <div class="site-header-inner">
         <a class="nav-brand" href="/" aria-label="Tarmac Time home">
-          <img class="nav-mark" src="/assets/logo-mark.svg" width="44" height="44" alt="" />
           <span class="nav-wordmark">Tarmac Time</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -378,6 +377,46 @@ async function readLastmodStore(root) {
   }
 }
 
+// Facts copied from the employer's own listing when the newsletter omitted them.
+// data/job-overrides.json is the input. A missing hours or location stays missing.
+export async function readJobOverrides(root) {
+  try {
+    const stored = JSON.parse(await readFile(path.join(root, "data", "job-overrides.json"), "utf8"));
+    return stored && typeof stored === "object" && !Array.isArray(stored) ? stored.jobs || stored : {};
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  }
+}
+
+function bandFromHours(hours) {
+  if (hours == null || hours === "") return "";
+  const value = Number(hours);
+  if (!Number.isFinite(value)) return "";
+  if (value <= 1000) return "low-time";
+  return value <= 2000 ? "middle-time" : "high-time";
+}
+
+export function applyJobOverrides(jobs, overrides = {}) {
+  return jobs.map((job) => {
+    const extra = overrides[job.slug] || overrides[job.applyUrl] || null;
+    if (!extra || typeof extra !== "object") return job;
+    const next = { ...job };
+    if (!next.hoursText && extra.hoursText) next.hoursText = extra.hoursText;
+    if (next.minHours == null && extra.minHours != null) next.minHours = extra.minHours;
+    if (!next.location && extra.location) next.location = extra.location;
+    if (!next.state && extra.state) next.state = extra.state;
+    if (!next.band) {
+      const band = bandFromHours(next.minHours);
+      if (band) {
+        next.band = band;
+        next.bandLabel = BANDS[band].label;
+      }
+    }
+    return next;
+  });
+}
+
 async function writeSitemap(root, urls, now) {
   const stored = await readLastmodStore(root);
   const today = new Date(now).toISOString().slice(0, 10);
@@ -471,10 +510,11 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
     status = await refreshStatus(everyJob, status, now);
     await writeStatus(root, status);
   }
-  const jobs = everyJob.filter((job) => isListed(job, status[statusKey(job)], now));
-  if (everyJob.length && !jobs.length) {
+  const openJobs = everyJob.filter((job) => isListed(job, status[statusKey(job)], now));
+  if (everyJob.length && !openJobs.length) {
     throw new Error("Every posting would be taken down, so the site was left as it was.");
   }
+  const jobs = applyJobOverrides(openJobs, await readJobOverrides(root));
   const payload = {
     generatedAt: new Date(now).toISOString(),
     publicIssueCount: open.length,
