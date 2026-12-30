@@ -70,6 +70,8 @@ test("homepage wires the takeoff video and posters", async () => {
     "takeoff-tall.mp4",
     "takeoff-tall-poster.webp",
     "takeoff-tall-still.webp",
+    "takeoff-1080p-frames.bin",
+    "takeoff-tall-frames.bin",
   ];
   for (const name of files) {
     const info = await stat(new URL(`../assets/${name}`, import.meta.url));
@@ -89,11 +91,26 @@ test("homepage wires the takeoff video and posters", async () => {
   assert.doesNotMatch(home, /hero-tarmac-loop\.mp4/);
   assert.doesNotMatch(home, /hero-tarmac-poster\.jpg/);
   assert.doesNotMatch(home, /BUSINESS AVIATION CAREERS/);
-  // The intro must never trap a visitor: a refused, stalled or broken clip moves on to the jobs.
-  assert.match(homeJs, /playing\.catch\(finishIntro\)/);
+  // A phone that refuses video (Low Power Mode) still gets a takeoff, from still frames.
+  assert.match(homeJs, /playing\.catch\(playRefused\)/);
+  assert.match(homeJs, /else if \(introStarted\) playBackup\(\)/);
+  for (const [name, seconds] of [["1080p", 3.3], ["tall", 3.5]]) {
+    const pack = await readFile(new URL(`../assets/takeoff-${name}-frames.bin`, import.meta.url));
+    let count = 0;
+    let at = 0;
+    for (; at < pack.length; count += 1) {
+      assert.equal(pack.toString("latin1", at, at + 4), "RIFF");
+      at += pack.readUInt32LE(at + 4) + 8;
+    }
+    assert.equal(at, pack.length);
+    const fps = Number(homeJs.match(/BACKUP_FPS = (\d+)/)[1]);
+    assert.ok(Math.abs(count / fps - seconds) < 0.1, `${name} backup has ${count} frames`);
+  }
+  // The intro must never trap a visitor: a stalled clip or a missing backup moves on to the jobs.
+  assert.match(homeJs, /stallTimer = window\.setTimeout\(finishIntro, BACKUP_WAIT_MS\)/);
   assert.match(homeJs, /stallTimer = window\.setTimeout\(finishIntro, STALL_MS\)/);
-  assert.match(homeJs, /video\.addEventListener\("error", function \(\) \{\s*if \(introStarted\) finishIntro\(\);/);
-  assert.match(homeJs, /if \(!video \|\| video\.error\) \{\s*finishIntro\(\);/);
+  assert.match(homeJs, /\.catch\(finishIntro\);/);
+  assert.match(homeJs, /if \(!video \|\| video\.error\) \{\s*playBackup\(\);/);
   assert.doesNotMatch(homeJs, /cutout|vortices|empty-runway/);
 });
 

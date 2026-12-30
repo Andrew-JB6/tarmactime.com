@@ -841,7 +841,8 @@ html.motion-ready .takeoff-stage {
   pointer-events: none;
 }
 
-.takeoff-stage.is-video-ready .takeoff-video {
+.takeoff-stage.is-video-ready video.takeoff-video,
+.takeoff-backup.is-on {
   opacity: 1;
 }
 

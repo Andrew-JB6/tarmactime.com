@@ -13,6 +13,15 @@ ffmpeg -v error -y -i "$1" -vf "$clean" "${h264[@]}" -crf 20 "$out/takeoff-1080p
 ffmpeg -v error -y -i "$2" -vf "$clean" "${h264[@]}" -crf 20 "$out/takeoff-tall.mp4" &
 wait
 
+# Phones that refuse to play video (Low Power Mode) get the same takeoff as 30fps WebP frames, end to
+# end in one file. home.js draws them.
+frames() {
+  ffmpeg -v error -y -i "$1" -vf "fps=30,scale=$2:-2:flags=lanczos,format=yuv420p" -c:v libwebp -quality "$3" -compression_level 6 -f image2pipe "$out/$4"
+}
+frames "$1" 1280 62 takeoff-1080p-frames.bin &
+frames "$2" 720 68 takeoff-tall-frames.bin &
+wait
+
 # Stills come from the clips themselves so the poster and the first video frame match.
 for size in 1080p tall; do
   still() { ffmpeg -v error -y -i "$out/takeoff-$size.mp4" -vf "select=eq(n\,$1),scale=in_color_matrix=bt709:in_range=tv,format=rgb24" -frames:v 1 "${@:3}" "$2"; }

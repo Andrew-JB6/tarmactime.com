@@ -10,12 +10,15 @@
   var upright = window.matchMedia("(orientation: portrait)");
   var HOLD_MS = 2500;
   var BUFFER_WAIT_MS = 2500;
-  var STALL_MS = 1500;
+  var START_MS = 3000;
+  var BACKUP_WAIT_MS = 6000;
+  var STALL_MS = 3000;
   var LEAVE_MS = 520;
   // Seconds into the clip when the nose lifts, and before its end when the empty runway fades to black.
   var ROTATE_AT = 1.15;
   var FADE_BEFORE_END = 0.55;
   var HURRY_RATE = 1.75;
+  var BACKUP_FPS = 30;
   var ticking = false;
   var introStarted = false;
   var introComplete = false;
@@ -23,6 +26,8 @@
   var holdTimer = 0;
   var bufferTimer = 0;
   var stallTimer = 0;
+  var backup = null;
+  var backupPlaying = false;
   var pointerX = window.innerWidth / 2;
   var pointerY = window.innerHeight / 3;
   var pointerQueued = false;
@@ -82,10 +87,124 @@
     window.clearTimeout(bufferTimer);
     motionStartedAt = Date.now();
     var playing = video.play();
-    // Low Power Mode and similar can refuse playback; go straight to the jobs.
-    if (playing && playing.catch) playing.catch(finishIntro);
+    if (playing && playing.catch) playing.catch(playRefused);
     watchForStall();
     requestAnimationFrame(followClip);
+  }
+
+  // iPhones in Low Power Mode, and some autoplay settings, refuse to start any video. The same takeoff
+  // then plays from a file of still frames, drawn by the clock so a slow phone skips frames instead of
+  // falling behind.
+  function loadBackup() {
+    if (backup || introComplete) return;
+    backup = fetch(upright.matches ? "/assets/takeoff-tall-frames.bin" : "/assets/takeoff-1080p-frames.bin")
+      .then(function (response) {
+        if (!response.ok) throw new Error("backup " + response.status);
+        return response.arrayBuffer();
+      })
+      .then(function (data) {
+        // The file is one WebP after another; each begins with "RIFF" and its own length.
+        var view = new DataView(data);
+        var frames = [];
+        for (var at = 0; at < data.byteLength; ) {
+          var size = view.getUint32(at + 4, true) + 8;
+          frames.push(new Blob([new Uint8Array(data, at, size)], { type: "image/webp" }));
+          at += size;
+        }
+        return frames;
+      });
+    backup.catch(function () {});
+  }
+
+  function playBackup() {
+    if (introComplete || backupPlaying) return;
+    backupPlaying = true;
+    loadBackup();
+    window.clearTimeout(stallTimer);
+    stallTimer = window.setTimeout(finishIntro, BACKUP_WAIT_MS);
+    backup.then(drawBackup).catch(finishIntro);
+  }
+
+  function drawBackup(frames) {
+    var canvas = document.createElement("canvas");
+    var paint = canvas.getContext("2d");
+    var decoded = [];
+    var asked = 0;
+    var pending = 0;
+    var startedAt = 0;
+    canvas.className = "takeoff-video takeoff-backup";
+    canvas.setAttribute("aria-hidden", "true");
+
+    function wanted() {
+      return startedAt ? Math.floor(((performance.now() - startedAt) / 1000) * BACKUP_FPS) : 0;
+    }
+
+    function decodeAhead() {
+      // A few frames at a time: a whole takeoff of open bitmaps is too much for a phone's memory.
+      while (!introComplete && pending < 3 && asked < frames.length && asked < wanted() + 8) {
+        if (startedAt) asked = Math.min(Math.max(asked, wanted() + 1), frames.length - 1);
+        decode(asked++);
+      }
+    }
+
+    function decode(index) {
+      pending += 1;
+      createImageBitmap(frames[index]).then(function (bitmap) {
+        pending -= 1;
+        decoded.push({ index: index, bitmap: bitmap });
+        if (!startedAt && decoded.length >= 6) start();
+        decodeAhead();
+      }, finishIntro);
+    }
+
+    function start() {
+      if (introComplete) return;
+      window.clearTimeout(stallTimer);
+      canvas.width = decoded[0].bitmap.width;
+      canvas.height = decoded[0].bitmap.height;
+      stage.querySelector(".takeoff-media").appendChild(canvas);
+      startedAt = performance.now();
+      motionStartedAt = motionStartedAt || Date.now();
+      draw();
+      canvas.classList.add("is-on");
+    }
+
+    function draw() {
+      if (introComplete) return;
+      var due = null;
+      decoded = decoded
+        .sort(function (a, b) {
+          return a.index - b.index;
+        })
+        .filter(function (frame) {
+          if (frame.index > wanted()) return true;
+          if (due) due.bitmap.close();
+          due = frame;
+          return false;
+        });
+      if (due) {
+        paint.drawImage(due.bitmap, 0, 0);
+        due.bitmap.close();
+      }
+      var at = (performance.now() - startedAt) / 1000;
+      var length = frames.length / BACKUP_FPS;
+      if (at >= ROTATE_AT) stage.classList.add("is-rotating");
+      if (at >= length - FADE_BEFORE_END) stage.classList.add("is-fading");
+      if (at >= length) {
+        finishIntro();
+        return;
+      }
+      decodeAhead();
+      requestAnimationFrame(draw);
+    }
+
+    decodeAhead();
+  }
+
+  function playRefused(error) {
+    // An interrupted start is retried when the page is back in view, and the stall timer covers the rest.
+    if (error && error.name === "AbortError") return;
+    playBackup();
   }
 
   function startIntroMotion() {
@@ -97,8 +216,9 @@
     introStarted = true;
     window.clearTimeout(holdTimer);
     if (!video || video.error) {
-      finishIntro();
-    } else if (video.readyState >= 4) {
+      playBackup();
+    } else if (video.readyState >= 4 || video.networkState === 1) {
+      // Ready, or the browser has stopped loading until it is asked to play (most phones).
       playTakeoff();
     } else {
       // Hold on the still until the clip can run without stopping. After the wait, try anyway
@@ -110,11 +230,14 @@
 
   function watchForStall() {
     window.clearTimeout(stallTimer);
-    if (!introComplete && !document.hidden) stallTimer = window.setTimeout(finishIntro, STALL_MS);
+    if (introComplete || backupPlaying || document.hidden) return;
+    // A clip that never starts gets the backup; one that stops partway moves on to the jobs.
+    if (video.currentTime > 0) stallTimer = window.setTimeout(finishIntro, STALL_MS);
+    else stallTimer = window.setTimeout(playBackup, START_MS);
   }
 
   function followClip() {
-    if (introComplete) return;
+    if (introComplete || backupPlaying) return;
     if (video.currentTime >= ROTATE_AT) stage.classList.add("is-rotating");
     if (video.currentTime >= video.duration - FADE_BEFORE_END) stage.classList.add("is-fading");
     requestAnimationFrame(followClip);
@@ -129,18 +252,29 @@
     video.addEventListener("timeupdate", watchForStall);
     video.addEventListener("ended", finishIntro);
     video.addEventListener("error", function () {
-      if (introStarted) finishIntro();
+      if (video.currentTime > 0) finishIntro();
+      else if (introStarted) playBackup();
     });
     document.addEventListener("visibilitychange", function () {
-      if (!motionStartedAt || introComplete) return;
+      if (!motionStartedAt || introComplete || backupPlaying) return;
       watchForStall();
-      if (!document.hidden && video.paused && !video.ended) video.play().catch(finishIntro);
+      if (!document.hidden && video.paused && !video.ended) video.play().catch(playRefused);
     });
     video.src = upright.matches ? "/assets/takeoff-tall.mp4" : "/assets/takeoff-1080p.mp4";
     // The two clips are framed differently, so turning the phone mid-intro goes to the jobs.
     if (upright.addEventListener) upright.addEventListener("change", finishIntro);
     video.preload = "auto";
     video.load();
+    // Ask early whether video may play at all, so a refusal has the backup loaded by takeoff time.
+    var probe = document.createElement("video");
+    probe.muted = true;
+    probe.playsInline = true;
+    var asked = probe.play();
+    if (asked && asked.catch) {
+      asked.catch(function (error) {
+        if (error && error.name === "NotAllowedError") loadBackup();
+      });
+    }
   }
 
   function advanceFromUser() {
