@@ -1,8 +1,17 @@
-import { access, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
-import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES } from "./parse-issue.mjs";
-import { isListed, readStatus, refreshStatus, statusKey, writeStatus } from "./job-status.mjs";
+import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES, BANDS, jobPagePath } from "./parse-issue.mjs";
+import {
+  CONFIRMED_GRACE_DAYS,
+  UNCONFIRMED_DAYS,
+  isListed,
+  readStatus,
+  refreshStatus,
+  statusKey,
+  writeStatus,
+} from "./job-status.mjs";
 import { groupOperators } from "./operators.mjs";
 import { breadcrumbLd, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
@@ -32,14 +41,67 @@ function addDays(iso, days) {
   return date.toISOString();
 }
 
-export function jobPostingLd(job) {
+function listingBlob(job) {
+  return [job.title, job.location, job.hoursText, job.notes, ...(job.requirements || [])].filter(Boolean).join(" ");
+}
+
+export function jobDatePosted(job) {
+  const dates = [job.issueDate, ...((job.alsoListedIn || []).map((item) => item.date))].filter(Boolean);
+  dates.sort((a, b) => Date.parse(a) - Date.parse(b));
+  return dates[0] || job.issueDate || "";
+}
+
+export function jobValidThrough(job, entry) {
+  if (entry && entry.lastOpen) return addDays(entry.lastOpen, CONFIRMED_GRACE_DAYS);
+  if (job.issueDate) return addDays(job.issueDate, UNCONFIRMED_DAYS);
+  return "";
+}
+
+export function jobEmploymentType(job) {
+  const blob = listingBlob(job);
+  if (job.seat === "Contract" || /\bcontract\b/i.test(job.title || "")) return "CONTRACTOR";
+  if (/\bpart[- ]time\b/i.test(blob)) return "PART_TIME";
+  if (/\bfull[- ]time\b/i.test(blob)) return "FULL_TIME";
+  return "FULL_TIME";
+}
+
+export function jobDescription(job) {
+  const parts = [`${job.title} at ${job.employer}.`];
+  if (job.location) parts.push(`Location: ${job.location}.`);
+  if (job.bandLabel) parts.push(`Time band: ${job.bandLabel}.`);
+  if (job.hoursText) parts.push(/[.!?]$/.test(job.hoursText) ? job.hoursText : `${job.hoursText}.`);
+  const requirements = (job.requirements || []).filter((item) => item && item !== job.hoursText && !/^pay not listed$/i.test(item));
+  if (requirements.length) parts.push(requirements.join(". ").replace(/\.\s*\./g, ".") + (/\.$/.test(requirements[requirements.length - 1]) ? "" : "."));
+  if (job.notes) parts.push(job.notes);
+  if (job.payText && job.payUnit !== "bonus") parts.push(`Pay as listed: ${job.payText}.`);
+  if (job.operation) parts.push(`Operation: ${job.operation}.`);
+  if (job.rotation) parts.push(`Rotation: ${job.rotation}.`);
+  parts.push("Apply on the employer site.");
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
+
+function isRemoteListing(job) {
+  return /\b(remote|telecommute|work from home|anywhere in the (?:u\.?s\.?|united states))\b/i.test(listingBlob(job));
+}
+
+function applicantCountry(job) {
+  if (job.state === "ON" || /\bcanada\b/i.test(listingBlob(job))) return "CA";
+  return "US";
+}
+
+// Jobs with no listed place get JobPosting only when the listing itself says the work is remote.
+export function jobPostingLd(job, entry) {
+  const remote = !job.location && !job.state && isRemoteListing(job);
+  if (!job.location && !job.state && !remote) return null;
+  const page = `${SITE}${jobPagePath(job)}`;
   const data = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: job.title,
-    description: [job.title, job.employer, job.location, ...(job.requirements || [])].filter(Boolean).join(". "),
-    datePosted: job.issueDate,
-    validThrough: addDays(job.issueDate, 21),
+    description: jobDescription(job),
+    datePosted: jobDatePosted(job),
+    validThrough: jobValidThrough(job, entry),
+    employmentType: jobEmploymentType(job),
     hiringOrganization: {
       "@type": "Organization",
       name: job.employer && job.employer !== "Not listed" ? job.employer : "Employer not listed",
@@ -49,10 +111,16 @@ export function jobPostingLd(job) {
       name: "Tarmac Time",
       value: job.slug,
     },
-    url: `${SITE}/jobs/`,
+    url: page,
     directApply: false,
   };
-  if (job.location || job.state) {
+  if (remote) {
+    data.jobLocationType = "TELECOMMUTE";
+    data.applicantLocationRequirements = {
+      "@type": "Country",
+      name: applicantCountry(job) === "CA" ? "Canada" : "USA",
+    };
+  } else {
     data.jobLocation = {
       "@type": "Place",
       address: {
@@ -75,6 +143,7 @@ export function jobPostingLd(job) {
       },
     };
   }
+  if (!data.validThrough) delete data.validThrough;
   return data;
 }
 
@@ -99,7 +168,7 @@ export function renderPublicIssuePage(post, parsed, publicSlugs) {
     mainEntityOfPage: canonical,
     isAccessibleForFree: true,
   };
-  const jobsLd = parsed.jobs.map(jobPostingLd);
+  const jobsLd = parsed.jobs.map((job) => jobPostingLd(job)).filter(Boolean);
   const hero = post.thumbnail_url
     ? `<img class="issue-hero" src="${escapeHtml(post.thumbnail_url)}" alt="" width="1200" height="675" />`
     : "";
@@ -149,7 +218,6 @@ ${jsonForScript(breadcrumbLd([
     <header class="site-header">
       <div class="site-header-inner">
         <a class="nav-brand" href="/" aria-label="Tarmac Time home">
-          <img class="nav-mark" src="/assets/logo-mark.svg" width="44" height="44" alt="" />
           <span class="nav-wordmark">Tarmac Time</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -193,6 +261,189 @@ ${signupHtml({ title: "Get the next issue", lede: "This issue is open. Join the 
 
 function jobCards(jobs, limit) {
   return jobs.slice(0, limit).map((job) => renderJobCard(job)).join("\n");
+}
+
+function relatedLinks(job) {
+  const links = [];
+  if (job.band) links.push(`<a href="/time-bands/${escapeHtml(job.band)}/">${escapeHtml(job.bandLabel || "Time band")} jobs</a>`);
+  for (const [index, slug] of (job.aircraftFamilies || []).entries()) {
+    const name = (job.aircraftNames || [])[index] || slug;
+    links.push(`<a href="/aircraft/${escapeHtml(slug)}/">${escapeHtml(name)} jobs</a>`);
+  }
+  if (job.payText && job.payUnit !== "bonus") links.push(`<a href="/salaries/">Disclosed pay</a>`);
+  if (job.band === "low-time") links.push(`<a href="/resources/low-time-business-aviation/">Low-time guide</a>`);
+  return links;
+}
+
+function renderJobPage(job, entry) {
+  const location = job.location || "";
+  const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
+  const loc = [location, icao].filter(Boolean).join(" · ");
+  const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
+  const canonical = `${SITE}${jobPagePath(job)}`;
+  const fullDescription = jobDescription(job);
+  const description = fullDescription.length <= 160 ? fullDescription : fullDescription.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+  const facts = [];
+  if (loc) facts.push(`<p class="job-meta">${escapeHtml(loc)}</p>`);
+  if (job.bandLabel) facts.push(`<p class="home-job-band">${escapeHtml(job.bandLabel)}</p>`);
+  if (disclosed) facts.push(`<p class="home-job-pay is-disclosed">${escapeHtml(job.payText)}</p>`);
+  const details = [];
+  if (job.hoursText) details.push(`<p>${escapeHtml(job.hoursText)}</p>`);
+  const requirements = (job.requirements || []).filter((item) => item && item !== job.hoursText);
+  if (requirements.length) {
+    details.push(`<ul>${requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`);
+  }
+  if (job.notes) details.push(`<p>${escapeHtml(job.notes)}</p>`);
+  const apply = job.applyUrl
+    ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
+    : "";
+  const related = relatedLinks(job);
+  const posting = jobPostingLd(job, entry);
+  const jsonLd = [
+    breadcrumbLd([
+      { name: "Home", url: `${SITE}/` },
+      { name: "Jobs", url: `${SITE}/jobs/` },
+      { name: job.title, url: canonical },
+    ]),
+  ];
+  if (posting) jsonLd.push(posting);
+  return pageHtml({
+    title: `${job.title} at ${job.employer} — Tarmac Time`,
+    description,
+    canonical,
+    current: "jobs",
+    jsonLd,
+    main: `      <article class="page-hero job-page">
+        <p class="job-employer">${escapeHtml(job.employer)}</p>
+        <h1>${escapeHtml(job.title)}</h1>
+        ${facts.join("\n        ")}
+        ${details.length ? `<div class="job-page-details">${details.join("\n          ")}</div>` : ""}
+        <div class="home-job-footer">
+          ${apply}
+        </div>
+        ${related.length ? `<p class="job-page-related">${related.join(" · ")}</p>` : ""}
+        <p><a href="/jobs/">All pilot jobs</a></p>
+      </article>`,
+    includeJoin: true,
+  });
+}
+
+async function writeJobsBoard(root, jobs) {
+  const boardPath = path.join(root, "jobs", "index.html");
+  let html = await readFile(boardPath, "utf8");
+  const count = `${jobs.length} posting${jobs.length === 1 ? "" : "s"}`;
+  html = html.replace(/<!-- jobs-count:start -->[\s\S]*?<!-- jobs-count:end -->/, `<!-- jobs-count:start -->${count}<!-- jobs-count:end -->`);
+  html = replaceMarked(
+    html,
+    "<!-- jobs-board:start -->",
+    "<!-- jobs-board:end -->",
+    jobs.map((job) => renderJobCard(job)).join("\n        ") || ""
+  );
+  await writeFile(boardPath, html);
+}
+
+async function removeStaleJobPages(root, keepSlugs) {
+  const jobsRoot = path.join(root, "jobs");
+  let entries = [];
+  try {
+    entries = await readdir(jobsRoot, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name === "part-135" || keepSlugs.has(entry.name)) continue;
+    const indexPath = path.join(jobsRoot, entry.name, "index.html");
+    let html = "";
+    try {
+      html = await readFile(indexPath, "utf8");
+    } catch {
+      continue;
+    }
+    if (!html.includes('class="page-hero job-page"')) continue;
+    await rm(path.join(jobsRoot, entry.name), { recursive: true, force: true });
+  }
+}
+
+function pageHash(html) {
+  return createHash("sha256").update(html).digest("hex");
+}
+
+async function readLastmodStore(root) {
+  try {
+    return JSON.parse(await readFile(path.join(root, "data", "page-lastmod.json"), "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  }
+}
+
+// Facts copied from the employer's own listing when the newsletter omitted them.
+// data/job-overrides.json is the input. A missing hours or location stays missing.
+export async function readJobOverrides(root) {
+  try {
+    const stored = JSON.parse(await readFile(path.join(root, "data", "job-overrides.json"), "utf8"));
+    return stored && typeof stored === "object" && !Array.isArray(stored) ? stored.jobs || stored : {};
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  }
+}
+
+function bandFromHours(hours) {
+  if (hours == null || hours === "") return "";
+  const value = Number(hours);
+  if (!Number.isFinite(value)) return "";
+  if (value <= 1000) return "low-time";
+  return value <= 2000 ? "middle-time" : "high-time";
+}
+
+export function applyJobOverrides(jobs, overrides = {}) {
+  return jobs.map((job) => {
+    const extra = overrides[job.slug] || overrides[job.applyUrl] || null;
+    if (!extra || typeof extra !== "object") return job;
+    const next = { ...job };
+    if (!next.hoursText && extra.hoursText) next.hoursText = extra.hoursText;
+    if (next.minHours == null && extra.minHours != null) next.minHours = extra.minHours;
+    if (!next.location && extra.location) next.location = extra.location;
+    if (!next.state && extra.state) next.state = extra.state;
+    if (!next.band) {
+      const band = bandFromHours(next.minHours);
+      if (band) {
+        next.band = band;
+        next.bandLabel = BANDS[band].label;
+      }
+    }
+    return next;
+  });
+}
+
+async function writeSitemap(root, urls, now) {
+  const stored = await readLastmodStore(root);
+  const today = new Date(now).toISOString().slice(0, 10);
+  const next = {};
+  const rows = [];
+  for (const loc of urls) {
+    const rel = loc.slice(SITE.length).replace(/^\//, "");
+    const file = path.join(root, rel.endsWith("/") || rel === "" ? `${rel}index.html` : rel);
+    let html = "";
+    try {
+      html = await readFile(file, "utf8");
+    } catch {
+      html = loc;
+    }
+    const hash = pageHash(html);
+    const prev = stored[loc];
+    const lastmod = prev && prev.hash === hash && prev.lastmod ? prev.lastmod : today;
+    next[loc] = { hash, lastmod };
+    rows.push(`  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`);
+  }
+  await mkdir(path.join(root, "data"), { recursive: true });
+  await writeFile(path.join(root, "data", "page-lastmod.json"), JSON.stringify(next, null, 2) + "\n");
+  const sitemap =
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    rows.join("") +
+    `</urlset>\n`;
+  await writeFile(path.join(root, "sitemap.xml"), sitemap);
 }
 
 async function writePage(root, rel, html) {
@@ -259,10 +510,11 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
     status = await refreshStatus(everyJob, status, now);
     await writeStatus(root, status);
   }
-  const jobs = everyJob.filter((job) => isListed(job, status[statusKey(job)], now));
-  if (everyJob.length && !jobs.length) {
+  const openJobs = everyJob.filter((job) => isListed(job, status[statusKey(job)], now));
+  if (everyJob.length && !openJobs.length) {
     throw new Error("Every posting would be taken down, so the site was left as it was.");
   }
+  const jobs = applyJobOverrides(openJobs, await readJobOverrides(root));
   const payload = {
     generatedAt: new Date(now).toISOString(),
     publicIssueCount: open.length,
@@ -310,6 +562,14 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
   indexHtml = replaceMarked(indexHtml, "<!-- bands:start -->", "<!-- bands:end -->", bandCards);
   await writeFile(indexPath, indexHtml);
 
+  await writeJobsBoard(root, jobs);
+
+  const keepJobSlugs = new Set(jobs.map((job) => job.slug));
+  for (const job of jobs) {
+    await writePage(root, `jobs/${job.slug}/index.html`, renderJobPage(job, status[statusKey(job)]));
+  }
+  await removeStaleJobPages(root, keepJobSlugs);
+
   const crumbsHome = { name: "Home", url: `${SITE}/` };
 
   const bands = [
@@ -333,6 +593,7 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
         <div class="card-grid">
           ${bands.map((band) => `<article class="panel"><h2>${band.name}</h2><p>${band.hours}</p><p>${band.copy}</p><p><a href="/time-bands/${band.slug}/">${band.name} jobs</a></p></article>`).join("")}
         </div>
+        <p><a href="/resources/low-time-business-aviation/">Low-time guide</a> · <a href="/salaries/">Disclosed pay</a> · <a href="/aircraft/">Jobs by aircraft</a></p>
       </section>`,
       [crumbsHome, { name: "Time bands", url: `${SITE}/time-bands/` }]
     )
@@ -354,7 +615,7 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
           <p class="lede" style="margin-left:0">${escapeHtml(band.copy)}</p>
           <p class="muted">${matches.length} posting${matches.length === 1 ? "" : "s"} on the board. Verify each role on the employer site.</p>
           <div class="job-grid">${jobCards(matches, 50) || "<p>No public postings in this band yet.</p>"}</div>
-          <p><a href="/jobs/?band=${band.slug}">Filter the job board</a></p>
+          <p><a href="/jobs/?band=${band.slug}">Filter the job board</a>${band.slug === "low-time" ? ` · <a href="/resources/low-time-business-aviation/">Low-time guide</a>` : ""} · <a href="/salaries/">Disclosed pay</a></p>
         </section>`,
         [crumbsHome, { name: "Time bands", url: `${SITE}/time-bands/` }, { name: band.name, url: `${SITE}/time-bands/${band.slug}/` }]
       )
@@ -511,7 +772,6 @@ ${signupHtml({ title: "Get new openings by email", lede: "New pilot openings arr
   if (listed + directory.unnamed !== jobs.length) {
     throw new Error(`Operator directory covers ${listed + directory.unnamed} of ${jobs.length} postings.`);
   }
-  const lastmod = usable.length ? usable[0].publish_date.slice(0, 10) : "";
   const urls = [
     `${SITE}/`,
     `${SITE}/jobs/`,
@@ -523,16 +783,10 @@ ${signupHtml({ title: "Get new openings by email", lede: "New pilot openings arr
     `${SITE}/salaries/`,
   ];
   if (part135.length) urls.push(`${SITE}/jobs/part-135/`);
+  for (const job of jobs) urls.push(`${SITE}${jobPagePath(job)}`);
   if (aircraftPages.length >= 2) urls.push(`${SITE}/aircraft/`);
   for (const family of aircraftPages) urls.push(`${SITE}/aircraft/${family.slug}/`);
-  const uniqueUrls = [...new Set(urls)];
-  const sitemap =
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    uniqueUrls
-      .map((loc) => `  <url>\n    <loc>${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}\n  </url>\n`)
-      .join("") +
-    `</urlset>\n`;
-  await writeFile(path.join(root, "sitemap.xml"), sitemap);
+  await writeSitemap(root, [...new Set(urls)], now);
 
   return { open: open.length, jobs: jobs.length, removed: everyJob.length - jobs.length, unreadable, aircraft: aircraftPages.length, paid: paid.length, operators: directory.operators.length };
 }

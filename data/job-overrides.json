@@ -1,0 +1,60 @@
+{
+  "note": "Facts copied from each employer's own listing when the newsletter omitted them. The build reads this file. Do not invent hours or locations. If a listing does not state the value, leave the job out.",
+  "jobs": {
+    "sic-falcon-2000-easy-jet-linx": {
+      "sourceUrl": "https://careers.jetlinx.com/jobs/sic-falcon-2000-easy/",
+      "hoursText": "Total Time – 2500 hours",
+      "minHours": 2500
+    },
+    "sic-challenger-350-jet-linx": {
+      "sourceUrl": "https://jobs.jobvite.com/jetlinx/job/oYv8AfwV",
+      "hoursText": "Total Time - 1500 hours",
+      "minHours": 1500
+    },
+    "captain-citation-xls-aci-jet": {
+      "sourceUrl": "https://recruiting.paylocity.com/recruiting/jobs/Details/4582888/ACI-Jet/Pilot---Citation-XLS-Captain-KSBP-Based",
+      "hoursText": "3,500 hours total time",
+      "minHours": 3500
+    },
+    "pic-global-5000-jet-linx": {
+      "sourceUrl": "https://careers.jetlinx.com/jobs/pic-bombardier-global-5000-based-in-djt/",
+      "hoursText": "Total Time – 3500 hours",
+      "minHours": 3500
+    },
+    "sic-challenger-300-advanced-air": {
+      "sourceUrl": "https://recruiting.paylocity.com/recruiting/jobs/Details/4456564/ADVANCED-AIR-LLC/Second-in-Command-Pilot---Challenger-300",
+      "hoursText": "2,500 hours Total Time",
+      "minHours": 2500
+    },
+    "captain-gulfstream-g280-jet-aviation": {
+      "sourceUrl": "https://jobs.jetaviation.com/job/Tampa-Captain-Gulfstream-280-Tampa%2C-FL-FL-33609/1376249157/",
+      "hoursText": "3,500 hours total fixed-wing time",
+      "minHours": 3500
+    },
+    "pic-challenger-300-350-jet-linx": {
+      "sourceUrl": "https://jobs.jobvite.com/jetlinx/job/oTVpAfwx",
+      "hoursText": "Total Flight Time - 3500 hours",
+      "minHours": 3500
+    },
+    "hawker-hs-125-contract-pilot-sta-jets": {
+      "sourceUrl": "https://stajets.applytojob.com/apply/NLmwQbCrJS/Contract-Group-Hawker-HS125",
+      "location": "Costa Mesa, CA",
+      "state": "CA"
+    },
+    "citation-excel-captain-pic-triton-airways-llc": {
+      "sourceUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1719243",
+      "location": "Lexington, KY",
+      "state": "KY"
+    },
+    "first-officer-private-jets-inc": {
+      "sourceUrl": "https://www.privatejetsinc.com/careers/first-officer",
+      "location": "Oklahoma City",
+      "state": "OK"
+    },
+    "light-twin-instructor-pilot-allen-corporation-of-america": {
+      "sourceUrl": "https://www.appone.com/MainInfoReq.asp?R_ID=6587955&B_ID=83&fid=1&Adid=0&ssbgcolor=273A5B&SearchScreenID=8111&CountryID=3&LanguageID=2",
+      "location": "Ft. Worth, TX",
+      "state": "TX"
+    }
+  }
+}

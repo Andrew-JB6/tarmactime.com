@@ -229,6 +229,14 @@ function parseTotalTime(text) {
   return match ? Number(match[1].replace(/,/g, "")) : null;
 }
 
+// A stated range such as "1,500 - 3,500 hrs" is banded by the lower figure.
+function parseHourRangeMin(text) {
+  const match = String(text || "").match(
+    /\b(\d[\d,]*)\s*[–-]\s*(\d[\d,]*)\s*\+?\s*(?:TT|hrs|hours|total(?:\s+flight)?\s+time)\b/i
+  ) || String(text || "").match(/(?:total|minimum|min(?:imum)?)\s*:?\s*(\d[\d,]*)\s*[–-]\s*(\d[\d,]*)/i);
+  return match ? Number(match[1].replace(/,/g, "")) : null;
+}
+
 function bandForHours(hours) {
   if (hours == null) return "";
   if (hours <= 1000) return "low-time";
@@ -243,13 +251,41 @@ function looksLikePlace(text) {
 }
 
 function parseHours(text) {
+  const rangeMin = parseHourRangeMin(text);
+  if (rangeMin != null) return rangeMin;
   const total = text.match(/(?:total|minimum|as little as|min(?:imum)?)\s*:?\s*([\d,]+)\s*(?:\+|–|-)?\s*(?:hrs|hours)?/i);
   if (total) return Number(total[1].replace(/,/g, ""));
   const hrs = text.match(/\b([\d,]+)\s*(?:\+|–|-)?\s*(?:hrs|hours)\b/i);
   if (hrs && /total|minimum|as little as|flight hours|total time/i.test(text)) {
     return Number(hrs[1].replace(/,/g, ""));
   }
-  return null;
+  // "2,000+ total time" and "need 2,000+ total time", with the hours word left off.
+  const totalTime = text.match(/\b([\d,]+)\s*\+?\s*total(?:\s+flight)?\s+time\b/i);
+  if (totalTime) return Number(totalTime[1].replace(/,/g, ""));
+  return parseTotalTime(text);
+}
+
+function hoursTextFrom(text) {
+  const tt = text.match(/\b\d[\d,]*(?:\s*[–-]\s*\d[\d,]*)?\+?\s*TT\b/);
+  if (tt) return tt[0];
+  const labeled = text.match(/\b(?:total|minimum|as little as|min(?:imum)?)\s*:?\s*[\d,]+\s*(?:\+|–|-)?\s*(?:hrs|hours)?/i);
+  if (labeled) return labeled[0].replace(/\s+/g, " ").trim();
+  const totalTime = text.match(/\b[\d,]+\s*\+?\s*total(?:\s+flight)?\s+time\b/i);
+  return totalTime ? totalTime[0].replace(/\s+/g, " ").trim() : "";
+}
+
+function withBand(job) {
+  const blob = [job.hoursText, ...(job.requirements || []), job.notes || ""].join(" · ");
+  const hours = job.minHours != null ? job.minHours : parseHours(blob);
+  // Stated minimum hours decide the band. A newsletter heading is used only when hours are missing.
+  const band = bandForHours(hours) || job.band || "";
+  return {
+    ...job,
+    minHours: job.minHours != null ? job.minHours : hours,
+    hoursText: job.hoursText || hoursTextFrom(blob),
+    band,
+    bandLabel: band ? BANDS[band].label : "",
+  };
 }
 
 function parsePay(text) {
@@ -409,8 +445,8 @@ export function parseIssueHtml(html, post = {}) {
       const loc = parseLocation(location, "");
       const pay = parsePay(payLine ? `Salary: ${payLine}` : "");
       const aircraft = parseAircraft(blob);
-      const minHours = parseTotalTime(requirements.join(" · "));
-      const band = current.band || bandForHours(minHours);
+      const minHours = parseHourRangeMin(blob) ?? parseTotalTime(requirements.join(" · ")) ?? parseHours(blob);
+      const band = bandForHours(minHours) || current.band;
       const job = {
         title,
         employer,
@@ -426,7 +462,7 @@ export function parseIssueHtml(html, post = {}) {
         seat: parseSeat(title),
         rotation: parseRotation(blob),
         minHours,
-        hoursText: requirements.find((item) => /\bTT\b/.test(item)) || "",
+        hoursText: requirements.find((item) => /\bTT\b/.test(item)) || hoursTextFrom(blob),
         requirements,
         certs: certsFrom(requirements),
         notes: "",
@@ -497,22 +533,24 @@ export function parseIssueHtml(html, post = {}) {
       const loc = parseLocation(location, blob);
       const pay = parsePay(blob);
       const aircraft = parseAircraft(blob);
+      const minHours = parseHours(blob);
+      const band = bandForHours(minHours) || current.band;
       const job = {
         title: parsedTitle.title,
         employer: employer || "Not listed",
         location: loc.location || "",
         state: loc.state,
         icao: loc.icao,
-        band: current.band || "",
-        bandLabel: current.band ? BANDS[current.band].label : "",
+        band,
+        bandLabel: band ? BANDS[band].label : "",
         operation: parseOperation(blob),
         aircraftFamilies: aircraft.map((item) => item.slug),
         aircraftNames: aircraft.map((item) => item.name),
         aircraftModel: aircraft[0] ? aircraft[0].name : "",
         seat: parseSeat(parsedTitle.title),
         rotation: parseRotation(blob),
-        minHours: parseHours(blob),
-        hoursText: requirements.find((item) => /total|hours|hrs/i.test(item)) || "",
+        minHours,
+        hoursText: requirements.find((item) => /total|hours|hrs/i.test(item)) || hoursTextFrom(blob),
         requirements,
         certs: certsFrom(requirements.concat(notes)),
         notes: notes.join(" "),
@@ -552,19 +590,55 @@ function renderLinks(line, publicSlugs) {
 
 // The one card for the homepage and every landing page. card() in jobs.js draws the same fields.
 // A field the employer did not give is left out, with no filler in its place.
+function cardSearchText(job) {
+  return [
+    job.title,
+    job.employer,
+    job.location,
+    job.state,
+    job.icao,
+    job.aircraftModel,
+    (job.aircraftNames || []).join(" "),
+    job.seat,
+    job.operation,
+    job.bandLabel,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+export function jobPagePath(job) {
+  return job && job.slug ? `/jobs/${job.slug}/` : "";
+}
+
 export function renderJobCard(job, { reveal = false } = {}) {
   const location = job.location || "";
   const icao = job.icao && !location.includes(job.icao) ? job.icao : "";
   const loc = [location, icao].filter(Boolean).join(" · ");
   const disclosed = Boolean(job.payText) && job.payUnit !== "bonus";
+  const page = jobPagePath(job);
+  const title = page
+    ? `<a class="job-title-link" href="${escapeHtml(page)}">${escapeHtml(job.title)}</a>`
+    : escapeHtml(job.title);
   const apply = job.applyUrl
     ? `<a class="btn btn-gold home-job-apply" href="${escapeHtml(job.applyUrl)}" target="_blank" rel="noopener noreferrer">Sourced</a>`
     : `<span class="muted">Apply link not listed</span>`;
+  const attrs = [
+    `data-job="${escapeHtml(job.slug || "")}"`,
+    `data-band="${escapeHtml(job.band || "")}"`,
+    `data-op="${escapeHtml(job.operation || "")}"`,
+    `data-aircraft="${escapeHtml((job.aircraftFamilies || []).join(" "))}"`,
+    `data-seat="${escapeHtml(job.seat || "")}"`,
+    `data-state="${escapeHtml(job.state || "")}"`,
+    `data-pay="${disclosed ? "1" : "0"}"`,
+    `data-search="${escapeHtml(cardSearchText(job))}"`,
+  ].join(" ");
   const lines = [
-    `<article class="job-card home-job-card${reveal ? " reveal" : ""}" data-job="${escapeHtml(job.slug)}">`,
+    `<article class="job-card home-job-card${reveal ? " reveal" : ""}" ${attrs}>`,
     `            <div class="job-card-top">`,
     `              <p class="job-employer">${escapeHtml(job.employer)}</p>`,
-    `              <h3 class="job-title">${escapeHtml(job.title)}</h3>`,
+    `              <h3 class="job-title">${title}</h3>`,
     `            </div>`,
   ];
   if (loc) lines.push(`            <p class="job-meta">${escapeHtml(loc)}</p>`);
@@ -620,7 +694,7 @@ function mergeJob(primary, secondary) {
   const merged = { ...primary };
   for (const key of [
     "location", "state", "icao", "operation", "rotation", "hoursText", "notes",
-    "payText", "payUnit", "seat", "aircraftModel",
+    "payText", "payUnit", "seat", "aircraftModel", "band", "bandLabel",
   ]) {
     if (!merged[key] && secondary[key]) merged[key] = secondary[key];
   }
@@ -644,6 +718,11 @@ export function postingKey(applyUrl) {
   return paylocity ? `paylocity:${paylocity[1]}` : applyUrl || "";
 }
 
+function listingNumber(applyUrl) {
+  const ids = String(applyUrl || "").match(/\d{5,}/g) || [];
+  return ids.sort((a, b) => b.length - a.length)[0] || "";
+}
+
 export function uniqueJobs(jobs) {
   const seen = new Map();
   // A later issue may reword a title ("Citation XLS SIC", "Second-in-Command, Citation XLS+").
@@ -653,11 +732,16 @@ export function uniqueJobs(jobs) {
     const url = postingKey(job.applyUrl);
     let key = url + "|" + job.title.toLowerCase() + "|" + canonicalEmployer(job.employer).toLowerCase();
     const families = (job.aircraftFamilies || []).join(",");
+    const employer = canonicalEmployer(job.employer).toLowerCase();
     const loose = url && job.seat && families ? `${url}|${job.seat}|${families}` : "";
-    if (loose && !seen.has(key)) {
-      const known = reworded.get(loose);
+    const numbered = listingNumber(job.applyUrl) && job.seat ? `id:${listingNumber(job.applyUrl)}|${employer}|${job.seat}` : "";
+    if (!seen.has(key)) {
+      const known = (loose && reworded.get(loose)) || (numbered && reworded.get(numbered));
       if (known && known.issueId !== job.issueId) key = known.key;
-      else if (!known) reworded.set(loose, { key, issueId: job.issueId });
+      else {
+        if (loose && !reworded.has(loose)) reworded.set(loose, { key, issueId: job.issueId });
+        if (numbered && !reworded.has(numbered)) reworded.set(numbered, { key, issueId: job.issueId });
+      }
     }
     const prev = seen.get(key);
     if (!prev) {
@@ -678,9 +762,10 @@ export function uniqueJobs(jobs) {
   return [...seen.values()]
     .map((job) => {
       const employer = canonicalEmployer(job.employer);
-      if (employer === job.employer && !job.employerListedAs) return job;
-      const printed = job.employerListedAs || [job.employer];
-      return { ...job, employer, employerListedAs: printed.filter((name) => name !== employer) };
+      const named = employer === job.employer && !job.employerListedAs
+        ? job
+        : { ...job, employer, employerListedAs: (job.employerListedAs || [job.employer]).filter((name) => name !== employer) };
+      return withBand(named);
     })
     .sort((a, b) => Date.parse(b.issueDate) - Date.parse(a.issueDate));
 }
