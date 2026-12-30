@@ -132,6 +132,18 @@ test("Instagram through Composio creates a container and then publishes it", asy
   assert.equal(calls[2].body.arguments.creation_id, "c1");
 });
 
+test("Composio publishing uses the professional account user_id, not the app-scoped id", async () => {
+  const { calls, fetchImpl } = fakeFetch([
+    ["INSTAGRAM_GET_USER_INFO", () => reply({ successful: true, error: null, data: { id: "app-scoped", user_id: "178414", username: "tarmac.time" } })],
+    ["INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", () => reply({ successful: true, error: null, data: { id: "m1" } })],
+    ["INSTAGRAM_POST_IG_USER_MEDIA", () => reply({ successful: true, error: null, data: { id: "c1" } })],
+    ["INSTAGRAM_GET_IG_MEDIA", () => reply({ successful: true, error: null, data: { permalink: "https://www.instagram.com/p/abc/" } })],
+  ]);
+  await publishInstagram({ env: composio, imageUrl, caption: "Hi #pilotjobs", fetchImpl, log: quiet });
+  assert.equal(calls[1].body.arguments.ig_user_id, "178414");
+  assert.equal(calls[2].body.arguments.ig_user_id, "178414");
+});
+
 test("Instagram never posts to another account, and a server error is left unconfirmed", async () => {
   const wrong = fakeFetch(composioRoutes("someone.else", () => assert.fail("published")));
   await assert.rejects(publishInstagram({ env: composio, imageUrl, caption: "x", fetchImpl: wrong.fetchImpl }), /someone\.else/);

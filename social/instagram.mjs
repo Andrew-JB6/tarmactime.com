@@ -82,7 +82,9 @@ function composioClient(env, fetchImpl) {
   return {
     async account() {
       const info = await run("INSTAGRAM_GET_USER_INFO", { ig_user_id: "me", fields: "id,user_id,username" });
-      return { id: info.id || info.user_id, username: info.username };
+      // Instagram Login returns an app-scoped `id` and the professional account `user_id`.
+      // Publishing uses the professional account ID.
+      return { id: info.user_id || info.id, username: info.username };
     },
     createContainer: (id, image_url, caption) =>
       run("INSTAGRAM_POST_IG_USER_MEDIA", { ig_user_id: id, image_url, caption }),
