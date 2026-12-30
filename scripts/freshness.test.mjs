@@ -31,6 +31,24 @@ test("one-line postings are read, with band, base, hours, and pay", () => {
   );
 });
 
+test("a total-time range is banded by its minimum hours", () => {
+  const inline = parseIssueHtml(
+    `<h2>High Time | 2,001+ hours</h2>` +
+      line("Hawker contract pilot — Example Air", "Costa Mesa, CA. Total: 1,500 - 3,500 hrs")
+  ).jobs;
+  assert.equal(inline[0].minHours, 1500);
+  assert.equal(inline[0].band, "middle-time");
+
+  const listed = parseIssueHtml(
+    `<p>🔴 HIGH TIME | 2,001+ Hours</p>` +
+      `<p><b>Hawker HS-125 Contract Pilot | STA Jets | Costa Mesa, CA</b></p>` +
+      `<p>Total: 1,500 - 3,500 hrs</p>` +
+      `<p>👉 <a href="https://example.com/jobs/hawker">Apply Here</a></p>`
+  ).jobs;
+  assert.equal(listed[0].minHours, 1500);
+  assert.equal(listed[0].band, "middle-time");
+});
+
 test("a list without headings takes its band from the hours, or none", () => {
   const { jobs } = parseIssueHtml(
     `<p>Every opening this week.</p>` +
@@ -76,8 +94,10 @@ test("a later recap keeps the band an earlier issue already assigned", () => {
     },
   ]);
   assert.equal(jobs.length, 1);
-  assert.equal(jobs[0].band, "high-time");
-  assert.equal(jobs[0].bandLabel, "High Time");
+  // The earlier listing states 2,000+ total time, so the band follows that minimum.
+  assert.equal(jobs[0].minHours, 2000);
+  assert.equal(jobs[0].band, "middle-time");
+  assert.equal(jobs[0].bandLabel, "Middle Time");
 
   const moved = uniqueJobs([
     {

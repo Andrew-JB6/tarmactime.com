@@ -229,6 +229,14 @@ function parseTotalTime(text) {
   return match ? Number(match[1].replace(/,/g, "")) : null;
 }
 
+// A stated range such as "1,500 - 3,500 hrs" is banded by the lower figure.
+function parseHourRangeMin(text) {
+  const match = String(text || "").match(
+    /\b(\d[\d,]*)\s*[–-]\s*(\d[\d,]*)\s*\+?\s*(?:TT|hrs|hours|total(?:\s+flight)?\s+time)\b/i
+  ) || String(text || "").match(/(?:total|minimum|min(?:imum)?)\s*:?\s*(\d[\d,]*)\s*[–-]\s*(\d[\d,]*)/i);
+  return match ? Number(match[1].replace(/,/g, "")) : null;
+}
+
 function bandForHours(hours) {
   if (hours == null) return "";
   if (hours <= 1000) return "low-time";
@@ -243,6 +251,8 @@ function looksLikePlace(text) {
 }
 
 function parseHours(text) {
+  const rangeMin = parseHourRangeMin(text);
+  if (rangeMin != null) return rangeMin;
   const total = text.match(/(?:total|minimum|as little as|min(?:imum)?)\s*:?\s*([\d,]+)\s*(?:\+|–|-)?\s*(?:hrs|hours)?/i);
   if (total) return Number(total[1].replace(/,/g, ""));
   const hrs = text.match(/\b([\d,]+)\s*(?:\+|–|-)?\s*(?:hrs|hours)\b/i);
@@ -265,15 +275,14 @@ function hoursTextFrom(text) {
 }
 
 function withBand(job) {
-  if (job.band) {
-    return { ...job, bandLabel: job.bandLabel || (BANDS[job.band] && BANDS[job.band].label) || "" };
-  }
-  const hours = job.minHours != null ? job.minHours : parseHours([job.hoursText, ...(job.requirements || []), job.notes || ""].join(" · "));
-  const band = bandForHours(hours);
+  const blob = [job.hoursText, ...(job.requirements || []), job.notes || ""].join(" · ");
+  const hours = job.minHours != null ? job.minHours : parseHours(blob);
+  // Stated minimum hours decide the band. A newsletter heading is used only when hours are missing.
+  const band = bandForHours(hours) || job.band || "";
   return {
     ...job,
     minHours: job.minHours != null ? job.minHours : hours,
-    hoursText: job.hoursText || hoursTextFrom([job.hoursText, ...(job.requirements || []), job.notes || ""].join(" · ")),
+    hoursText: job.hoursText || hoursTextFrom(blob),
     band,
     bandLabel: band ? BANDS[band].label : "",
   };
@@ -436,8 +445,8 @@ export function parseIssueHtml(html, post = {}) {
       const loc = parseLocation(location, "");
       const pay = parsePay(payLine ? `Salary: ${payLine}` : "");
       const aircraft = parseAircraft(blob);
-      const minHours = parseTotalTime(requirements.join(" · ")) ?? parseHours(blob);
-      const band = current.band || bandForHours(minHours);
+      const minHours = parseHourRangeMin(blob) ?? parseTotalTime(requirements.join(" · ")) ?? parseHours(blob);
+      const band = bandForHours(minHours) || current.band;
       const job = {
         title,
         employer,
@@ -525,7 +534,7 @@ export function parseIssueHtml(html, post = {}) {
       const pay = parsePay(blob);
       const aircraft = parseAircraft(blob);
       const minHours = parseHours(blob);
-      const band = current.band || bandForHours(minHours);
+      const band = bandForHours(minHours) || current.band;
       const job = {
         title: parsedTitle.title,
         employer: employer || "Not listed",

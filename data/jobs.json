@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T22:16:45.444Z",
+  "generatedAt": "2026-12-30T22:19:23.783Z",
   "publicIssueCount": 19,
   "postingCount": 38,
   "jobs": [
@@ -98,8 +98,8 @@
       "location": "Phoenix, AZ (PHX)",
       "state": "AZ",
       "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
+      "band": "high-time",
+      "bandLabel": "High Time",
       "operation": "Part 91",
       "aircraftFamilies": [
         "hondajet"
@@ -282,8 +282,8 @@
       "location": "Ypsilanti, MI (YIP)",
       "state": "MI",
       "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
       "operation": "",
       "aircraftFamilies": [
         "learjet"
@@ -1150,8 +1150,8 @@
       "location": "Costa Mesa, CA",
       "state": "CA",
       "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
       "operation": "",
       "aircraftFamilies": [
         "hawker"
@@ -1240,8 +1240,8 @@
       "location": "Atlanta, GA",
       "state": "GA",
       "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
       "operation": "",
       "aircraftFamilies": [
         "challenger"
