@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T00:30:10.552Z",
+  "generatedAt": "2026-12-30T18:25:33.495Z",
   "publicIssueCount": 19,
-  "postingCount": 41,
+  "postingCount": 38,
   "jobs": [
     {
       "title": "Second-in-Command, Caravan amphibian",
@@ -468,43 +468,6 @@
       "alsoListedIn": []
     },
     {
-      "title": "King Air 350 pilot (SIC to check pilot track)",
-      "employer": "Advanced Air",
-      "location": "Hawthorne, CA",
-      "state": "CA",
-      "icao": "",
-      "band": "",
-      "bandLabel": "",
-      "operation": "",
-      "aircraftFamilies": [
-        "king-air"
-      ],
-      "aircraftNames": [
-        "King Air"
-      ],
-      "aircraftModel": "King Air",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": null,
-      "hoursText": "",
-      "requirements": [],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://recruiting.paylocity.com/recruiting/jobs/Details/4403950/ADVANCED-AIR-LLC/King-Air-350---Check-Pilot",
-      "applyLabel": "Sourced",
-      "issueId": "post_5fcc8658-7f3a-4179-95e4-ae02bc6b5f80",
-      "issueSlug": "missed-it-on-instagram-16-jobs",
-      "issueTitle": "Missed It on Instagram? 14 Jobs Still Open",
-      "issueDate": "2026-12-17T16:00:00.000Z",
-      "slug": "king-air-350-pilot-sic-to-check-pilot-track-advanced-air",
-      "id": "king-air-350-pilot-sic-to-check-pilot-track-advanced-air",
-      "alsoListedIn": []
-    },
-    {
       "title": "PIC, Global 5000",
       "employer": "Jet Linx",
       "location": "Opa-locka, FL",
@@ -782,51 +745,6 @@
       ]
     },
     {
-      "title": "Second-in-Command, ERJ-145",
-      "employer": "Advanced Air",
-      "location": "Hawthorne, CA",
-      "state": "CA",
-      "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "embraer"
-      ],
-      "aircraftNames": [
-        "Embraer"
-      ],
-      "aircraftModel": "Embraer",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1200,
-      "hoursText": "1,200 TT",
-      "requirements": [
-        "1,200 TT",
-        "250 PIC",
-        "ATP multi preferred",
-        "two-year commitment",
-        "regional jet flying"
-      ],
-      "certs": [
-        "ATP multi preferred"
-      ],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://recruiting.paylocity.com/recruiting/jobs/Details/4654149/ADVANCED-AIR-LLC/Second-in-Command---ERJ-145",
-      "applyLabel": "Sourced",
-      "issueId": "post_c08a7e7e-1a86-4da9-982a-3fc8befed3b5",
-      "issueSlug": "citation-x-seats-shutdown-deadline",
-      "issueTitle": "Citation X Seats and a Shutdown Deadline",
-      "issueDate": "2026-12-10T16:00:00.000Z",
-      "slug": "second-in-command-erj-145-advanced-air",
-      "id": "second-in-command-erj-145-advanced-air",
-      "alsoListedIn": []
-    },
-    {
       "title": "Second-in-Command, Citation X",
       "employer": "Jet Linx",
       "location": "Pullman, WA (KPUW)",
@@ -1046,45 +964,6 @@
       "issueDate": "2026-12-02T16:26:09.000Z",
       "slug": "second-in-command-phenom-300-solairus-aviation",
       "id": "second-in-command-phenom-300-solairus-aviation",
-      "alsoListedIn": []
-    },
-    {
-      "title": "Second-in-Command, Challenger 300",
-      "employer": "Jet Linx",
-      "location": "St. Louis, MO",
-      "state": "MO",
-      "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "challenger"
-      ],
-      "aircraftNames": [
-        "Challenger"
-      ],
-      "aircraftModel": "Challenger",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1500,
-      "hoursText": "1,500 TT",
-      "requirements": [
-        "1,500 TT"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "$124,000–$160,000/year",
-      "payMin": 124000,
-      "payMax": 160000,
-      "payUnit": "year",
-      "applyUrl": "https://careers.jetlinx.com/jobs/sic-challenger-300/",
-      "applyLabel": "Sourced",
-      "issueId": "post_2f2db7bc-122b-4f9f-9e53-c3a277892160",
-      "issueSlug": "tarmac-time-vol-009",
-      "issueTitle": "Holiday Hiring: Who's Got Seats Open",
-      "issueDate": "2026-12-02T16:26:09.000Z",
-      "slug": "second-in-command-challenger-300-jet-linx",
-      "id": "second-in-command-challenger-300-jet-linx",
       "alsoListedIn": []
     },
     {
