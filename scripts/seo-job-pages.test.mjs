@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { hasPostalPlace, jobEmploymentType, jobPostingLd, jobValidThrough } from "./generate-site.mjs";
+import { bandFaqs, bandMetaDescription, hasPostalPlace, jobEmploymentType, jobPostingLd, jobValidThrough } from "./generate-site.mjs";
 import { CONFIRMED_GRACE_DAYS, UNCONFIRMED_DAYS } from "./job-status.mjs";
 
 const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");
@@ -87,6 +87,75 @@ test("employer-listing overrides fill only missing hours and locations", async (
   assert.equal(filled[1].state, "CA");
   assert.equal(filled[2].hoursText, "500 TT");
   assert.equal(filled[2].location, "Mesa, AZ");
+});
+
+test("time-band pages carry ranking titles, ItemList, FAQ, and a stable Updated date", async () => {
+  const bands = [
+    ["low-time", "Low Time", "200–1,000"],
+    ["middle-time", "Middle Time", "1,001–2,000"],
+    ["high-time", "High Time", "2,001+"],
+  ];
+  for (const [slug, name, hours] of bands) {
+    const html = await readFile(new URL(`../time-bands/${slug}/index.html`, import.meta.url), "utf8");
+    const url = `https://tarmactime.com/time-bands/${slug}/`;
+    const hoursRe = hours.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(html, new RegExp(`<title>${name} Pilot Jobs \\(${hoursRe} Hours\\) \\| Tarmac Time</title>`));
+    assert.match(html, new RegExp(`<h1>${name} Pilot Jobs</h1>`));
+    const blocks = jsonLdBlocks(html);
+    const page = blocks.find((block) => block["@type"] === "CollectionPage");
+    const list = blocks.find((block) => block["@type"] === "ItemList");
+    const faq = blocks.find((block) => block["@type"] === "FAQPage");
+    assert.ok(page, slug);
+    assert.equal(page.name, `${name} Pilot Jobs`);
+    assert.equal(page.url, url);
+    assert.equal(page.dateModified, lastmod[url].lastmod);
+    assert.match(html, new RegExp(`<p class="muted band-updated">Updated <time datetime="${page.dateModified}">`));
+    const cards = [...html.matchAll(/<h3 class="job-title"><a class="job-title-link" href="(\/jobs\/[^"]+\/)">/g)].map((match) => match[1]);
+    assert.ok(list, slug);
+    assert.equal(list.numberOfItems, cards.length);
+    assert.deepEqual(
+      list.itemListElement.map((item) => item.url),
+      cards.map((path) => `https://tarmactime.com${path}`)
+    );
+    assert.ok(faq, slug);
+    assert.ok(faq.mainEntity.length >= 4 && faq.mainEntity.length <= 5, slug);
+    for (const item of faq.mainEntity) {
+      assert.equal(item["@type"], "Question");
+      assert.match(html, new RegExp(`<summary>${item.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</summary>`));
+      assert.ok(html.includes(item.acceptedAnswer.text), item.name);
+    }
+    const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.match(description, new RegExp(`${hoursRe} hours`));
+    assert.doesNotMatch(description, /pipeline/i);
+  }
+
+  const low = await readFile(new URL("../time-bands/low-time/index.html", import.meta.url), "utf8");
+  assert.match(low, /href="\/resources\/low-time-business-aviation\/">guide to low time business aviation jobs</);
+  const guide = await readFile(new URL("../resources/low-time-business-aviation/index.html", import.meta.url), "utf8");
+  assert.match(guide, /href="\/time-bands\/low-time\/">low time pilot jobs</);
+  for (const job of board.jobs.filter((item) => item.band === "low-time")) {
+    const html = await readFile(new URL(`../jobs/${job.slug}/index.html`, import.meta.url), "utf8");
+    assert.match(html, /href="\/time-bands\/low-time\/">low time pilot jobs</, job.slug);
+  }
+});
+
+test("band descriptions and FAQs name only roles and aircraft on that board", () => {
+  const low = { slug: "low-time", name: "Low Time", hours: "200–1,000 hours" };
+  const jobs = [
+    { title: "First Officer, PC-12", seat: "First Officer", aircraftNames: ["PC-12"] },
+    { title: "Second-in-Command, Caravan", seat: "First Officer", aircraftNames: ["Caravan"] },
+  ];
+  const description = bandMetaDescription(low, jobs);
+  assert.match(description, /PC-12/);
+  assert.match(description, /Caravan/);
+  assert.match(description, /first officer/);
+  assert.match(description, /SIC/);
+  assert.doesNotMatch(description, /Citation|Gulfstream|pipeline|captain/i);
+  const faqs = bandFaqs(low, jobs);
+  assert.equal(faqs.length, 5);
+  assert.match(faqs[0].a, /200–1,000/);
+  assert.doesNotMatch(faqs.map((item) => item.a).join(" "), /pipeline|Citation/i);
+  assert.equal(bandMetaDescription(low, []).includes("PC-12"), false);
 });
 
 test("validThrough follows the link-check window, not issue date plus 21 days", () => {

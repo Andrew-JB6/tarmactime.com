@@ -269,7 +269,8 @@ function jobCards(jobs, limit) {
 
 function relatedLinks(job) {
   const links = [];
-  if (job.band) links.push(`<a href="/time-bands/${escapeHtml(job.band)}/">${escapeHtml(job.bandLabel || "Time band")} jobs</a>`);
+  if (job.band === "low-time") links.push(`<a href="/time-bands/low-time/">low time pilot jobs</a>`);
+  else if (job.band) links.push(`<a href="/time-bands/${escapeHtml(job.band)}/">${escapeHtml(job.bandLabel || "Time band")} jobs</a>`);
   for (const [index, slug] of (job.aircraftFamilies || []).entries()) {
     const name = (job.aircraftNames || [])[index] || slug;
     links.push(`<a href="/aircraft/${escapeHtml(slug)}/">${escapeHtml(name)} jobs</a>`);
@@ -471,17 +472,332 @@ function applyLinkCount(html) {
   return (html.match(/>\s*(?:<[^>]+>\s*)*(?:view job|apply(?: here| now)?)\s*</gi) || []).length;
 }
 
-function landing(title, description, canonical, current, main, crumbs, robots) {
+function landing(title, description, canonical, current, main, crumbs, robots, extraLd = []) {
   return pageHtml({
     robots,
     title,
     description,
     canonical,
     current,
-    jsonLd: [breadcrumbLd(crumbs)],
+    jsonLd: [breadcrumbLd(crumbs), ...extraLd],
     main,
     includeJoin: true,
   });
+}
+
+const BAND_AIRCRAFT_ORDER = [
+  "PC-12",
+  "Caravan",
+  "Citation",
+  "King Air",
+  "Phenom",
+  "Gulfstream",
+  "Challenger",
+  "HondaJet",
+  "Learjet",
+  "Hawker",
+  "PC-24",
+  "CRJ",
+  "Global",
+  "Falcon",
+  "Embraer",
+  "Boeing",
+  "Cessna",
+  "Beaver",
+  "Casa",
+  "Dash 8",
+  "Sabre",
+  "Vision Jet",
+];
+
+const TURBINE_AIRCRAFT = new Set([
+  "PC-12",
+  "Caravan",
+  "Citation",
+  "King Air",
+  "Phenom",
+  "Gulfstream",
+  "Challenger",
+  "HondaJet",
+  "Learjet",
+  "Hawker",
+  "PC-24",
+  "CRJ",
+  "Global",
+  "Falcon",
+  "Embraer",
+  "Boeing",
+  "Vision Jet",
+]);
+
+function joinList(items) {
+  if (!items.length) return "";
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+function clipMeta(text) {
+  const clean = String(text).replace(/\s+/g, " ").trim();
+  if (clean.length <= 160) return clean;
+  return `${clean.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+}
+
+function isoDay(now) {
+  return new Date(now).toISOString().slice(0, 10);
+}
+
+function formatUpdatedDate(day) {
+  const date = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return day;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function bandHoursRange(band) {
+  return String(band.hours || "").replace(/ hours$/, "");
+}
+
+function bandH1(band) {
+  return `${band.name} Pilot Jobs`;
+}
+
+function bandTitle(band) {
+  return `${bandH1(band)} (${bandHoursRange(band)} Hours) | Tarmac Time`;
+}
+
+function jobBlob(job) {
+  return `${job.title || ""} ${job.seat || ""}`;
+}
+
+function bandRoleNames(jobs) {
+  const roles = [];
+  if (jobs.some((job) => job.seat === "First Officer" || /first officer/i.test(job.title || ""))) roles.push("first officer");
+  if (jobs.some((job) => /\bSIC\b|second[- ]in[- ]command/i.test(jobBlob(job)))) roles.push("SIC");
+  if (jobs.some((job) => job.seat === "Captain" || /\b(?:captain|PIC|pilot in command)\b/i.test(job.title || ""))) roles.push("captain");
+  if (jobs.some((job) => job.seat === "Instructor" || /instructor/i.test(job.title || ""))) roles.push("instructor");
+  if (jobs.some((job) => job.seat === "Contract" || /\bcontract\b/i.test(job.title || ""))) roles.push("contract");
+  return roles;
+}
+
+function bandAircraftNames(jobs, limit = 3) {
+  const counts = new Map();
+  for (const job of jobs) {
+    for (const name of job.aircraftNames || []) counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || BAND_AIRCRAFT_ORDER.indexOf(a[0]) - BAND_AIRCRAFT_ORDER.indexOf(b[0]) || a[0].localeCompare(b[0]))
+    .map(([name]) => name)
+    .slice(0, limit);
+}
+
+function turbineOnBoard(jobs) {
+  return jobs.some((job) => (job.aircraftNames || []).some((name) => TURBINE_AIRCRAFT.has(name)));
+}
+
+export function bandMetaDescription(band, jobs) {
+  const lead = `${band.name} pilot jobs for ${bandHoursRange(band)} hours`;
+  const tail = " from named operators, with direct apply links.";
+  if (!jobs.length) return `${lead}${tail}`;
+  const roles = bandRoleNames(jobs);
+  const aircraft = bandAircraftNames(jobs, 2);
+  const turbine = turbineOnBoard(jobs) ? ["turbine"] : [];
+  const packs = [
+    [...roles, ...aircraft, ...turbine],
+    [...roles, ...aircraft],
+    [...roles.slice(0, 3), ...aircraft],
+    [...roles.slice(0, 2), ...aircraft.slice(0, 1)],
+    roles.slice(0, 3),
+    aircraft,
+  ];
+  for (const bits of packs) {
+    const text = bits.length ? `${lead}: ${joinList(bits)} roles${tail}` : `${lead}${tail}`;
+    if (text.length <= 160) return text;
+  }
+  return clipMeta(`${lead}${tail}`);
+}
+
+function typicalJobsAnswer(band, jobs) {
+  if (!jobs.length) {
+    return `No ${band.name} postings are open on the board right now. Check this page after the next daily update.`;
+  }
+  const roles = bandRoleNames(jobs);
+  const aircraft = bandAircraftNames(jobs, 4);
+  let text = `Open ${band.name} listings on this page`;
+  if (roles.length) text += ` include ${joinList(roles)} seats`;
+  if (aircraft.length) text += `${roles.length ? ", and name" : " name"} aircraft such as ${joinList(aircraft)}`;
+  text += ". Each employer sets its own hours, certificates, and medical. Read the listing before you apply.";
+  return text;
+}
+
+export function bandFaqs(band, jobs) {
+  const hours = bandHoursRange(band);
+  const faqs = [];
+  if (band.slug === "low-time") {
+    faqs.push({
+      q: "What counts as a low time pilot?",
+      a: `On Tarmac Time, Low Time means ${hours} total hours. A job is listed in this band when the employer's published minimum falls in that range.`,
+    });
+    faqs.push({
+      q: "Can you get a business aviation job with under 1,000 hours?",
+      a: jobs.length
+        ? `Yes. This page lists open seats whose published minimums are in the Low Time band${
+            bandRoleNames(jobs).length ? `, including ${joinList(bandRoleNames(jobs))} roles` : ""
+          }. Each listing names the operator and links to the employer page.`
+        : "Some employers publish seats with minimums under 1,000 hours. This page lists those openings when they are on the Tarmac Time board. None are open here right now.",
+    });
+    faqs.push({
+      q: "What jobs are typical for low time pilots?",
+      a: typicalJobsAnswer(band, jobs),
+    });
+  } else if (band.slug === "middle-time") {
+    faqs.push({
+      q: "What counts as middle time on Tarmac Time?",
+      a: `Middle Time means ${hours} total hours. A job is listed here when the employer's published minimum falls in that range.`,
+    });
+    faqs.push({
+      q: "What jobs are typical for middle time pilots?",
+      a: typicalJobsAnswer(band, jobs),
+    });
+    faqs.push({
+      q: "Do middle time listings include captain seats?",
+      a: jobs.some((job) => job.seat === "Captain" || /\b(?:captain|PIC|pilot in command)\b/i.test(job.title || ""))
+        ? "Yes. Some open Middle Time listings are captain or PIC seats. Others are first officer or SIC roles. Read the hours and seat on each employer page."
+        : "This band lists whatever open seats have published minimums of 1,001–2,000 hours. Captain seats appear here only when a current listing's minimum falls in that range.",
+    });
+  } else {
+    faqs.push({
+      q: "What counts as high time on Tarmac Time?",
+      a: `High Time means ${hours} total hours. A job is listed here when the employer's published minimum is 2,001 hours or more.`,
+    });
+    faqs.push({
+      q: "What jobs are typical for high time pilots?",
+      a: typicalJobsAnswer(band, jobs),
+    });
+    faqs.push({
+      q: "Do high time listings ask for ATP or type time?",
+      a: jobs.some((job) => /\bATP\b|\btype[- ]?(?:rated|rating|time)\b/i.test([job.title, job.hoursText, job.notes, ...(job.requirements || [])].join(" ")))
+        ? "Some current High Time listings name ATP or type time in the employer requirements. Confirm currency and medical class on the original listing."
+        : "Read each High Time listing for the certificates, hours, and medical the employer asks for. Confirm currency on the original page.",
+    });
+  }
+  faqs.push({
+    q: "How often is this page updated?",
+    a: "Tarmac Time rebuilds the public job board every day. A posting stays on this page while its employer apply link still checks as open. The Updated date is the last day this page's listings or copy changed.",
+  });
+  faqs.push({
+    q: "How do I apply for a job on this page?",
+    a: "Open the Sourced link on the card. It goes to the employer's own listing. Tarmac Time is not the employer and does not take applications.",
+  });
+  return faqs;
+}
+
+function faqHtml(band, faqs) {
+  const heading =
+    band.slug === "low-time"
+      ? "Questions about low time pilot jobs"
+      : `Questions about ${band.name.toLowerCase()} pilot jobs`;
+  return `      <section class="band-faq" aria-labelledby="band-faq-title">
+        <h2 id="band-faq-title">${escapeHtml(heading)}</h2>
+        ${faqs
+          .map(
+            (item) => `<details>
+          <summary>${escapeHtml(item.q)}</summary>
+          <p>${escapeHtml(item.a)}</p>
+        </details>`
+          )
+          .join("\n        ")}
+      </section>`;
+}
+
+function faqLd(faqs) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+
+function bandItemListLd(band, jobs) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: bandH1(band),
+    numberOfItems: jobs.length,
+    itemListElement: jobs.map((job, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${SITE}${jobPagePath(job)}`,
+      name: job.title,
+    })),
+  };
+}
+
+function bandPageLd(band, canonical, description, updated) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: bandH1(band),
+    url: canonical,
+    description,
+    dateModified: updated,
+  };
+}
+
+function bandRelatedLinks(band) {
+  const guide =
+    band.slug === "low-time"
+      ? ` · <a href="/resources/low-time-business-aviation/">guide to low time business aviation jobs</a>`
+      : "";
+  return `<p><a href="/jobs/?band=${band.slug}">Filter the job board</a>${guide} · <a href="/salaries/">Disclosed pay</a></p>`;
+}
+
+function bandLandingHtml(band, matches, updated, crumbs) {
+  const canonical = `${SITE}/time-bands/${band.slug}/`;
+  const description = bandMetaDescription(band, matches);
+  const faqs = bandFaqs(band, matches);
+  const countLine = matches.length
+    ? `${matches.length} posting${matches.length === 1 ? "" : "s"} on the board. Verify each role on the employer site.`
+    : "No public postings in this band yet.";
+  return landing(
+    bandTitle(band),
+    description,
+    canonical,
+    "bands",
+    `      <section class="page-hero">
+          <p class="kicker">${escapeHtml(band.hours)}</p>
+          <h1>${escapeHtml(bandH1(band))}</h1>
+          <p class="lede" style="margin-left:0">${escapeHtml(band.copy)}</p>
+          <p class="muted band-updated">Updated <time datetime="${escapeHtml(updated)}">${escapeHtml(formatUpdatedDate(updated))}</time></p>
+          <p class="muted">${countLine}</p>
+          <div class="job-grid">${jobCards(matches) || "<p>No public postings in this band yet.</p>"}</div>
+          ${bandRelatedLinks(band)}
+        </section>
+${faqHtml(band, faqs)}
+${signupHtml()}`,
+    crumbs,
+    undefined,
+    [bandPageLd(band, canonical, description, updated), bandItemListLd(band, matches), faqLd(faqs)]
+  );
+}
+
+function stableUpdatedDate(url, render, now, store) {
+  const today = isoDay(now);
+  const prev = store[url];
+  const candidate = prev && prev.lastmod ? prev.lastmod : today;
+  if (prev && prev.hash && prev.lastmod && pageHash(render(candidate)) === prev.hash) return candidate;
+  return today;
 }
 
 export async function generateSite(root, posts, bodies, now = Date.now(), { checkLinks = false } = {}) {
@@ -589,7 +905,7 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
   const crumbsHome = { name: "Home", url: `${SITE}/` };
 
   const bands = [
-    { slug: "low-time", name: "Low Time", hours: "200–1,000 hours", copy: "Low-time listings are the seats written for pilots who are still building hours: instruction, pipeline, SIC, and first turbine roles when the employer says the minimums fit." },
+    { slug: "low-time", name: "Low Time", hours: "200–1,000 hours", copy: "Low Time listings are open seats whose published minimums fall between 200 and 1,000 hours, including instruction, SIC, and first officer roles." },
     { slug: "middle-time", name: "Middle Time", hours: "1,001–2,000 hours", copy: "Middle-time listings usually ask for more multi-engine or turbine time. Type ratings may be preferred. Read the employer requirements before you apply." },
     { slug: "high-time", name: "High Time", hours: "2,001+ hours", copy: "High-time listings are the captain, PIC, and senior operator seats. Many ask for ATP, type time, or both. Confirm currency and medical class on the original listing." },
   ];
@@ -616,28 +932,16 @@ ${signupHtml()}`,
     )
   );
 
+  const lastmodStore = await readLastmodStore(root);
   for (const band of bands) {
     const matches = jobs.filter((job) => job.band === band.slug);
-    await writePage(
-      root,
-      `time-bands/${band.slug}/index.html`,
-      landing(
-        `${band.name} Pilot Jobs — Tarmac Time`,
-        `${band.name} business aviation jobs with named employers and direct Sourced apply links. ${band.hours}.`,
-        `${SITE}/time-bands/${band.slug}/`,
-        "bands",
-        `      <section class="page-hero">
-          <p class="kicker">${escapeHtml(band.hours)}</p>
-          <h1>${escapeHtml(band.name)} jobs</h1>
-          <p class="lede" style="margin-left:0">${escapeHtml(band.copy)}</p>
-          <p class="muted">${matches.length} posting${matches.length === 1 ? "" : "s"} on the board. Verify each role on the employer site.</p>
-          <div class="job-grid">${jobCards(matches) || "<p>No public postings in this band yet.</p>"}</div>
-          <p><a href="/jobs/?band=${band.slug}">Filter the job board</a>${band.slug === "low-time" ? ` · <a href="/resources/low-time-business-aviation/">Low-time guide</a>` : ""} · <a href="/salaries/">Disclosed pay</a></p>
-        </section>
-${signupHtml()}`,
-        [crumbsHome, { name: "Time bands", url: `${SITE}/time-bands/` }, { name: band.name, url: `${SITE}/time-bands/${band.slug}/` }]
-      )
-    );
+    const canonical = `${SITE}/time-bands/${band.slug}/`;
+    const crumbs = [crumbsHome, { name: "Time bands", url: `${SITE}/time-bands/` }, { name: band.name, url: canonical }];
+    const render = (updated) => bandLandingHtml(band, matches, updated, crumbs);
+    // Keep the visible Updated date and dateModified on the same day as sitemap lastmod.
+    // lastmod only moves when the page hash changes, so a no-op rebuild does not rewrite the date.
+    const updated = stableUpdatedDate(canonical, render, now, lastmodStore);
+    await writePage(root, `time-bands/${band.slug}/index.html`, render(updated));
   }
 
   const part135 = jobs.filter((job) => job.operation === "Part 135");
@@ -738,7 +1042,7 @@ ${signupHtml()}`,
         <p>Business aviation hiring is easier to read when the listing is honest about hours, the seat, and the operator. Tarmac Time groups public jobs by the experience the employer requires, then sends you to the original page.</p>
         <h2>Start with the band that matches your logbook</h2>
         <p>Low Time on Tarmac Time means 200–1,000 hours. That band often includes flight instruction, pipeline patrol, and some SIC seats. Read the hours line before the aircraft name. A King Air or jet title can still be a low-time listing if the employer’s minimums fit.</p>
-        <p><a href="/time-bands/low-time/">See current public low-time postings</a>.</p>
+        <p>See current <a href="/time-bands/low-time/">low time pilot jobs</a>.</p>
         <h2>Use the employer page, not a rumor</h2>
         <p>Every public card names the operator when the listing named it, and the Sourced button opens the original listing. If pay, rotation, or Part 91 versus Part 135 is missing, the card says so or leaves the field off. Do not treat any listing as proof the seat is still open.</p>
         <h2>Build the hours the listing actually asks for</h2>
