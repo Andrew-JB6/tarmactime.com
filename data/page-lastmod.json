@@ -4,7 +4,7 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/": {
-    "hash": "68d3d5f988de687f7a9f4e9e937939400dc91836f24f32526b8e1ce526b8bcd2",
+    "hash": "e8c9b05fb99ae81f0ddee2a305166a4d73b54cc8e366bd50ec7522425e9031f7",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/": {
@@ -16,7 +16,7 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/middle-time/": {
-    "hash": "faa2e28c0c37ed696075dcd3a06b1f4897da21ac8bae50d6098b66734bf2c17a",
+    "hash": "d4730d8378f8e435520226ec8f3037148f0a35ab6f7758a102e6dcb2addefd29",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/high-time/": {
@@ -32,7 +32,7 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/part-135/": {
-    "hash": "3c646d927f40ca9626f1723321f8d2dff306fa4519ef55079ba14df264634de6",
+    "hash": "ff21502b9321d44d6cf45232be5787e898b48ea7a1d2a2258677e1adfdc85fca",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/first-officer-gulfstream-g280-priester-aviation-sheboygan-wi/": {
@@ -283,8 +283,8 @@
     "hash": "9c0eaf34d5a854cd4c2e6dfdcdafe382c68fc30d2883ff812ab031d9774f0cf7",
     "lastmod": "2026-12-31"
   },
-  "https://tarmactime.com/jobs/first-officer-citation-xls-remote-flyexclusive/": {
-    "hash": "a271b1ae1cf7c8f4957fa251b98ea6329e9253748fbde162b8ae3fadbe1abdfa",
+  "https://tarmactime.com/jobs/first-officer-citation-xls-flyexclusive/": {
+    "hash": "289fa9500c1fe92eaf27616edff7b4ddbb83b64d5821df198c530a4bfdde7e59",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-xls-xls-floater-commutable-jet-linx/": {
@@ -323,8 +323,8 @@
     "hash": "5f6e45565f5ca962d2517e2b8b4c041830f707c6ed16c841afa557bfbdddb9d3",
     "lastmod": "2026-12-31"
   },
-  "https://tarmactime.com/jobs/second-in-command-hondajet-remote-flyexclusive/": {
-    "hash": "ac066dc891547a3c56d818b3bc18e19ced453e7d2242b7a789ee7a4d696fccea",
+  "https://tarmactime.com/jobs/second-in-command-hondajet-flyexclusive/": {
+    "hash": "e5e55f1f339a017a5798202a51158a14a2aec5ee47988c7f3bced1b7d7e6af03",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne/": {
@@ -355,8 +355,8 @@
     "hash": "9fa1937e05c3f18d76a096633639cf5844cfb19d0c6f1c0526a72999c439fcd1",
     "lastmod": "2026-12-31"
   },
-  "https://tarmactime.com/jobs/first-officer-citation-cj-remote-flyexclusive/": {
-    "hash": "adc7233bc003baeda14040fb96ddd1ea15848b589bd4ec79240f288fcc21921e",
+  "https://tarmactime.com/jobs/first-officer-citation-cj-flyexclusive/": {
+    "hash": "e871d9f1c228686fa26d000fd628332d86fe059b7d5fed04a289adc6764948d9",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-xl-jet-linx-houston-tx/": {
@@ -732,7 +732,7 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/citation/": {
-    "hash": "a4d0fab6aa8c66841e4d9530288a094d6cde433e084a0c0efec18298b3be657b",
+    "hash": "2b1641fcdba1327ace0d43d3623aaf82b6c6ae415855430ad2f1af4ad92b9a1c",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/challenger/": {
@@ -788,7 +788,7 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/hondajet/": {
-    "hash": "f903cba044d1521ad3a72eb0943a8cf0def2f42b2cfa3a3bbd7ef67c9539b3b4",
+    "hash": "e73657b95cca9f7e85005868c580cc66ac357d144327c88180f965884cfd90fc",
     "lastmod": "2026-12-31"
   }
 }

@@ -991,7 +991,7 @@
     },
     {
       "employer": "flyExclusive",
-      "title": "First Officer, Citation XLS (remote)",
+      "title": "First Officer, Citation XLS",
       "location": "",
       "state": "",
       "minHours": 2000,
@@ -1000,7 +1000,7 @@
         "200 hours multi-engine"
       ],
       "applyUrl": "https://www.flyexclusive.com/job-openings/245075-citation-xls-first-officer",
-      "slug": "first-officer-citation-xls-remote-flyexclusive",
+      "slug": "first-officer-citation-xls-flyexclusive",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -1153,7 +1153,7 @@
     },
     {
       "employer": "flyExclusive",
-      "title": "Second in Command, HondaJet (remote)",
+      "title": "Second in Command, HondaJet",
       "location": "",
       "state": "",
       "minHours": 2000,
@@ -1162,7 +1162,7 @@
         "200 hours multi-engine"
       ],
       "applyUrl": "https://www.flyexclusive.com/job-openings/245506-honda-jet-sic",
-      "slug": "second-in-command-hondajet-remote-flyexclusive",
+      "slug": "second-in-command-hondajet-flyexclusive",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -1281,7 +1281,7 @@
     },
     {
       "employer": "flyExclusive",
-      "title": "First Officer, Citation CJ (remote)",
+      "title": "First Officer, Citation CJ",
       "location": "",
       "state": "",
       "minHours": 2000,
@@ -1291,7 +1291,7 @@
       ],
       "operation": "Part 135",
       "applyUrl": "https://www.flyexclusive.com/job-openings/210190-cj-first-officer",
-      "slug": "first-officer-citation-cj-remote-flyexclusive",
+      "slug": "first-officer-citation-cj-flyexclusive",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
