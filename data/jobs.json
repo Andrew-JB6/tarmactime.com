@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T23:03:04.660Z",
+  "generatedAt": "2026-12-31T23:10:53.497Z",
   "publicIssueCount": 19,
-  "postingCount": 175,
+  "postingCount": 174,
   "jobs": [
     {
       "title": "Citation Type Rated X PIC",
@@ -962,45 +962,6 @@
       "postedDate": "",
       "slug": "captain-citation-m2-skyshare-ogden-ut",
       "id": "captain-citation-m2-skyshare-ogden-ut",
-      "alsoListedIn": []
-    },
-    {
-      "title": "First Officer (home-based)",
-      "employer": "Flexjet",
-      "location": "",
-      "state": "",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [],
-      "aircraftNames": [],
-      "aircraftModel": "",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 3000,
-      "hoursText": "3,000 TT",
-      "requirements": [
-        "3,000 TT",
-        "ATP written complete"
-      ],
-      "certs": [
-        "ATP written complete"
-      ],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://careers.flexjet.com/us/en/job/1286/First-Officer-United-States",
-      "applyLabel": "Sourced",
-      "issueId": "sourced",
-      "issueSlug": "",
-      "issueTitle": "",
-      "issueDate": "2026-12-31T06:00:00.000Z",
-      "postedDate": "",
-      "slug": "first-officer-home-based-flexjet",
-      "id": "first-officer-home-based-flexjet",
       "alsoListedIn": []
     },
     {
