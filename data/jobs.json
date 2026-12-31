@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T06:33:30.987Z",
+  "generatedAt": "2026-12-31T06:37:53.331Z",
   "publicIssueCount": 19,
-  "postingCount": 172,
+  "postingCount": 171,
   "jobs": [
     {
       "title": "First Officer, Gulfstream G280",
@@ -2589,8 +2589,8 @@
     {
       "title": "First Officer, Citation XLS",
       "employer": "flyExclusive",
-      "location": "",
-      "state": "",
+      "location": "Kinston, NC",
+      "state": "NC",
       "icao": "",
       "band": "middle-time",
       "bandLabel": "Middle Time",
@@ -3003,8 +3003,8 @@
     {
       "title": "Second in Command, HondaJet",
       "employer": "flyExclusive",
-      "location": "",
-      "state": "",
+      "location": "Kinston, NC",
+      "state": "NC",
       "icao": "",
       "band": "middle-time",
       "bandLabel": "Middle Time",
@@ -3340,8 +3340,8 @@
     {
       "title": "First Officer, Citation CJ",
       "employer": "flyExclusive",
-      "location": "",
-      "state": "",
+      "location": "Kinston, NC",
+      "state": "NC",
       "icao": "",
       "band": "middle-time",
       "bandLabel": "Middle Time",
@@ -6696,45 +6696,6 @@
           "title": "Happy Thanksgiving from Tarmac Time"
         }
       ]
-    },
-    {
-      "title": "Second-in-Command, Challenger 350",
-      "employer": "Jet Linx",
-      "location": "Chicago / Gary, IN (GYY)",
-      "state": "IN",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "challenger"
-      ],
-      "aircraftNames": [
-        "Challenger"
-      ],
-      "aircraftModel": "Challenger",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 2500,
-      "hoursText": "2,500 TT",
-      "requirements": [
-        "2,500 TT"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "$124,000–$160,000/year",
-      "payMin": 124000,
-      "payMax": 160000,
-      "payUnit": "year",
-      "applyUrl": "https://careers.jetlinx.com/jobs/sic-challenger-350-gyy-based-aircraft/",
-      "applyLabel": "Sourced",
-      "issueId": "post_2f2db7bc-122b-4f9f-9e53-c3a277892160",
-      "issueSlug": "tarmac-time-vol-009",
-      "issueTitle": "Holiday Hiring: Who's Got Seats Open",
-      "issueDate": "2026-12-02T16:26:09.000Z",
-      "slug": "second-in-command-challenger-350-jet-linx",
-      "id": "second-in-command-challenger-350-jet-linx",
-      "alsoListedIn": []
     },
     {
       "title": "SIC, Citation XL",
