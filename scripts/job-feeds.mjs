@@ -18,7 +18,7 @@ const NOT_PILOT = new RegExp(
     "simulator|sim instructor|ground (?:school )?instructor|drones?|uas|uav|suas|unmanned|remote(?:ly)? pilot\\w*|" +
     "interns?|internship|cadet|harbou?r pilot|pilot (?:plant|program manager|project|car|boat|study)|" +
     "tug|vessel|marine|deckhand|police|sheriff|fire captain|security|nurse|paramedic|assistant to|administrat\\w*|" +
-    "specialist|planner|engineer(?!.*\\bflight\\b)|talent (?:community|pool)|future opportunit\\w*|pipeline interest)\\b",
+    "specialist|planner|engineer(?!.*\\bflight\\b)|talent (?:community|pool)|(?:hiring|pilot) pool|skillbridge|pathway|future opportunit\\w*|pipeline interest)\\b",
   "i"
 );
 
@@ -41,7 +41,8 @@ export function usState(region) {
 export function place(raw, feed = {}) {
   const country = String(raw.country || "").trim();
   if (country && !/^(us|usa|u\.s\.a?\.?|united states( of america)?)$/i.test(country)) return null;
-  const city = String(raw.city || "").replace(/\s+/g, " ").trim();
+  // "Conroe, TX (KCXO)" in a city field is just Conroe.
+  const city = String(raw.city || "").split(",")[0].replace(/\(.*$/, "").replace(/\s+/g, " ").trim();
   const state = usState(raw.state);
   if (state) return { location: city ? `${city}, ${state}` : STATE_NAMES[state], state };
   // A region that is not a US state, or no sign of the country at all, is not taken on trust.
@@ -49,7 +50,28 @@ export function place(raw, feed = {}) {
   return { location: "", state: "" };
 }
 
-const sameUrl = (url) => postingKey(url).replace(/\/+$/, "").toLowerCase();
+function sameUrl(url) {
+  const key = postingKey(url).replace(/\/+$/, "");
+  try {
+    return decodeURIComponent(key).toLowerCase();
+  } catch {
+    return key.toLowerCase();
+  }
+}
+
+// A hand-checked opening and a feed can list the same posting. The hand-checked entry stands,
+// and the feed confirms it is still open.
+export function mergeFeedJobs(sourced, feedJobs) {
+  const listed = new Map(feedJobs.map((job) => [sameUrl(job.applyUrl), job]));
+  const own = new Set(sourced.map((job) => sameUrl(job.applyUrl)));
+  return [
+    ...sourced.map((job) => {
+      const found = listed.get(sameUrl(job.applyUrl));
+      return found ? { ...job, feed: found.feed, feedSeen: found.feedSeen } : job;
+    }),
+    ...feedJobs.filter((job) => !own.has(sameUrl(job.applyUrl))),
+  ];
+}
 
 async function readJson(file, fallback) {
   try {
@@ -128,6 +150,7 @@ export async function fetchFeed(feed, { fetchImpl = fetch, now = Date.now(), sav
     const entry = feedEntry(feed, full, now);
     if (!entry) continue;
     if (old?.detailed) {
+      if (fetcher.slugTitle) entry.title = old.title;
       for (const key of ["minHours", "hoursText", "payMin", "payMax", "location", "state", "posted"]) {
         if (old[key] !== undefined && (fetcher.detail || entry[key] === undefined)) entry[key] = old[key];
       }

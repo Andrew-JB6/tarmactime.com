@@ -87,7 +87,10 @@ const paylocity = {
       }));
   },
   async detail(job, feed, fetchImpl) {
-    const facts = fromJsonLd(await text(fetchImpl, job.url));
+    const page = await text(fetchImpl, job.url);
+    // Some postings carry no structured data, only the written description.
+    const written = page.match(/class="job-preview-details"[^>]*>([\s\S]*?)(?:<script\b|<\/body>)/)?.[1];
+    const facts = fromJsonLd(page) || (written ? { description: written } : null);
     if (!facts) throw new Error("No posting data");
     // The list's own location is the one shown to applicants.
     delete facts.city;
@@ -190,17 +193,22 @@ const applytojob = {
   async list(feed, fetchImpl) {
     const url = `https://${feed.board}.applytojob.com/apply`;
     const page = await text(fetchImpl, url);
-    const items = [...page.matchAll(/class=['"]list-group-item-heading['"]>\s*<a href="([^"]+)">([\s\S]*?)<\/a>[\s\S]*?<\/ul>/g)];
+    // Two page themes: a plain list, and "resumator" job boxes.
+    const items = [
+      ...page.matchAll(/<a href="([^"]+\/apply\/[A-Za-z0-9]{8,}[^"]*)"[^>]*>([\s\S]*?)<\/a>([\s\S]*?)(?=<a href="[^"]+\/apply\/|$)/g),
+    ];
     if (!items.length && !/no (current )?(open )?(positions|openings|jobs)/i.test(page)) throw new Error(`Unreadable response from ${url}`);
-    return items.map(([block, href, title]) => {
-      const where = stripTags(block.match(/fa-map-marker['"]><\/i>([^<]*)/)?.[1] || "");
+    return items.map(([, href, title, after]) => {
+      const where = stripTags(
+        after.match(/fa-map-marker['"]><\/i>([^<]*)/)?.[1] || after.match(/resumator-job-location[^>]*>[^<]*<\/span>([^<]*)/)?.[1] || ""
+      );
       const [city, state] = where.split(",").map((part) => part.trim());
       return { title: stripTags(title), url: new URL(href, url).toString(), city, state };
     });
   },
   async detail(job, feed, fetchImpl) {
     const page = await text(fetchImpl, job.url);
-    const facts = fromJsonLd(page) || { description: page.match(/id="job-description"[^>]*>([\s\S]*?)<\/div>/)?.[1] };
+    const facts = fromJsonLd(page) || { description: page.match(/id="(?:resumator-)?job-description"[^>]*>([\s\S]*?)(?=<div id="resumator-|<form\b|<\/body>)/)?.[1] };
     if (!facts.description) throw new Error("No posting data");
     delete facts.city;
     delete facts.state;
@@ -381,7 +389,8 @@ const successfactors = {
         if (!added || (total && start + 25 >= total) || (!total && links.length < 25)) break;
       }
     }
-    return [...found.values()];
+    // `only` keeps one company's section of a shared site.
+    return [...found.values()].filter((job) => !feed.only || job.url.includes(feed.only));
   },
   async detail(job, feed, fetchImpl) {
     const page = await text(fetchImpl, job.url);
@@ -392,9 +401,17 @@ const successfactors = {
     const meta = page.match(/itemprop="streetAddress"\s+content="([^"]+)"/)?.[1] ||
       stripTags(page.match(/class="jobGeoLocation"[^>]*>([\s\S]*?)<\/span>/)?.[1] || "");
     const parts = decodeEntities(meta).split(",").map((part) => part.trim()).filter((part) => part && !/^\d/.test(part));
-    const country = parts.at(-1) === "US" ? parts.pop() : "";
-    const state = parts.length > 1 ? parts.at(-1) : "";
-    return { description, city: state ? parts[0] : undefined, state, country };
+    const tagged = (name) => decodeEntities(page.match(new RegExp(`itemprop="${name}"\\s+content="([^"]*)"`))?.[1] || "");
+    const country = tagged("addressCountry") || (parts.at(-1) === "US" ? parts.pop() : "");
+    const state = tagged("addressRegion") || (parts.length > 1 ? parts.at(-1) : "");
+    const posted = Date.parse(tagged("datePosted"));
+    return {
+      description,
+      city: tagged("addressLocality") || (state ? parts[0] : undefined),
+      state,
+      country,
+      ...(posted ? { posted: new Date(posted).toISOString() } : {}),
+    };
   },
 };
 
@@ -438,6 +455,26 @@ const html = {
   },
 };
 
+// <company>.workgr8.com. The board is drawn by script, but the sitemap lists every opening
+// and each posting page carries its own data.
+const workgr8 = {
+  // The address is all the sitemap says, so the real title comes from the posting.
+  slugTitle: true,
+  async list(feed, fetchImpl) {
+    const url = `https://${feed.board}.workgr8.com/sitemap.xml`;
+    const links = [...(await text(fetchImpl, url)).matchAll(/<loc>\s*(https:\/\/[^<\s]+\/jobs\/\d+\/([a-z0-9-]+))\s*<\/loc>/g)];
+    if (!links.length) throw new Error(`No openings read from ${url}`);
+    return links.map(([, link, slug]) => ({ title: slug.replaceAll("-", " "), url: link }));
+  },
+  async detail(job, feed, fetchImpl) {
+    const page = await text(fetchImpl, job.url);
+    const facts = fromJsonLd(page);
+    const title = jsonLdJob(page)?.title || page.match(/property="og:title" content="([^"]*?) at [^"]*"/)?.[1];
+    if (!facts || !title) throw new Error("No posting data");
+    return { ...facts, title: decodeEntities(title) };
+  },
+};
+
 export const FETCHERS = {
   adp,
   applytojob,
@@ -451,4 +488,5 @@ export const FETCHERS = {
   successfactors,
   ukg,
   workday,
+  workgr8,
 };

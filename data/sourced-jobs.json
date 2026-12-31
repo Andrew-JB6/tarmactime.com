@@ -2161,6 +2161,144 @@
       "applyUrl": "https://jobs.jetaviation.com/job/Clearwater-Captain-Gulfstream-600-Clearwater%2C-FL-FL-33762/1374458857/",
       "slug": "captain-gulfstream-g600-jet-aviation-clearwater-fl",
       "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Bering Air",
+      "title": "C208/C212/C408/B190/BE20 Captain",
+      "minHours": 2000,
+      "hoursText": "2000hrs, Commercial License",
+      "applyUrl": "https://www.beringair.com/pilot-career/",
+      "slug": "c208-c212-c408-b190-be20-captain-bering-air",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Bering Air",
+      "title": "Seasonal and Full-time Helicopter Pilot",
+      "minHours": 1500,
+      "hoursText": "1500hrs in helicopters, Commercial License",
+      "applyUrl": "https://www.beringair.com/careers/",
+      "slug": "seasonal-and-full-time-helicopter-pilot-bering-air",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Triad Aviation Academy",
+      "title": "Certified Flight Instructor (CFI/CFII)",
+      "location": "Greensboro, NC",
+      "state": "NC",
+      "applyUrl": "https://flytaa.com/careers/",
+      "slug": "certified-flight-instructor-cfi-cfii-triad-aviation-academy-greensboro-nc",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Parrish Aviation",
+      "title": "Certified Flight Instructor (CFI/CFII/MEI)",
+      "location": "Dallas, TX",
+      "state": "TX",
+      "applyUrl": "https://www.parrishaviation.com/careers/cfi",
+      "slug": "certified-flight-instructor-cfi-cfii-mei-parrish-aviation-dallas-tx",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Spartan Education",
+      "title": "Flight Instructor",
+      "location": "Watkins, CO",
+      "state": "CO",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/jobs/252599",
+      "slug": "flight-instructor-spartan-education-watkins-co",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Spartan Education",
+      "title": "Flight Instructor",
+      "location": "Grand Prairie, TX",
+      "state": "TX",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/jobs/255598",
+      "slug": "flight-instructor-spartan-education-grand-prairie-tx",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Papillon Grand Canyon Helicopters",
+      "title": "Helicopter Line Pilot",
+      "location": "Boulder City, NV",
+      "state": "NV",
+      "hoursText": "1000 hours PIC Helicopter",
+      "applyUrl": "https://jobs.papillon.com/jobs/4-helicopter-line-pilot",
+      "slug": "helicopter-line-pilot-papillon-grand-canyon-helicopters-boulder-city-nv",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Coastal Helicopters",
+      "title": "Seasonal Tour Pilot",
+      "location": "Juneau, AK",
+      "state": "AK",
+      "hoursText": "minimum of 1000 hours of helicopter PIC and an instrument rating",
+      "applyUrl": "https://coastalhelicopters.com/employment/",
+      "slug": "seasonal-tour-pilot-coastal-helicopters-juneau-ak",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Rust's Flying Service",
+      "title": "Seasonal Professional Float Pilot",
+      "location": "Anchorage, AK",
+      "state": "AK",
+      "applyUrl": "https://flyrusts.com/employment/",
+      "slug": "seasonal-professional-float-pilot-rust-s-flying-service-anchorage-ak",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "American Patrols, Inc.",
+      "title": "Pipeline Patrol Pilot",
+      "location": "Midland, TX",
+      "state": "TX",
+      "minHours": 400,
+      "hoursText": "Minimum of 400 Hours Total Time, Commercial Single-engine Land, Instrument Rating",
+      "applyUrl": "https://theapplicantmanager.com/jobs?pos=pa404",
+      "slug": "pipeline-patrol-pilot-american-patrols-inc-midland-tx",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "American Patrols, Inc.",
+      "title": "Pipeline Patrol Pilot - Houston (part time)",
+      "location": "Houston, TX",
+      "state": "TX",
+      "minHours": 1000,
+      "hoursText": "Minimum of 1,000 hours Total Time, 500 hours of multi-engine time, Commercial Multi-engine Land",
+      "applyUrl": "https://theapplicantmanager.com/jobs?pos=pa396",
+      "slug": "pipeline-patrol-pilot-houston-part-time-american-patrols-inc-houston-tx",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Keystone Aerial Surveys",
+      "title": "Full-Time Survey Pilot",
+      "location": "Philadelphia, PA",
+      "state": "PA",
+      "minHours": 350,
+      "hoursText": "350 total hours / 20 multi-engine hours",
+      "payMin": 32000,
+      "payMax": 45000,
+      "applyUrl": "https://www.kasurveys.com/s/Full-Time-Pilot",
+      "slug": "full-time-survey-pilot-keystone-aerial-surveys-philadelphia-pa",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Collier Mosquito Control District",
+      "title": "Pilot",
+      "location": "Naples, FL",
+      "state": "FL",
+      "minHours": 1500,
+      "hoursText": "minimum of 1500 hours total time",
+      "payMin": 70612,
+      "payMax": 117240,
+      "applyUrl": "https://cmcd.org/wp-content/uploads/Pilot.pdf",
+      "slug": "pilot-collier-mosquito-control-district-naples-fl",
+      "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Epic Flight Academy",
+      "title": "Flight Instructor",
+      "applyUrl": "https://epicflightacademy.com/careers/instructor-of-flight-instructors-job/",
+      "slug": "flight-instructor-epic-flight-academy",
+      "added": "2026-12-31T13:00:00.000Z"
     }
   ]
 }

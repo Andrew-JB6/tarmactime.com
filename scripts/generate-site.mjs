@@ -14,7 +14,7 @@ import {
 } from "./job-status.mjs";
 import { groupOperators } from "./operators.mjs";
 import { applyEmployerFacts, refreshFacts } from "./employer-facts.mjs";
-import { readFeedJobs } from "./job-feeds.mjs";
+import { mergeFeedJobs, readFeedJobs } from "./job-feeds.mjs";
 import { breadcrumbLd, footerHtml, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
@@ -511,7 +511,7 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
   // Sourced and feed jobs go first so a job keeps its page address if an issue lists it later.
   const sourced = await readSourcedJobs(root);
   const feedJobs = await readFeedJobs(root, { fetch: checkLinks, now });
-  const everyJob = uniqueJobs([...sourced, ...feedJobs, ...allJobs]);
+  const everyJob = uniqueJobs([...mergeFeedJobs(sourced, feedJobs), ...allJobs]);
   // The same title and employer can appear in two issues under different links.
   const slugs = new Set();
   for (const job of everyJob) {
