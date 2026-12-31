@@ -281,6 +281,9 @@ scripts/build-public-pages.mjs   Daily/public rebuild entry point
 scripts/generate-site.mjs        Writes jobs.json, homepage markers, SEO pages, sitemap
 scripts/parse-issue.mjs          Parses issue HTML into jobs and draws the shared job card
 scripts/job-status.mjs           Checks employer links and takes closed jobs down
+scripts/job-sources.json         Employer job feeds and the checked-operator list
+scripts/job-feeds.mjs            Reads the feeds and keeps the pilot roles
+scripts/job-fetchers.mjs         One fetcher per applicant tracking system
 scripts/employer-facts.mjs       Reads missing hours and locations from employer postings
 scripts/operators.mjs            Groups operators; used during generation, no public /operators/ page
 scripts/site-chrome.mjs          Shared header, footer, signup, page shell
@@ -336,6 +339,18 @@ Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`,
 - `added` is the day the job went on the board. It sets the order and the 45-day limit for jobs whose link cannot be confirmed. `posted` is the employer's own date, when stated.
 - Do not change a `slug` after it is live. It is the page address and the Instagram log key.
 - To take a job down by hand, delete its entry and rebuild.
+
+### Employer job feeds
+
+`scripts/job-sources.json` lists employer job feeds (`feeds`) and every operator already checked (`operators`, with `result` and `lastChecked`). Single verified openings stay in `data/sourced-jobs.json`. Never list one job in both.
+
+- `scripts/job-feeds.mjs` keeps US pilot titles and turns each opening into the sourced-job entry format. `scripts/job-fetchers.mjs` holds one fetcher per system: `adp`, `applytojob`, `bamboohr`, `greenhouse`, `html`, `lever`, `paylocity`, `rippling`, `smartrecruiters`, `successfactors`, `ukg`, `workday`, `workgr8`.
+- Feeds are fetched only with `CHECK_LINKS=1`. The last good result of each is saved in `data/feed-jobs.json`, which a rebuild without `CHECK_LINKS` uses. A feed that fails, times out, or cannot be read keeps its saved jobs. A job missing from a successful response comes down.
+- A feed job does not age out while its feed lists it. Two "closed" link checks still take it down.
+- Slugs and first-seen dates come from the saved copy or the current board, so page addresses stay put.
+- Hours come from the posting's text through `readHours()`. Pay is kept only when the feed states a yearly salary.
+- Feed options: `usOnly` (keep openings that name no country), `include` / `exclude` (title patterns), `operation`, `search` (Workday, SuccessFactors), `only` (one section of a shared SuccessFactors site), `link` / `place` / `body` (`html`).
+- Before adding a feed, confirm the board is the employer's own and open enough postings to know the filter is right. Remove that employer's single openings only when the feed carries the same facts.
 
 ## Worker
 

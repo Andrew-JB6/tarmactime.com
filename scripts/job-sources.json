@@ -41,11 +41,15 @@
     {"id": "west-air", "employer": "West Air", "type": "paylocity", "board": "fe52c633-6c46-4db4-99da-5759166b7d69", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/fe52c633-6c46-4db4-99da-5759166b7d69"},
     {"id": "cutter", "employer": "Cutter Aviation", "type": "paylocity", "board": "1faf8fe2-0f21-404d-ab2c-30d959ef1325", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1faf8fe2-0f21-404d-ab2c-30d959ef1325"},
     {"id": "blue-line", "employer": "Blue Line Aviation", "type": "paylocity", "board": "623260c9-584b-4fcc-9670-83a8f7cad45b", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/623260c9-584b-4fcc-9670-83a8f7cad45b"},
+    {"id": "chantilly", "employer": "Chantilly Air", "type": "paylocity", "board": "c895a6af-8777-4a86-ba7a-15bc65a93c30", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/c895a6af-8777-4a86-ba7a-15bc65a93c30"},
+    {"id": "craft", "employer": "Craft Charter", "type": "paylocity", "board": "2e4ee115-3167-4c74-a3e5-66746cbdec40", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/2e4ee115-3167-4c74-a3e5-66746cbdec40"},
+    {"id": "tenax", "employer": "Tenax Aerospace", "type": "applytojob", "board": "tenaxaerospace", "usOnly": true, "url": "https://tenaxaerospace.applytojob.com/apply"},
+    {"id": "high-performance", "employer": "High Performance Aviation", "type": "applytojob", "board": "flyhpa", "usOnly": true, "url": "https://flyhpa.applytojob.com/apply"},
+    {"id": "rampart", "employer": "Rampart Aviation", "type": "applytojob", "board": "rampart", "usOnly": true, "url": "https://rampart.applytojob.com/apply"},
     {"id": "jbi", "employer": "JBI Helicopter Services", "type": "paylocity", "board": "92b7181f-a1af-4be1-a941-2e0cba45adae", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/92b7181f-a1af-4be1-a941-2e0cba45adae"},
     {"id": "skyborne", "employer": "Skyborne Airline Academy", "type": "paylocity", "board": "b38efb64-34c2-463c-b8d9-8225f55748c1", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/b38efb64-34c2-463c-b8d9-8225f55748c1"}
   ],
   "operators": [
-    {"name": "Tropic Ocean Airways", "careersUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ffcf2ced-e850-4a78-8b10-488191495980&ccId=19000101_000001", "ats": "adp", "result": "single job added", "lastChecked": "2026-12-31"},
     {"name": "Executive Jet Management", "careersUrl": "https://netjets.jobs.hr.cloud.sap/search/?q=pilot", "ats": "successfactors", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "NetJets", "careersUrl": "https://netjets.jobs.hr.cloud.sap/search/?q=pilot", "ats": "successfactors", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Jet Aviation", "careersUrl": "https://jobs.jetaviation.com/search/?q=pilot", "ats": "successfactors", "result": "feed added", "lastChecked": "2026-12-31"},
@@ -86,6 +90,11 @@
     {"name": "West Air", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/fe52c633-6c46-4db4-99da-5759166b7d69", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Cutter Aviation", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/1faf8fe2-0f21-404d-ab2c-30d959ef1325", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Blue Line Aviation", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/623260c9-584b-4fcc-9670-83a8f7cad45b", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
+    {"name": "Chantilly Air", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/c895a6af-8777-4a86-ba7a-15bc65a93c30", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
+    {"name": "Craft Charter", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/2e4ee115-3167-4c74-a3e5-66746cbdec40", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
+    {"name": "Tenax Aerospace", "careersUrl": "https://tenaxaerospace.applytojob.com/apply", "ats": "applytojob", "result": "feed added", "lastChecked": "2026-12-31"},
+    {"name": "High Performance Aviation", "careersUrl": "https://flyhpa.applytojob.com/apply", "ats": "applytojob", "result": "feed added", "lastChecked": "2026-12-31"},
+    {"name": "Rampart Aviation", "careersUrl": "https://rampart.applytojob.com/apply", "ats": "applytojob", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "JBI Helicopter Services", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/92b7181f-a1af-4be1-a941-2e0cba45adae", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Skyborne Airline Academy", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/b38efb64-34c2-463c-b8d9-8225f55748c1", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Bering Air", "careersUrl": "https://www.beringair.com/careers/", "ats": "own site", "result": "single job added", "lastChecked": "2026-12-31"},
@@ -145,6 +154,12 @@
     {"name": "Aerial Banners", "careersUrl": "https://www.aerialbanners.com/banner-training/", "ats": "own site", "result": "no public listing", "lastChecked": "2026-12-31"},
     {"name": "Avelo / Sun Country / GoJet / Piedmont via airlineapps", "careersUrl": "https://www.airlineapps.com/", "ats": "airlineapps", "result": "no public listing", "lastChecked": "2026-12-31"},
     {"name": "Prime Jet", "careersUrl": "https://primejet.applytojob.com/apply", "ats": "applytojob", "result": "no public listing", "lastChecked": "2026-12-31"},
-    {"name": "Vectored Approach", "careersUrl": "https://ats.rippling.com/vectored-approach/jobs", "ats": "rippling", "result": "no public listing", "lastChecked": "2026-12-31"}
+    {"name": "Vectored Approach", "careersUrl": "https://ats.rippling.com/vectored-approach/jobs", "ats": "rippling", "result": "no public listing", "lastChecked": "2026-12-31"},
+    {"name": "Tropic Ocean Airways", "careersUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ffcf2ced-e850-4a78-8b10-488191495980&ccId=19000101_000001", "ats": "adp", "result": "single job added", "lastChecked": "2026-12-31"},
+    {"name": "DRG", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/8479df9d-84b8-41c5-b1ca-ad71dd7d05ea", "ats": "paylocity", "result": "no pilot openings", "lastChecked": "2026-12-31"},
+    {"name": "Southern Airways Express", "careersUrl": "https://iflysouthern.com/careers", "ats": "unknown", "result": "no public listing", "lastChecked": "2026-12-31"},
+    {"name": "Aircraft Specialists (PrivateFlite)", "careersUrl": "https://recruiting.paylocity.com/", "ats": "paylocity", "result": "no public listing", "lastChecked": "2026-12-31"},
+    {"name": "Davinci Jets", "careersUrl": "https://recruiting.paylocity.com/", "ats": "paylocity", "result": "no public listing", "lastChecked": "2026-12-31"},
+    {"name": "STARS", "careersUrl": "https://stars.applytojob.com/apply", "ats": "applytojob", "result": "no pilot openings", "lastChecked": "2026-12-31"}
   ]
 }
