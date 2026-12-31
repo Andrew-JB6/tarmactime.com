@@ -8,7 +8,7 @@
   var video = document.querySelector(".takeoff-video");
   var homeStart = document.getElementById("home-start");
   var upright = window.matchMedia("(orientation: portrait)");
-  var HOLD_MS = 2500;
+  var HOLD_MS = 1500;
   var BUFFER_WAIT_MS = 2500;
   var START_MS = 3000;
   var BACKUP_WAIT_MS = 6000;

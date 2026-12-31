@@ -168,7 +168,7 @@ test("top bar hides on the opening jet screen and returns at #home-start", async
   assert.match(homeJs, /header\.setAttribute\("inert", ""\)/);
   assert.match(homeJs, /header\.setAttribute\("aria-hidden", "true"\)/);
   assert.match(homeJs, /updateIntroHeader\(\);/);
-  assert.match(homeJs, /HOLD_MS = 2500/);
+  assert.match(homeJs, /HOLD_MS = 1500/);
   // Hidden state only applies with JS, only on the homepage, and disables pointer events.
   assert.match(css, /html\.js\.intro-at-top body\.home-page \.site-header \{[\s\S]*?opacity: 0;[\s\S]*?visibility: hidden;[\s\S]*?pointer-events: none;/);
   assert.doesNotMatch(css, /(^|\n)\.intro-at-top[^{]*\.site-header/);

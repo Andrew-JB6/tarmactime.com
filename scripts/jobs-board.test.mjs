@@ -114,9 +114,9 @@ test("homepage wires the takeoff video and posters", async () => {
   assert.doesNotMatch(homeJs, /cutout|vortices|empty-runway/);
 });
 
-test("takeoff jet holds on frame 1, then autoplays after 2.5s or an early scroll", async () => {
+test("takeoff jet holds on frame 1, then autoplays after 1.5s or an early scroll", async () => {
   const homeJs = await (await import("node:fs/promises")).readFile(new URL("../home.js", import.meta.url), "utf8");
-  assert.match(homeJs, /HOLD_MS = 2500/);
+  assert.match(homeJs, /HOLD_MS = 1500/);
   assert.match(homeJs, /holdTimer = window\.setTimeout\(startIntroMotion, HOLD_MS\)/);
   assert.match(homeJs, /function startIntroMotion\(/);
   assert.match(homeJs, /function advanceFromUser\(/);
