@@ -6,7 +6,10 @@
       "employer": "Tropic Ocean Airways",
       "title": "Second-in-Command, Caravan amphibian",
       "date": "2026-12-22",
-      "platforms": ["instagram", "linkedin"]
+      "platforms": [
+        "instagram",
+        "linkedin"
+      ]
     },
     {
       "id": "captain-gulfstream-650-jet-aviation",
@@ -14,7 +17,10 @@
       "employer": "Jet Aviation",
       "title": "Captain, Gulfstream 650",
       "date": "2026-12-23",
-      "platforms": ["instagram", "linkedin"]
+      "platforms": [
+        "instagram",
+        "linkedin"
+      ]
     },
     {
       "id": "pilot-in-command-challenger-300-advanced-air",
@@ -22,7 +28,10 @@
       "employer": "Advanced Air",
       "title": "Pilot in Command, Challenger 300",
       "date": "2026-12-24",
-      "platforms": ["instagram", "linkedin"]
+      "platforms": [
+        "instagram",
+        "linkedin"
+      ]
     },
     {
       "id": "captain-citation-xls-jet-linx",
@@ -30,7 +39,24 @@
       "employer": "Jet Linx",
       "title": "Captain, Citation XLS",
       "date": "2026-12-25",
-      "platforms": ["instagram", "linkedin"]
+      "platforms": [
+        "instagram",
+        "linkedin"
+      ]
+    },
+    {
+      "id": "first-officer-gulfstream-g280-priester-aviation-sheboygan-wi",
+      "slug": "first-officer-gulfstream-g280-priester-aviation-sheboygan-wi",
+      "employer": "Priester Aviation",
+      "title": "First Officer, Gulfstream G280",
+      "date": "2026-12-31",
+      "platforms": [],
+      "card": "social/published/2026-12-31-first-officer-gulfstream-g280-priester-aviation-sheboygan-wi.png",
+      "results": {
+        "instagram": {
+          "status": "pending"
+        }
+      }
     }
   ]
 }
