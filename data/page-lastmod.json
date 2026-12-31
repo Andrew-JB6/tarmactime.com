@@ -1,10 +1,10 @@
 {
   "https://tarmactime.com/": {
-    "hash": "ea6578ee664f554c1750b277725c313ba30294cee72a409dd6a95a56182e7ebc",
+    "hash": "c9d523d8a41e958d2cf6bd858e1552cb78ff964a77c3311ff939ac6789f4f099",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/": {
-    "hash": "a32d8e35d142b55a8493152b459ac4ffc8c8e2d3d453e020a9efe42a072cbbae",
+    "hash": "91b8b711e1e60ea3226fe372165c6875032333fa17dd8d9143a8d40a2ab8e90f",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/": {
@@ -16,11 +16,11 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/middle-time/": {
-    "hash": "36cb1dca66bf716a8ff9b59162fc2394b5d9c589cd58bd3960a04a14cd863a4f",
+    "hash": "17b7ec6f9e2d3444c4685223694f0ee428426085655236538acdeb5041867547",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/high-time/": {
-    "hash": "133bc71e4f4b32e908cc2bdc10303814d77279490ae7ed62917038e24dd28333",
+    "hash": "5f7de1990e7ea792d6121519e5d252c3022eba2b57488d284e73826e00c7e11e",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/resources/low-time-business-aviation/": {
@@ -32,7 +32,23 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/part-135/": {
-    "hash": "fc039cb6fe72281dfe14602a00f2ec8ca2a66fa316279844068295716085a6a2",
+    "hash": "d817ffa2645bd214c8ec21c887dc1e88e0152552c25680a245e4336029da12dd",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/citation-type-rated-x-pic-baker-aviation-fort-worth-tx/": {
+    "hash": "6ac8f3977ee56888ba144098dc7d12df0f21b383aef76bb3d92a984cf46f9325",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/challenger-300-pic-baker-aviation-fort-worth-tx/": {
+    "hash": "1588337b4267e8e9a76914577a5105e0ca37966106d753f9acf55d9e04145b41",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/citation-x-type-rated-sic-baker-aviation-fort-worth-tx/": {
+    "hash": "0d96187e2df6e328c6b0554e4cc4ded91300739e3e0231c9ae55868a2586c434",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/challenger-300-type-rated-sic-baker-aviation-fort-worth-tx/": {
+    "hash": "6e203f4897fc0ac7a3af86c6b1410b556b71d48da5e66f822f6be78644dfb639",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/first-officer-gulfstream-g280-priester-aviation-sheboygan-wi/": {
@@ -720,7 +736,7 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/": {
-    "hash": "aa6d807ade7c3756a91cf7492a8fb5f548691509f1dc0dc627f5d506f21c6d56",
+    "hash": "3d11cc33dedf9d32761ed5ef4a5fb9006aa08ad7f63ea04600a6c76e8f5fecb6",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/king-air/": {
@@ -728,11 +744,11 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/citation/": {
-    "hash": "32e3cd676fb0133f96521c12c507aacfec369e525c637952cb4b54f7fb79302f",
+    "hash": "52cc4dceb399e23530374e511adcc71118678ca994f86fa6d287657c09c9db8a",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/challenger/": {
-    "hash": "b00f5ceafcddc25c22cd1ff9b9236eed6ef4623924f2085d1c441d27211acc2d",
+    "hash": "283fe231a3f6ae06ce29b52d197dc626df7a9428a0e4af89a843614cb0bd8293",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/gulfstream/": {

@@ -54,10 +54,22 @@ test("a job an issue lists later keeps its sourced page address", () => {
   assert.equal(jobs[0].slug, entry.slug);
 });
 
+test("four seats on one employer form stay separate", () => {
+  const applyUrl = "https://www.baker-aviation.com/";
+  const jobs = uniqueJobs([
+    sourcedJob({ ...entry, employer: "Baker Aviation", title: "Citation Type Rated X PIC", slug: "citation-pic", applyUrl }),
+    sourcedJob({ ...entry, employer: "Baker Aviation", title: "Challenger 300 PIC", slug: "challenger-pic", applyUrl }),
+    sourcedJob({ ...entry, employer: "Baker Aviation", title: "Citation X Type Rated SIC", slug: "citation-sic", applyUrl }),
+    sourcedJob({ ...entry, employer: "Baker Aviation", title: "Challenger 300 Type Rated SIC", slug: "challenger-sic", applyUrl }),
+  ]);
+  assert.equal(jobs.length, 4);
+});
+
 test("every sourced entry names the employer, links to it once, and never to a job board", async () => {
   const { jobs } = JSON.parse(await readFile(new URL("../data/sourced-jobs.json", import.meta.url), "utf8"));
   assert.equal(new Set(jobs.map((job) => job.slug)).size, jobs.length);
-  assert.equal(new Set(jobs.map((job) => job.applyUrl)).size, jobs.length);
+  // One employer form can list several seats. The same address is allowed when the titles differ.
+  assert.equal(new Set(jobs.map((job) => `${job.applyUrl}\n${job.title}`)).size, jobs.length);
   for (const job of jobs) {
     assert.ok(job.employer && job.title && job.slug, job.applyUrl);
     assert.match(job.applyUrl, /^https:\/\//);
