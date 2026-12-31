@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:26:35.184Z",
+  "generatedAt": "2026-12-31T03:49:36.369Z",
   "publicIssueCount": 19,
   "postingCount": 38,
   "jobs": [
@@ -1444,7 +1444,7 @@
     {
       "title": "Fractional Phenom 300 SIC",
       "employer": "Airshare",
-      "location": "",
+      "location": "All Airshare Markets",
       "state": "",
       "icao": "",
       "band": "low-time",
@@ -1487,8 +1487,8 @@
     {
       "title": "First Officer CRJ200",
       "employer": "Contour Aviation",
-      "location": "",
-      "state": "",
+      "location": "Nashville, TN",
+      "state": "TN",
       "icao": "",
       "band": "low-time",
       "bandLabel": "Low Time",
@@ -1585,8 +1585,8 @@
     {
       "title": "Flight Instructor",
       "employer": "Aero City Group",
-      "location": "",
-      "state": "",
+      "location": "Long Beach, CA",
+      "state": "CA",
       "icao": "",
       "band": "low-time",
       "bandLabel": "Low Time",
