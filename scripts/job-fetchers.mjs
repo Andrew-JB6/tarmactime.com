@@ -298,7 +298,7 @@ const adp = {
       const data = await json(fetchImpl, url);
       const page = need(data.jobRequisitions, url);
       rows.push(...page);
-      if (!page.length || rows.length >= (data.meta?.totalNumber || 0)) break;
+      if (!page.length || rows.length >= (data.meta?.totalNumber ?? Infinity)) break;
     }
     return rows.map((row) => {
       const address = row.requisitionLocations?.[0]?.address || {};

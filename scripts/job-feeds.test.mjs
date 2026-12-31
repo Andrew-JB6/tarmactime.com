@@ -109,8 +109,33 @@ test("a job its feed still lists does not age out, and two closed checks still t
   const root = await site(t);
   const [job] = await readFeedJobs(root, { fetch: true, now: NOW, fetchImpl: board(opening(1, "Captain")) });
   const muchLater = NOW + 90 * 86_400_000;
-  assert.ok(isListed(job, undefined, muchLater));
-  assert.ok(!isListed(job, { strikes: 2 }, muchLater));
+  const stillListed = { ...job, feedSeen: new Date(muchLater).toISOString() };
+  assert.ok(isListed(stillListed, undefined, muchLater));
+  assert.ok(!isListed(stillListed, { strikes: 2 }, muchLater));
+  // The feed broke 90 days ago, so it no longer keeps the job up.
+  assert.ok(!isListed(job, undefined, muchLater));
+});
+
+test("an opening whose list names no place stays on the board at the next refresh", async (t) => {
+  const root = await site(t);
+  const own = { id: "example", employer: "Example Air", type: "successfactors", host: "jobs.example.com" };
+  await writeFile(path.join(root, "scripts", "job-sources.json"), JSON.stringify({ feeds: [own] }));
+  const list = '<a class="jobTitle-link" href="/job/Teterboro-Captain-G600/123456/">Captain - G600</a>';
+  const posting = '<meta itemprop="streetAddress" content="Teterboro, NJ, US, 07608"><span class="jobdescription">Total Time: 3,000 hours</span></div>';
+  const fetchImpl = async (url) => answer(url.includes("/search/") ? list : posting);
+  const [first] = await readFeedJobs(root, { fetch: true, now: NOW, fetchImpl });
+  const [second] = await readFeedJobs(root, { fetch: true, now: NOW + 86_400_000, fetchImpl });
+  assert.equal(first.location, "Teterboro, NJ");
+  assert.deepEqual([second?.slug, second?.location, second?.minHours], [first.slug, "Teterboro, NJ", 3000]);
+});
+
+test("a Workgr8 opening waits until its posting page can be read", async (t) => {
+  const root = await site(t);
+  const own = { id: "example", employer: "Example Air", type: "workgr8", board: "example", usOnly: true };
+  await writeFile(path.join(root, "scripts", "job-sources.json"), JSON.stringify({ feeds: [own] }));
+  const sitemap = "<loc>https://example.workgr8.com/jobs/12/helicopter-pilot-ec135</loc>";
+  const fetchImpl = async (url) => (url.endsWith("sitemap.xml") ? answer(sitemap) : answer("", 503));
+  assert.deepEqual(await readFeedJobs(root, { fetch: true, now: NOW, fetchImpl }), []);
 });
 
 test("two ADP postings from one career center stay separate", () => {
@@ -167,6 +192,9 @@ test("a newsletter card with the feed's address merges into the feed job", () =>
   const jobs = uniqueJobs([fed, letter]);
   assert.equal(jobs.length, 1);
   assert.equal(jobs[0].slug, "a");
+  // A later issue does not make the board forget that the feed still lists the job.
+  const newer = uniqueJobs([fed, { ...letter, issueDate: "2027-01-05T00:00:00.000Z" }]);
+  assert.deepEqual([newer.length, newer[0].feed], [1, "x"]);
 });
 
 test("a hand-checked opening stands over the same posting from a feed", () => {

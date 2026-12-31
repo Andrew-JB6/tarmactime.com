@@ -694,7 +694,7 @@ function mergeJob(primary, secondary) {
   const merged = { ...primary };
   for (const key of [
     "location", "state", "icao", "operation", "rotation", "hoursText", "notes",
-    "payText", "payUnit", "seat", "aircraftModel", "band", "bandLabel",
+    "payText", "payUnit", "seat", "aircraftModel", "band", "bandLabel", "feed", "feedSeen",
   ]) {
     if (!merged[key] && secondary[key]) merged[key] = secondary[key];
   }

@@ -346,7 +346,7 @@ Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`,
 
 - `scripts/job-feeds.mjs` keeps US pilot titles and turns each opening into the sourced-job entry format. `scripts/job-fetchers.mjs` holds one fetcher per system: `adp`, `applytojob`, `bamboohr`, `greenhouse`, `html`, `lever`, `paylocity`, `rippling`, `smartrecruiters`, `successfactors`, `ukg`, `workday`, `workgr8`.
 - Feeds are fetched only with `CHECK_LINKS=1`. The last good result of each is saved in `data/feed-jobs.json`, which a rebuild without `CHECK_LINKS` uses. A feed that fails, times out, or cannot be read keeps its saved jobs. A job missing from a successful response comes down.
-- A feed job does not age out while its feed lists it. Two "closed" link checks still take it down.
+- A feed job does not age out while its feed lists it. After a feed has failed for 7 days its jobs follow the normal link-check and 45-day rules. Two "closed" link checks still take it down.
 - Slugs and first-seen dates come from the saved copy or the current board, so page addresses stay put.
 - Hours come from the posting's text through `readHours()`. Pay is kept only when the feed states a yearly salary.
 - Feed options: `usOnly` (keep openings that name no country), `include` / `exclude` (title patterns), `operation`, `search` (Workday, SuccessFactors), `only` (one section of a shared SuccessFactors site), `link` / `place` / `body` (`html`).

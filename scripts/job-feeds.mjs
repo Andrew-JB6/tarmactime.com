@@ -146,6 +146,12 @@ export async function fetchFeed(feed, { fetchImpl = fetch, now = Date.now(), sav
       } catch {
         complete = false;
       }
+      // Without its posting page this opening has no proper title. It is read again tomorrow.
+      if (!complete && fetcher.slugTitle) continue;
+    } else if (fetcher.detail) {
+      // The posting page showed a US opening. The list alone often names no place, which must
+      // not read as an opening abroad.
+      full = { ...opening, country: opening.country || "US" };
     }
     const entry = feedEntry(feed, full, now);
     if (!entry) continue;
