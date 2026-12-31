@@ -796,6 +796,10 @@ async function main() {
     `Parsed ${result.open} public ${result.open === 1 ? "issue" : "issues"}, ` +
       `${result.jobs} open postings, ${result.removed} taken down, ${result.operators} operators, and left ${gated} recent ${gated === 1 ? "issue" : "issues"} gated.`
   );
+  if (result.unbanded.length) {
+    // An annotation on the Actions run. These jobs are on /jobs/ but on no time-band page.
+    console.warn(`::warning::No minimum hours found, so no time band, for: ${result.unbanded.join(", ")}`);
+  }
   if (result.unreadable.length) {
     console.warn(`No jobs could be read from: ${result.unreadable.join(", ")}`);
     if (process.env.GITHUB_OUTPUT) {

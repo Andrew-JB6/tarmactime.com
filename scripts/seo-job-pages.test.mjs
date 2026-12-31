@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { jobEmploymentType, jobPostingLd, jobValidThrough } from "./generate-site.mjs";
+import { hasPostalPlace, jobEmploymentType, jobPostingLd, jobValidThrough } from "./generate-site.mjs";
 import { CONFIRMED_GRACE_DAYS, UNCONFIRMED_DAYS } from "./job-status.mjs";
 
 const jobsPage = await readFile(new URL("../jobs/index.html", import.meta.url), "utf8");
@@ -36,7 +36,7 @@ test("each open job has a page, a Sourced link, and JobPosting markup when a pla
     assert.ok(html.includes(job.applyUrl.replace(/&/g, "&amp;")) || html.includes(job.applyUrl), job.slug);
     assert.match(sitemap, new RegExp(`<loc>https://tarmactime.com/jobs/${job.slug}/</loc>`));
     const posting = jsonLdBlocks(html).find((block) => block["@type"] === "JobPosting");
-    if (!job.location && !job.state) {
+    if (!hasPostalPlace(job)) {
       assert.equal(posting, undefined, job.slug);
       continue;
     }

@@ -1,6 +1,6 @@
 # Tarmac Time
 
-The site for [Tarmac Time](https://tarmactime.com), a free pilot job board for business aviation with an optional email list sent every other week.
+The site for [Tarmac Time](https://tarmactime.com), a free pilot job board for business aviation with an optional email list sent every Tuesday.
 
 The page is static HTML and CSS. GitHub Pages serves it from the root of `main`. Joining the list posts to a Cloudflare Worker, which creates the beehiiv subscription. The API key and publication id are Worker secrets and are not in this repository.
 
@@ -78,6 +78,7 @@ Nothing here uses AI, so the daily refresh costs no tokens.
 - **New jobs** come from the newsletter. Write each one as `Title — Employer · City, ST (KXXX). 1,500 TT, ATP. Starting base $124,000. · Apply`, with "Apply" or "View job" linked, or in the older `Title | Employer | City` layout. Jobs under "Beyond the Cockpit" are left off the pilot board.
 - **The delay** before an issue's jobs reach the board is `ISSUE_DELAY_DAYS` in `.github/workflows/refresh-issues.yml`. It is 0, so jobs post at the next daily refresh. Mentions of 30 days above describe the script's default when that setting is absent.
 - **Closed jobs** come down after the employer's page says so on two separate days. A posting whose page cannot be confirmed comes down 45 days after it was last in an issue. One the employer's page still confirms stays up. The limits are at the top of `scripts/job-status.mjs`, and the last answer for each job is in `data/job-status.json`.
+- **Missing hours or location**: when the newsletter gives neither a flight-time heading nor hours, or no location, `scripts/employer-facts.mjs` reads them from the employer's posting and keeps them in `data/job-status.json`. A job whose hours still cannot be read stays on `/jobs/` with no band, and the workflow run shows a warning that names it.
 - **If the newsletter layout changes** and an issue's jobs cannot be read, the workflow run fails and names the issue, and GitHub notifies the owner.
 
 ## Test

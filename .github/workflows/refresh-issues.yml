@@ -11,6 +11,7 @@ on:
       - "scripts/generate-site.mjs"
       - "scripts/parse-issue.mjs"
       - "scripts/job-status.mjs"
+      - "scripts/employer-facts.mjs"
       - "scripts/operators.mjs"
       - "scripts/site-chrome.mjs"
       - "index.html"

@@ -40,23 +40,27 @@ export function headerHtml({ current = "" } = {}) {
 export function footerHtml() {
   return `    <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
-          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
-        </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
           <a href="/time-bands/">Time Bands</a>
           <a href="/#join">Subscribe</a>
         </nav>
         <p class="credit">© 2026 Tarmac Time</p>
+        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
+          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
+        </a>
       </div>
     </footer>`;
 }
 
-export function signupHtml({ title = "Join the list", lede = "Get new pilot openings by email every other week. Named employers, direct Sourced links, and jobs sorted by time." } = {}) {
-  return `      <section class="signup" id="join" aria-labelledby="join-title">
-        <h2 id="join-title">${escapeHtml(title)}</h2>
-        <p class="lede">${escapeHtml(lede)}</p>
+// The one newsletter form. The generator writes it into the homepage and /jobs/ between the
+// signup markers, and into every other page that has a form.
+export function signupHtml() {
+  return `      <section class="signup newsletter" id="join" aria-labelledby="join-title">
+        <div class="newsletter-copy">
+          <h2 id="join-title">Every pilot job, every Tuesday.</h2>
+          <p class="lede">Get the full weekly roundup of pilot jobs, sorted by flight time, every Tuesday. Free.</p>
+        </div>
         <form id="join-form" class="join-form" method="post" novalidate>
           <div class="hp" aria-hidden="true">
             <label for="company">Company</label>
@@ -71,7 +75,7 @@ export function signupHtml({ title = "Join the list", lede = "Get new pilot open
               <label for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required />
             </div>
-            <button type="submit">Join the list</button>
+            <button type="submit">Send me the Tuesday roundup</button>
           </div>
           <p id="join-status" class="form-status" tabindex="-1" hidden></p>
         </form>

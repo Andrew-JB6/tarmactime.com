@@ -112,7 +112,7 @@
       type="image/webp"
       media="(orientation: landscape)"
     />
-    <link rel="stylesheet" href="/styles.css?v=20261230b" />
+    <link rel="stylesheet" href="/styles.css?v=20261231" />
     <script>
       document.documentElement.classList.add("js");
       // Hide the top bar on the opening jet screen before first paint; home.js reveals it at #home-start.
@@ -217,28 +217,6 @@
         </div>
       </section>
 
-      <section class="section home-about" id="about" aria-labelledby="about-heading">
-        <div class="home-about-intro">
-          <h2 id="about-heading">What is Tarmac Time?</h2>
-          <p class="home-about-statement">Pick your flight time. Go straight to the employer.</p>
-          <p class="lede home-about-lede">Every posting and employer link is open. No locks. No paywalls. No forced sign-ups.</p>
-        </div>
-        <div class="bento-grid home-about-pillars">
-          <article class="glass-card home-pillar-card reveal">
-            <h3>Pick your flight time</h3>
-            <p>Low, middle, or high time. Then apply.</p>
-          </article>
-          <article class="glass-card home-pillar-card reveal">
-            <h3>Nothing is locked</h3>
-            <p>Unlike other job boards, jobs stay fully open.</p>
-          </article>
-          <article class="glass-card home-pillar-card reveal">
-            <h3>Straight to the employer</h3>
-            <p>Named operators. Direct apply links.</p>
-          </article>
-        </div>
-      </section>
-
       <section class="section home-jobs-featured" id="featured-jobs" aria-labelledby="featured-jobs-heading">
         <div class="home-section-head">
           <div>
@@ -324,10 +302,11 @@
         </div>
       </section>
 
-      <section class="signup wrap home-cta home-jobs-newsletter" id="join" aria-labelledby="join-title">
-        <div class="home-newsletter-copy">
-          <h2 id="join-title">Want the weekly drop in your inbox?</h2>
-          <p class="lede">Optional. Every listing stays open on the board either way.</p>
+      <!-- signup:start -->
+      <section class="signup newsletter" id="join" aria-labelledby="join-title">
+        <div class="newsletter-copy">
+          <h2 id="join-title">Every pilot job, every Tuesday.</h2>
+          <p class="lede">Get the full weekly roundup of pilot jobs, sorted by flight time, every Tuesday. Free.</p>
         </div>
         <form id="join-form" class="join-form" method="post" novalidate>
           <div class="hp" aria-hidden="true">
@@ -343,10 +322,16 @@
               <label for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required />
             </div>
-            <button type="submit">Join the list</button>
+            <button type="submit">Send me the Tuesday roundup</button>
           </div>
           <p id="join-status" class="form-status" tabindex="-1" hidden></p>
         </form>
+      </section>
+      <!-- signup:end -->
+
+      <section class="section home-daily" id="daily" aria-labelledby="daily-heading">
+        <h2 id="daily-heading">New openings, every day at 11 AM.</h2>
+        <p><a href="https://www.instagram.com/tarmac.time/">Follow @tarmac.time on Instagram for new pilot jobs, posted daily at 11 AM Arizona time.</a></p>
       </section>
 
       <section class="section home-creator" id="creator" aria-labelledby="creator-heading">
@@ -363,15 +348,15 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
-          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
-        </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
           <a href="/time-bands/">Time Bands</a>
           <a href="/#join">Subscribe</a>
         </nav>
         <p class="credit">© 2026 Tarmac Time</p>
+        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
+          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
+        </a>
       </div>
     </footer>
     <script src="/join.js" defer></script>

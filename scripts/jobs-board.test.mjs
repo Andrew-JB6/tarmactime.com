@@ -162,10 +162,8 @@ test("homepage leads with jobs-first intro, unlocked featured cards, and seconda
   assert.equal((homeBody.match(/class="job-card home-job-card/g) || []).length, 6);
   assert.doesNotMatch(homeBody, /is-locked|Unlock to apply/);
   assert.doesNotMatch(homeBody, /href="\/(archive|issue|issues|contract-jobs)\//);
-  assert.ok(homeBody.indexOf('id="bands"') < homeBody.indexOf('id="about"'));
-  assert.ok(homeBody.indexOf('id="about"') < homeBody.indexOf('id="featured-jobs"'));
+  assert.ok(homeBody.indexOf('id="bands"') < homeBody.indexOf('id="featured-jobs"'));
   assert.ok(homeBody.indexOf('id="featured-jobs"') < homeBody.indexOf('id="join"'));
-  assert.ok(homeBody.indexOf('id="about"') < homeBody.indexOf('id="join"'));
   assert.match(homeBody, /Browse by flight time/);
   assert.match(homeBody, /View all pilot jobs/);
   assert.doesNotMatch(homeBody, /View all \d+ pilot jobs|aircraft families|Browse by flight time &amp; aircraft/);

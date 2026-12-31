@@ -524,23 +524,50 @@
         <div id="job-empty" class="panel" hidden>
           <p>No postings match those filters.</p>
         </div>
+      <!-- signup:start -->
+      <section class="signup newsletter" id="join" aria-labelledby="join-title">
+        <div class="newsletter-copy">
+          <h2 id="join-title">Every pilot job, every Tuesday.</h2>
+          <p class="lede">Get the full weekly roundup of pilot jobs, sorted by flight time, every Tuesday. Free.</p>
+        </div>
+        <form id="join-form" class="join-form" method="post" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" value="" />
+          </div>
+          <div class="join-fields">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input id="first-name" name="first_name" type="text" autocomplete="given-name" maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required />
+            </div>
+            <button type="submit">Send me the Tuesday roundup</button>
+          </div>
+          <p id="join-status" class="form-status" tabindex="-1" hidden></p>
+        </form>
+      </section>
+      <!-- signup:end -->
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
-          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
-        </a>
         <nav class="footer-links" aria-label="Footer">
           <a href="/jobs/">Jobs</a>
           <a href="/time-bands/">Time Bands</a>
           <a href="/#join">Subscribe</a>
         </nav>
         <p class="credit">© 2026 Tarmac Time</p>
+        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
+          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
+        </a>
       </div>
     </footer>
     <script src="/jobs.js?v=8d20b832" defer></script>
+    <script src="/join.js" defer></script>
     <script src="/nav.js" defer></script>
   </body>
 </html>
