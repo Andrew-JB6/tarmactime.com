@@ -39,7 +39,7 @@ test("jet intro plays on every homepage load and then locks to #home-start", () 
   assert.doesNotMatch(homeJs, /tarmac-intro-seen|intro-skipped|sessionStorage/);
   assert.doesNotMatch(navJs, /tarmac-intro-seen|sessionStorage/);
   assert.match(css, /html\.intro-complete \.takeoff-intro/);
-  assert.match(homeJs, /HOLD_MS = 2500/);
+  assert.match(homeJs, /HOLD_MS = 1500/);
   assert.match(homeJs, /holdTimer = window\.setTimeout\(startIntroMotion, HOLD_MS\)/);
   assert.match(homeJs, /function finishIntro\(/);
   assert.match(homeJs, /root\.classList\.add\("intro-complete"\)/);
