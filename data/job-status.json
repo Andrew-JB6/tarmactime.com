@@ -1,8 +1,8 @@
 {
   "https://aerocitygroup.com/careers/flight-instructor/ Instructor": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "location": "Long Beach, CA",
@@ -10,19 +10,19 @@
     }
   },
   "https://ats.rippling.com/aery-aviation-llc/jobs/7ac8aad8-33da-4b9b-9acd-2c81cf8c67e6 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://ats.rippling.com/aery-aviation-llc/jobs/c0c540b2-6166-4c66-9d4d-55d378e0548c Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://ats.rippling.com/neajets/jobs/38f2ed05-8499-4eee-9016-6e3b310ee5fd Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://ats.rippling.com/neajets/jobs/44f62105-b012-4de5-9d0b-878726c858f1 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://brycecorp.com/careers": {
@@ -34,23 +34,23 @@
     "result": "unknown"
   },
   "https://careers-solairus.icims.com/jobs/1943/citation-xls-second-in-command-%e2%80%93-austin%2c-tx/job First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://careers-solairus.icims.com/jobs/1996/phenom-300-second-in-command---chicago%2c-il/job First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://careers-solairus.icims.com/jobs/1997/phenom-300-captain---chicago%2c-il/job Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://careers-solairus.icims.com/jobs/2699/falcon-2000ex-easy-captain---van-nuys%2c-ca/job Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://careers-wheelsup.icims.com/jobs/3765/gulfstream-g-ivsp-sic-pilot/job First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://careers.acijet.com/#current-openings First Officer": {
@@ -70,10 +70,10 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://careers.flexjet.com/us/en/job/1286/First-Officer-United-States First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 1,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 2,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://careers.flightsafety.com/job/Wichita-Part-Time-Second-in-Command-Wichita-Cessna-KS-67209/1395955500/ First Officer": {
     "checked": "2026-12-28T23:07:14.830Z",
@@ -88,39 +88,39 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://careers.jetlinx.com/jobs/pic-bombardier-global-5000-based-in-djt/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/pic-challenger-350-gyy-based-aircraft/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 4,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 5,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://careers.jetlinx.com/jobs/pic-citation-xl/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/pic-citation-xls-3/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/pic-citation-xls-4/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/pic-citation-xls-xls-floater/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 3500,
@@ -128,21 +128,21 @@
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-2/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-3/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater-15-13-schedule/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 3500,
@@ -150,9 +150,9 @@
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater-8-6-schedule/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 3500,
@@ -160,9 +160,9 @@
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 3500,
@@ -170,84 +170,84 @@
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/sic-bombardier-global-5000-based-in-djt/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/sic-challenger-300/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
     "lastOpen": "2026-12-29T02:20:55.215Z",
-    "strikes": 3,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 4,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://careers.jetlinx.com/jobs/sic-challenger-350-gyy-based-aircraft/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
     "lastOpen": "2026-12-30T00:30:10.552Z",
-    "strikes": 2,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 3,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://careers.jetlinx.com/jobs/sic-citation-latitude/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 4,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 5,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://careers.jetlinx.com/jobs/sic-citation-x-part-91/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/sic-citation-xl/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/sic-citation-xls-3/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 4,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 5,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://careers.jetlinx.com/jobs/sic-citation-xls-4/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/sic-citation-xls/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/sic-falcon-2000-easy/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.jetlinx.com/jobs/sic-gulfstream-g200-2/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 4,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 5,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://careers.k-state.edu/jobs/flight-instructor-olathe-kansas-united-states Instructor": {
     "checked": "2026-12-28T23:07:14.830Z",
@@ -262,35 +262,35 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://careers.silverair.com/en/postings/97a7c41d-ccf7-48a6-a91b-be440578c1a4 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://careers.silverair.com/en/postings/a9c94cb0-7ca4-4691-94b5-fef6e766921a Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.silverair.com/en/postings/be765005-1b81-4c5f-9219-7a872efcdf01 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.silverair.com/en/postings/cbcdf558-45bc-4468-a94f-66f3868a86a4 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://careers.silverair.com/en/postings/e71df043-d190-4400-8ec6-0154a8448184 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://careers.silverair.com/en/postings/ea6cd09d-e8bf-4426-b594-1d3c0b619a48 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://claylacy.wd501.myworkdayjobs.com/en-US/Clay_Lacy_Aviation_Careers/details/Pilot--Captain-Gulfstream-G600---KPIT_JR100089 Captain": {
@@ -310,7 +310,7 @@
     "result": "unknown"
   },
   "https://fltops.boutiqueair.com/public/job/1270 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://flybca.com/careers/": {
@@ -336,9 +336,9 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://flyusainc.applytojob.com/apply/WnBFn4qqtG/Part-135-Captain-Citation-Bravo Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://globusmedical.wd5.myworkdayjobs.com/en-US/GMED_Careers/details/Corporate-Pilot_JR105264?q=pilot": {
@@ -350,9 +350,9 @@
     "result": "unknown"
   },
   "https://hp.wd5.myworkdayjobs.com/en-US/externalcareersite/job/Palo-Alto-California-United-States/International-Captain_3172247-1 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://iflycoast.com/careers/ Instructor": {
@@ -376,9 +376,9 @@
     "result": "unknown"
   },
   "https://job-boards.greenhouse.io/bondcareers/jobs/4467531009 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 2500,
@@ -386,9 +386,9 @@
     }
   },
   "https://job-boards.greenhouse.io/bondcareers/jobs/4468943009 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 1500,
@@ -396,9 +396,9 @@
     }
   },
   "https://job-boards.greenhouse.io/bondcareers/jobs/4477840009 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 4000,
@@ -406,9 +406,9 @@
     }
   },
   "https://job-boards.greenhouse.io/bondcareers/jobs/4477846009 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 2500,
@@ -416,9 +416,9 @@
     }
   },
   "https://job-boards.greenhouse.io/bondcareers/jobs/4477847009 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 4000,
@@ -426,9 +426,9 @@
     }
   },
   "https://job-boards.greenhouse.io/bondcareers/jobs/4477856009 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 2500,
@@ -444,119 +444,119 @@
     "result": "unknown"
   },
   "https://jobs.dayforcehcm.com/en-US/dynamicaviation/DYNAMICAVIATIONCAREERS/jobs/8627 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://jobs.dayforcehcm.com/en-US/dynamicaviation/DYNAMICAVIATIONCAREERS/jobs/8662 Instructor": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://jobs.jetaviation.com/job/Addison-Captain-Gulfstream-650ER-%28Dallas%2C-TX%29-TX-75001/1376117157/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-500-Burbank%2C-Califormia-CA-91505/1381216357/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-650-%28Burbank%2C-CA%29-CA-91505/1380117957/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-500-Burbank%2C-California-CA-91505/1381216457/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-550-&-Gulfstream-450-%28Burbank%2C-CA%29-CA-91505/1366464057/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Captain-Gulfstream-700-%28San-Jose%2C-CA%29/1380244457/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Clearwater-Captain-Gulfstream-600-Clearwater%2C-FL-FL-33762/1374458857/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Dallas-Captain-Cessna-Citation-CJ4-%28Dallas%2C-TX%29-TX-75235/1379849957/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Dallas-Captain-Gulfstream-500-%28Dallas%2C-TX%29-TX-75235/1380504257/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Challenger-604-Trenton%2C-New-Jersey-NJ/1373634357/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Global-6000-Trenton%2C-New-Jersey-NJ/1354622257/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Farmingdale-Captain-Gulfstream-550-Farmingdale%2C-New-York-NY-89067/1366485257/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Henderson-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380245057/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Henderson-Co-Pilot-Global-5000-%28Henderson%2C-NV%29-NV-89052/1367677057/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 4,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 5,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://jobs.jetaviation.com/job/Henderson-Lead-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380244957/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-Captain-Gulfstream-280-%28Houston%2C-TX%29-TX-77001/1374739257/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-G500-Captain-Houston%2C-Texas-TX-77001/1361461657/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-LR-60-PIC-Commutable/1349135057/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 3000,
@@ -564,9 +564,9 @@
     }
   },
   "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-PC-24-PIC-Commutable/1349134957/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 3000,
@@ -574,33 +574,33 @@
     }
   },
   "https://jobs.jetaviation.com/job/Middletown-Captain-G600-Harrisburg%2C-PA-PA-17057/1380476157/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/New-York-City-Captain-Global-7500-(New-York,-NY)-NY-10001/1376241157/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Opa-locka-Captain-Global-6000-Opa-Locka-%2C-Florida-FL-89080/1362311857/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Opa-locka-Captain-Gulfstream-650-%28Opa-Locka%2C-FL%29-FL-89080/1377168857/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 4,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 5,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "https://jobs.jetaviation.com/job/Tampa-Captain-Gulfstream-280-Tampa%2C-FL-FL-33609/1376249157/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Teterboro-Captain-Gulfstream-550-%28Teterboro%2C-New-Jersey%29-NJ-07608/798973802/ Captain": {
@@ -610,27 +610,27 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://jobs.jetaviation.com/job/Teterboro-Captain-Phenom-300-Teterboro%2C-New-Jersey-NJ-07608/1376819657/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Teterboro-Lead-Captain-Gulfstream-500-600%2C-Teterboro%2C-New-Jersey-NJ-07608/1379982557/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Waterford-Captain-Gulfstream-280-%28Pontiac%2C-Michigan%29-MI-48327/1377625657/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Waterford-Lead-Captain-G5-%28Pontiac%2C-MI%29-MI-48327/1375521057/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/West-Chicago-Captain-PC-24-DuPage%2C-Illinois-%28KDPA%29-IL-60185/1361951857/ Captain": {
@@ -640,15 +640,15 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://jobs.jetaviation.com/job/White-Plains-Captain-Gulfstream-600-G650%2C-White-Plains%2C-New-York-NY-10604/1380112757/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Windsor-Locks-Lead-Captain-Challenger-605-%28Bradley%2C-CT%29-CT-6096/1379977857/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jobvite.com/careers/jetlinx/job/oFH1zfwG?__jvst=Career+Site First Officer": {
@@ -664,15 +664,15 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://jobs.jobvite.com/jetlinx/job/oTVpAfwx Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.jobvite.com/jetlinx/job/oYv8AfwV First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://jobs.mayoclinic.org/job/rochester/airplane-pilot/33647/96184465360": {
@@ -690,9 +690,9 @@
     "result": "unknown"
   },
   "https://monolithicpower.wd12.myworkdayjobs.com/en-US/mps_careers/job/san-jose-ca/corporate-pilot--citation-cj4---falcon-8x-_r-2131": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://mountainaircargo.hrmdirect.com/employment/job-opening.php?req=2909804&req_loc=1325788&cust_sort1=170262#job Captain": {
@@ -700,129 +700,129 @@
     "result": "unknown"
   },
   "https://naplesjetcenter.com/career/pilot-business-aviation/": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Austin-Pilot-in-Command-Falcon-900EX-EASy-TX-78719/1440596500/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Bedford-Pilot-in-Command-Global-5000-Vision-MA-01730/1451823200/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Broomfield-Pilot-in-Command-Gulfstream-500-CO-80021/1441126100/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Dallas-Pilot-in-Command-Challenger-350-TX-75209/1461943500/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/E_-Granby-Pilot-in-Command-Gulfstream-G550-CT-06026/1454754700/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1430218700/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-Second-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1459542100/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Hayward-Pilot-in-Command-Global-6500-CA-94541/1426934600/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Challenger-300-%28Home-Based%29-NV-89169/1377586900/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Gulfstream-280-NV-89169/1437995000/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Regional-Chief-Pilot-Southeast-%28FL%29-FL/1396451100/ Chief Pilot": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Stratford-Pilot-in-Command-Gulfstream-280-CT-06497/1437896600/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Teterboro-Pilot-in-Command-Global-7500-NJ-07608/1402214500/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Chicago-Pilot-in-Command-Falcon-7X-IL-60185/1385271200/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Mifflin-Lead-Pilot-in-Command-or-Pilot-in-Command-Challenger-3500-PA-15122/1448999900/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Lead-Pilot-in-Command-or-Pilot-in-Command-Global-7500-FL-33406/1460542900/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Challenger-300-FL-33406/1458077600/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Gulfstream-650-FL-33406/1441041900/ Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-East%2C-Midwest-Central%2C-West-Region/1454721800/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-South%2C-South-Central-Region/1454302700/ First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://nobleaircharter.com/careers/ Captain": {
@@ -866,79 +866,79 @@
     "result": "unknown"
   },
   "https://stajets.applytojob.com/apply/7Vvlg0aXbk/GIV-Captain-PIC-TEB-Base Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/ASPX8oKO6V/Hawker-PIC-KSDL-International-Jet Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/BjAgpyHJwO/Citation-XL-SIC-KAPA-Base First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/bzgLe7lq8Z/Hawker-800XP-SIC-KSNA First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/ENbchtITPx/Citation-X-PIC-KSNA-Base Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/G0ahJKs3eu/CL601-SIC-SoCal-Base First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://stajets.applytojob.com/apply/IRfy8UejzN/Hawker-SIC-KSDL-International-Jet First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/jKmCcNdxqc/Citation-XL-PIC-KAPA-Base Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/NLmwQbCrJS/Contract-Group-Hawker-HS125 Contract": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/Q5ObjJ1WGE/Contract-GIV-Pilot-Group Contract": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/rgb8hJbdTq/Citation-X-SIC-SNA-Based First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/wQAZrtDOW7/GIV-PIC-TEB-Base-2010 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://stajets.applytojob.com/apply/Y1TCSUH7Rq/GIV-SIC-Home-Base First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://theapplicantmanager.com/jobs?pos=pa361&fs=1.0em": {
@@ -950,8 +950,8 @@
     "result": "unknown"
   },
   "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Captain_R-101483 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0,
     "facts": {
@@ -960,8 +960,8 @@
     }
   },
   "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Second-In-Command_R-101482 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0,
     "facts": {
@@ -1006,7 +1006,7 @@
     "result": "unknown"
   },
   "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ffcf2ced-e850-4a78-8b10-488191495980&ccId=19000101_000001&jobId=9200558727016_1&lang=en_US&source=CC2 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://www.45northaviation.com/careers/current-career-opportunities.html": {
@@ -1018,7 +1018,7 @@
     "result": "unknown"
   },
   "https://www.airlineapps.com/jobs/details.aspx?emp=PlaneSense&job=First-Officer First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://www.airzflying.com/careers.html": {
@@ -1036,9 +1036,9 @@
     "result": "unknown"
   },
   "https://www.appone.com/MainInfoReq.asp?R_ID=6587955&B_ID=83&fid=1&Adid=0&ssbgcolor=273A5B&SearchScreenID=8111&CountryID=3&LanguageID=2 Instructor": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.aviationadvisor.com/job/citation-cj4-cj3-cj2-pic-sic/ Captain": {
@@ -1052,6 +1052,14 @@
     "result": "closed",
     "strikes": 1,
     "lastStrike": "2026-12-28T23:07:14.830Z"
+  },
+  "https://www.baker-aviation.com/ Captain": {
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown"
+  },
+  "https://www.baker-aviation.com/ First Officer": {
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown"
   },
   "https://www.berryaviation.com/job-listings/ First Officer": {
     "checked": "2026-12-28T23:07:14.830Z",
@@ -1070,9 +1078,9 @@
     "result": "unknown"
   },
   "https://www.flyexclusive.com/job-openings/210190-cj-first-officer First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 2000,
@@ -1082,15 +1090,15 @@
     }
   },
   "https://www.flyexclusive.com/job-openings/237844-caravan-seaplane-captain Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.flyexclusive.com/job-openings/245075-citation-xls-first-officer First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 2000,
@@ -1100,9 +1108,9 @@
     }
   },
   "https://www.flyexclusive.com/job-openings/245506-honda-jet-sic First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 2000,
@@ -1112,15 +1120,15 @@
     }
   },
   "https://www.flyexclusive.com/job-openings/258357-managed-aircraft-pilot-fty-honda-jet-first-officer First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.flyexclusive.com/job-openings/258373-managed-aircraft-pilot-fty-honda-jet-captain Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.flyvectoredapproach.com/careers Captain": {
@@ -1144,27 +1152,27 @@
     "result": "unknown"
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/175146 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207123 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207172 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207179 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207190 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "unknown"
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/44340AAAC01BB643C7F3E4071DBACA03/jobs/184521 First Officer": {
@@ -1174,15 +1182,15 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/44340AAAC01BB643C7F3E4071DBACA03/jobs/248582 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/jobs/372305 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 500,
@@ -1192,69 +1200,69 @@
     }
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/jobs/413869 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/121889 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/163037 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/164800 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/165310 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/167079 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/170139": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/171032 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/172148 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/174524 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/6EA5FEEA0B0887E537F88C1095924E29/jobs/226819 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/98256111F39EC572F11C0AF29B7AD83A/jobs/457060 First Officer": {
@@ -1262,15 +1270,15 @@
     "result": "unknown"
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/177569 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/194822 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "location": "NEW CASTLE, DE",
@@ -1278,21 +1286,21 @@
     }
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/197414 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/197423 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/116130 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0,
     "facts": {
       "minHours": 1500,
@@ -1302,27 +1310,27 @@
     }
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/255568 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/256712 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/257089 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/284285 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.priesterav.com/about/careers/ Captain": {
@@ -1330,9 +1338,9 @@
     "result": "unknown"
   },
   "https://www.privatejetsinc.com/careers/first-officer First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "https://www.sandhillsfliers.com/moore-county/meet-our-team Instructor": {
@@ -1340,27 +1348,27 @@
     "result": "unknown"
   },
   "paylocity:1719213 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:1719243 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:3363152 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:3739040 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:3996705 Instructor": {
@@ -1370,21 +1378,21 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "paylocity:4030442 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4121717 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4161521 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4242409 First Officer": {
@@ -1406,50 +1414,50 @@
     "lastStrike": "2026-12-28T23:07:14.830Z"
   },
   "paylocity:4378042": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0
   },
   "paylocity:4402685": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0
   },
   "paylocity:4403950 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 3,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 4,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "paylocity:4430507 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4433456 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4456564 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4582888 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4585565 Chief Pilot": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0,
     "facts": {
@@ -1458,50 +1466,50 @@
     }
   },
   "paylocity:4609815": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4636839 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4654149 First Officer": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "closed",
-    "strikes": 3,
-    "lastStrike": "2026-12-31T06:37:53.331Z"
+    "strikes": 4,
+    "lastStrike": "2026-12-31T23:10:53.497Z"
   },
   "paylocity:4673524 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0
   },
   "paylocity:4719871 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4725427 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0
   },
   "paylocity:4760714 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
+    "checked": "2026-12-31T23:10:53.497Z",
     "result": "open",
-    "lastOpen": "2026-12-31T06:37:53.331Z",
+    "lastOpen": "2026-12-31T23:10:53.497Z",
     "strikes": 0
   },
   "paylocity:4760716 Captain": {
-    "checked": "2026-12-31T06:37:53.331Z",
-    "result": "open",
+    "checked": "2026-12-31T23:10:53.497Z",
+    "result": "unknown",
     "lastOpen": "2026-12-31T06:37:53.331Z",
     "strikes": 0
   }
