@@ -719,8 +719,55 @@ export function postingKey(applyUrl) {
 }
 
 function listingNumber(applyUrl) {
+  // A path segment that is only a number is the posting. A Paycom portal code also holds long runs of digits.
+  const own = String(applyUrl || "").split(/[?#]/)[0].match(/\/\d{5,}(?=\/|$)/g);
+  if (own) return own[own.length - 1].slice(1);
   const ids = String(applyUrl || "").match(/\d{5,}/g) || [];
   return ids.sort((a, b) => b.length - a.length)[0] || "";
+}
+
+// One entry of data/sourced-jobs.json, in the same shape as a job read from an issue.
+export function sourcedJob(entry) {
+  const requirements = [entry.hoursText, ...(entry.requirements || [])].filter(Boolean);
+  const loc = parseLocation(entry.location || "", "");
+  const aircraft = parseAircraft(entry.title);
+  const band = bandForHours(entry.minHours ?? null);
+  const money = (value) => `$${value.toLocaleString("en-US")}`;
+  const paid = entry.payMin != null;
+  const payMax = entry.payMax ?? entry.payMin;
+  return {
+    title: entry.title,
+    employer: entry.employer,
+    location: loc.location,
+    state: entry.state || loc.state,
+    icao: loc.icao,
+    band,
+    bandLabel: band ? BANDS[band].label : "",
+    operation: entry.operation || "",
+    aircraftFamilies: aircraft.map((item) => item.slug),
+    aircraftNames: aircraft.map((item) => item.name),
+    aircraftModel: aircraft[0] ? aircraft[0].name : "",
+    seat: parseSeat(entry.title),
+    rotation: "",
+    minHours: entry.minHours ?? null,
+    hoursText: entry.hoursText || "",
+    requirements,
+    certs: certsFrom(requirements),
+    notes: "",
+    payText: paid ? `${payMax > entry.payMin ? `${money(entry.payMin)}–${money(payMax)}` : money(entry.payMin)}/year` : "",
+    payMin: paid ? entry.payMin : null,
+    payMax: paid ? payMax : null,
+    payUnit: paid ? "year" : "",
+    applyUrl: stripUtm(entry.applyUrl),
+    applyLabel: "Sourced",
+    issueId: "sourced",
+    issueSlug: "",
+    issueTitle: "",
+    issueDate: entry.added,
+    postedDate: entry.posted || "",
+    slug: entry.slug,
+    id: entry.slug,
+  };
 }
 
 export function uniqueJobs(jobs) {

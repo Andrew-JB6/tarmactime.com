@@ -1,8 +1,5639 @@
 {
-  "generatedAt": "2026-12-31T04:09:03.057Z",
+  "generatedAt": "2026-12-31T06:33:30.987Z",
   "publicIssueCount": 19,
-  "postingCount": 38,
+  "postingCount": 172,
   "jobs": [
+    {
+      "title": "First Officer, Gulfstream G280",
+      "employer": "Priester Aviation",
+      "location": "Sheboygan, WI",
+      "state": "WI",
+      "icao": "",
+      "band": "low-time",
+      "bandLabel": "Low Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1000,
+      "hoursText": "1,000 TT",
+      "requirements": [
+        "1,000 TT",
+        "1,000 to 2,500 hours total"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$145,000–$165,000/year",
+      "payMin": 145000,
+      "payMax": 165000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/165310",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-07",
+      "slug": "first-officer-gulfstream-g280-priester-aviation-sheboygan-wi",
+      "id": "first-officer-gulfstream-g280-priester-aviation-sheboygan-wi",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, Embraer Legacy 600",
+      "employer": "Contour Aviation",
+      "location": "Smyrna, TN",
+      "state": "TN",
+      "icao": "",
+      "band": "low-time",
+      "bandLabel": "Low Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "embraer"
+      ],
+      "aircraftNames": [
+        "Embraer"
+      ],
+      "aircraftModel": "Embraer",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1000,
+      "hoursText": "1,000 TT",
+      "requirements": [
+        "1,000 TT",
+        "500 hours PIC",
+        "25 hours multi-engine",
+        "75 hours instrument"
+      ],
+      "certs": [
+        "75 hours instrument"
+      ],
+      "notes": "",
+      "payText": "$36,000–$70,939/year",
+      "payMin": 36000,
+      "payMax": 70939,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/jobs/413869",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-09",
+      "slug": "first-officer-embraer-legacy-600-contour-aviation-smyrna-tn",
+      "id": "first-officer-embraer-legacy-600-contour-aviation-smyrna-tn",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Caravan seaplane",
+      "employer": "flyExclusive",
+      "location": "Miami, FL (TMB)",
+      "state": "FL",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "caravan"
+      ],
+      "aircraftNames": [
+        "Caravan"
+      ],
+      "aircraftModel": "Caravan",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 1200,
+      "hoursText": "1,200 TT",
+      "requirements": [
+        "1,200 TT",
+        "500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$110,000/year",
+      "payMin": 110000,
+      "payMax": 110000,
+      "payUnit": "year",
+      "applyUrl": "https://www.flyexclusive.com/job-openings/237844-caravan-seaplane-captain",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-caravan-seaplane-flyexclusive-miami-fl",
+      "id": "captain-caravan-seaplane-flyexclusive-miami-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Citation XLS",
+      "employer": "Jet Linx",
+      "location": "Tulsa, OK",
+      "state": "OK",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "500 hours PIC",
+        "500 hours multi-engine",
+        "100 hours turbine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$89,000–$125,000/year",
+      "payMin": 89000,
+      "payMax": 125000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-xls-4/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-15",
+      "slug": "second-in-command-citation-xls-jet-linx-tulsa-ok",
+      "id": "second-in-command-citation-xls-jet-linx-tulsa-ok",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, South and South Central gateways",
+      "employer": "NetJets",
+      "location": "South and South Central U.S. gateways",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "1,500 hours total flight time, or restricted-privileges ATP minimums"
+      ],
+      "certs": [
+        "1,500 hours total flight time, or restricted-privileges ATP minimums"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-South%2C-South-Central-Region/1454302700/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-south-and-south-central-gateways-netjets-south-and-south-central-u-s-gateway",
+      "id": "first-officer-south-and-south-central-gateways-netjets-south-and-south-central-u-s-gateway",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Contract Pilot, Gulfstream GIV",
+      "employer": "STA Jets",
+      "location": "Costa Mesa, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Contract",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "SIC: 1,500 hours total",
+        "PIC: 3,500 hours total"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://stajets.applytojob.com/apply/Q5ObjJ1WGE/Contract-GIV-Pilot-Group",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "contract-pilot-gulfstream-giv-sta-jets-costa-mesa-ca",
+      "id": "contract-pilot-gulfstream-giv-sta-jets-costa-mesa-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Gulfstream G280",
+      "employer": "FlightWorks, Inc.",
+      "location": "Kennesaw, GA",
+      "state": "GA",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "400 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207179",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-22",
+      "slug": "second-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "id": "second-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, Challenger 350/3500 (home-based)",
+      "employer": "BOND",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "Current type rating or SIC type rating"
+      ],
+      "certs": [
+        "Current type rating or SIC type rating"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4468943009",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-challenger-350-3500-home-based-bond",
+      "id": "first-officer-challenger-350-3500-home-based-bond",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Instructor Pilot, King Air 90/200",
+      "employer": "Dynamic Aviation",
+      "location": "Bridgewater, VA",
+      "state": "VA",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "king-air"
+      ],
+      "aircraftNames": [
+        "King Air"
+      ],
+      "aircraftModel": "King Air",
+      "seat": "Instructor",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "300 hours as flight instructor or 5 years as an instructor pilot",
+        "CFII and MEI ratings"
+      ],
+      "certs": [
+        "CFII and MEI ratings"
+      ],
+      "notes": "",
+      "payText": "$75,000–$85,000/year",
+      "payMin": 75000,
+      "payMax": 85000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.dayforcehcm.com/en-US/dynamicaviation/DYNAMICAVIATIONCAREERS/jobs/8662",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-29",
+      "slug": "instructor-pilot-king-air-90-200-dynamic-aviation-bridgewater-va",
+      "id": "instructor-pilot-king-air-90-200-dynamic-aviation-bridgewater-va",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Phenom 300 (multiple U.S. locations)",
+      "employer": "TransMedics",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "phenom"
+      ],
+      "aircraftNames": [
+        "Phenom"
+      ],
+      "aircraftModel": "Phenom",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "ATP certificate"
+      ],
+      "certs": [
+        "ATP certificate"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Second-In-Command_R-101482",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "second-in-command-phenom-300-multiple-u-s-locations-transmedics",
+      "id": "second-in-command-phenom-300-multiple-u-s-locations-transmedics",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, Citation XLS",
+      "employer": "flyADVANCED",
+      "location": "New Castle, DE",
+      "state": "DE",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "2,000 TT",
+        "Valid U.S. passport"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/197423",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-15",
+      "slug": "first-officer-citation-xls-flyadvanced-new-castle-de",
+      "id": "first-officer-citation-xls-flyadvanced-new-castle-de",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Gulfstream G280 (home-based)",
+      "employer": "Executive Jet Management",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$125,000–$150,000/year",
+      "payMin": 125000,
+      "payMax": 150000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-Second-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1459542100/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
+      "id": "second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer (Las Vegas based)",
+      "employer": "Thrive Aviation",
+      "location": "Las Vegas, NV",
+      "state": "NV",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4433456",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-08-19",
+      "slug": "first-officer-las-vegas-based-thrive-aviation-las-vegas-nv",
+      "id": "first-officer-las-vegas-based-thrive-aviation-las-vegas-nv",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Learjet 60XR",
+      "employer": "Northeastern Aviation Corp.",
+      "location": "Odessa, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "learjet"
+      ],
+      "aircraftNames": [
+        "Learjet"
+      ],
+      "aircraftModel": "Learjet",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://ats.rippling.com/neajets/jobs/38f2ed05-8499-4eee-9016-6e3b310ee5fd",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-learjet-60xr-northeastern-aviation-corp-odessa-tx",
+      "id": "captain-learjet-60xr-northeastern-aviation-corp-odessa-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Phenom 300",
+      "employer": "Jet Aviation",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "phenom"
+      ],
+      "aircraftNames": [
+        "Phenom"
+      ],
+      "aircraftModel": "Phenom",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$200,000/year",
+      "payMin": 200000,
+      "payMax": 200000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Teterboro-Captain-Phenom-300-Teterboro%2C-New-Jersey-NJ-07608/1376819657/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-phenom-300-jet-aviation-teterboro-nj",
+      "id": "captain-phenom-300-jet-aviation-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Pilot, Challenger 300 (home-based, Western U.S.)",
+      "employer": "Advanced Air",
+      "location": "Hawthorne, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,000 hours turbine PIC",
+        "Challenger 300 PIC type rating"
+      ],
+      "certs": [
+        "Challenger 300 PIC type rating"
+      ],
+      "notes": "",
+      "payText": "$200,000–$300,000/year",
+      "payMin": 200000,
+      "payMax": 300000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4609815",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-22",
+      "slug": "lead-pilot-challenger-300-home-based-western-u-s-advanced-air-hawthorne-ca",
+      "id": "lead-pilot-challenger-300-home-based-western-u-s-advanced-air-hawthorne-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Learjet 45 (BKL)",
+      "employer": "Aery Aviation",
+      "location": "Cleveland, OH",
+      "state": "OH",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "learjet"
+      ],
+      "aircraftNames": [
+        "Learjet"
+      ],
+      "aircraftModel": "Learjet",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$140,000–$160,000/year",
+      "payMin": 140000,
+      "payMax": 160000,
+      "payUnit": "year",
+      "applyUrl": "https://ats.rippling.com/aery-aviation-llc/jobs/c0c540b2-6166-4c66-9d4d-55d378e0548c",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-learjet-45-bkl-aery-aviation-cleveland-oh",
+      "id": "pilot-in-command-learjet-45-bkl-aery-aviation-cleveland-oh",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot",
+      "employer": "Naples Jet Center",
+      "location": "Naples, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 91",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,000 hours turbine PIC",
+        "500 hours PIC twin turbine or jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://naplesjetcenter.com/career/pilot-business-aviation/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-naples-jet-center-naples-fl",
+      "id": "pilot-naples-jet-center-naples-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Citation M2",
+      "employer": "SkyShare",
+      "location": "Ogden, UT",
+      "state": "UT",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "250 hours PIC",
+        "500 hours multi-engine",
+        "300 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$145,000–$160,000/year",
+      "payMin": 145000,
+      "payMax": 160000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/44340AAAC01BB643C7F3E4071DBACA03/jobs/248582",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-citation-m2-skyshare-ogden-ut",
+      "id": "captain-citation-m2-skyshare-ogden-ut",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer (home-based)",
+      "employer": "Flexjet",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "ATP written complete"
+      ],
+      "certs": [
+        "ATP written complete"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://careers.flexjet.com/us/en/job/1286/First-Officer-United-States",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-home-based-flexjet",
+      "id": "first-officer-home-based-flexjet",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Challenger 605",
+      "employer": "ACI Jet",
+      "location": "San Luis Obispo, CA (KSBP)",
+      "state": "CA",
+      "icao": "KSBP",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,500 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$200,000–$250,000/year",
+      "payMin": 200000,
+      "payMax": 250000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4760714",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-29",
+      "slug": "captain-challenger-605-aci-jet-san-luis-obispo-ca",
+      "id": "captain-challenger-605-aci-jet-san-luis-obispo-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Citation Bravo",
+      "employer": "FlyUSA",
+      "location": "Tampa, FL (KTPA)",
+      "state": "FL",
+      "icao": "KTPA",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://flyusainc.applytojob.com/apply/WnBFn4qqtG/Part-135-Captain-Citation-Bravo",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-17",
+      "slug": "captain-citation-bravo-flyusa-tampa-fl",
+      "id": "captain-citation-bravo-flyusa-tampa-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Boeing Business Jet",
+      "employer": "Silver Air",
+      "location": "Van Nuys, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "boeing"
+      ],
+      "aircraftNames": [
+        "Boeing"
+      ],
+      "aircraftModel": "Boeing",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$300,000–$330,000/year",
+      "payMin": 300000,
+      "payMax": 330000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.silverair.com/en/postings/97a7c41d-ccf7-48a6-a91b-be440578c1a4",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-boeing-business-jet-silver-air-van-nuys-ca",
+      "id": "captain-boeing-business-jet-silver-air-van-nuys-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Global 7500 (managed)",
+      "employer": "Airshare",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "500 hours jet SIC",
+        "Recent corporate flying experience"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$350,000/year",
+      "payMin": 350000,
+      "payMax": 350000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/257089",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-09-28",
+      "slug": "captain-global-7500-managed-airshare-teterboro-nj",
+      "id": "captain-global-7500-managed-airshare-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream GIV (DTW based)",
+      "employer": "Pentastar Aviation",
+      "location": "Detroit, MI (DTW)",
+      "state": "MI",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 91",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "ATP certificate",
+        "Large cabin Gulfstream experience"
+      ],
+      "certs": [
+        "ATP certificate"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3739040",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi",
+      "id": "pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, King Air 350",
+      "employer": "Triton Airways, LLC",
+      "location": "Lexington, KY",
+      "state": "KY",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [
+        "king-air"
+      ],
+      "aircraftNames": [
+        "King Air"
+      ],
+      "aircraftModel": "King Air",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [
+        "Current 1st class medical"
+      ],
+      "certs": [
+        "Current 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$75,000–$95,000/year",
+      "payMin": 75000,
+      "payMax": 95000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1719213",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-king-air-350-triton-airways-llc-lexington-ky",
+      "id": "captain-king-air-350-triton-airways-llc-lexington-ky",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Assistant Chief Pilot, Northeast",
+      "employer": "Tradewind Aviation",
+      "location": "West Harrison, NY",
+      "state": "NY",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Chief Pilot",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "$110,000–$180,000/year",
+      "payMin": 110000,
+      "payMax": 180000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4585565",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-03",
+      "slug": "assistant-chief-pilot-northeast-tradewind-aviation-west-harrison-ny",
+      "id": "assistant-chief-pilot-northeast-tradewind-aviation-west-harrison-ny",
+      "alsoListedIn": []
+    },
+    {
+      "title": "International Captain, Gulfstream G650ER",
+      "employer": "HP Inc.",
+      "location": "Palo Alto, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [
+        "Gulfstream G650/G650ER experience strongly preferred"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$395,000–$425,050/year",
+      "payMin": 395000,
+      "payMax": 425050,
+      "payUnit": "year",
+      "applyUrl": "https://hp.wd5.myworkdayjobs.com/en-US/externalcareersite/job/Palo-Alto-California-United-States/International-Captain_3172247-1",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-16",
+      "slug": "international-captain-gulfstream-g650er-hp-inc-palo-alto-ca",
+      "id": "international-captain-gulfstream-g650er-hp-inc-palo-alto-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Corporate Pilot, Citation CJ4 and Falcon 8X",
+      "employer": "Monolithic Power Systems",
+      "location": "San Jose, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation",
+        "falcon"
+      ],
+      "aircraftNames": [
+        "Citation",
+        "Falcon"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [
+        "Airline Transport Pilot license"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$150,000–$240,000/year",
+      "payMin": 150000,
+      "payMax": 240000,
+      "payUnit": "year",
+      "applyUrl": "https://monolithicpower.wd12.myworkdayjobs.com/en-US/mps_careers/job/san-jose-ca/corporate-pilot--citation-cj4---falcon-8x-_r-2131",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca",
+      "id": "corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Fixed-Wing Air Ambulance Pilot, King Air 200",
+      "employer": "Priester Aviation",
+      "location": "Durango, CO",
+      "state": "CO",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "king-air"
+      ],
+      "aircraftNames": [
+        "King Air"
+      ],
+      "aircraftModel": "King Air",
+      "seat": "",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "500 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$123,375/year",
+      "payMin": 123375,
+      "payMax": 123375,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/170139",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-10",
+      "slug": "fixed-wing-air-ambulance-pilot-king-air-200-priester-aviation-durango-co",
+      "id": "fixed-wing-air-ambulance-pilot-king-air-200-priester-aviation-durango-co",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, HondaJet (managed)",
+      "employer": "flyExclusive",
+      "location": "Atlanta, GA (FTY)",
+      "state": "GA",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hondajet"
+      ],
+      "aircraftNames": [
+        "HondaJet"
+      ],
+      "aircraftModel": "HondaJet",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "2,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$95,000/year",
+      "payMin": 95000,
+      "payMax": 95000,
+      "payUnit": "year",
+      "applyUrl": "https://www.flyexclusive.com/job-openings/258357-managed-aircraft-pilot-fty-honda-jet-first-officer",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-hondajet-managed-flyexclusive-atlanta-ga",
+      "id": "first-officer-hondajet-managed-flyexclusive-atlanta-ga",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Citation XLS",
+      "employer": "Jet Linx",
+      "location": "Omaha, NE",
+      "state": "NE",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "500 hours PIC",
+        "500 hours multi-engine",
+        "100 hours turbine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$89,000–$125,000/year",
+      "payMin": 89000,
+      "payMax": 125000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-xls/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-08",
+      "slug": "second-in-command-citation-xls-jet-linx-omaha-ne",
+      "id": "second-in-command-citation-xls-jet-linx-omaha-ne",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, East, Midwest Central, and West gateways",
+      "employer": "NetJets",
+      "location": "East, Midwest Central, and West U.S. gateways",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "1,500 hours total flight time, or restricted-privileges ATP minimums"
+      ],
+      "certs": [
+        "1,500 hours total flight time, or restricted-privileges ATP minimums"
+      ],
+      "notes": "",
+      "payText": "$86,015–$117,706/year",
+      "payMin": 86015,
+      "payMax": 117706,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-East%2C-Midwest-Central%2C-West-Region/1454721800/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-east-midwest-central-and-west-gateways-netjets-east-midwest-central-and-west",
+      "id": "first-officer-east-midwest-central-and-west-gateways-netjets-east-midwest-central-and-west",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Citation X",
+      "employer": "STA Jets",
+      "location": "Costa Mesa, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$100,000–$160,000/year",
+      "payMin": 100000,
+      "payMax": 160000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/rgb8hJbdTq/Citation-X-SIC-SNA-Based",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "second-in-command-citation-x-sta-jets-costa-mesa-ca",
+      "id": "second-in-command-citation-x-sta-jets-costa-mesa-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Challenger 300",
+      "employer": "FlightWorks, Inc.",
+      "location": "Smyrna, TN",
+      "state": "TN",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 2800,
+      "hoursText": "2,800 TT",
+      "requirements": [
+        "2,800 TT",
+        "1,600 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207190",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-22",
+      "slug": "pilot-in-command-challenger-300-flightworks-inc-smyrna-tn",
+      "id": "pilot-in-command-challenger-300-flightworks-inc-smyrna-tn",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Challenger 350/3500 (home-based)",
+      "employer": "BOND",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "ATP certificate",
+        "Challenger 350 or 3500 type rating",
+        "250 hours multi-engine turbine"
+      ],
+      "certs": [
+        "ATP certificate",
+        "Challenger 350 or 3500 type rating"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4467531009",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-challenger-350-3500-home-based-bond",
+      "id": "captain-challenger-350-3500-home-based-bond",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Fire Management Captain, King Air 200 (no relocation required)",
+      "employer": "Dynamic Aviation",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "king-air"
+      ],
+      "aircraftNames": [
+        "King Air"
+      ],
+      "aircraftModel": "King Air",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "1,200 hours PIC airplane",
+        "200 hours PIC multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$110,000–$124,000/year",
+      "payMin": 110000,
+      "payMax": 124000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.dayforcehcm.com/en-US/dynamicaviation/DYNAMICAVIATIONCAREERS/jobs/8627",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-20",
+      "slug": "fire-management-captain-king-air-200-no-relocation-required-dynamic-aviation",
+      "id": "fire-management-captain-king-air-200-no-relocation-required-dynamic-aviation",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Phenom 300 (multiple U.S. locations)",
+      "employer": "TransMedics",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "phenom"
+      ],
+      "aircraftNames": [
+        "Phenom"
+      ],
+      "aircraftModel": "Phenom",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,500 hours PIC",
+        "ATP certificate",
+        "EMB-505 type rating"
+      ],
+      "certs": [
+        "ATP certificate",
+        "EMB-505 type rating"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Captain_R-101483",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-phenom-300-multiple-u-s-locations-transmedics",
+      "id": "captain-phenom-300-multiple-u-s-locations-transmedics",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Citation XLS",
+      "employer": "flyADVANCED",
+      "location": "New Castle, DE",
+      "state": "DE",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "2,000 TT",
+        "Valid U.S. passport"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/197414",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-15",
+      "slug": "captain-citation-xls-flyadvanced-new-castle-de",
+      "id": "captain-citation-xls-flyadvanced-new-castle-de",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Pilot in Command or Pilot in Command, Challenger 3500",
+      "employer": "Executive Jet Management",
+      "location": "West Mifflin, PA",
+      "state": "PA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$250,000–$300,000/year",
+      "payMin": 250000,
+      "payMax": 300000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Mifflin-Lead-Pilot-in-Command-or-Pilot-in-Command-Challenger-3500-PA-15122/1448999900/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi",
+      "id": "lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G450",
+      "employer": "Thrive Aviation",
+      "location": "Henderson, NV",
+      "state": "NV",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4673524",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-17",
+      "slug": "captain-gulfstream-g450-thrive-aviation-henderson-nv",
+      "id": "captain-gulfstream-g450-thrive-aviation-henderson-nv",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Challenger 605/650",
+      "employer": "Northeastern Aviation Corp.",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours turbine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$150,000–$220,000/year",
+      "payMin": 150000,
+      "payMax": 220000,
+      "payUnit": "year",
+      "applyUrl": "https://ats.rippling.com/neajets/jobs/44f62105-b012-4de5-9d0b-878726c858f1",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-challenger-605-650-northeastern-aviation-corp-teterboro-nj",
+      "id": "captain-challenger-605-650-northeastern-aviation-corp-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G280 (Jet Aviation Staffing)",
+      "employer": "Jet Aviation",
+      "location": "Houston, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$210,000–$230,000/year",
+      "payMin": 210000,
+      "payMax": 230000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-Captain-Gulfstream-280-%28Houston%2C-TX%29-TX-77001/1374739257/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx",
+      "id": "captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Pilot, Challenger 300",
+      "employer": "Advanced Air",
+      "location": "Hawthorne, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,000 hours turbine PIC",
+        "Challenger 300 PIC type rating"
+      ],
+      "certs": [
+        "Challenger 300 PIC type rating"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4402685",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-08-07",
+      "slug": "lead-pilot-challenger-300-advanced-air-hawthorne-ca",
+      "id": "lead-pilot-challenger-300-advanced-air-hawthorne-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200",
+      "employer": "Aery Aviation",
+      "location": "Fort Lauderdale, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "1,500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://ats.rippling.com/aery-aviation-llc/jobs/7ac8aad8-33da-4b9b-9acd-2c81cf8c67e6",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g200-aery-aviation-fort-lauderdale-fl",
+      "id": "pilot-in-command-gulfstream-g200-aery-aviation-fort-lauderdale-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Aircraft and Crew Manager and Pilot in Command, Challenger 605",
+      "employer": "ACI Jet",
+      "location": "San Luis Obispo, CA (KSBP)",
+      "state": "CA",
+      "icao": "KSBP",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,500 hours multi-engine",
+        "CL-604 type rating highly desired"
+      ],
+      "certs": [
+        "CL-604 type rating highly desired"
+      ],
+      "notes": "",
+      "payText": "$225,000–$275,000/year",
+      "payMin": 225000,
+      "payMax": 275000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4760716",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-29",
+      "slug": "aircraft-and-crew-manager-and-pilot-in-command-challenger-605-aci-jet-san-luis-obispo-ca",
+      "id": "aircraft-and-crew-manager-and-pilot-in-command-challenger-605-aci-jet-san-luis-obispo-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Boeing Business Jet",
+      "employer": "Silver Air",
+      "location": "Van Nuys, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "boeing"
+      ],
+      "aircraftNames": [
+        "Boeing"
+      ],
+      "aircraftModel": "Boeing",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$300,000–$330,000/year",
+      "payMin": 300000,
+      "payMax": 330000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.silverair.com/en/postings/cbcdf558-45bc-4468-a94f-66f3868a86a4",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-boeing-business-jet-silver-air-van-nuys-ca",
+      "id": "lead-captain-boeing-business-jet-silver-air-van-nuys-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Falcon 900B (managed)",
+      "employer": "Airshare",
+      "location": "Kansas City, MO",
+      "state": "MO",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "falcon"
+      ],
+      "aircraftNames": [
+        "Falcon"
+      ],
+      "aircraftModel": "Falcon",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "500 hours jet SIC",
+        "Recent corporate flying experience"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/256712",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-09-25",
+      "slug": "pilot-in-command-falcon-900b-managed-airshare-kansas-city-mo",
+      "id": "pilot-in-command-falcon-900b-managed-airshare-kansas-city-mo",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G600/G800",
+      "employer": "Pentastar Aviation",
+      "location": "Waterford, MI",
+      "state": "MI",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "ATP certificate"
+      ],
+      "certs": [
+        "ATP certificate"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4725427",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi",
+      "id": "pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, PC-24",
+      "employer": "Priester Aviation",
+      "location": "Englewood, CO",
+      "state": "CO",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "pc-24"
+      ],
+      "aircraftNames": [
+        "PC-24"
+      ],
+      "aircraftModel": "PC-24",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,500 hours PIC",
+        "PC-24 experience"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$185,000–$225,000/year",
+      "payMin": 185000,
+      "payMax": 225000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/164800",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-02",
+      "slug": "captain-pc-24-priester-aviation-englewood-co",
+      "id": "captain-pc-24-priester-aviation-englewood-co",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, HondaJet (managed)",
+      "employer": "flyExclusive",
+      "location": "Atlanta, GA (FTY)",
+      "state": "GA",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hondajet"
+      ],
+      "aircraftNames": [
+        "HondaJet"
+      ],
+      "aircraftModel": "HondaJet",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "2,000 TT",
+        "200 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$155,000/year",
+      "payMin": 155000,
+      "payMax": 155000,
+      "payUnit": "year",
+      "applyUrl": "https://www.flyexclusive.com/job-openings/258373-managed-aircraft-pilot-fty-honda-jet-captain",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-hondajet-managed-flyexclusive-atlanta-ga",
+      "id": "captain-hondajet-managed-flyexclusive-atlanta-ga",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Global 5000",
+      "employer": "Jet Linx",
+      "location": "Miami, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "500 hours PIC",
+        "500 hours multi-engine",
+        "100 hours turbine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$135,000–$170,000/year",
+      "payMin": 135000,
+      "payMax": 170000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/sic-bombardier-global-5000-based-in-djt/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-04",
+      "slug": "second-in-command-global-5000-jet-linx-miami-fl",
+      "id": "second-in-command-global-5000-jet-linx-miami-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Citation XL",
+      "employer": "STA Jets",
+      "location": "Englewood, CO",
+      "state": "CO",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "750 hours PIC",
+        "500 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$70,000–$110,000/year",
+      "payMin": 70000,
+      "payMax": 110000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/BjAgpyHJwO/Citation-XL-SIC-KAPA-Base",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-25",
+      "slug": "second-in-command-citation-xl-sta-jets-englewood-co",
+      "id": "second-in-command-citation-xl-sta-jets-englewood-co",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G280",
+      "employer": "FlightWorks, Inc.",
+      "location": "Kennesaw, GA",
+      "state": "GA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 2800,
+      "hoursText": "2,800 TT",
+      "requirements": [
+        "2,800 TT",
+        "1,600 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207172",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-22",
+      "slug": "pilot-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "id": "pilot-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, Global 6500 (home-based)",
+      "employer": "BOND",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477846009",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-global-6500-home-based-bond",
+      "id": "first-officer-global-6500-home-based-bond",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Citation Mustang",
+      "employer": "flyADVANCED",
+      "location": "New Castle, DE",
+      "state": "DE",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [
+        "CE-510 type rating"
+      ],
+      "certs": [
+        "CE-510 type rating"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/194822",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-14",
+      "slug": "captain-citation-mustang-flyadvanced-new-castle-de",
+      "id": "captain-citation-mustang-flyadvanced-new-castle-de",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Pilot in Command or Pilot in Command, Global 7500",
+      "employer": "Executive Jet Management",
+      "location": "West Palm Beach, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Lead-Pilot-in-Command-or-Pilot-in-Command-Global-7500-FL-33406/1460542900/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b",
+      "id": "lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G500 (Jet Aviation Staffing)",
+      "employer": "Jet Aviation",
+      "location": "Houston, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$230,000–$250,000/year",
+      "payMin": 230000,
+      "payMax": 250000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-G500-Captain-Houston%2C-Texas-TX-77001/1361461657/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx",
+      "id": "captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Pilot, Challenger 300",
+      "employer": "Advanced Air",
+      "location": "Crescent City, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,000 hours turbine PIC",
+        "Challenger 300 PIC type rating"
+      ],
+      "certs": [
+        "Challenger 300 PIC type rating"
+      ],
+      "notes": "",
+      "payText": "$200,000–$250,000/year",
+      "payMin": 200000,
+      "payMax": 250000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4378042",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-23",
+      "slug": "lead-pilot-challenger-300-advanced-air-crescent-city-ca",
+      "id": "lead-pilot-challenger-300-advanced-air-crescent-city-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Global 6000",
+      "employer": "Silver Air",
+      "location": "Addison, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$275,000–$300,000/year",
+      "payMin": 275000,
+      "payMax": 300000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.silverair.com/en/postings/ea6cd09d-e8bf-4426-b594-1d3c0b619a48",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-global-6000-silver-air-addison-tx",
+      "id": "captain-global-6000-silver-air-addison-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Falcon 900EX EASy (managed)",
+      "employer": "Airshare",
+      "location": "Shelton, CT",
+      "state": "CT",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "falcon"
+      ],
+      "aircraftNames": [
+        "Falcon"
+      ],
+      "aircraftModel": "Falcon",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "500 hours jet SIC",
+        "Recent corporate flying experience"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/255568",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-09-18",
+      "slug": "pilot-in-command-falcon-900ex-easy-managed-airshare-shelton-ct",
+      "id": "pilot-in-command-falcon-900ex-easy-managed-airshare-shelton-ct",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G200",
+      "employer": "Priester Aviation",
+      "location": "Kenosha, WI",
+      "state": "WI",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$190,000–$210,000/year",
+      "payMin": 190000,
+      "payMax": 210000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/163037",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-09-15",
+      "slug": "captain-gulfstream-g200-priester-aviation-kenosha-wi",
+      "id": "captain-gulfstream-g200-priester-aviation-kenosha-wi",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, Citation XLS",
+      "employer": "flyExclusive",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "2,000 TT",
+        "200 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.flyexclusive.com/job-openings/245075-citation-xls-first-officer",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-citation-xls-flyexclusive",
+      "id": "first-officer-citation-xls-flyexclusive",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Citation XLS/XLS+ Floater (commutable)",
+      "employer": "Jet Linx",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,500 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$145,000–$200,000/year",
+      "payMin": 145000,
+      "payMax": 200000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-citation-xls-xls-floater/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-08",
+      "slug": "pilot-in-command-citation-xls-xls-floater-commutable-jet-linx",
+      "id": "pilot-in-command-citation-xls-xls-floater-commutable-jet-linx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Challenger 601",
+      "employer": "STA Jets",
+      "location": "Southern California",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$110,000–$150,000/year",
+      "payMin": 110000,
+      "payMax": 150000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/G0ahJKs3eu/CL601-SIC-SoCal-Base",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-19",
+      "slug": "second-in-command-challenger-601-sta-jets-southern-california",
+      "id": "second-in-command-challenger-601-sta-jets-southern-california",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Challenger 300",
+      "employer": "FlightWorks, Inc.",
+      "location": "Driggs, ID",
+      "state": "ID",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 2800,
+      "hoursText": "2,800 TT",
+      "requirements": [
+        "2,800 TT",
+        "1,600 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207123",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-22",
+      "slug": "pilot-in-command-challenger-300-flightworks-inc-driggs-id",
+      "id": "pilot-in-command-challenger-300-flightworks-inc-driggs-id",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, Global 8000 (home-based)",
+      "employer": "BOND",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477856009",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-global-8000-home-based-bond",
+      "id": "first-officer-global-8000-home-based-bond",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G280 (home-based)",
+      "employer": "Executive Jet Management",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$180,000–$200,000/year",
+      "payMin": 180000,
+      "payMax": 200000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1430218700/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
+      "id": "pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Learjet 60 (Jet Aviation Staffing, commutable)",
+      "employer": "Jet Aviation",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "learjet"
+      ],
+      "aircraftNames": [
+        "Learjet"
+      ],
+      "aircraftModel": "Learjet",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,000 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$120,000–$140,000/year",
+      "payMin": 120000,
+      "payMax": 140000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-LR-60-PIC-Commutable/1349135057/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation",
+      "id": "pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Global 6000",
+      "employer": "Silver Air",
+      "location": "Addison, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$325,000–$350,000/year",
+      "payMin": 325000,
+      "payMax": 350000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.silverair.com/en/postings/e71df043-d190-4400-8ec6-0154a8448184",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-global-6000-silver-air-addison-tx",
+      "id": "lead-captain-global-6000-silver-air-addison-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Hawker 900XP (managed)",
+      "employer": "Airshare",
+      "location": "Frederick, MD (FDK)",
+      "state": "MD",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hawker"
+      ],
+      "aircraftNames": [
+        "Hawker"
+      ],
+      "aircraftModel": "Hawker",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "500 hours jet SIC",
+        "Recent corporate flying experience"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$180,000/year",
+      "payMin": 180000,
+      "payMax": 180000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/284285",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-22",
+      "slug": "captain-hawker-900xp-managed-airshare-frederick-md",
+      "id": "captain-hawker-900xp-managed-airshare-frederick-md",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G280",
+      "employer": "Priester Aviation",
+      "location": "Wheeling, IL",
+      "state": "IL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 5000,
+      "hoursText": "5,000 TT",
+      "requirements": [
+        "5,000 TT",
+        "2,500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$220,000–$230,000/year",
+      "payMin": 220000,
+      "payMax": 230000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/174524",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-18",
+      "slug": "captain-gulfstream-g280-priester-aviation-wheeling-il",
+      "id": "captain-gulfstream-g280-priester-aviation-wheeling-il",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, HondaJet",
+      "employer": "flyExclusive",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hondajet"
+      ],
+      "aircraftNames": [
+        "HondaJet"
+      ],
+      "aircraftModel": "HondaJet",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "2,000 TT",
+        "200 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.flyexclusive.com/job-openings/245506-honda-jet-sic",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "second-in-command-hondajet-flyexclusive",
+      "id": "second-in-command-hondajet-flyexclusive",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Citation XLS (KLNK account)",
+      "employer": "Jet Linx",
+      "location": "Omaha, NE",
+      "state": "NE",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,500 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$145,000–$200,000/year",
+      "payMin": 145000,
+      "payMax": 200000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-citation-xls-4/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-14",
+      "slug": "pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne",
+      "id": "pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Gulfstream GIV (home-based)",
+      "employer": "STA Jets",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "1st class medical"
+      ],
+      "certs": [
+        "1st class medical"
+      ],
+      "notes": "",
+      "payText": "$90,000–$135,000/year",
+      "payMin": 90000,
+      "payMax": 135000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/Y1TCSUH7Rq/GIV-SIC-Home-Base",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "second-in-command-gulfstream-giv-home-based-sta-jets",
+      "id": "second-in-command-gulfstream-giv-home-based-sta-jets",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Global 6500 (home-based)",
+      "employer": "BOND",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "ATP certificate",
+        "500 hours in type"
+      ],
+      "certs": [
+        "ATP certificate"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477840009",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-global-6500-home-based-bond",
+      "id": "captain-global-6500-home-based-bond",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Challenger 350",
+      "employer": "Executive Jet Management",
+      "location": "Dallas, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Dallas-Pilot-in-Command-Challenger-350-TX-75209/1461943500/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-challenger-350-executive-jet-management-dallas-tx",
+      "id": "pilot-in-command-challenger-350-executive-jet-management-dallas-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, PC-24 (Jet Aviation Staffing, commutable)",
+      "employer": "Jet Aviation",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "pc-24"
+      ],
+      "aircraftNames": [
+        "PC-24"
+      ],
+      "aircraftModel": "PC-24",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "1,000 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$140,000–$180,000/year",
+      "payMin": 140000,
+      "payMax": 180000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-PC-24-PIC-Commutable/1349134957/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation",
+      "id": "pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Challenger 350",
+      "employer": "Silver Air",
+      "location": "Van Nuys, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://careers.silverair.com/en/postings/be765005-1b81-4c5f-9219-7a872efcdf01",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-challenger-350-silver-air-van-nuys-ca",
+      "id": "captain-challenger-350-silver-air-van-nuys-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G450",
+      "employer": "Priester Aviation",
+      "location": "Oklahoma City, OK",
+      "state": "OK",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 5000,
+      "hoursText": "5,000 TT",
+      "requirements": [
+        "5,000 TT",
+        "2,500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$260,000–$280,000/year",
+      "payMin": 260000,
+      "payMax": 280000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/172148",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-25",
+      "slug": "captain-gulfstream-g450-priester-aviation-oklahoma-city-ok",
+      "id": "captain-gulfstream-g450-priester-aviation-oklahoma-city-ok",
+      "alsoListedIn": []
+    },
+    {
+      "title": "First Officer, Citation CJ",
+      "employer": "flyExclusive",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "2,000 TT",
+        "200 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.flyexclusive.com/job-openings/210190-cj-first-officer",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "first-officer-citation-cj-flyexclusive",
+      "id": "first-officer-citation-cj-flyexclusive",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Citation XL",
+      "employer": "Jet Linx",
+      "location": "Houston, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,500 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$145,000–$200,000/year",
+      "payMin": 145000,
+      "payMax": 200000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-citation-xl/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-13",
+      "slug": "pilot-in-command-citation-xl-jet-linx-houston-tx",
+      "id": "pilot-in-command-citation-xl-jet-linx-houston-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Hawker 800XP",
+      "employer": "STA Jets",
+      "location": "Costa Mesa, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hawker"
+      ],
+      "aircraftNames": [
+        "Hawker"
+      ],
+      "aircraftModel": "Hawker",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "750 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://stajets.applytojob.com/apply/bzgLe7lq8Z/Hawker-800XP-SIC-KSNA",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "second-in-command-hawker-800xp-sta-jets-costa-mesa-ca",
+      "id": "second-in-command-hawker-800xp-sta-jets-costa-mesa-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Global 8000 (home-based)",
+      "employer": "BOND",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT",
+        "ATP certificate",
+        "2,000 hours in class",
+        "500 hours in type"
+      ],
+      "certs": [
+        "ATP certificate"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477847009",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-global-8000-home-based-bond",
+      "id": "captain-global-8000-home-based-bond",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Challenger 300 (home-based)",
+      "employer": "Executive Jet Management",
+      "location": "Las Vegas, NV",
+      "state": "NV",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$325,000/year",
+      "payMin": 160000,
+      "payMax": 325000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Challenger-300-%28Home-Based%29-NV-89169/1377586900/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv",
+      "id": "pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G500",
+      "employer": "Jet Aviation",
+      "location": "Burbank, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$320,000–$325,000/year",
+      "payMin": 320000,
+      "payMax": 325000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-500-Burbank%2C-Califormia-CA-91505/1381216357/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g500-jet-aviation-burbank-ca",
+      "id": "captain-gulfstream-g500-jet-aviation-burbank-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream GIV",
+      "employer": "Silver Air",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$240,000–$260,000/year",
+      "payMin": 240000,
+      "payMax": 260000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.silverair.com/en/postings/a9c94cb0-7ca4-4691-94b5-fef6e766921a",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-giv-silver-air-teterboro-nj",
+      "id": "captain-gulfstream-giv-silver-air-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Bombardier Global XRS",
+      "employer": "Priester Aviation",
+      "location": "Dallas, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 5000,
+      "hoursText": "5,000 TT",
+      "requirements": [
+        "5,000 TT",
+        "2,500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$300,000–$310,000/year",
+      "payMin": 300000,
+      "payMax": 310000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/171032",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-16",
+      "slug": "captain-bombardier-global-xrs-priester-aviation-dallas-tx",
+      "id": "captain-bombardier-global-xrs-priester-aviation-dallas-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200 Floater, 8/6 schedule (commutable)",
+      "employer": "Jet Linx",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$175,000–$205,000/year",
+      "payMin": 175000,
+      "payMax": 205000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater-8-6-schedule/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-17",
+      "slug": "pilot-in-command-gulfstream-g200-floater-8-6-schedule-commutable-jet-linx",
+      "id": "pilot-in-command-gulfstream-g200-floater-8-6-schedule-commutable-jet-linx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Second in Command, Hawker (International Jet)",
+      "employer": "STA Jets",
+      "location": "Scottsdale, AZ",
+      "state": "AZ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hawker"
+      ],
+      "aircraftNames": [
+        "Hawker"
+      ],
+      "aircraftModel": "Hawker",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "2,500 TT",
+        "750 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$70,000–$110,000/year",
+      "payMin": 70000,
+      "payMax": 110000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/IRfy8UejzN/Hawker-SIC-KSDL-International-Jet",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-25",
+      "slug": "second-in-command-hawker-international-jet-sta-jets-scottsdale-az",
+      "id": "second-in-command-hawker-international-jet-sta-jets-scottsdale-az",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Falcon 900EX EASy",
+      "employer": "Executive Jet Management",
+      "location": "Austin, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "falcon"
+      ],
+      "aircraftNames": [
+        "Falcon"
+      ],
+      "aircraftModel": "Falcon",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Austin-Pilot-in-Command-Falcon-900EX-EASy-TX-78719/1440596500/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-falcon-900ex-easy-executive-jet-management-austin-tx",
+      "id": "pilot-in-command-falcon-900ex-easy-executive-jet-management-austin-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Gulfstream G500",
+      "employer": "Jet Aviation",
+      "location": "Burbank, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$350,000–$365,000/year",
+      "payMin": 350000,
+      "payMax": 365000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-500-Burbank%2C-California-CA-91505/1381216457/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-gulfstream-g500-jet-aviation-burbank-ca",
+      "id": "lead-captain-gulfstream-g500-jet-aviation-burbank-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Embraer Praetor 500",
+      "employer": "Priester Aviation",
+      "location": "Wheeling, IL",
+      "state": "IL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "embraer"
+      ],
+      "aircraftNames": [
+        "Embraer"
+      ],
+      "aircraftModel": "Embraer",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 5000,
+      "hoursText": "5,000 TT",
+      "requirements": [
+        "5,000 TT",
+        "2,500 hours PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$200,000–$220,000/year",
+      "payMin": 200000,
+      "payMax": 220000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/167079",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-19",
+      "slug": "captain-embraer-praetor-500-priester-aviation-wheeling-il",
+      "id": "captain-embraer-praetor-500-priester-aviation-wheeling-il",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200 Floater (commutable)",
+      "employer": "Jet Linx",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$180,000–$220,000/year",
+      "payMin": 180000,
+      "payMax": 220000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-17",
+      "slug": "pilot-in-command-gulfstream-g200-floater-commutable-jet-linx",
+      "id": "pilot-in-command-gulfstream-g200-floater-commutable-jet-linx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Citation XL",
+      "employer": "STA Jets",
+      "location": "Englewood, CO",
+      "state": "CO",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "CE-560XL PIC type rating",
+        "1,500 hours multi-engine PIC"
+      ],
+      "certs": [
+        "CE-560XL PIC type rating"
+      ],
+      "notes": "",
+      "payText": "$160,000–$180,000/year",
+      "payMin": 160000,
+      "payMax": 180000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/jKmCcNdxqc/Citation-XL-PIC-KAPA-Base",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-25",
+      "slug": "pilot-in-command-citation-xl-sta-jets-englewood-co",
+      "id": "pilot-in-command-citation-xl-sta-jets-englewood-co",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Challenger 300",
+      "employer": "Executive Jet Management",
+      "location": "West Palm Beach, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Challenger-300-FL-33406/1458077600/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl",
+      "id": "pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Challenger 604",
+      "employer": "Jet Aviation",
+      "location": "Trenton, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Challenger-604-Trenton%2C-New-Jersey-NJ/1373634357/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-challenger-604-jet-aviation-trenton-nj",
+      "id": "captain-challenger-604-jet-aviation-trenton-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200 Floater, 15/13 schedule (commutable)",
+      "employer": "Jet Linx",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$175,000–$205,000/year",
+      "payMin": 175000,
+      "payMax": 205000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater-15-13-schedule/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-10-17",
+      "slug": "pilot-in-command-gulfstream-g200-floater-15-13-schedule-commutable-jet-linx",
+      "id": "pilot-in-command-gulfstream-g200-floater-15-13-schedule-commutable-jet-linx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Citation X",
+      "employer": "STA Jets",
+      "location": "Costa Mesa, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$185,000–$225,000/year",
+      "payMin": 185000,
+      "payMax": 225000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/ENbchtITPx/Citation-X-PIC-KSNA-Base",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-citation-x-sta-jets-costa-mesa-ca",
+      "id": "pilot-in-command-citation-x-sta-jets-costa-mesa-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G650",
+      "employer": "Executive Jet Management",
+      "location": "West Palm Beach, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Gulfstream-650-FL-33406/1441041900/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl",
+      "id": "pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G650ER",
+      "employer": "Jet Aviation",
+      "location": "Addison, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$340,000–$360,000/year",
+      "payMin": 340000,
+      "payMax": 360000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Addison-Captain-Gulfstream-650ER-%28Dallas%2C-TX%29-TX-75001/1376117157/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g650er-jet-aviation-addison-tx",
+      "id": "captain-gulfstream-g650er-jet-aviation-addison-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200",
+      "employer": "Jet Linx",
+      "location": "San Antonio, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$245,000/year",
+      "payMin": 160000,
+      "payMax": 245000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-07-22",
+      "slug": "pilot-in-command-gulfstream-g200-jet-linx-san-antonio-tx",
+      "id": "pilot-in-command-gulfstream-g200-jet-linx-san-antonio-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream GIV",
+      "employer": "STA Jets",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$180,000–$280,000/year",
+      "payMin": 180000,
+      "payMax": 280000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/7Vvlg0aXbk/GIV-Captain-PIC-TEB-Base",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-12-10",
+      "slug": "captain-gulfstream-giv-sta-jets-teterboro-nj",
+      "id": "captain-gulfstream-giv-sta-jets-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G550",
+      "employer": "Executive Jet Management",
+      "location": "East Granby, CT",
+      "state": "CT",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/E_-Granby-Pilot-in-Command-Gulfstream-G550-CT-06026/1454754700/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct",
+      "id": "pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Global 6000",
+      "employer": "Jet Aviation",
+      "location": "Opa-locka, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Opa-locka-Captain-Global-6000-Opa-Locka-%2C-Florida-FL-89080/1362311857/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-global-6000-jet-aviation-opa-locka-fl",
+      "id": "captain-global-6000-jet-aviation-opa-locka-fl",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200",
+      "employer": "Jet Linx",
+      "location": "Dallas, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$245,000/year",
+      "payMin": 160000,
+      "payMax": 245000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-3/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-07-07",
+      "slug": "pilot-in-command-gulfstream-g200-jet-linx-dallas-tx",
+      "id": "pilot-in-command-gulfstream-g200-jet-linx-dallas-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream GIV, 20/10 schedule",
+      "employer": "STA Jets",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$180,000–$200,000/year",
+      "payMin": 180000,
+      "payMax": 200000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/wQAZrtDOW7/GIV-PIC-TEB-Base-2010",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-25",
+      "slug": "pilot-in-command-gulfstream-giv-20-10-schedule-sta-jets-teterboro-nj",
+      "id": "pilot-in-command-gulfstream-giv-20-10-schedule-sta-jets-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Global 7500",
+      "employer": "Executive Jet Management",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$370,000–$390,000/year",
+      "payMin": 370000,
+      "payMax": 390000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Teterboro-Pilot-in-Command-Global-7500-NJ-07608/1402214500/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-global-7500-executive-jet-management-teterboro-nj",
+      "id": "pilot-in-command-global-7500-executive-jet-management-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Global 6000",
+      "employer": "Jet Aviation",
+      "location": "Trenton, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Global-6000-Trenton%2C-New-Jersey-NJ/1354622257/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-global-6000-jet-aviation-trenton-nj",
+      "id": "captain-global-6000-jet-aviation-trenton-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200",
+      "employer": "Jet Linx",
+      "location": "Houston, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$245,000/year",
+      "payMin": 160000,
+      "payMax": 245000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-2/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-07-07",
+      "slug": "pilot-in-command-gulfstream-g200-jet-linx-houston-tx",
+      "id": "pilot-in-command-gulfstream-g200-jet-linx-houston-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Hawker (International Jet)",
+      "employer": "STA Jets",
+      "location": "Scottsdale, AZ",
+      "state": "AZ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hawker"
+      ],
+      "aircraftNames": [
+        "Hawker"
+      ],
+      "aircraftModel": "Hawker",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "4,000 TT"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$180,000/year",
+      "payMin": 160000,
+      "payMax": 180000,
+      "payUnit": "year",
+      "applyUrl": "https://stajets.applytojob.com/apply/ASPX8oKO6V/Hawker-PIC-KSDL-International-Jet",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-11-25",
+      "slug": "pilot-in-command-hawker-international-jet-sta-jets-scottsdale-az",
+      "id": "pilot-in-command-hawker-international-jet-sta-jets-scottsdale-az",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G280",
+      "employer": "Executive Jet Management",
+      "location": "Stratford, CT",
+      "state": "CT",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Stratford-Pilot-in-Command-Gulfstream-280-CT-06497/1437896600/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct",
+      "id": "pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G550",
+      "employer": "Jet Aviation",
+      "location": "Farmingdale, NY",
+      "state": "NY",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Farmingdale-Captain-Gulfstream-550-Farmingdale%2C-New-York-NY-89067/1366485257/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g550-jet-aviation-farmingdale-ny",
+      "id": "captain-gulfstream-g550-jet-aviation-farmingdale-ny",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G200",
+      "employer": "Jet Linx",
+      "location": "Austin, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "1,000 hours multi-engine"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$245,000/year",
+      "payMin": 160000,
+      "payMax": 245000,
+      "payUnit": "year",
+      "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "2026-07-07",
+      "slug": "pilot-in-command-gulfstream-g200-jet-linx-austin-tx",
+      "id": "pilot-in-command-gulfstream-g200-jet-linx-austin-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Falcon 7X",
+      "employer": "Executive Jet Management",
+      "location": "West Chicago, IL",
+      "state": "IL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "falcon"
+      ],
+      "aircraftNames": [
+        "Falcon"
+      ],
+      "aircraftModel": "Falcon",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$200,000–$325,000/year",
+      "payMin": 200000,
+      "payMax": 325000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Chicago-Pilot-in-Command-Falcon-7X-IL-60185/1385271200/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il",
+      "id": "pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Gulfstream G5",
+      "employer": "Jet Aviation",
+      "location": "Waterford, MI",
+      "state": "MI",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$275,000–$295,000/year",
+      "payMin": 275000,
+      "payMax": 295000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Waterford-Lead-Captain-G5-%28Pontiac%2C-MI%29-MI-48327/1375521057/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-gulfstream-g5-jet-aviation-waterford-mi",
+      "id": "lead-captain-gulfstream-g5-jet-aviation-waterford-mi",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G500",
+      "employer": "Executive Jet Management",
+      "location": "Broomfield, CO",
+      "state": "CO",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$290,000–$330,000/year",
+      "payMin": 290000,
+      "payMax": 330000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Broomfield-Pilot-in-Command-Gulfstream-500-CO-80021/1441126100/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co",
+      "id": "pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G600",
+      "employer": "Jet Aviation",
+      "location": "Middletown, PA",
+      "state": "PA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Middletown-Captain-G600-Harrisburg%2C-PA-PA-17057/1380476157/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g600-jet-aviation-middletown-pa",
+      "id": "captain-gulfstream-g600-jet-aviation-middletown-pa",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Global 6500",
+      "employer": "Executive Jet Management",
+      "location": "Hayward, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 91",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$400,000/year",
+      "payMin": 160000,
+      "payMax": 400000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Hayward-Pilot-in-Command-Global-6500-CA-94541/1426934600/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-global-6500-executive-jet-management-hayward-ca",
+      "id": "pilot-in-command-global-6500-executive-jet-management-hayward-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G500",
+      "employer": "Jet Aviation",
+      "location": "Dallas, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$310,000–$330,000/year",
+      "payMin": 310000,
+      "payMax": 330000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Dallas-Captain-Gulfstream-500-%28Dallas%2C-TX%29-TX-75235/1380504257/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g500-jet-aviation-dallas-tx",
+      "id": "captain-gulfstream-g500-jet-aviation-dallas-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Global 5000 Vision",
+      "employer": "Executive Jet Management",
+      "location": "Bedford, MA",
+      "state": "MA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$325,000/year",
+      "payMin": 160000,
+      "payMax": 325000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Bedford-Pilot-in-Command-Global-5000-Vision-MA-01730/1451823200/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma",
+      "id": "pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G280",
+      "employer": "Jet Aviation",
+      "location": "Waterford, MI",
+      "state": "MI",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Waterford-Captain-Gulfstream-280-%28Pontiac%2C-Michigan%29-MI-48327/1377625657/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g280-jet-aviation-waterford-mi",
+      "id": "captain-gulfstream-g280-jet-aviation-waterford-mi",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Pilot in Command, Gulfstream G280",
+      "employer": "Executive Jet Management",
+      "location": "Las Vegas, NV",
+      "state": "NV",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "2,000 hours PIC",
+        "500 hours jet"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$160,000–$325,000/year",
+      "payMin": 160000,
+      "payMax": 325000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Gulfstream-280-NV-89169/1437995000/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv",
+      "id": "pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Embraer Praetor 600",
+      "employer": "Jet Aviation",
+      "location": "Henderson, NV",
+      "state": "NV",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "embraer"
+      ],
+      "aircraftNames": [
+        "Embraer"
+      ],
+      "aircraftModel": "Embraer",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$220,000–$270,000/year",
+      "payMin": 220000,
+      "payMax": 270000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Henderson-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380245057/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-embraer-praetor-600-jet-aviation-henderson-nv",
+      "id": "captain-embraer-praetor-600-jet-aviation-henderson-nv",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Regional Chief Pilot, Southeast",
+      "employer": "Executive Jet Management",
+      "location": "Florida",
+      "state": "FL",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Chief Pilot",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [
+        "Large cabin international experience"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$191,500–$255,000/year",
+      "payMin": 191500,
+      "payMax": 255000,
+      "payUnit": "year",
+      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Regional-Chief-Pilot-Southeast-%28FL%29-FL/1396451100/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "regional-chief-pilot-southeast-executive-jet-management-florida",
+      "id": "regional-chief-pilot-southeast-executive-jet-management-florida",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Embraer Praetor 600",
+      "employer": "Jet Aviation",
+      "location": "Henderson, NV",
+      "state": "NV",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "embraer"
+      ],
+      "aircraftNames": [
+        "Embraer"
+      ],
+      "aircraftModel": "Embraer",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$230,000–$280,000/year",
+      "payMin": 230000,
+      "payMax": 280000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Henderson-Lead-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380244957/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-embraer-praetor-600-jet-aviation-henderson-nv",
+      "id": "lead-captain-embraer-praetor-600-jet-aviation-henderson-nv",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G700",
+      "employer": "Jet Aviation",
+      "location": "San Jose, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$360,000–$415,000/year",
+      "payMin": 360000,
+      "payMax": 415000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Captain-Gulfstream-700-%28San-Jose%2C-CA%29/1380244457/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g700-jet-aviation-san-jose-ca",
+      "id": "captain-gulfstream-g700-jet-aviation-san-jose-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G600/G650",
+      "employer": "Jet Aviation",
+      "location": "White Plains, NY",
+      "state": "NY",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/White-Plains-Captain-Gulfstream-600-G650%2C-White-Plains%2C-New-York-NY-10604/1380112757/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g600-g650-jet-aviation-white-plains-ny",
+      "id": "captain-gulfstream-g600-g650-jet-aviation-white-plains-ny",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G650",
+      "employer": "Jet Aviation",
+      "location": "Burbank, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$340,000–$350,000/year",
+      "payMin": 340000,
+      "payMax": 350000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-650-%28Burbank%2C-CA%29-CA-91505/1380117957/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g650-jet-aviation-burbank-ca",
+      "id": "captain-gulfstream-g650-jet-aviation-burbank-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Gulfstream G550/G450",
+      "employer": "Jet Aviation",
+      "location": "Burbank, CA",
+      "state": "CA",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$300,000–$330,000/year",
+      "payMin": 300000,
+      "payMax": 330000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-550-&-Gulfstream-450-%28Burbank%2C-CA%29-CA-91505/1366464057/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca",
+      "id": "lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Gulfstream G500/G600",
+      "employer": "Jet Aviation",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$350,000–$385,000/year",
+      "payMin": 350000,
+      "payMax": 385000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Teterboro-Lead-Captain-Gulfstream-500-600%2C-Teterboro%2C-New-Jersey-NJ-07608/1379982557/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj",
+      "id": "lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Lead Captain, Challenger 605",
+      "employer": "Jet Aviation",
+      "location": "Windsor Locks, CT",
+      "state": "CT",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Windsor-Locks-Lead-Captain-Challenger-605-%28Bradley%2C-CT%29-CT-6096/1379977857/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "lead-captain-challenger-605-jet-aviation-windsor-locks-ct",
+      "id": "lead-captain-challenger-605-jet-aviation-windsor-locks-ct",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Citation CJ4",
+      "employer": "Jet Aviation",
+      "location": "Dallas, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Dallas-Captain-Cessna-Citation-CJ4-%28Dallas%2C-TX%29-TX-75235/1379849957/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-citation-cj4-jet-aviation-dallas-tx",
+      "id": "captain-citation-cj4-jet-aviation-dallas-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G600",
+      "employer": "Jet Aviation",
+      "location": "Clearwater, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 hours PIC",
+        "ATP and 1st class medical"
+      ],
+      "certs": [
+        "ATP and 1st class medical"
+      ],
+      "notes": "",
+      "payText": "$300,000–$350,000/year",
+      "payMin": 300000,
+      "payMax": 350000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/Clearwater-Captain-Gulfstream-600-Clearwater%2C-FL-FL-33762/1374458857/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T06:00:00.000Z",
+      "postedDate": "",
+      "slug": "captain-gulfstream-g600-jet-aviation-clearwater-fl",
+      "id": "captain-gulfstream-g600-jet-aviation-clearwater-fl",
+      "alsoListedIn": []
+    },
     {
       "title": "Second-in-Command, Caravan amphibian",
       "employer": "Tropic Ocean Airways",
