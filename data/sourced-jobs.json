@@ -38,6 +38,22 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "flyExclusive",
+      "title": "Captain, Caravan seaplane",
+      "location": "Miami, FL (TMB)",
+      "state": "FL",
+      "minHours": 1200,
+      "hoursText": "1,200 TT",
+      "requirements": [
+        "500 hours PIC"
+      ],
+      "payMin": 110000,
+      "payMax": 110000,
+      "applyUrl": "https://www.flyexclusive.com/job-openings/237844-caravan-seaplane-captain",
+      "slug": "captain-caravan-seaplane-flyexclusive-miami-fl",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Jet Linx",
       "title": "Second in Command, Citation XLS",
       "location": "Tulsa, OK",
@@ -98,6 +114,52 @@
       "posted": "2026-12-22",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207179",
       "slug": "second-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "BOND",
+      "title": "First Officer, Challenger 350/3500 (home-based)",
+      "location": "",
+      "state": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "Current type rating or SIC type rating"
+      ],
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4468943009",
+      "slug": "first-officer-challenger-350-3500-home-based-bond",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Dynamic Aviation",
+      "title": "Instructor Pilot, King Air 90/200",
+      "location": "Bridgewater, VA",
+      "state": "VA",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "300 hours as flight instructor or 5 years as an instructor pilot",
+        "CFII and MEI ratings"
+      ],
+      "payMin": 75000,
+      "payMax": 85000,
+      "posted": "2026-12-29",
+      "applyUrl": "https://jobs.dayforcehcm.com/en-US/dynamicaviation/DYNAMICAVIATIONCAREERS/jobs/8662",
+      "slug": "instructor-pilot-king-air-90-200-dynamic-aviation-bridgewater-va",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "TransMedics",
+      "title": "Second in Command, Phenom 300 (multiple U.S. locations)",
+      "location": "",
+      "state": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "ATP certificate"
+      ],
+      "applyUrl": "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Second-In-Command_R-101482",
+      "slug": "second-in-command-phenom-300-multiple-u-s-locations-transmedics",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -207,6 +269,55 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "Naples Jet Center",
+      "title": "Pilot",
+      "location": "Naples, FL",
+      "state": "FL",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "1,000 hours turbine PIC",
+        "500 hours PIC twin turbine or jet"
+      ],
+      "operation": "Part 91",
+      "applyUrl": "https://naplesjetcenter.com/career/pilot-business-aviation/",
+      "slug": "pilot-naples-jet-center-naples-fl",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "SkyShare",
+      "title": "Captain, Citation M2",
+      "location": "Ogden, UT",
+      "state": "UT",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "250 hours PIC",
+        "500 hours multi-engine",
+        "300 hours jet"
+      ],
+      "payMin": 145000,
+      "payMax": 160000,
+      "operation": "Part 135",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/44340AAAC01BB643C7F3E4071DBACA03/jobs/248582",
+      "slug": "captain-citation-m2-skyshare-ogden-ut",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Flexjet",
+      "title": "First Officer (home-based)",
+      "location": "",
+      "state": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "ATP written complete"
+      ],
+      "applyUrl": "https://careers.flexjet.com/us/en/job/1286/First-Officer-United-States",
+      "slug": "first-officer-home-based-flexjet",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "ACI Jet",
       "title": "Captain, Challenger 605",
       "location": "San Luis Obispo, CA (KSBP)",
@@ -241,6 +352,24 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "Silver Air",
+      "title": "Captain, Boeing Business Jet",
+      "location": "Van Nuys, CA",
+      "state": "CA",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "payMin": 300000,
+      "payMax": 330000,
+      "applyUrl": "https://careers.silverair.com/en/postings/97a7c41d-ccf7-48a6-a91b-be440578c1a4",
+      "slug": "captain-boeing-business-jet-silver-air-van-nuys-ca",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Airshare",
       "title": "Captain, Global 7500 (managed)",
       "location": "Teterboro, NJ",
@@ -256,6 +385,22 @@
       "posted": "2026-09-28",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/257089",
       "slug": "captain-global-7500-managed-airshare-teterboro-nj",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Pentastar Aviation",
+      "title": "Pilot in Command, Gulfstream GIV (DTW based)",
+      "location": "Detroit, MI (DTW)",
+      "state": "MI",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "ATP certificate",
+        "Large cabin Gulfstream experience"
+      ],
+      "operation": "Part 91",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3739040",
+      "slug": "pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -332,6 +477,20 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "flyExclusive",
+      "title": "First Officer, HondaJet (managed)",
+      "location": "Atlanta, GA (FTY)",
+      "state": "GA",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [],
+      "payMin": 95000,
+      "payMax": 95000,
+      "applyUrl": "https://www.flyexclusive.com/job-openings/258357-managed-aircraft-pilot-fty-honda-jet-first-officer",
+      "slug": "first-officer-hondajet-managed-flyexclusive-atlanta-ga",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Jet Linx",
       "title": "Second in Command, Citation XLS",
       "location": "Omaha, NE",
@@ -393,6 +552,57 @@
       "posted": "2026-12-22",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207190",
       "slug": "pilot-in-command-challenger-300-flightworks-inc-smyrna-tn",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "BOND",
+      "title": "Captain, Challenger 350/3500 (home-based)",
+      "location": "",
+      "state": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "ATP certificate",
+        "Challenger 350 or 3500 type rating",
+        "250 hours multi-engine turbine"
+      ],
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4467531009",
+      "slug": "captain-challenger-350-3500-home-based-bond",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Dynamic Aviation",
+      "title": "Fire Management Captain, King Air 200 (no relocation required)",
+      "location": "",
+      "state": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,200 hours PIC airplane",
+        "200 hours PIC multi-engine"
+      ],
+      "payMin": 110000,
+      "payMax": 124000,
+      "operation": "Part 135",
+      "posted": "2026-12-20",
+      "applyUrl": "https://jobs.dayforcehcm.com/en-US/dynamicaviation/DYNAMICAVIATIONCAREERS/jobs/8627",
+      "slug": "fire-management-captain-king-air-200-no-relocation-required-dynamic-aviation",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "TransMedics",
+      "title": "Captain, Phenom 300 (multiple U.S. locations)",
+      "location": "",
+      "state": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "1,500 hours PIC",
+        "ATP certificate",
+        "EMB-505 type rating"
+      ],
+      "applyUrl": "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Captain_R-101483",
+      "slug": "captain-phenom-300-multiple-u-s-locations-transmedics",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -521,6 +731,24 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "Silver Air",
+      "title": "Lead Captain, Boeing Business Jet",
+      "location": "Van Nuys, CA",
+      "state": "CA",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "payMin": 300000,
+      "payMax": 330000,
+      "applyUrl": "https://careers.silverair.com/en/postings/cbcdf558-45bc-4468-a94f-66f3868a86a4",
+      "slug": "lead-captain-boeing-business-jet-silver-air-van-nuys-ca",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Airshare",
       "title": "Pilot in Command, Falcon 900B (managed)",
       "location": "Kansas City, MO",
@@ -534,6 +762,20 @@
       "posted": "2026-09-25",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/256712",
       "slug": "pilot-in-command-falcon-900b-managed-airshare-kansas-city-mo",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Pentastar Aviation",
+      "title": "Pilot in Command, Gulfstream G600/G800",
+      "location": "Waterford, MI",
+      "state": "MI",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "ATP certificate"
+      ],
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4725427",
+      "slug": "pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -552,6 +794,22 @@
       "posted": "2026-10-02",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/164800",
       "slug": "captain-pc-24-priester-aviation-englewood-co",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "flyExclusive",
+      "title": "Captain, HondaJet (managed)",
+      "location": "Atlanta, GA (FTY)",
+      "state": "GA",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "200 hours multi-engine"
+      ],
+      "payMin": 155000,
+      "payMax": 155000,
+      "applyUrl": "https://www.flyexclusive.com/job-openings/258373-managed-aircraft-pilot-fty-honda-jet-captain",
+      "slug": "captain-hondajet-managed-flyexclusive-atlanta-ga",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -604,6 +862,20 @@
       "posted": "2026-12-22",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/207172",
       "slug": "pilot-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "BOND",
+      "title": "First Officer, Global 6500 (home-based)",
+      "location": "",
+      "state": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "1,000 hours multi-engine"
+      ],
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477846009",
+      "slug": "first-officer-global-6500-home-based-bond",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -667,6 +939,24 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "Silver Air",
+      "title": "Captain, Global 6000",
+      "location": "Addison, TX",
+      "state": "TX",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "payMin": 275000,
+      "payMax": 300000,
+      "applyUrl": "https://careers.silverair.com/en/postings/ea6cd09d-e8bf-4426-b594-1d3c0b619a48",
+      "slug": "captain-global-6000-silver-air-addison-tx",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Airshare",
       "title": "Pilot in Command, Falcon 900EX EASy (managed)",
       "location": "Shelton, CT",
@@ -697,6 +987,20 @@
       "posted": "2026-09-15",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/163037",
       "slug": "captain-gulfstream-g200-priester-aviation-kenosha-wi",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "flyExclusive",
+      "title": "First Officer, Citation XLS (remote)",
+      "location": "",
+      "state": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "200 hours multi-engine"
+      ],
+      "applyUrl": "https://www.flyexclusive.com/job-openings/245075-citation-xls-first-officer",
+      "slug": "first-officer-citation-xls-remote-flyexclusive",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -748,6 +1052,20 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "BOND",
+      "title": "First Officer, Global 8000 (home-based)",
+      "location": "",
+      "state": "",
+      "minHours": 2500,
+      "hoursText": "2,500 TT",
+      "requirements": [
+        "1,000 hours multi-engine"
+      ],
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477856009",
+      "slug": "first-officer-global-8000-home-based-bond",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Executive Jet Management",
       "title": "Pilot in Command, Gulfstream G280 (home-based)",
       "location": "Fort Worth, TX",
@@ -778,6 +1096,24 @@
       "payMax": 140000,
       "applyUrl": "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-LR-60-PIC-Commutable/1349135057/",
       "slug": "pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Silver Air",
+      "title": "Lead Captain, Global 6000",
+      "location": "Addison, TX",
+      "state": "TX",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "payMin": 325000,
+      "payMax": 350000,
+      "applyUrl": "https://careers.silverair.com/en/postings/e71df043-d190-4400-8ec6-0154a8448184",
+      "slug": "lead-captain-global-6000-silver-air-addison-tx",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -816,6 +1152,20 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "flyExclusive",
+      "title": "Second in Command, HondaJet (remote)",
+      "location": "",
+      "state": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "200 hours multi-engine"
+      ],
+      "applyUrl": "https://www.flyexclusive.com/job-openings/245506-honda-jet-sic",
+      "slug": "second-in-command-hondajet-remote-flyexclusive",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Jet Linx",
       "title": "Pilot in Command, Citation XLS (KLNK account)",
       "location": "Omaha, NE",
@@ -847,6 +1197,21 @@
       "payMax": 135000,
       "applyUrl": "https://stajets.applytojob.com/apply/Y1TCSUH7Rq/GIV-SIC-Home-Base",
       "slug": "second-in-command-gulfstream-giv-home-based-sta-jets",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "BOND",
+      "title": "Captain, Global 6500 (home-based)",
+      "location": "",
+      "state": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "ATP certificate",
+        "500 hours in type"
+      ],
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477840009",
+      "slug": "captain-global-6500-home-based-bond",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -882,6 +1247,22 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "Silver Air",
+      "title": "Captain, Challenger 350",
+      "location": "Van Nuys, CA",
+      "state": "CA",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "applyUrl": "https://careers.silverair.com/en/postings/be765005-1b81-4c5f-9219-7a872efcdf01",
+      "slug": "captain-challenger-350-silver-air-van-nuys-ca",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Priester Aviation",
       "title": "Captain, Gulfstream G450",
       "location": "Oklahoma City, OK",
@@ -896,6 +1277,21 @@
       "posted": "2026-11-25",
       "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/172148",
       "slug": "captain-gulfstream-g450-priester-aviation-oklahoma-city-ok",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "flyExclusive",
+      "title": "First Officer, Citation CJ (remote)",
+      "location": "",
+      "state": "",
+      "minHours": 2000,
+      "hoursText": "2,000 TT",
+      "requirements": [
+        "200 hours multi-engine"
+      ],
+      "operation": "Part 135",
+      "applyUrl": "https://www.flyexclusive.com/job-openings/210190-cj-first-officer",
+      "slug": "first-officer-citation-cj-remote-flyexclusive",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -931,6 +1327,22 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
+      "employer": "BOND",
+      "title": "Captain, Global 8000 (home-based)",
+      "location": "",
+      "state": "",
+      "minHours": 4000,
+      "hoursText": "4,000 TT",
+      "requirements": [
+        "ATP certificate",
+        "2,000 hours in class",
+        "500 hours in type"
+      ],
+      "applyUrl": "https://job-boards.greenhouse.io/bondcareers/jobs/4477847009",
+      "slug": "captain-global-8000-home-based-bond",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
       "employer": "Executive Jet Management",
       "title": "Pilot in Command, Challenger 300 (home-based)",
       "location": "Las Vegas, NV",
@@ -962,6 +1374,24 @@
       "payMax": 325000,
       "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-500-Burbank%2C-Califormia-CA-91505/1381216357/",
       "slug": "captain-gulfstream-g500-jet-aviation-burbank-ca",
+      "added": "2026-12-31T06:00:00.000Z"
+    },
+    {
+      "employer": "Silver Air",
+      "title": "Captain, Gulfstream GIV",
+      "location": "Teterboro, NJ",
+      "state": "NJ",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,000 hours PIC",
+        "3,000 hours multi-engine",
+        "200 hours in type"
+      ],
+      "payMin": 240000,
+      "payMax": 260000,
+      "applyUrl": "https://careers.silverair.com/en/postings/a9c94cb0-7ca4-4691-94b5-fef6e766921a",
+      "slug": "captain-gulfstream-giv-silver-air-teterboro-nj",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
