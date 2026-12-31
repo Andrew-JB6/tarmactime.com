@@ -50,11 +50,15 @@
       "employer": "Priester Aviation",
       "title": "First Officer, Gulfstream G280",
       "date": "2026-12-31",
-      "platforms": [],
+      "platforms": [
+        "instagram"
+      ],
       "card": "social/published/2026-12-31-first-officer-gulfstream-g280-priester-aviation-sheboygan-wi.png",
       "results": {
         "instagram": {
-          "status": "pending"
+          "status": "posted",
+          "id": "18667914517059583",
+          "url": "https://www.instagram.com/p/DhoYL52nS63/"
         }
       }
     }
