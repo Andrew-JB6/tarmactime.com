@@ -36,6 +36,11 @@
       "hoursText": "Total Flight Time - 3500 hours",
       "minHours": 3500
     },
+    "sic-gulfstream-g-ivsp-wheels-up": {
+      "sourceUrl": "https://careers-wheelsup.icims.com/jobs/3765/gulfstream-g-ivsp-sic-pilot/job",
+      "hoursText": "2000 TT",
+      "minHours": 2000
+    },
     "hawker-hs-125-contract-pilot-sta-jets": {
       "sourceUrl": "https://stajets.applytojob.com/apply/NLmwQbCrJS/Contract-Group-Hawker-HS125",
       "location": "Costa Mesa, CA",
