@@ -18,7 +18,7 @@ const NOT_PILOT = new RegExp(
     "simulator|sim instructor|ground (?:school )?instructor|drones?|uas|uav|suas|unmanned|remote(?:ly)? pilot\\w*|" +
     "interns?|internship|cadet|harbou?r pilot|pilot (?:plant|program manager|project|car|boat|study)|" +
     "tug|vessel|marine|deckhand|police|sheriff|fire captain|security|nurse|paramedic|assistant to|administrat\\w*|" +
-    "specialist|planner|engineer(?!.*\\bflight\\b)|talent (?:community|pool)|(?:hiring|pilot) pool|skillbridge|pathway|future opportunit\\w*|pipeline interest)\\b",
+    "specialist|planner|engineer(?!.*\\bflight\\b)|talent (?:community|pool)|(?:hiring|pilot) pool|general (?:pilot )?application|skillbridge|pathway|future opportunit\\w*|pipeline interest)\\b",
   "i"
 );
 

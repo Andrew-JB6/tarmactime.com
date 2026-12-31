@@ -4,7 +4,7 @@
     {"id": "netjets-ejm", "employer": "Executive Jet Management", "type": "successfactors", "host": "netjets.jobs.hr.cloud.sap", "only": "/ejm/job/", "url": "https://netjets.jobs.hr.cloud.sap/search/?q=pilot"},
     {"id": "netjets", "employer": "NetJets", "type": "successfactors", "host": "netjets.jobs.hr.cloud.sap", "only": "/us/job/", "usOnly": true, "url": "https://netjets.jobs.hr.cloud.sap/search/?q=pilot"},
     {"id": "jet-aviation", "employer": "Jet Aviation", "type": "successfactors", "host": "jobs.jetaviation.com", "url": "https://jobs.jetaviation.com/search/?q=pilot"},
-    {"id": "jet-linx", "employer": "Jet Linx", "type": "html", "url": "https://careers.jetlinx.com/jobs/page/{page}/", "link": "<a href=\"(https://careers\\.jetlinx\\.com/jobs/[^\"/]+/)\">([^<]+)</a>", "place": "(?:Full|Part)[ -]Time\\s*[–—-]\\s*([A-Z][A-Za-z. ]+?),\\s*([A-Z]{2})\\b", "usOnly": true},
+    {"id": "jet-linx", "employer": "Jet Linx", "type": "html", "url": "https://careers.jetlinx.com/jobs/page/{page}/", "link": "<a href=\"(https://careers\\.jetlinx\\.com/jobs/[^\"/]+/)\">([^<]+)</a>", "place": "(?:Full|Part)[ -]Time\\s*[–—-]\\s*([A-Z][A-Za-z. ]+?),\\s*([A-Z]{2})\\b", "exclude": "Challenger 350 \\(Based in MSN\\)|^PIC . Challenger 300$", "usOnly": true},
     {"id": "phi-health", "employer": "PHI Health", "type": "workday", "host": "phigroup.wd12.myworkdayjobs.com", "site": "phihealthcareers", "usOnly": true, "url": "https://phigroup.wd12.myworkdayjobs.com/phihealthcareers"},
     {"id": "metro-aviation", "employer": "Metro Aviation", "type": "workgr8", "board": "metroaviation", "usOnly": true, "url": "https://metroaviation.workgr8.com/jobs"},
     {"id": "life-flight-network", "employer": "Life Flight Network", "type": "adp", "cid": "6fd3b46c-43dd-44a2-9cfc-105047c7227d", "usOnly": true, "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001"},
@@ -26,7 +26,6 @@
     {"id": "thrive", "employer": "Thrive Aviation", "type": "paylocity", "board": "be43d184-eedd-4474-8dd3-6cc091cacb4d", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/be43d184-eedd-4474-8dd3-6cc091cacb4d"},
     {"id": "tradewind", "employer": "Tradewind Aviation", "type": "paylocity", "board": "508f4046-d9bb-45f4-bd05-bdeaa7c8aa3c", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/508f4046-d9bb-45f4-bd05-bdeaa7c8aa3c"},
     {"id": "triton", "employer": "Triton Airways, LLC", "type": "paylocity", "board": "b71302a6-c5be-4df9-be42-ee81749e775c", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/b71302a6-c5be-4df9-be42-ee81749e775c"},
-    {"id": "tropic-ocean", "employer": "Tropic Ocean Airways", "type": "adp", "cid": "ffcf2ced-e850-4a78-8b10-488191495980", "usOnly": true, "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ffcf2ced-e850-4a78-8b10-488191495980&ccId=19000101_000001"},
     {"id": "sta-jets", "employer": "STA Jets", "type": "applytojob", "board": "stajets", "usOnly": true, "url": "https://stajets.applytojob.com/apply"},
     {"id": "flyusa", "employer": "FlyUSA", "type": "applytojob", "board": "flyusainc", "usOnly": true, "url": "https://flyusainc.applytojob.com/apply"},
     {"id": "latitude-33", "employer": "Latitude 33 Aviation", "type": "applytojob", "board": "latitude33aviation", "usOnly": true, "url": "https://latitude33aviation.applytojob.com/apply"},
@@ -46,6 +45,7 @@
     {"id": "skyborne", "employer": "Skyborne Airline Academy", "type": "paylocity", "board": "b38efb64-34c2-463c-b8d9-8225f55748c1", "usOnly": true, "url": "https://recruiting.paylocity.com/recruiting/jobs/All/b38efb64-34c2-463c-b8d9-8225f55748c1"}
   ],
   "operators": [
+    {"name": "Tropic Ocean Airways", "careersUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ffcf2ced-e850-4a78-8b10-488191495980&ccId=19000101_000001", "ats": "adp", "result": "single job added", "lastChecked": "2026-12-31"},
     {"name": "Executive Jet Management", "careersUrl": "https://netjets.jobs.hr.cloud.sap/search/?q=pilot", "ats": "successfactors", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "NetJets", "careersUrl": "https://netjets.jobs.hr.cloud.sap/search/?q=pilot", "ats": "successfactors", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Jet Aviation", "careersUrl": "https://jobs.jetaviation.com/search/?q=pilot", "ats": "successfactors", "result": "feed added", "lastChecked": "2026-12-31"},
@@ -71,7 +71,6 @@
     {"name": "Thrive Aviation", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/be43d184-eedd-4474-8dd3-6cc091cacb4d", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Tradewind Aviation", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/508f4046-d9bb-45f4-bd05-bdeaa7c8aa3c", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Triton Airways, LLC", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/b71302a6-c5be-4df9-be42-ee81749e775c", "ats": "paylocity", "result": "feed added", "lastChecked": "2026-12-31"},
-    {"name": "Tropic Ocean Airways", "careersUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ffcf2ced-e850-4a78-8b10-488191495980&ccId=19000101_000001", "ats": "adp", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "STA Jets", "careersUrl": "https://stajets.applytojob.com/apply", "ats": "applytojob", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "FlyUSA", "careersUrl": "https://flyusainc.applytojob.com/apply", "ats": "applytojob", "result": "feed added", "lastChecked": "2026-12-31"},
     {"name": "Latitude 33 Aviation", "careersUrl": "https://latitude33aviation.applytojob.com/apply", "ats": "applytojob", "result": "feed added", "lastChecked": "2026-12-31"},

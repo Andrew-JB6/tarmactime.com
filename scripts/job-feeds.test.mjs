@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { FETCHERS } from "./job-fetchers.mjs";
-import { isPilotTitle, place, readFeedJobs } from "./job-feeds.mjs";
+import { isPilotTitle, mergeFeedJobs, place, readFeedJobs } from "./job-feeds.mjs";
 import { isListed } from "./job-status.mjs";
 import { sourcedJob, uniqueJobs } from "./parse-issue.mjs";
 
@@ -157,4 +157,25 @@ test("every configured feed is complete and uses a supported system", async () =
     assert.doesNotMatch(JSON.stringify(item), /flighthired|bizjetjobs|linkedin|indeed|ziprecruiter/i);
   }
   for (const operator of config.operators) assert.ok(operator.name && operator.result && operator.lastChecked, operator.name);
+});
+
+test("a newsletter card with the feed's address merges into the feed job", () => {
+  const added = "2027-01-01T00:00:00.000Z";
+  const url = "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4030442";
+  const fed = { ...sourcedJob({ employer: "Example Air", title: "Pilot Challenger 350", applyUrl: url, slug: "a", added }), feed: "x" };
+  const letter = { ...sourcedJob({ employer: "Example Air", title: "PIC, Challenger 350", applyUrl: `${url}/Example/Pilot`, slug: "b", added }), issueId: "post_1" };
+  const jobs = uniqueJobs([fed, letter]);
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].slug, "a");
+});
+
+test("a hand-checked opening stands over the same posting from a feed", () => {
+  const entry = { employer: "Example Air", title: "Captain", applyUrl: "https://x.example/job/A%28B%29/1/", added: "2027-01-01T00:00:00.000Z" };
+  const jobs = mergeFeedJobs(
+    [sourcedJob({ ...entry, slug: "mine" })],
+    [{ ...sourcedJob({ ...entry, applyUrl: "https://x.example/job/A(B)/1", slug: "theirs" }), feed: "x", feedSeen: entry.added }]
+  );
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].slug, "mine");
+  assert.equal(jobs[0].feed, "x");
 });

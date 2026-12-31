@@ -776,6 +776,8 @@ export function uniqueJobs(jobs) {
   // A later issue may reword a title ("Citation XLS SIC", "Second-in-Command, Citation XLS+").
   // The same link, seat, and aircraft in two different issues is one posting.
   const reworded = new Map();
+  // An employer feed's address is one posting, however another source words its title.
+  const fed = new Map();
   for (const job of jobs) {
     const url = postingKey(job.applyUrl);
     let key = url + "|" + job.title.toLowerCase() + "|" + canonicalEmployer(job.employer).toLowerCase();
@@ -791,6 +793,9 @@ export function uniqueJobs(jobs) {
         if (numbered && !reworded.has(numbered)) reworded.set(numbered, { key, issueId: job.issueId });
       }
     }
+    const feedMatch = !seen.has(key) && url ? fed.get(url) : null;
+    if (feedMatch && !job.feed && (!job.seat || !feedMatch.seat || job.seat === feedMatch.seat)) key = feedMatch.key;
+    if (job.feed && url && !fed.has(url)) fed.set(url, { key, seat: job.seat });
     const prev = seen.get(key);
     if (!prev) {
       seen.set(key, { ...job, alsoListedIn: [] });
