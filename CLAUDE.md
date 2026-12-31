@@ -17,7 +17,6 @@ Public copy on the homepage currently includes:
 
 - Hero after the jet intro: `Pilot jobs, sourced straight from the operator.`
 - Lede: `Pick your flight time. Go straight to the employer. Every job is open.`
-- About: `Every posting and employer link is open. No locks. No paywalls. No forced sign-ups.`
 
 ## Non-negotiable design and copy rules
 
@@ -25,11 +24,11 @@ These rules apply to homepage and chrome. Tests already lock several of them.
 
 ### Footer (every public HTML page)
 
-The footer MUST contain only:
+The footer MUST contain only these, in this order:
 
-- `/assets/logo-horizontal.svg`
-- links `Jobs`, `Time Bands`, `Subscribe`
+- links `Jobs`, `Time Bands`, `Subscribe` (at least 44px tall to tap)
 - credit text `© 2026 Tarmac Time`
+- `/assets/logo-horizontal.svg`
 
 Never include `Created by Andrew Brecht`, `LLC`, `®`, or any link to `andrewbrecht.com` or Andrew's personal site anywhere on `tarmactime.com`.
 
@@ -45,7 +44,7 @@ Shared chrome lives in `scripts/site-chrome.mjs` (`footerHtml()`). Hand-maintain
 
 - Fonts (2 max): `Cormorant Garamond` (600, regular/italic) and `Outfit` (400/500). Loaded from Google Fonts in `index.html` and `scripts/site-chrome.mjs`.
 - Homepage text colors (3 max): cream `#EFE6D4`, gold `#C9A24A`, black `#0B0B0B` (on gold buttons). See `.home-page` rules in `styles.css`.
-- `:root` in `styles.css` also defines `--muted: #cbbfa6` and `--gold-light: #e0bc6c` for the wider site. The homepage creator paragraph currently uses `var(--muted)`.
+- `:root` in `styles.css` also defines `--muted: #cbbfa6` and `--gold-light: #e0bc6c` for the wider site.
 
 ### Homepage jet intro
 
@@ -73,12 +72,12 @@ Current `#home-start` order on `main`:
 
 1. Jobs hero (`Open positions` → `/jobs/`)
 2. Browse by flight time (`#bands`)
-3. What is Tarmac Time? (`#about`)
-4. What’s hiring right now (`#featured-jobs`, 6 cards)
-5. Newsletter (`#join`)
+3. What’s hiring right now (`#featured-jobs`, 6 cards)
+4. Newsletter (`#join`)
+5. New openings, every day at 11 AM (`#daily`), with the Instagram link. Never put that link in the footer.
 6. About the creator (`#creator`) — added on `main` after PR #14; photo `/assets/andrew-brecht.webp`, LinkedIn button
 
-`scripts/generate-site.mjs` rewrites only the `<!-- bands:start -->` / `<!-- bands:end -->` and `<!-- jobs:start -->` / `<!-- jobs:end -->` markers. Other homepage sections stay as committed in `index.html`.
+`scripts/generate-site.mjs` rewrites only the `<!-- bands:start -->` / `<!-- bands:end -->` `<!-- jobs:start -->` / `<!-- jobs:end -->`, and `<!-- signup:start -->` / `<!-- signup:end -->` markers. Other homepage sections stay as committed in `index.html`.
 
 ### Job cards (homepage, `/jobs/`, and generated landing pages)
 
@@ -99,8 +98,10 @@ The homepage shows the six newest open jobs, picked automatically at each refres
 
 ### Newsletter form
 
-- Vertically stacked column. Desktop width is `32rem` (512px) in `styles.css` (`.join-form` and `.home-page .home-jobs-newsletter .join-form`).
-- Full-width gold pill button labeled `Join the list`.
+- One shared component: `signupHtml()` in `scripts/site-chrome.mjs`. It appears on the homepage, `/jobs/`, every `/time-bands/` page, every job page, and the low-time guide. Change the copy there only, then update the copies in `index.html` and `jobs/index.html`.
+- Heading `Every pilot job, every Tuesday.` Subline `Get the full weekly roundup of pilot jobs, sorted by flight time, every Tuesday. Free.`
+- Vertically stacked column. Desktop width is `32rem` (512px) in `styles.css` (`.newsletter .join-form`).
+- Full-width gold pill button labeled `Send me the Tuesday roundup`.
 - `First name` stays functionally optional: the input is **not** `required`. The label must **not** say `Optional`.
 - Email is required.
 - Hidden honeypot field: `company`.
@@ -279,6 +280,7 @@ scripts/build-public-pages.mjs   Daily/public rebuild entry point
 scripts/generate-site.mjs        Writes jobs.json, homepage markers, SEO pages, sitemap
 scripts/parse-issue.mjs          Parses issue HTML into jobs and draws the shared job card
 scripts/job-status.mjs           Checks employer links and takes closed jobs down
+scripts/employer-facts.mjs       Reads missing hours and locations from employer postings
 scripts/operators.mjs            Groups operators; used during generation, no public /operators/ page
 scripts/site-chrome.mjs          Shared header, footer, signup, page shell
 scripts/html-utils.mjs           Escape / slug / JSON-LD helpers

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
-import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES, BANDS, jobPagePath } from "./parse-issue.mjs";
+import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES, BANDS, bandForHours, jobPagePath } from "./parse-issue.mjs";
 import {
   CONFIRMED_GRACE_DAYS,
   UNCONFIRMED_DAYS,
@@ -13,7 +13,8 @@ import {
   writeStatus,
 } from "./job-status.mjs";
 import { groupOperators } from "./operators.mjs";
-import { breadcrumbLd, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
+import { applyEmployerFacts, refreshFacts } from "./employer-facts.mjs";
+import { breadcrumbLd, footerHtml, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
   applyIssueMarkers,
@@ -65,12 +66,19 @@ export function jobEmploymentType(job) {
   return "FULL_TIME";
 }
 
+// The newsletter's own note for a page with an application form and no written posting.
+function requirementText(job, item) {
+  if (!/^no listing, only an application portal\.?$/i.test(item)) return item;
+  const owner = `${job.employer}${/s$/i.test(job.employer) ? "’" : "'s"}`;
+  return `Submit your application on ${owner} ${job.title.toLowerCase()} page.`;
+}
+
 export function jobDescription(job) {
   const parts = [`${job.title} at ${job.employer}.`];
   if (job.location) parts.push(`Location: ${job.location}.`);
   if (job.bandLabel) parts.push(`Time band: ${job.bandLabel}.`);
   if (job.hoursText) parts.push(/[.!?]$/.test(job.hoursText) ? job.hoursText : `${job.hoursText}.`);
-  const requirements = (job.requirements || []).filter((item) => item && item !== job.hoursText && !/^pay not listed$/i.test(item));
+  const requirements = (job.requirements || []).filter((item) => item && item !== job.hoursText && !/^pay not listed$/i.test(item)).map((item) => requirementText(job, item));
   if (requirements.length) parts.push(requirements.join(". ").replace(/\.\s*\./g, ".") + (/\.$/.test(requirements[requirements.length - 1]) ? "" : "."));
   if (job.notes) parts.push(job.notes);
   if (job.payText && job.payUnit !== "bonus") parts.push(`Pay as listed: ${job.payText}.`);
@@ -89,10 +97,16 @@ function applicantCountry(job) {
   return "US";
 }
 
+// "All Airshare Markets" is what the employer lists, but it is not an address for JobPosting.
+export function hasPostalPlace(job) {
+  return Boolean(job.state || (job.location && !/^All\b.*\b(?:Markets|Bases|Locations)$/.test(job.location)));
+}
+
 // Jobs with no listed place get JobPosting only when the listing itself says the work is remote.
 export function jobPostingLd(job, entry) {
-  const remote = !job.location && !job.state && isRemoteListing(job);
-  if (!job.location && !job.state && !remote) return null;
+  const placed = hasPostalPlace(job);
+  const remote = !placed && isRemoteListing(job);
+  if (!placed && !remote) return null;
   const page = `${SITE}${jobPagePath(job)}`;
   const data = {
     "@context": "https://schema.org",
@@ -237,21 +251,9 @@ ${jsonForScript(breadcrumbLd([
       <div class="issue-body">
 ${body}
       </div>
-${signupHtml({ title: "Get the next issue", lede: "This issue is open. Join the list and the next one comes to you." })}
+${signupHtml()}
     </main>
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <a class="footer-lockup" href="/" aria-label="Tarmac Time home">
-          <img src="/assets/logo-horizontal.svg" width="360" height="108" alt="Tarmac Time, business aviation careers" />
-        </a>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="/jobs/">Jobs</a>
-          <a href="/time-bands/">Time Bands</a>
-          <a href="/#join">Subscribe</a>
-        </nav>
-        <p class="credit">© 2026 Tarmac Time</p>
-      </div>
-    </footer>
+${footerHtml()}
     <script src="/join.js" defer></script>
     <script src="/nav.js" defer></script>
   </body>
@@ -291,7 +293,7 @@ function renderJobPage(job, entry) {
   if (job.hoursText) details.push(`<p>${escapeHtml(job.hoursText)}</p>`);
   const requirements = (job.requirements || []).filter((item) => item && item !== job.hoursText);
   if (requirements.length) {
-    details.push(`<ul>${requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`);
+    details.push(`<ul>${requirements.map((item) => `<li>${escapeHtml(requirementText(job, item))}</li>`).join("")}</ul>`);
   }
   if (job.notes) details.push(`<p>${escapeHtml(job.notes)}</p>`);
   const apply = job.applyUrl
@@ -323,7 +325,8 @@ function renderJobPage(job, entry) {
         </div>
         ${related.length ? `<p class="job-page-related">${related.join(" · ")}</p>` : ""}
         <p><a href="/jobs/">All pilot jobs</a></p>
-      </article>`,
+      </article>
+${signupHtml()}`,
     includeJoin: true,
   });
 }
@@ -339,6 +342,7 @@ async function writeJobsBoard(root, jobs) {
     "<!-- jobs-board:end -->",
     jobs.map((job) => renderJobCard(job)).join("\n        ") || ""
   );
+  html = replaceMarked(html, "<!-- signup:start -->", "<!-- signup:end -->", signupHtml().trim());
   await writeFile(boardPath, html);
 }
 
@@ -389,14 +393,6 @@ export async function readJobOverrides(root) {
   }
 }
 
-function bandFromHours(hours) {
-  if (hours == null || hours === "") return "";
-  const value = Number(hours);
-  if (!Number.isFinite(value)) return "";
-  if (value <= 1000) return "low-time";
-  return value <= 2000 ? "middle-time" : "high-time";
-}
-
 export function applyJobOverrides(jobs, overrides = {}) {
   return jobs.map((job) => {
     const extra = overrides[job.slug] || overrides[job.applyUrl] || null;
@@ -407,7 +403,7 @@ export function applyJobOverrides(jobs, overrides = {}) {
     if (!next.location && extra.location) next.location = extra.location;
     if (!next.state && extra.state) next.state = extra.state;
     if (!next.band) {
-      const band = bandFromHours(next.minHours);
+      const band = bandForHours(next.minHours);
       if (band) {
         next.band = band;
         next.bandLabel = BANDS[band].label;
@@ -514,7 +510,12 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
   if (everyJob.length && !openJobs.length) {
     throw new Error("Every posting would be taken down, so the site was left as it was.");
   }
-  const jobs = applyJobOverrides(openJobs, await readJobOverrides(root));
+  const listedJobs = applyJobOverrides(openJobs, await readJobOverrides(root));
+  if (checkLinks) {
+    status = await refreshFacts(listedJobs, status, now);
+    await writeStatus(root, status);
+  }
+  const jobs = applyEmployerFacts(listedJobs, status);
   const payload = {
     generatedAt: new Date(now).toISOString(),
     publicIssueCount: open.length,
@@ -553,13 +554,14 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
       const label = slug === "low-time" ? "Low Time" : slug === "middle-time" ? "Middle Time" : "High Time";
       const meta = bandCopy[slug];
       return `<a class="glass-card home-band-card reveal" href="/time-bands/${slug}/">
-            <span class="band-kicker">${meta.hours}</span>
             <h3>${label}</h3>
+            <p class="band-hours">${meta.hours}</p>
             <p>${meta.copy}</p>
           </a>`;
     })
     .join("\n          ");
   indexHtml = replaceMarked(indexHtml, "<!-- bands:start -->", "<!-- bands:end -->", bandCards);
+  indexHtml = replaceMarked(indexHtml, "<!-- signup:start -->", "<!-- signup:end -->", signupHtml().trim());
   await writeFile(indexPath, indexHtml);
 
   await writeJobsBoard(root, jobs);
@@ -591,10 +593,11 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
         <h1>Time bands</h1>
         <p class="lede" style="margin-left:0">Tarmac Time uses three bands so a pilot can skip seats that ask for hours they do not yet have.</p>
         <div class="card-grid">
-          ${bands.map((band) => `<article class="panel"><h2>${band.name}</h2><p>${band.hours}</p><p>${band.copy}</p><p><a href="/time-bands/${band.slug}/">${band.name} jobs</a></p></article>`).join("")}
+          ${bands.map((band) => `<a class="panel band-panel" href="/time-bands/${band.slug}/"><h2>${band.name}</h2><p>${band.hours}</p><p>${band.copy}</p><p class="band-panel-cta">${band.name} jobs</p></a>`).join("")}
         </div>
         <p><a href="/resources/low-time-business-aviation/">Low-time guide</a> · <a href="/salaries/">Disclosed pay</a> · <a href="/aircraft/">Jobs by aircraft</a></p>
-      </section>`,
+      </section>
+${signupHtml()}`,
       [crumbsHome, { name: "Time bands", url: `${SITE}/time-bands/` }]
     )
   );
@@ -616,7 +619,8 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
           <p class="muted">${matches.length} posting${matches.length === 1 ? "" : "s"} on the board. Verify each role on the employer site.</p>
           <div class="job-grid">${jobCards(matches, 50) || "<p>No public postings in this band yet.</p>"}</div>
           <p><a href="/jobs/?band=${band.slug}">Filter the job board</a>${band.slug === "low-time" ? ` · <a href="/resources/low-time-business-aviation/">Low-time guide</a>` : ""} · <a href="/salaries/">Disclosed pay</a></p>
-        </section>`,
+        </section>
+${signupHtml()}`,
         [crumbsHome, { name: "Time bands", url: `${SITE}/time-bands/` }, { name: band.name, url: `${SITE}/time-bands/${band.slug}/` }]
       )
     );
@@ -725,7 +729,7 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
         <p>Every public card names the operator when the listing named it, and the Sourced button opens the original listing. If pay, rotation, or Part 91 versus Part 135 is missing, the card says so or leaves the field off. Do not treat any listing as proof the seat is still open.</p>
         <h2>Build the hours the listing actually asks for</h2>
         <p>Instruction, survey, and SIC roles are common first steps because the published minimums are lower. Keep the certificates the listing names — commercial, instrument, CFI, multi-engine — current, and apply on the employer site.</p>
-${signupHtml({ title: "Get new openings by email", lede: "New pilot openings arrive every other week with named employers and direct Sourced links." })}
+${signupHtml()}
       </article>`,
       includeJoin: true,
     })
@@ -788,7 +792,8 @@ ${signupHtml({ title: "Get new openings by email", lede: "New pilot openings arr
   for (const family of aircraftPages) urls.push(`${SITE}/aircraft/${family.slug}/`);
   await writeSitemap(root, [...new Set(urls)], now);
 
-  return { open: open.length, jobs: jobs.length, removed: everyJob.length - jobs.length, unreadable, aircraft: aircraftPages.length, paid: paid.length, operators: directory.operators.length };
+  const unbanded = jobs.filter((job) => !job.band).map((job) => job.slug);
+  return { open: open.length, jobs: jobs.length, unbanded, removed: everyJob.length - jobs.length, unreadable, aircraft: aircraftPages.length, paid: paid.length, operators: directory.operators.length };
 }
 
 export async function loadOfflinePosts(root) {

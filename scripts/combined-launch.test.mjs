@@ -120,7 +120,7 @@ test("hero subline and metadata are jobs-first", () => {
   assert.match(home, /<title>Tarmac Time — Pilot Jobs Sourced Straight from the Operator<\/title>/);
 });
 
-test("#home-start has the jobs-first hero and What is Tarmac Time section, with no stats boxes", () => {
+test("#home-start has the jobs-first hero and section order, with no stats boxes", () => {
   const body = home.slice(home.indexOf('id="home-start"'), home.indexOf("</main>"));
   const jobs = board.jobs;
   const open = jobs.length;
@@ -136,19 +136,6 @@ test("#home-start has the jobs-first hero and What is Tarmac Time section, with 
   assert.doesNotMatch(body, /kpi-strip|home-jobs-kpis|class="kpi"|data-count|stats:start|stats:end/);
   assert.doesNotMatch(home, /kpi-strip|home-jobs-kpis/);
   assert.doesNotMatch(body, /<span>(Open roles|Employers|Low-time roles|With disclosed pay)<\/span>/);
-  assert.match(body, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
-  const about = body.slice(body.indexOf('id="about"'), body.indexOf('id="featured-jobs"'));
-  const ledes = [...about.matchAll(/<p class="lede home-about-lede">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
-  assert.deepEqual(ledes, ["Every posting and employer link is open. No locks. No paywalls. No forced sign-ups."]);
-  assert.match(about, /<p class="home-about-statement">Pick your flight time\. Go straight to the employer\.<\/p>/);
-  const blurbs = [...about.matchAll(/<article class="glass-card home-pillar-card reveal">[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
-  assert.deepEqual(blurbs, ["Low, middle, or high time. Then apply.", "Unlike other job boards, jobs stay fully open.", "Named operators. Direct apply links."]);
-  assert.doesNotMatch(about, /Three steps from search to application|home-about-how|home-how-steps|home-step-card|id="how"/);
-  assert.doesNotMatch(home, /Three steps from search to application/);
-  for (const line of blurbs) assert.ok(line.split(/\s+/).length <= 10, line);
-  assert.match(body, /Pick your flight time/);
-  assert.match(body, /Nothing is locked/);
-  assert.match(body, /Straight to the employer/);
   assert.match(body, /Browse by flight time/);
   assert.doesNotMatch(body, /Browse by flight time &amp; aircraft|aircraft families|home-quick-browse/);
   assert.match(body, /View all pilot jobs/);
@@ -156,7 +143,7 @@ test("#home-start has the jobs-first hero and What is Tarmac Time section, with 
   assert.match(body, /Browse all roles/);
   assert.doesNotMatch(body, /Browse all \d+ roles/);
   assert.doesNotMatch(body, /maintenance|flight attendant|<dialog/i);
-  const order = ["home-jobs-hero", 'id="bands"', 'id="about"', 'id="featured-jobs"', 'id="join"'].map((key) => body.indexOf(key));
+  const order = ["home-jobs-hero", 'id="bands"', 'id="featured-jobs"', 'id="join"', 'id="daily"', 'id="creator"'].map((key) => body.indexOf(key));
   for (let i = 1; i < order.length; i += 1) assert.ok(order[i - 1] >= 0 && order[i - 1] < order[i], "order " + i);
   assert.equal((body.match(/class="job-card home-job-card/g) || []).length, 6);
   assert.equal((body.match(/>Sourced<\/a>/g) || []).length, 6);

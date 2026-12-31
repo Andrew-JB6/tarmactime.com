@@ -237,7 +237,7 @@ function parseHourRangeMin(text) {
   return match ? Number(match[1].replace(/,/g, "")) : null;
 }
 
-function bandForHours(hours) {
+export function bandForHours(hours) {
   if (hours == null) return "";
   if (hours <= 1000) return "low-time";
   return hours <= 2000 ? "middle-time" : "high-time";

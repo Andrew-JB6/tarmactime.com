@@ -11,13 +11,9 @@ const css = await read("styles.css");
 const generateSite = await read("scripts/generate-site.mjs");
 const board = JSON.parse(await read("data/jobs.json"));
 
-test("homepage drops the three-step section and keeps What is Tarmac Time", () => {
-  assert.match(home, /<h2 id="about-heading">What is Tarmac Time\?<\/h2>/);
-  assert.match(home, /Pick your flight time\. Go straight to the employer\./);
-  assert.match(home, /Every posting and employer link is open\. No locks\. No paywalls\. No forced sign-ups\./);
-  assert.match(home, /Pick your flight time/);
-  assert.match(home, /Nothing is locked/);
-  assert.match(home, /Straight to the employer/);
+test("homepage drops the three-step and What is Tarmac Time sections", () => {
+  assert.doesNotMatch(home, /What is Tarmac Time|id="about"|home-pillar-card|home-about/);
+  assert.doesNotMatch(css, /home-about|home-pillar-card/);
   assert.doesNotMatch(home, /Three steps from search to application/);
   assert.doesNotMatch(home, /home-about-how|home-how-steps|home-step-card|id="how"/);
   assert.doesNotMatch(css, /home-about-how|home-how-steps|home-step-card/);
@@ -34,9 +30,8 @@ test("homepage browse stays on flight time, with uncounted CTAs the generator wi
   assert.doesNotMatch(home, /\d+ open roles/);
   assert.doesNotMatch(generateSite, /View all |Browse all|aircraft:start|HOME_PILL_FAMILIES|open roles/);
   const bandsAt = home.indexOf('id="bands"');
-  const aboutAt = home.indexOf('id="about"');
   const featuredAt = home.indexOf('id="featured-jobs"');
-  assert.ok(bandsAt > 0 && bandsAt < aboutAt && aboutAt < featuredAt);
+  assert.ok(bandsAt > 0 && bandsAt < featuredAt);
 });
 
 test("jet intro plays on every homepage load and then locks to #home-start", () => {
