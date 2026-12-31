@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeHtml, jsonForScript, slugify } from "./html-utils.mjs";
-import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES, BANDS, bandForHours, jobPagePath } from "./parse-issue.mjs";
+import { decodeEntities, parseIssueHtml, renderJobCard, renderParsedIssue, uniqueJobs, AIRCRAFT_FAMILIES, BANDS, bandForHours, jobPagePath, sourcedJob } from "./parse-issue.mjs";
 import {
   CONFIRMED_GRACE_DAYS,
   UNCONFIRMED_DAYS,
@@ -47,6 +47,8 @@ function listingBlob(job) {
 }
 
 export function jobDatePosted(job) {
+  // The employer's own date, when the posting states one.
+  if (job.postedDate) return job.postedDate;
   const dates = [job.issueDate, ...((job.alsoListedIn || []).map((item) => item.date))].filter(Boolean);
   dates.sort((a, b) => Date.parse(a) - Date.parse(b));
   return dates[0] || job.issueDate || "";
@@ -393,6 +395,17 @@ export async function readJobOverrides(root) {
   }
 }
 
+// Openings found outside the newsletter. They join the issue jobs before the link check.
+export async function readSourcedJobs(root) {
+  try {
+    const stored = JSON.parse(await readFile(path.join(root, "data", "sourced-jobs.json"), "utf8"));
+    return (stored.jobs || []).map(sourcedJob);
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
 export function applyJobOverrides(jobs, overrides = {}) {
   return jobs.map((job) => {
     const extra = overrides[job.slug] || overrides[job.applyUrl] || null;
@@ -492,7 +505,8 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
     .filter(({ parsed, clean }) => !parsed.jobs.length && applyLinkCount(clean) >= 3)
     .map(({ post }) => post.slug);
 
-  const everyJob = uniqueJobs(allJobs);
+  // Sourced jobs go first so a job keeps its page address if an issue lists it later.
+  const everyJob = uniqueJobs([...(await readSourcedJobs(root)), ...allJobs]);
   // The same title and employer can appear in two issues under different links.
   const slugs = new Set();
   for (const job of everyJob) {
@@ -617,7 +631,7 @@ ${signupHtml()}`,
           <h1>${escapeHtml(band.name)} jobs</h1>
           <p class="lede" style="margin-left:0">${escapeHtml(band.copy)}</p>
           <p class="muted">${matches.length} posting${matches.length === 1 ? "" : "s"} on the board. Verify each role on the employer site.</p>
-          <div class="job-grid">${jobCards(matches, 50) || "<p>No public postings in this band yet.</p>"}</div>
+          <div class="job-grid">${jobCards(matches) || "<p>No public postings in this band yet.</p>"}</div>
           <p><a href="/jobs/?band=${band.slug}">Filter the job board</a>${band.slug === "low-time" ? ` · <a href="/resources/low-time-business-aviation/">Low-time guide</a>` : ""} · <a href="/salaries/">Disclosed pay</a></p>
         </section>
 ${signupHtml()}`,
@@ -640,7 +654,7 @@ ${signupHtml()}`,
           <p class="kicker">Operation type</p>
           <h1>Part 135 jobs</h1>
           <p class="lede" style="margin-left:0">These public listings mention a Part 135 operation. Other jobs may be Part 135 without saying so. Check the employer page.</p>
-          <div class="job-grid">${jobCards(part135, 50) || EMPTY_GRID}</div>
+          <div class="job-grid">${jobCards(part135) || EMPTY_GRID}</div>
         </section>`,
         [crumbsHome, { name: "Jobs", url: `${SITE}/jobs/` }, { name: "Part 135", url: `${SITE}/jobs/part-135/` }],
         part135.length ? undefined : "noindex, follow"
@@ -666,7 +680,7 @@ ${signupHtml()}`,
           <p class="kicker">Aircraft</p>
           <h1>${escapeHtml(family.name)} jobs</h1>
           <p class="lede" style="margin-left:0">${matches.length} public posting${matches.length === 1 ? "" : "s"} mention${matches.length === 1 ? "s" : ""} ${escapeHtml(family.name)}. Verify on the employer site.</p>
-          <div class="job-grid">${jobCards(matches, 50) || EMPTY_GRID}</div>
+          <div class="job-grid">${jobCards(matches) || EMPTY_GRID}</div>
           <p><a href="/aircraft/">All aircraft pages</a> · <a href="/jobs/?aircraft=${family.slug}">Filter the board</a></p>
         </section>`,
         [crumbsHome, { name: "Aircraft", url: `${SITE}/aircraft/` }, { name: family.name, url: `${SITE}/aircraft/${family.slug}/` }],

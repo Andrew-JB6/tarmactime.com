@@ -268,6 +268,7 @@ favicon.ico, favicon-32.png, favicon-512.png
 og-thumbnail-1200x630.png
 assets/                    Logos, takeoff clips and the stills they are built from, creator photo
 data/jobs.json             Generated public board
+data/sourced-jobs.json     Openings found outside the newsletter (input)
 data/posts.json            Committed Beehiiv post list fallback
 data/issue-sources/        Sanitized HTML for public issues
 data/job-status.json       Last link check for each job
@@ -325,6 +326,16 @@ What it does:
 `scripts/operators.mjs` still groups operators so generation can assert every posting is accounted for. It does not publish an Operators page.
 
 Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`, `icao`, `band`, `bandLabel`, `operation`, `aircraftFamilies`, `aircraftNames`, `aircraftModel`, `seat`, `hoursText`, `payText`, `payUnit`, `applyUrl`, `applyLabel` (`Sourced`), `slug`, and issue metadata.
+
+### Sourced jobs (outside the newsletter)
+
+`data/sourced-jobs.json` holds openings that did not come from an issue. `readSourcedJobs()` in `scripts/generate-site.mjs` adds them to the issue jobs before the link check, so the daily refresh checks them and takes closed ones down like any other job.
+
+- Copy every fact from the employer's own posting. Leave out any value it does not state. Pay is yearly USD in `payMin` / `payMax`.
+- `applyUrl` must be the employer's own posting. FlightHired, BizJetJobs, and LinkedIn are for finding leads only. A test rejects links to them.
+- `added` is the day the job went on the board. It sets the order and the 45-day limit for jobs whose link cannot be confirmed. `posted` is the employer's own date, when stated.
+- Do not change a `slug` after it is live. It is the page address and the Instagram log key.
+- To take a job down by hand, delete its entry and rebuild.
 
 ## Worker
 
