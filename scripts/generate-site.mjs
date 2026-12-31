@@ -14,6 +14,7 @@ import {
 } from "./job-status.mjs";
 import { groupOperators } from "./operators.mjs";
 import { applyEmployerFacts, refreshFacts } from "./employer-facts.mjs";
+import { readFeedJobs } from "./job-feeds.mjs";
 import { breadcrumbLd, footerHtml, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
@@ -55,7 +56,9 @@ export function jobDatePosted(job) {
 }
 
 export function jobValidThrough(job, entry) {
-  if (entry && entry.lastOpen) return addDays(entry.lastOpen, CONFIRMED_GRACE_DAYS);
+  // An employer feed that still lists the job confirms it too.
+  const seen = [entry && entry.lastOpen, job.feedSeen].filter(Boolean).sort().pop();
+  if (seen) return addDays(seen, CONFIRMED_GRACE_DAYS);
   if (job.issueDate) return addDays(job.issueDate, UNCONFIRMED_DAYS);
   return "";
 }
@@ -505,8 +508,10 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
     .filter(({ parsed, clean }) => !parsed.jobs.length && applyLinkCount(clean) >= 3)
     .map(({ post }) => post.slug);
 
-  // Sourced jobs go first so a job keeps its page address if an issue lists it later.
-  const everyJob = uniqueJobs([...(await readSourcedJobs(root)), ...allJobs]);
+  // Sourced and feed jobs go first so a job keeps its page address if an issue lists it later.
+  const sourced = await readSourcedJobs(root);
+  const feedJobs = await readFeedJobs(root, { fetch: checkLinks, now });
+  const everyJob = uniqueJobs([...sourced, ...feedJobs, ...allJobs]);
   // The same title and employer can appear in two issues under different links.
   const slugs = new Set();
   for (const job of everyJob) {

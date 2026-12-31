@@ -722,7 +722,8 @@ function listingNumber(applyUrl) {
   // A path segment that is only a number is the posting. A Paycom portal code also holds long runs of digits.
   const own = String(applyUrl || "").split(/[?#]/)[0].match(/\/\d{5,}(?=\/|$)/g);
   if (own) return own[own.length - 1].slice(1);
-  const ids = String(applyUrl || "").match(/\d{5,}/g) || [];
+  // ADP's cid and ccId name the employer's career center, not the posting.
+  const ids = String(applyUrl || "").replace(/\b(?:cid|ccId)=[^&#]*/g, "").match(/\d{5,}/g) || [];
   return ids.sort((a, b) => b.length - a.length)[0] || "";
 }
 
