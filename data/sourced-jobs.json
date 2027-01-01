@@ -2299,6 +2299,66 @@
       "applyUrl": "https://epicflightacademy.com/careers/instructor-of-flight-instructors-job/",
       "slug": "flight-instructor-epic-flight-academy",
       "added": "2026-12-31T13:00:00.000Z"
+    },
+    {
+      "employer": "Baker Aviation",
+      "title": "Citation Type Rated X PIC",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "Type rating required"
+      ],
+      "operation": "Part 135",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "slug": "citation-type-rated-x-pic-baker-aviation-fort-worth-tx",
+      "added": "2026-12-31T23:00:00.000Z"
+    },
+    {
+      "employer": "Baker Aviation",
+      "title": "Challenger 300 PIC",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "Type rating required"
+      ],
+      "operation": "Part 135",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "slug": "challenger-300-pic-baker-aviation-fort-worth-tx",
+      "added": "2026-12-31T23:00:00.000Z"
+    },
+    {
+      "employer": "Baker Aviation",
+      "title": "Citation X Type Rated SIC",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "Type rating required"
+      ],
+      "operation": "Part 135",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "slug": "citation-x-type-rated-sic-baker-aviation-fort-worth-tx",
+      "added": "2026-12-31T23:00:00.000Z"
+    },
+    {
+      "employer": "Baker Aviation",
+      "title": "Challenger 300 Type Rated SIC",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "Type rating required"
+      ],
+      "operation": "Part 135",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "slug": "challenger-300-type-rated-sic-baker-aviation-fort-worth-tx",
+      "added": "2026-12-31T23:00:00.000Z"
     }
   ]
 }

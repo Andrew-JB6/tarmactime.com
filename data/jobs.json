@@ -1,8 +1,180 @@
 {
-  "generatedAt": "2026-12-31T06:37:53.331Z",
+  "generatedAt": "2027-01-01T00:24:16.198Z",
   "publicIssueCount": 19,
-  "postingCount": 171,
+  "postingCount": 174,
   "jobs": [
+    {
+      "title": "Citation Type Rated X PIC",
+      "employer": "Baker Aviation",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "Type rating required"
+      ],
+      "certs": [
+        "Type rating required"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T23:00:00.000Z",
+      "postedDate": "",
+      "slug": "citation-type-rated-x-pic-baker-aviation-fort-worth-tx",
+      "id": "citation-type-rated-x-pic-baker-aviation-fort-worth-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Challenger 300 PIC",
+      "employer": "Baker Aviation",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 TT",
+      "requirements": [
+        "3,000 TT",
+        "Type rating required"
+      ],
+      "certs": [
+        "Type rating required"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T23:00:00.000Z",
+      "postedDate": "",
+      "slug": "challenger-300-pic-baker-aviation-fort-worth-tx",
+      "id": "challenger-300-pic-baker-aviation-fort-worth-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Citation X Type Rated SIC",
+      "employer": "Baker Aviation",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "citation"
+      ],
+      "aircraftNames": [
+        "Citation"
+      ],
+      "aircraftModel": "Citation",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "Type rating required"
+      ],
+      "certs": [
+        "Type rating required"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T23:00:00.000Z",
+      "postedDate": "",
+      "slug": "citation-x-type-rated-sic-baker-aviation-fort-worth-tx",
+      "id": "citation-x-type-rated-sic-baker-aviation-fort-worth-tx",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Challenger 300 Type Rated SIC",
+      "employer": "Baker Aviation",
+      "location": "Fort Worth, TX",
+      "state": "TX",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "Part 135",
+      "aircraftFamilies": [
+        "challenger"
+      ],
+      "aircraftNames": [
+        "Challenger"
+      ],
+      "aircraftModel": "Challenger",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 TT",
+      "requirements": [
+        "1,500 TT",
+        "Type rating required"
+      ],
+      "certs": [
+        "Type rating required"
+      ],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.baker-aviation.com/",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2026-12-31T23:00:00.000Z",
+      "postedDate": "",
+      "slug": "challenger-300-type-rated-sic-baker-aviation-fort-worth-tx",
+      "id": "challenger-300-type-rated-sic-baker-aviation-fort-worth-tx",
+      "alsoListedIn": []
+    },
     {
       "title": "First Officer, Gulfstream G280",
       "employer": "Priester Aviation",
@@ -790,45 +962,6 @@
       "postedDate": "",
       "slug": "captain-citation-m2-skyshare-ogden-ut",
       "id": "captain-citation-m2-skyshare-ogden-ut",
-      "alsoListedIn": []
-    },
-    {
-      "title": "First Officer (home-based)",
-      "employer": "Flexjet",
-      "location": "",
-      "state": "",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [],
-      "aircraftNames": [],
-      "aircraftModel": "",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 3000,
-      "hoursText": "3,000 TT",
-      "requirements": [
-        "3,000 TT",
-        "ATP written complete"
-      ],
-      "certs": [
-        "ATP written complete"
-      ],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://careers.flexjet.com/us/en/job/1286/First-Officer-United-States",
-      "applyLabel": "Sourced",
-      "issueId": "sourced",
-      "issueSlug": "",
-      "issueTitle": "",
-      "issueDate": "2026-12-31T06:00:00.000Z",
-      "postedDate": "",
-      "slug": "first-officer-home-based-flexjet",
-      "id": "first-officer-home-based-flexjet",
       "alsoListedIn": []
     },
     {

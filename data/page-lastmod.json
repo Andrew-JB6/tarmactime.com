@@ -1,10 +1,10 @@
 {
   "https://tarmactime.com/": {
-    "hash": "ea6578ee664f554c1750b277725c313ba30294cee72a409dd6a95a56182e7ebc",
+    "hash": "c9d523d8a41e958d2cf6bd858e1552cb78ff964a77c3311ff939ac6789f4f099",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/": {
-    "hash": "a32d8e35d142b55a8493152b459ac4ffc8c8e2d3d453e020a9efe42a072cbbae",
+    "hash": "31ee7854fa504f9d77080a6c1b15141973f1e1dc1631bad0035359af6a8cfe6a",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/": {
@@ -16,11 +16,11 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/middle-time/": {
-    "hash": "36cb1dca66bf716a8ff9b59162fc2394b5d9c589cd58bd3960a04a14cd863a4f",
+    "hash": "17b7ec6f9e2d3444c4685223694f0ee428426085655236538acdeb5041867547",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/time-bands/high-time/": {
-    "hash": "133bc71e4f4b32e908cc2bdc10303814d77279490ae7ed62917038e24dd28333",
+    "hash": "1f4e1ab348467ad3af4b33e80e92bf71bc4300c47301b60670f77bd8dffc2da4",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/resources/low-time-business-aviation/": {
@@ -32,36 +32,52 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/part-135/": {
-    "hash": "fc039cb6fe72281dfe14602a00f2ec8ca2a66fa316279844068295716085a6a2",
+    "hash": "d817ffa2645bd214c8ec21c887dc1e88e0152552c25680a245e4336029da12dd",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/citation-type-rated-x-pic-baker-aviation-fort-worth-tx/": {
+    "hash": "6ac8f3977ee56888ba144098dc7d12df0f21b383aef76bb3d92a984cf46f9325",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/challenger-300-pic-baker-aviation-fort-worth-tx/": {
+    "hash": "1588337b4267e8e9a76914577a5105e0ca37966106d753f9acf55d9e04145b41",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/citation-x-type-rated-sic-baker-aviation-fort-worth-tx/": {
+    "hash": "0d96187e2df6e328c6b0554e4cc4ded91300739e3e0231c9ae55868a2586c434",
+    "lastmod": "2026-12-31"
+  },
+  "https://tarmactime.com/jobs/challenger-300-type-rated-sic-baker-aviation-fort-worth-tx/": {
+    "hash": "6e203f4897fc0ac7a3af86c6b1410b556b71d48da5e66f822f6be78644dfb639",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/first-officer-gulfstream-g280-priester-aviation-sheboygan-wi/": {
-    "hash": "6203a19ac4a7f89619b2906a33e1e469ef792968d2f0c08eaffde47b1bd3e9d0",
-    "lastmod": "2026-12-31"
+    "hash": "a22b4fc851202e015a2762f603aafbc32b41838e6e1390f66151dd6906e0b9ad",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-embraer-legacy-600-contour-aviation-smyrna-tn/": {
-    "hash": "606efe4585da515cecd40058c6b6c25073673aa675ac8d5a72f4246272c2a660",
-    "lastmod": "2026-12-31"
+    "hash": "e72f9e21c0d82d1103d8275822c845fbddf830e8435c626f2aa34fbad945e267",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-caravan-seaplane-flyexclusive-miami-fl/": {
-    "hash": "233f41ffa15dc2a1b966dd90f122bab305c5d9299d18e667cf8f3e68203e7a13",
-    "lastmod": "2026-12-31"
+    "hash": "c3db1f2fa311c3b108a542d2660d9c5af7f7781ed59a3883719406c3ce2a022e",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-citation-xls-jet-linx-tulsa-ok/": {
-    "hash": "df9876d073704df8960c318011f912e52899cbcdfbe65003807a00f2db07f451",
-    "lastmod": "2026-12-31"
+    "hash": "c57001b08ea69a46edad5b59cf379b8eb6f579d5507a733126300a20adb3d623",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-south-and-south-central-gateways-netjets-south-and-south-central-u-s-gateway/": {
-    "hash": "d7b63ef34bd9ef409277e2f3bfcee734c27180c3895b84e0df55470b754e4cbd",
-    "lastmod": "2026-12-31"
+    "hash": "19650d24d4d92ba650027c9ef5b341f922dca8a03b81b5dcced1d9c73bd56f6a",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/contract-pilot-gulfstream-giv-sta-jets-costa-mesa-ca/": {
-    "hash": "374cad00af13ba4ee7de4a0d40d1ac174a3e5f6b42a1f0b04e289d5eb6bca189",
-    "lastmod": "2026-12-31"
+    "hash": "88c9f422092a24bce8fe1358639bfddfd4a1edc0e2258b33827588d71fe0f6cb",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga/": {
-    "hash": "27315e2a638914408422a4f660eaa318a7f8c293de3def519bd0a28f0e731c8d",
-    "lastmod": "2026-12-31"
+    "hash": "ec92433f32fac928eb332e67bae3f84fa73b19b32f903c7d9109fb2b7164615e",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-challenger-350-3500-home-based-bond/": {
     "hash": "0dc75a8b634d8915fbaa776510111ba541396d4b2cb15c494db7f24eaca6766c",
@@ -76,100 +92,96 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/first-officer-citation-xls-flyadvanced-new-castle-de/": {
-    "hash": "9d8f4ac37a96f3a48500cf564a72517e91193d008ba5079b57ee8d245e55dd56",
-    "lastmod": "2026-12-31"
+    "hash": "0df3641eff3fd8b63a25c2c52aef6e8ea8165fbaefa5c6a98339148df219a9f8",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx/": {
-    "hash": "a4441a526977e705b85fd42fc9a3e04247820893ea3353c78390e0412139daff",
-    "lastmod": "2026-12-31"
+    "hash": "be834b823f7495863c6621e326cf4e9eed8cf94e29201316daa7575b3dc3ef10",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-las-vegas-based-thrive-aviation-las-vegas-nv/": {
-    "hash": "c26c42e05d24a88d9b9a55599fab5a2ff4d324b1c4a1d03438402ee2b7d5b465",
-    "lastmod": "2026-12-31"
+    "hash": "2bd91dd064f294db9051b93033ba089c11108a55e9a724d8d9c265bdb30e6a5f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-learjet-60xr-northeastern-aviation-corp-odessa-tx/": {
     "hash": "0be4759c4e6c28a4a0bd6750539777ca3511b0d01c94d131706eae7a12abc23a",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/captain-phenom-300-jet-aviation-teterboro-nj/": {
-    "hash": "274cdf1e66d278528a736dabc83bbdcdaec506d9249ddcc581715d8c93cd3094",
-    "lastmod": "2026-12-31"
+    "hash": "066820379499f02f133911b55570434c075ad48b2e71043c1f165981d74ae9c8",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-pilot-challenger-300-home-based-western-u-s-advanced-air-hawthorne-ca/": {
-    "hash": "0c3b03c9aef10c4365eb3ad37f4103282a5b86ec2630d96796cea0d68301cc85",
-    "lastmod": "2026-12-31"
+    "hash": "bc5cf96036226740ed8b15930f03857e7a9ed53aff6be5eb01b2c9632be07b9a",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-learjet-45-bkl-aery-aviation-cleveland-oh/": {
     "hash": "a6cea0e08901dafcb3c4052df093ee65bb50f41644de97cc53c72ab0e62f828b",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-naples-jet-center-naples-fl/": {
-    "hash": "2d7fe36908325822fa9eed518156c00d22c2b7c78aff37b1209a02b19f5474bb",
-    "lastmod": "2026-12-31"
+    "hash": "113d2440128a075a58544938ec9ad2834973d61a173b2f1d5413ca9b3a3e289f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-citation-m2-skyshare-ogden-ut/": {
-    "hash": "8214d19edbe8cf7412e39d01d56b3ff52b8e2f2b8a4114d11b27058b82ea576e",
-    "lastmod": "2026-12-31"
-  },
-  "https://tarmactime.com/jobs/first-officer-home-based-flexjet/": {
-    "hash": "e1225a2396fced4d5177ce62d141271cd39b00f55dddd2517e311d2f2af30cb8",
-    "lastmod": "2026-12-31"
+    "hash": "c2e6c9837b4b6774acc82f03ce13164f5c51f50ff57e40ba8e40aed90bf671c5",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-challenger-605-aci-jet-san-luis-obispo-ca/": {
-    "hash": "b8c5e583cdcc53054a86cc453cb65c8839fd296e0eeb11c0abf8aecc7af23dc2",
-    "lastmod": "2026-12-31"
+    "hash": "c193d4c86155d529f1bfb4820b642e28e672cd138ab09f73b17f79c5307b47ef",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-citation-bravo-flyusa-tampa-fl/": {
-    "hash": "dafeaa1a979475fcaafc24699b2ad32ac3c7d29ec6b5d441a299b129b99a6ba2",
-    "lastmod": "2026-12-31"
+    "hash": "d6e642270128c6c4a47bb64768b99cb65b926c0aed932068e903026e257cdda2",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-boeing-business-jet-silver-air-van-nuys-ca/": {
     "hash": "f605fedab54e755815e2541af55c38104336ea2ffea8544071bd291b314414e1",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/captain-global-7500-managed-airshare-teterboro-nj/": {
-    "hash": "56cd7b785ae1e6ca5cdcf52e60906d061ba4e347695e9365d50667246e55c350",
-    "lastmod": "2026-12-31"
+    "hash": "22a1a54fa89e0a1ae77cb0bda0211646e0efc19de0d4902eb1dd4171f0b0c4a8",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi/": {
-    "hash": "d66528486acf7eabfd03136152f83403df2a3c412096c4e5be993ec9116cce6a",
-    "lastmod": "2026-12-31"
+    "hash": "d419b50b5c5bfeb01dc26bb625eca1736e009ebb2c94021ac734aacabd047ff3",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-king-air-350-triton-airways-llc-lexington-ky/": {
-    "hash": "7fa8f7872b97417cd1045ebc07edbf249af5497777f58eabeb3f6a016272a43e",
-    "lastmod": "2026-12-31"
+    "hash": "8962bdf2f78b8fd44ca3fb267a8db835a1b2b19bc943f59c60d0bc126f96465b",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/assistant-chief-pilot-northeast-tradewind-aviation-west-harrison-ny/": {
-    "hash": "9ef878391cb2b7684dad4d7f66ef0eb1252de6800f4877dda3f9a7c07e9fbaf8",
-    "lastmod": "2026-12-31"
+    "hash": "89e9a966fb1038f99de735c907b05104389a5ac72a64f259de5e4d972f654a3e",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/international-captain-gulfstream-g650er-hp-inc-palo-alto-ca/": {
-    "hash": "5c3406655d195945e4feadca3b96fd96c9fea65ffce923a5ff2d454828fc8157",
+    "hash": "5a11818e6d6c9521f18c5be7056e9918618735bb235fb1903a54a50398d6a543",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca/": {
-    "hash": "2deae6d9b9bd84081eadb347baf2b54e061619103174e39f0d4ff9787f58b821",
-    "lastmod": "2026-12-31"
+    "hash": "fd4df2eaf17201e3d4ba617e3922f74b651d6e1b0d9b1a08a4ad97bd305d161e",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/fixed-wing-air-ambulance-pilot-king-air-200-priester-aviation-durango-co/": {
-    "hash": "35041c93e7dd13b91f98e10c8fc0a7104df847fb78a036e0316f69f788e90b2a",
-    "lastmod": "2026-12-31"
+    "hash": "41c79a9eecf8183df64755daa3f9756619e42674eb73ba2313b7c5da2411f7ac",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-hondajet-managed-flyexclusive-atlanta-ga/": {
-    "hash": "9914c9c336ef7232ed6cb51aa3a8bc1144f6d9f0014b004afe7ab4908b6e27b8",
-    "lastmod": "2026-12-31"
+    "hash": "6ac4a3ea47ef46e3e0c021248d83ae9731de1e4b40423d06491b9e2d19cfe13a",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-citation-xls-jet-linx-omaha-ne/": {
-    "hash": "a91d0307efb89c9899f1eeedfc00471ae2a6b9cbec12cdabb1a4ff2cfde0fd67",
-    "lastmod": "2026-12-31"
+    "hash": "7116e082012a28ab766a8d3c54c779ce269305c0b4f19caf741b2b18309cf66d",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-east-midwest-central-and-west-gateways-netjets-east-midwest-central-and-west/": {
-    "hash": "3ef715a159cca256f34deb44ffc742d5f09e5e175e036a7bd3aa1b4a13fd9ed6",
-    "lastmod": "2026-12-31"
+    "hash": "de982749f632256356539fb4abfa005990228d4e36a554fa6acd258d46c80484",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-citation-x-sta-jets-costa-mesa-ca/": {
-    "hash": "cea30ba0712c03ab8d03d6dc175d65be997d53219b459841fe9f3104f5c046c3",
-    "lastmod": "2026-12-31"
+    "hash": "5e9a76c737e03b14c9d8e613751cd400e957ce017ef3de55b458dfb7bb1f26e2",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-challenger-300-flightworks-inc-smyrna-tn/": {
     "hash": "4b3ad40f2ca8b06aa8767ec55063d74f74bba8ebd26a3e9a71dab214f92fc179",
@@ -188,64 +200,64 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/captain-citation-xls-flyadvanced-new-castle-de/": {
-    "hash": "d8e90def38e6a974a6b620cb561fb83f2d63c19fac41eab928021a52443d7564",
-    "lastmod": "2026-12-31"
+    "hash": "5e5bf73383a610f5cd4bfa703d02e4e3f325867b1c6f14568e6894743cbde905",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi/": {
-    "hash": "c91a6c7bd38a3448c73fbdd4236ba7c8c44651ad5142b978e2bc573c480c0e40",
-    "lastmod": "2026-12-31"
+    "hash": "385b7ebf904830c11eddb3e21b97d6b691457a1508aaf628f3fbaec755c489f2",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g450-thrive-aviation-henderson-nv/": {
-    "hash": "8229be8866bea188934088a7e4e926046c5c72aa55a0449b9f16e11fa9dd59b6",
-    "lastmod": "2026-12-31"
+    "hash": "78d03fdec15aa9917fbc4edce79ee31bdc28b3d8840f57fb40d86f9d42c6dcc1",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-challenger-605-650-northeastern-aviation-corp-teterboro-nj/": {
     "hash": "79093aa35046ae5a6c7da8c133a12c1f334070ea9328028250934f9f398fec0b",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx/": {
-    "hash": "d2c0109c3a5c0c7c1d6a509c32d1594da0e35fdca288e3c6e32fa70fb34a2d62",
-    "lastmod": "2026-12-31"
+    "hash": "fdcbc07e42e7321009c9f67df25ba77566dc9f85abd677e322d033b307483b75",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-pilot-challenger-300-advanced-air-hawthorne-ca/": {
-    "hash": "300f8a41a722a92f0d9c6adaf50fdc7c1c9620daa4e479ab761527e8bc6231ff",
-    "lastmod": "2026-12-31"
+    "hash": "4ba9d60b22bc69759b9c23267f872291236bb660b9d948358c0c235e441e259a",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-aery-aviation-fort-lauderdale-fl/": {
     "hash": "a95b5c8f549d93844d41a2ea12936519a61509a9d214a4108aa1c5d31adcdccf",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/aircraft-and-crew-manager-and-pilot-in-command-challenger-605-aci-jet-san-luis-obispo-ca/": {
-    "hash": "26846801d3183aeba2a05aa1bacd848ab143d0e8aa6488d38e5a5ea8fd44df31",
-    "lastmod": "2026-12-31"
+    "hash": "237d522cf7aac814db2098c90b5db0f1ac8f8db28afe1b8489bfa451eb2a28db",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-boeing-business-jet-silver-air-van-nuys-ca/": {
     "hash": "d405059062784f8e25896082235c50572e53939739eb229628d95e9fd9cd7f94",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-falcon-900b-managed-airshare-kansas-city-mo/": {
-    "hash": "f2308ba8f6f51824f4aedf7b4d8cd24fdec28f3508736022050d1c06c10c77a9",
-    "lastmod": "2026-12-31"
+    "hash": "a59f899293ba0de16da3766a6758576c5ba271b663391213ca976eb56b35f191",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi/": {
-    "hash": "adabfa5922ed2110f2cf68867477b5f3fc05a00b5500a2c58e436a434275238f",
-    "lastmod": "2026-12-31"
+    "hash": "0099437232d8a5b338fa16f09caafa5705a7d6116d284483783b3a692695ed4b",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-pc-24-priester-aviation-englewood-co/": {
-    "hash": "126709e6e5073ca096dbe007c09a0c51fd3a04be3f38cfea880adb0f629b5415",
-    "lastmod": "2026-12-31"
+    "hash": "090fdceefe7ac7959cad13b6c6923fc303cb5bdcf0179f01a80ceaed85ab93e5",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-hondajet-managed-flyexclusive-atlanta-ga/": {
-    "hash": "18fb6a790621b0468d15e4a28dd85d818f3b78c680424e39fab0b981ec3f8ed1",
-    "lastmod": "2026-12-31"
+    "hash": "5c293c7d5b68c0a49b791ba15d4e2ef81a35a22dbe146dee32d9c3a90ea3fc6e",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-global-5000-jet-linx-miami-fl/": {
-    "hash": "8cccd0661d94569a47427309823af0ccb71d8416b6544a73e6546f2a5f0c8230",
-    "lastmod": "2026-12-31"
+    "hash": "d2f1a4e1ac75b09ca89d3d9f804790eddf6555bf655d9abe1d06b59b22f2b2ab",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-citation-xl-sta-jets-englewood-co/": {
-    "hash": "46918f0ae9d00ea90f5004b70290bd224f46c06e833f1ed9f42b64fb29256d5b",
-    "lastmod": "2026-12-31"
+    "hash": "dbe6bb71c6ebc3504f2da671a9792da0285af1bbc9d071b4726b39bffbc0b61f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga/": {
     "hash": "896a6b108e8e743501bf4fdc7a8488b11b8736b5486458e9c82d65cfe326ed17",
@@ -256,36 +268,36 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/captain-citation-mustang-flyadvanced-new-castle-de/": {
-    "hash": "a3c20b861bf9b84f1aaddd957d47f67e8b3f50f738ee7ab3bbddb3a341c3768c",
-    "lastmod": "2026-12-31"
+    "hash": "a39a7712b104a6adf7e1deedcd24f18c6fa6322393fa4e1753be614922aed7f2",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b/": {
-    "hash": "faeead1a6286bf6c459e26cf3a2bc395089284c114f5adb76dd95e4899687d67",
-    "lastmod": "2026-12-31"
+    "hash": "2c20d032c41eb848cfc03b0ebacbd72f31967c769d0dbab86772ee02d5211c4c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx/": {
-    "hash": "b2f72bdef221342aa2256f34f00fac825bf3ccca2d4dfb1d377f61130249a91c",
-    "lastmod": "2026-12-31"
+    "hash": "e1cfc20e84b40ef4a707cb1ec7769dc10eaedfb28fc5f0ecceec28002542004d",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-pilot-challenger-300-advanced-air-crescent-city-ca/": {
-    "hash": "831dc21bf684f4719a99d13f1f50cb6f1511d1971a018160b12ddb847b11171e",
-    "lastmod": "2026-12-31"
+    "hash": "88834c83cb563c56722e1124dc58380a30e946ea9f4e948e0fcf66ff1fc1b078",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-global-6000-silver-air-addison-tx/": {
-    "hash": "ee603ae0d6532e53f418590e8dc599dc91d57add728660f4f08cb5442a9bdbc6",
-    "lastmod": "2026-12-31"
+    "hash": "4442338008fce2b4e77c63e554e7fae3fae5c9976759df02c44e662f2058967b",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-falcon-900ex-easy-managed-airshare-shelton-ct/": {
-    "hash": "fc6fe798d591b78ec742622262f2af01c82c213187bac198c4a063245fdf729d",
-    "lastmod": "2026-12-31"
+    "hash": "8938da86a53394e657c634953afc7cb1271700081a8ebf3ce1c12841c031305b",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g200-priester-aviation-kenosha-wi/": {
-    "hash": "8f60bea99b6737843b99919d9c758b2a1605ff7a5a79189ad7c40534f61de304",
-    "lastmod": "2026-12-31"
+    "hash": "5b32d8ff86b0e50c03131a0e27c179fdb88af5251569da989fdfda358791fbc2",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-citation-xls-flyexclusive/": {
-    "hash": "ef573f7fdc4e9107c4b07ee7013a9ae7f95c74b15bfc885b841732af353415de",
-    "lastmod": "2026-12-31"
+    "hash": "bde505d0b64dd6eaf7e9316721d29e95dfd05843fb58bbf3cff9747d5446a1e8",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-xls-xls-floater-commutable-jet-linx/": {
     "hash": "905233c5e98c8c13b3db924ff1720d259bc51839d0c67b9a24a3fe24fc937410",
@@ -304,32 +316,32 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx/": {
-    "hash": "e51fdadf74b320eb6de3465b68d70f60c791a99fc83d8d49aba1ccbf05e95410",
-    "lastmod": "2026-12-31"
+    "hash": "7ab2cc9a7bac60e5a2f94701eb34f0b039b7812ee073fe43e368ba2250d878e1",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation/": {
     "hash": "402168dc3e83cbb254984d03889d30eec1603e8d28b6c35f68f437792b948181",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/lead-captain-global-6000-silver-air-addison-tx/": {
-    "hash": "08b29fe40d99ff57057247fd01ff8b34ce5db614be9366f5808df1d531387dd1",
-    "lastmod": "2026-12-31"
+    "hash": "7654d3d05139f72aade9dc849450787de1fe8a1a34e5f765ba6aa0ef60166fce",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-hawker-900xp-managed-airshare-frederick-md/": {
-    "hash": "0d7737ddc6e758d6c0a91c88b8a098ba450fc2ee0e5d7e21e2d196139652e73f",
-    "lastmod": "2026-12-31"
+    "hash": "67aa4d982dc51a097a6e25176638f9959a6faf72b16fd46d603155fef7b1fdc1",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g280-priester-aviation-wheeling-il/": {
-    "hash": "71c4e28cee76716b5a535370e3fc2e042912c765847a0cbbe4f313537a1db23e",
-    "lastmod": "2026-12-31"
+    "hash": "e3c0bf6b1eb2f61f4712cb93cd0122f51eef1159a4b54071015bc13d29837f50",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-hondajet-flyexclusive/": {
-    "hash": "59299478dbec688b424be844f7c4192fa71a6fe4cf212b16912a752417c43c3e",
-    "lastmod": "2026-12-31"
+    "hash": "75e0ebc498797489d622166488874b0cc91c7fd90daa0a7d5706cfd8452a9d63",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne/": {
-    "hash": "9393f9254258d4eacce0bfc546e328c3e3cf708b12052feaca5591127ea65ce1",
-    "lastmod": "2026-12-31"
+    "hash": "7493526662fc7853a1bba54c32217cb8b782a237f2e264c8ce27da76277b70e9",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-gulfstream-giv-home-based-sta-jets/": {
     "hash": "c7e13c3d5416677fa6b1f2d8b4bc76e1fd04c747fc47c6c123955474044e1fb1",
@@ -340,236 +352,236 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-challenger-350-executive-jet-management-dallas-tx/": {
-    "hash": "94f5abc96e78a3461a0c96e235dc46d56c5a73e485cea491ca2307133c3e4eb2",
-    "lastmod": "2026-12-31"
+    "hash": "6fa55fa14e82ff80f3453f63ec42c0c9915a93b0e44c56925e8af83051c34d80",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation/": {
     "hash": "f55e3e796ef3922964f283b6c1b27227735983fed657dcdc22b9e6057bf085af",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/captain-challenger-350-silver-air-van-nuys-ca/": {
-    "hash": "16a9a5cca7c25e76e4fa477b358d269b326823995b4ee7794c3958b8e2c6d816",
-    "lastmod": "2026-12-31"
+    "hash": "1c1598f17bc38abd25d3077c9a9dae4b59f607f508544cb5536ff893cf7143d2",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g450-priester-aviation-oklahoma-city-ok/": {
-    "hash": "c4a2d83478a9146fd942bad801112c5553f411f3333cb0da67bc36b48343dfad",
-    "lastmod": "2026-12-31"
+    "hash": "88c6d17900c59a30ce59ffe2d0aa9c481a9b833674e072b0531912e49e0c0b3e",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-citation-cj-flyexclusive/": {
-    "hash": "f1e88abbbf430b7c6a2b90035581ee6e0e253f02b22f11bf07d3c161c5e8f64b",
-    "lastmod": "2026-12-31"
+    "hash": "8220dde5d8ed8219219785b6c4358671ac111520109962bd0994f0f658c62c36",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-xl-jet-linx-houston-tx/": {
-    "hash": "0dabb372abd9ecd8ea3bd4fd63703ffb3ab2617504789570cdf168fba204dc5a",
-    "lastmod": "2026-12-31"
+    "hash": "42570b5c26d8793b40691211cbde492f0619a400a38d098bce500b21ef9a7523",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-hawker-800xp-sta-jets-costa-mesa-ca/": {
-    "hash": "280b374da743969516a837768bb1c174a924b75ae39c152e602a272c37de134a",
-    "lastmod": "2026-12-31"
+    "hash": "4f3ab170b0bba757df8e83686caf38f3fb45d0fd682d470ffd85c7d62b1b1e61",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-global-8000-home-based-bond/": {
     "hash": "603a2c454262ec568e7619fb66ea40750a3fc9bd9defedfdc1eec580b52bb034",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv/": {
-    "hash": "e678de461c776e8e449a4e5948c863ae9a45945495a3da8fe4e788d5cfad4510",
-    "lastmod": "2026-12-31"
+    "hash": "1ea1e86a341e85ae989d88966a29bc04133d0e88ce7a4bd4a2fce535daa55666",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g500-jet-aviation-burbank-ca/": {
-    "hash": "22d1eabb1cc4950c66d838dfe462eccf01eaee7b26d591a0a0132484c49202dc",
-    "lastmod": "2026-12-31"
+    "hash": "81c28a974da0876a333024e8063ca7b7c55943cd758fce97d5e8bd9e624af7fd",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-giv-silver-air-teterboro-nj/": {
-    "hash": "fdbe93fef8fd89f83bb8b0f5adcaddc8b892e56c9473ebe7e47c6593adcf84a9",
-    "lastmod": "2026-12-31"
+    "hash": "a1c177873791835b557862348a42c6871f12b935b21f4ca75a58da892a58a4b0",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-bombardier-global-xrs-priester-aviation-dallas-tx/": {
-    "hash": "b1bfdd4093848a1f96897f46b97c22f492618667e4aca320167bf086492dec19",
-    "lastmod": "2026-12-31"
+    "hash": "b709b18e4970a268064c638a163ef57067e34c3c85f8c1463d28336187e86e34",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-floater-8-6-schedule-commutable-jet-linx/": {
     "hash": "5dc872842247b7611fd61a500fe526c6a3f7a161f28ad6d6c174faf15e6c9229",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/second-in-command-hawker-international-jet-sta-jets-scottsdale-az/": {
-    "hash": "a85e0a7c34838c11e16e2f53ff28f6abf390f73d8054524d0c26992b5206695b",
-    "lastmod": "2026-12-31"
+    "hash": "0d42b46dad216f129431a8f4b95700e26635b348187d79672c2da36889a602ce",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-falcon-900ex-easy-executive-jet-management-austin-tx/": {
-    "hash": "6787d6843322afb3bfe404897e28091db5a37a124c68f8993a1d9bb6c9be5f00",
-    "lastmod": "2026-12-31"
+    "hash": "756177a07382cab5dca2dd7d149928391e38987f949e2d09352f1f6bd5c10032",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-gulfstream-g500-jet-aviation-burbank-ca/": {
-    "hash": "8ed3cba2663e332dc32287ed0a34dcabcd27d4aadf403af8bad4c5f138978228",
-    "lastmod": "2026-12-31"
+    "hash": "c8e2bc3f2fcefad9780a3c1613b70b1aa57187bcbf335171d0f3cdb7f20852c7",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-embraer-praetor-500-priester-aviation-wheeling-il/": {
-    "hash": "fe311959bbe6138b8f4329a75ff43574f3bdaa02bbea0f6f55e3e650041ec5a2",
-    "lastmod": "2026-12-31"
+    "hash": "f2f3059c58653e658941fe5c4ee6ae8ef21ef90c8613f8e7fedbe0da2c9f16ba",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-floater-commutable-jet-linx/": {
     "hash": "686d86f2f40efd091dacc1d2365b6de16a4b326700ba20c278113e5235946779",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-xl-sta-jets-englewood-co/": {
-    "hash": "98bb410cdff69a9d4c1cf6af5d371c8fc11477ca8510dc95f4318757574577d9",
-    "lastmod": "2026-12-31"
+    "hash": "396e06207aa57459cdcd1d502cb3c5ac91afa9a4f611340558def5456a2fc1e0",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl/": {
-    "hash": "cfbb1484515bf527034baf76f26b2b9971579c9d0a7189955419b982417b4977",
-    "lastmod": "2026-12-31"
+    "hash": "3695e3ddbd0e92ea3a31d2fffa518d083e2de645b1759100a20ef923e2c4e4a1",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-challenger-604-jet-aviation-trenton-nj/": {
-    "hash": "8ab7ebb45c0a1310963aae4ac7a8b9ea553d344db1c8e6a74c8268c8986df7a6",
-    "lastmod": "2026-12-31"
+    "hash": "903b1ff0bed4b278e0d1e43427eeef402200b8585a62490dad47f41575905e5f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-floater-15-13-schedule-commutable-jet-linx/": {
     "hash": "e6d3f882a53579c650f5eed4df8fd6aac726178b165067a7d4f199ed4d6dfbeb",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-citation-x-sta-jets-costa-mesa-ca/": {
-    "hash": "529e221a3e7aacf6342cc07b2ab1bc8b48ab5de40f4dc15092e870b31e9d15d3",
-    "lastmod": "2026-12-31"
+    "hash": "3774250b3b760a7ad3950843ca75967fa6dc30237c04f460e2586f6a174fcc3c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl/": {
-    "hash": "0b8f534add656a96cbc034be920d38fc3454e630d7fa805081fe11237e336f30",
-    "lastmod": "2026-12-31"
+    "hash": "9b43e0763994d5a20dddbd6d2e40d0f2e5c9c6d30317c962b8efe2e5843f61d2",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g650er-jet-aviation-addison-tx/": {
-    "hash": "74a6152c6b7a7c70d13a8a1f26f830bf272034f5903d7a0399cc2d78c81c0671",
-    "lastmod": "2026-12-31"
+    "hash": "965080f9cc5ddc3ca9d90f39b6089fa2c2e03ef1bf29d249bd7bde8442d7b3e6",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-san-antonio-tx/": {
-    "hash": "bd034ddad484bdc811aed913d53082803b20dc571804cb11b6f41b64db3b630c",
-    "lastmod": "2026-12-31"
+    "hash": "245dc2be4438ef2fa505eb91165fac20dd6088de70b1ede3c0bc669bcfb6fa4f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-giv-sta-jets-teterboro-nj/": {
-    "hash": "5344718b88bac433b84bc967598cae6a48521de4e908acca6973b5f9f419c6d5",
-    "lastmod": "2026-12-31"
+    "hash": "d868b7fb4b4ee2263be01a08e5f9f53b4068d7ada0613a5aa82a2eef8dce5e5d",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct/": {
-    "hash": "4c50137707c488ecb59544b3a42e178ec344e45476ede422aa6ccdbcab2e7179",
-    "lastmod": "2026-12-31"
+    "hash": "8160487144f7788bb40bb20c8515373eba19ac940e69378e0fa24004ccba81c9",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-global-6000-jet-aviation-opa-locka-fl/": {
-    "hash": "b8c285958b3987991cec6856f96179b6b19bb02c1fb91d61ecc631303be14bbc",
-    "lastmod": "2026-12-31"
+    "hash": "424ba41ec7eb2d9a0ccfa0d944a9ac8f37d2268029f6e6d2bc8f8d1b67c0b9d4",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-dallas-tx/": {
-    "hash": "45bcf0360b987396771f8db97a830120dbe26b91ad806a84058bd52737736443",
-    "lastmod": "2026-12-31"
+    "hash": "9cb8c913a979c20b774dddfb12dde64b9c1e0a1d11ccafac691708903270fdaa",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-giv-20-10-schedule-sta-jets-teterboro-nj/": {
-    "hash": "20eefca2bf5d6da235b9b9492665b96272f2a624a470902c40d95c80a6ab78f9",
-    "lastmod": "2026-12-31"
+    "hash": "ef6a9fec0073ff56d9b68fe4cd7dd27b72dc336a2c1b841216ef4373dbcf31ae",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-global-7500-executive-jet-management-teterboro-nj/": {
-    "hash": "51354c5ac8ed1be7eab8ee8ff1c5308ca3e4b066561c7aedf93935ef76d5249e",
-    "lastmod": "2026-12-31"
+    "hash": "cd6470708526b63935172b13d524bea045f537cbb226f46fc47f83965cac6012",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-global-6000-jet-aviation-trenton-nj/": {
-    "hash": "3ddeb0eb0797b9f9d6ac5badf5a205ac91f587202a2d0660f2ec89b969847440",
-    "lastmod": "2026-12-31"
+    "hash": "ff159ecfdf950d968e19dac290bfb8a303a471c51f1a1716f8d716aa335341b3",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-houston-tx/": {
-    "hash": "61b50fc913ac78947bbdace2f30f9b6c7bfd2b4726b432fe51ccc35f2087b404",
-    "lastmod": "2026-12-31"
+    "hash": "ef5f83a33f53f320f3c684aa0090908d902f6ce3e3c57887f6afc6f152330f5c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-hawker-international-jet-sta-jets-scottsdale-az/": {
-    "hash": "2ea4b0931f2fee755c2b89ae722f75a5e013c6af6e5ea36acb73e58464ca3ea1",
-    "lastmod": "2026-12-31"
+    "hash": "60429dd66e5e350b5f5209373d6e7f0b860af411cd3df45196b2a5d2251dabb0",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct/": {
-    "hash": "e2ccf0a557e90e127dec31bb1dcdf335b47699355a2124ee0e9c295c01c2dce9",
-    "lastmod": "2026-12-31"
+    "hash": "fa934940767a98df19a433d4d68ded0c2dffc144fa12c5d3076433344454c4b4",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g550-jet-aviation-farmingdale-ny/": {
-    "hash": "b79dc0fc6cf1175ceaacd8b25652edacb2c18c766bb3486a4455a3e962d5e4ce",
-    "lastmod": "2026-12-31"
+    "hash": "f967e7c71aa62057e4f8a087f882506624ad751cd9e35930dbc5cb5c1adc1417",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-austin-tx/": {
-    "hash": "b6ea11f0917f7b38de27ac542bab03d2852bc65536c0994fa3c5d490d360e397",
-    "lastmod": "2026-12-31"
+    "hash": "67036fa095106973d43699f957b3a3dc8ca78c552bb695e47645f5883fc6d514",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il/": {
-    "hash": "e16b783895465ae08a4111a16efdc915af860a6ad394ac7c91bef1846c893b93",
-    "lastmod": "2026-12-31"
+    "hash": "cb21dde2e9555e8226a537add8c519ecf0e4e027d81c9f08afc7d3523a235c93",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-gulfstream-g5-jet-aviation-waterford-mi/": {
-    "hash": "aa93c9304e975e926931d0addf9c69162aa351aeec1e643e14e761f30bee8e3e",
-    "lastmod": "2026-12-31"
+    "hash": "a878501e2b11149b82ac6b6193855915d3e50556b89ff0eca672312365803037",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co/": {
-    "hash": "7b660138c7c0093590ab6501b4e7dc43ff001f4cd742c6269c05c22caabcee66",
-    "lastmod": "2026-12-31"
+    "hash": "8a0977e76f440ed4f45b0903043560b6dff5f6101619129dbb63d648652d2afe",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g600-jet-aviation-middletown-pa/": {
-    "hash": "d4d1f197a6c2a6225e05bddf3b0aaa105f922f904b9248327291c92e20bad878",
-    "lastmod": "2026-12-31"
+    "hash": "9317599ba760a7ea6a322e0ff868348b95346ed15feda9d1adc2740986f21514",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-global-6500-executive-jet-management-hayward-ca/": {
-    "hash": "721610fc48ea248d2f572387c06c8c22475fee59a9a585689f045b26e3fb29e8",
-    "lastmod": "2026-12-31"
+    "hash": "cf036470fa670501b3a1b1791b516c7f82cf1127116cd4d66e1f63da5ca6793f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g500-jet-aviation-dallas-tx/": {
-    "hash": "79b76ea23c8bb85040ca026320641c6c383db324496ee9c209fa2d365557fe57",
-    "lastmod": "2026-12-31"
+    "hash": "3912d4b044d4db38a41c69951e6e1d00972d12cda41696a352101761e1e92a65",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma/": {
-    "hash": "10c01077814b6ab9f871e4c5b4019ef0a16373422ab84d610fff9ea99fc649f9",
-    "lastmod": "2026-12-31"
+    "hash": "067b0714f10c55804cd2c70ed7831a8be796ed7a951d40f773d58cf2bae53d33",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g280-jet-aviation-waterford-mi/": {
-    "hash": "4c8e314f8514a69ae2c552029ff55012b4b9cd00645211e8e69597c11b3c506d",
+    "hash": "cbd5e2c799886c5d87312f9710c9a34796cef1f884491ea36a2ed2f820da8037",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv/": {
-    "hash": "5b279a3dd7787c07ef3942d89dff641a099604e3b0957aded93f0ecc3a5d14e3",
-    "lastmod": "2026-12-31"
+    "hash": "d03f14802e1d163a305885be53099b822c6327a7352ed7c7b8223aef991c1702",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-embraer-praetor-600-jet-aviation-henderson-nv/": {
-    "hash": "e7e723de9e6495e268adcd963a6581c2efc6c0075b20e3c81bb611501ce6252e",
-    "lastmod": "2026-12-31"
+    "hash": "9e0cb5a4193a1c129aa354d56bd5a1c88ef7adcd73faeb7afad36afe6e0118de",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/regional-chief-pilot-southeast-executive-jet-management-florida/": {
-    "hash": "27b82897bde50967d90aabcaf62bcc72c1d64ea67f0ca26d4b46465160129cdc",
-    "lastmod": "2026-12-31"
+    "hash": "b4db1bcf4bccc43dc6964d0d13bcf3354bc1aa3994f02675b877541c20150035",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-embraer-praetor-600-jet-aviation-henderson-nv/": {
-    "hash": "e278b1ed838056029f8e20ebf4f6ea48519546cc8f8931d224d4517b092017fa",
-    "lastmod": "2026-12-31"
+    "hash": "3aef0ab187122b0060de4f570e0a9f252caf1ed2bae9c03877c411ed0c426388",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g700-jet-aviation-san-jose-ca/": {
-    "hash": "933002a1a34f4c255410d51a94d1b0f6101ca62b324fdd32910b8525847d2a63",
-    "lastmod": "2026-12-31"
+    "hash": "87c7cd24e2833e5798a6787405c1863f66449fa4e281d878f958c837baf36d48",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g600-g650-jet-aviation-white-plains-ny/": {
-    "hash": "a926494f114d2ab06a8864af6c8e87dc0bd9c8fdf463fd6b0febe7b4eaa6795d",
-    "lastmod": "2026-12-31"
+    "hash": "763258decaaeee06a79fedb340f177968911d4a33ff2299139b9d1f8b886d8aa",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g650-jet-aviation-burbank-ca/": {
-    "hash": "8eb299877934e5ed5c85bdb8998c9b216f7dd74c125e105133afff19b63e8d27",
-    "lastmod": "2026-12-31"
+    "hash": "c3985917946b45688ac70e99a5458d83846339e17b2dc3c0cc931a5380e7003d",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca/": {
-    "hash": "77c43ced45c66c6fff31490ce6932bbabac628998424ded0d5614dd0e88beee0",
-    "lastmod": "2026-12-31"
+    "hash": "0af54ce48ece0657767282272bee1a3aee50af0fb20d6116688abeab761a409a",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj/": {
-    "hash": "c03bee0f7ef2141b223ef47da5556c69e7d021839a37a0eaf87eed541778835f",
-    "lastmod": "2026-12-31"
+    "hash": "e5cb8a94bcd0511c0f95ad124bd948910f1e76170bf42787a629f6bfed6ba8b6",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-challenger-605-jet-aviation-windsor-locks-ct/": {
-    "hash": "9536fa15f0ba8449796a392b79fdae7d5e1e3fc2bcfd68e9c1cdae531462adc1",
-    "lastmod": "2026-12-31"
+    "hash": "38f4293fc54f69da9185e5ab01a0d716941bdd9c13dd84759b0704517d74dc2d",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-citation-cj4-jet-aviation-dallas-tx/": {
-    "hash": "0ad3ddfec5b6cde97e0c919bc91a849dd31826d0eac741ab701ab02115cdcb7d",
-    "lastmod": "2026-12-31"
+    "hash": "e3a6ca8f1ca3e2959a08be24fea61bf57df6fc4e84d716550206c4c00be4944c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g600-jet-aviation-clearwater-fl/": {
-    "hash": "819262504c5e9c421b5498c727eec60faf48b0a3a18794b19c6d74cba0ce4fb2",
-    "lastmod": "2026-12-31"
+    "hash": "f974f2b4b42f7663fb3098237c3dddde9315dfccdc060956d011034da6ca77bd",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-caravan-amphibian-tropic-ocean-airways/": {
     "hash": "b3a7ec189f3de2e823f94f31df36a9881bd553ba50770455a6f21864b6c4e8c0",
@@ -580,76 +592,76 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pilot-in-command-hondajet-ha420-cutter-aviation/": {
-    "hash": "2f1d04de0fbd86b5b0f59d42fa59870b17095a2d5aa5c4f243b54746d161e335",
-    "lastmod": "2026-12-31"
+    "hash": "31e7aa77a5b1fa8b7347933b6e26f88df31405dc90f0130b60489b23faf6c08f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/lead-captain-bombardier-global-aci-jet/": {
-    "hash": "d23c09d0532071871a680e0daea41773eff5e4afcfa1813e2b8e757c00e0bffe",
-    "lastmod": "2026-12-31"
+    "hash": "01d21a660695b61470ea50a4da23a7bc7e05736ab710132a26a93faa911678a6",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-challenger-300-advanced-air/": {
-    "hash": "27c2000372b203a31db03306ef07c306c30eee88ac481976f3f4fa157ce30be2",
-    "lastmod": "2026-12-31"
+    "hash": "6738db8d70a16a3f65fbef1c270454df42442baa0542eb6897a174bd1ea3ce6c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-citation-xls-jet-linx/": {
-    "hash": "50f184c016e6832dbf517519b3197b18399f6dea2333233dfe853fba4d496b82",
-    "lastmod": "2026-12-31"
+    "hash": "3919b79bc8c69fa7c59a9de27db9dee55fb01c718bc94dd35f2b58ecf06de414",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-learjet-45-kalitta-charters/": {
-    "hash": "f328de1c9bf8883799f082ca8f1e4061b660ca3ea3db340ea87cbdaedd5a28ba",
-    "lastmod": "2026-12-31"
+    "hash": "62fe17d0de63ca4f16760d700b6809cdb127f5d583aab33335f09a0827948253",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/sic-falcon-2000-easy-jet-linx/": {
-    "hash": "0eb31e712d7fa9bbea7ece5c573513a502cd1d8743ba5bdcb8d80e574d3a92c6",
-    "lastmod": "2026-12-31"
+    "hash": "c20e5cef85d1b4b8b1e87dd9dd8463e06cd393504eedda22c4d18a6c7eed58ce",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pic-pc-12-cutter-aviation/": {
-    "hash": "c3d5d9468c0ec0438229840acf3f7ef6a64fd413e927d68b33b1a507056c77fa",
-    "lastmod": "2026-12-31"
+    "hash": "93b89afbfe4031446cc4ee15bbcfaa3f2b11c0b33f19fd2d6a19f74efe127b7c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/sic-challenger-350-jet-linx/": {
-    "hash": "dec4b80d17dfa33f8b571162a47cba9a67184fa90903e5cf4a1b7339d999be11",
-    "lastmod": "2026-12-31"
+    "hash": "b49a3991bf7c36c4052871f17dce2e2cb4af53865da26b5f61e329bfbfaa2ead",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-citation-xls-aci-jet/": {
-    "hash": "5e1f186dfe9c8d4940768b7233279eb20d73eb5b9fc199cc8ca5cd9324b56a44",
-    "lastmod": "2026-12-31"
+    "hash": "32358097328aa2036af241c0842133822864299e6af74a65444aa5c111e12588",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pic-global-5000-jet-linx/": {
-    "hash": "e851351f232bbe38c4341feb563f0e0e48e52e66c96fc751e43e412221af3d96",
-    "lastmod": "2026-12-31"
+    "hash": "3827517c7349092a759d3d1bb27c4d5ecec4beb05a40d3672099fede9a261baf",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/sic-gulfstream-g-ivsp-wheels-up/": {
     "hash": "53904254bc13b4ca11ce22096f880468071e3f0e95ef07d2fbd5be45c2c194a2",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/sic-challenger-300-advanced-air/": {
-    "hash": "7d89edbc31c192423716bef87beda62dd54d1d9d35cb65f8e701df15cb54492e",
-    "lastmod": "2026-12-31"
+    "hash": "4ec8f2df8572529cf2405ecd645e213e241ae9010abbd05a1d31f55ff9fdeef9",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-gulfstream-g280-jet-aviation/": {
-    "hash": "0e7b784b17063a927c526202d96049bf7ee74a08bf26a60db8c246d16a1e284e",
-    "lastmod": "2026-12-31"
+    "hash": "c6d43dd696bbbcab511fdd81a4cc9bd96aabc35cd70f7056055992802801442b",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-falcon-2000ex-easy-solairus-aviation/": {
     "hash": "0e02ef050537a10ca487cb96337a58f44acf4f2f878f52066d3697aeba946f01",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/pic-challenger-300-350-jet-linx/": {
-    "hash": "adc41ef4c9360147ac3b98fbeedbe9d703ba2750032e973d041975c555add5b7",
-    "lastmod": "2026-12-31"
+    "hash": "77a4a3c5804ca82e5e99d2446d65de7e65e124d90fa107ac44b632e6187d2209",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-sic-pc-12-tradewind-aviation/": {
-    "hash": "26a3d1c79075d12ba017be4d5bd9836d1a789760d0595a858b56052d82098b43",
-    "lastmod": "2026-12-31"
+    "hash": "98d9b794f87b2716ba735f331e4944c4366ecfb133d074781d4019fb79abdecd",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-citation-x-jet-linx/": {
-    "hash": "fae91f82f2e05f9652206fca346eb34e537dc81577b3a1da45014047150f5e00",
-    "lastmod": "2026-12-31"
+    "hash": "c347f5e69213470ec8e944c5800571367ae97c39bf6a34b474c97db39d9055a0",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pilot-in-command-challenger-350-pentastar-aviation/": {
-    "hash": "ea1adad32346c4cbc5e7a3e434f82143cf825b972f6d611a346f76b936ff262c",
-    "lastmod": "2026-12-31"
+    "hash": "715d3185f2a19c7541915f30312ce08eada826fa03c8871526358804884a59f1",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-pc-12-planesense/": {
     "hash": "de13ec7a1fcb41d27f4f198d551c457fd738963b294fa61b1f7e2cb6b033d221",
@@ -664,63 +676,63 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/captain-global-7500-jet-aviation/": {
-    "hash": "13dea2f376d9b05b0cc8b6eb9c90e089d75ba06ae85ca9d7cc6cbd93f7768fb1",
-    "lastmod": "2026-12-31"
+    "hash": "c9df5462c8b8ced35ab78323b18fb0031904afab02691c49be63112a4389ad87",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/captain-phenom-300-solairus-aviation/": {
     "hash": "b60a33cc6020d63085ba002651a7259ed44dee8ba4e9df8970a4bfae036b1ff1",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/sic-citation-xl-jet-linx/": {
-    "hash": "3ba9d0654332b6b693967825f191034013facd8ef07f9f705d912289c7417d15",
-    "lastmod": "2026-12-31"
+    "hash": "d942c3f5dd0c45f4033bd12859ef4baf1154bd88f306b0dba81036e9309d07f1",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/hawker-hs-125-contract-pilot-sta-jets/": {
-    "hash": "b290990c2de7337ee115c4e5ce1793aa813d47db342109785408553da4ac76e8",
-    "lastmod": "2026-12-31"
+    "hash": "f3eef536acae8aa837a65ea5bf2211d880068ba78bdca033b73bdce646b12949",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/citation-excel-captain-pic-triton-airways-llc/": {
-    "hash": "06d7128708ac4550164e25aad381e20741478045deca3e441e3a8385d56d207c",
-    "lastmod": "2026-12-31"
+    "hash": "e10881aa60eadc40ba18b3ce5e54e560f4ddf23503bce06cf0d303ced7e3741a",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/challenger-300-sic-flightworks-inc/": {
-    "hash": "2d3535587c3cb39473e1a42e4c56bebccc782e72f9e71c0381541628fc3106a2",
-    "lastmod": "2026-12-31"
+    "hash": "399ab6d12a079b2efcfee4c4bedad26a3a59537bf5c8968cac52faf72f29566a",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/g200-first-officer-sic-george-j-priester-aviation/": {
-    "hash": "d17e92c2f95ecb3b5c8423d187b16c9dd1c5a69f7e4ee26738391bc13840ee9a",
-    "lastmod": "2026-12-31"
+    "hash": "4c6fc88074540e8577beee2b05c43f64e6a4fe8c96bc2749655dd893fac338e3",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/second-in-command-revv-aviation/": {
-    "hash": "07ad120c49e0a1026d4d063bf971f6da73eeefca941f87f64c4ed47ef25ad25f",
-    "lastmod": "2026-12-31"
+    "hash": "75d710ba7c7def4bab6f3f831dbb85d2c36fea1ea18d262b3d94459149f543e3",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/first-officer-private-jets-inc/": {
-    "hash": "ca2be0c384d0de31acc89a58cdb3ce139bc6ff3962edf3aae91ee39d568714b5",
-    "lastmod": "2026-12-31"
+    "hash": "88563bc00ef24326779756cbddd3cf2f46852d741711092d3c77acb706b24602",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/pc-24-second-in-command-flyadvanced/": {
-    "hash": "d657a1075737d47aa5f883237766e3817d5db1d40fb72bec9ef33ef178c056e2",
-    "lastmod": "2026-12-31"
+    "hash": "4bbe488563242029816b41ad7e0ef642f95020ba5c735202f7d772df1b49252f",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/fractional-phenom-300-sic-airshare/": {
     "hash": "d57553a2ae1ebcc3c9d0dd330bf56038f0e34cf163faa7209f9cf250dfb0f311",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/jobs/first-officer-crj200-contour-aviation/": {
-    "hash": "aec5ff7641d848ac4dbbd8b104ba1194dfed307c0e15342a29525cbbdbf61c22",
-    "lastmod": "2026-12-31"
+    "hash": "1b9ae2f4ef4694e5cc66a296a416cc80bb0237d7401cc9d269e696d0d381e96c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/light-twin-instructor-pilot-allen-corporation-of-america/": {
-    "hash": "2169ae58f4043884c5c4dd663af5d0ba8f7492995b8495fae70d9de555238670",
-    "lastmod": "2026-12-31"
+    "hash": "52263205227b7a7b27ca00da19a03935966c1434c8f5f422bce3fbcae3abe993",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/jobs/flight-instructor-aero-city-group/": {
-    "hash": "7b35998243f9a779561c1931265f3158d5a4bbe9cc823e95e60b607cf817df54",
-    "lastmod": "2026-12-31"
+    "hash": "22469b9f262bb0e0e3aa402e4d0e2421beddeda23c8362f071d85e2d025e311c",
+    "lastmod": "2027-01-01"
   },
   "https://tarmactime.com/aircraft/": {
-    "hash": "aa6d807ade7c3756a91cf7492a8fb5f548691509f1dc0dc627f5d506f21c6d56",
+    "hash": "3d11cc33dedf9d32761ed5ef4a5fb9006aa08ad7f63ea04600a6c76e8f5fecb6",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/king-air/": {
@@ -728,11 +740,11 @@
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/citation/": {
-    "hash": "32e3cd676fb0133f96521c12c507aacfec369e525c637952cb4b54f7fb79302f",
+    "hash": "52cc4dceb399e23530374e511adcc71118678ca994f86fa6d287657c09c9db8a",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/challenger/": {
-    "hash": "b00f5ceafcddc25c22cd1ff9b9236eed6ef4623924f2085d1c441d27211acc2d",
+    "hash": "283fe231a3f6ae06ce29b52d197dc626df7a9428a0e4af89a843614cb0bd8293",
     "lastmod": "2026-12-31"
   },
   "https://tarmactime.com/aircraft/gulfstream/": {
