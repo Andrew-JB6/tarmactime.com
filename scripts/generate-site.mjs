@@ -14,6 +14,7 @@ import {
 } from "./job-status.mjs";
 import { groupOperators } from "./operators.mjs";
 import { applyEmployerFacts, refreshFacts } from "./employer-facts.mjs";
+import { mergeFeedJobs, readFeedJobs } from "./job-feeds.mjs";
 import { breadcrumbLd, footerHtml, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
@@ -55,7 +56,9 @@ export function jobDatePosted(job) {
 }
 
 export function jobValidThrough(job, entry) {
-  if (entry && entry.lastOpen) return addDays(entry.lastOpen, CONFIRMED_GRACE_DAYS);
+  // An employer feed that still lists the job confirms it too.
+  const seen = [entry && entry.lastOpen, job.feedSeen].filter(Boolean).sort().pop();
+  if (seen) return addDays(seen, CONFIRMED_GRACE_DAYS);
   if (job.issueDate) return addDays(job.issueDate, UNCONFIRMED_DAYS);
   return "";
 }
@@ -396,10 +399,15 @@ export async function readJobOverrides(root) {
 }
 
 // Openings found outside the newsletter. They join the issue jobs before the link check.
-export async function readSourcedJobs(root) {
+// `closes` is the employer's own last day to apply. The day after it, the opening comes down.
+export function stillTaking(entry, now = Date.now()) {
+  return !entry.closes || now < Date.parse(`${entry.closes}T00:00:00Z`) + 36 * 3_600_000;
+}
+
+export async function readSourcedJobs(root, now = Date.now()) {
   try {
     const stored = JSON.parse(await readFile(path.join(root, "data", "sourced-jobs.json"), "utf8"));
-    return (stored.jobs || []).map(sourcedJob);
+    return (stored.jobs || []).filter((entry) => stillTaking(entry, now)).map(sourcedJob);
   } catch (error) {
     if (error.code === "ENOENT") return [];
     throw error;
@@ -505,8 +513,10 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
     .filter(({ parsed, clean }) => !parsed.jobs.length && applyLinkCount(clean) >= 3)
     .map(({ post }) => post.slug);
 
-  // Sourced jobs go first so a job keeps its page address if an issue lists it later.
-  const everyJob = uniqueJobs([...(await readSourcedJobs(root)), ...allJobs]);
+  // Sourced and feed jobs go first so a job keeps its page address if an issue lists it later.
+  const sourced = await readSourcedJobs(root, now);
+  const feedJobs = await readFeedJobs(root, { fetch: checkLinks, now });
+  const everyJob = uniqueJobs([...mergeFeedJobs(sourced, feedJobs), ...allJobs]);
   // The same title and employer can appear in two issues under different links.
   const slugs = new Set();
   for (const job of everyJob) {

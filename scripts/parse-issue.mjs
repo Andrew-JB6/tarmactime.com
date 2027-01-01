@@ -722,7 +722,8 @@ function listingNumber(applyUrl) {
   // A path segment that is only a number is the posting. A Paycom portal code also holds long runs of digits.
   const own = String(applyUrl || "").split(/[?#]/)[0].match(/\/\d{5,}(?=\/|$)/g);
   if (own) return own[own.length - 1].slice(1);
-  const ids = String(applyUrl || "").match(/\d{5,}/g) || [];
+  // ADP's cid and ccId name the employer's career center, not the posting.
+  const ids = String(applyUrl || "").replace(/\b(?:cid|ccId)=[^&#]*/g, "").match(/\d{5,}/g) || [];
   return ids.sort((a, b) => b.length - a.length)[0] || "";
 }
 
@@ -775,6 +776,8 @@ export function uniqueJobs(jobs) {
   // A later issue may reword a title ("Citation XLS SIC", "Second-in-Command, Citation XLS+").
   // The same link, seat, and aircraft in two different issues is one posting.
   const reworded = new Map();
+  // An employer feed's address is one posting, however another source words its title.
+  const fed = new Map();
   for (const job of jobs) {
     const url = postingKey(job.applyUrl);
     let key = url + "|" + job.title.toLowerCase() + "|" + canonicalEmployer(job.employer).toLowerCase();
@@ -790,6 +793,9 @@ export function uniqueJobs(jobs) {
         if (numbered && !reworded.has(numbered)) reworded.set(numbered, { key, issueId: job.issueId });
       }
     }
+    const feedMatch = !seen.has(key) && url ? fed.get(url) : null;
+    if (feedMatch && !job.feed && (!job.seat || !feedMatch.seat || job.seat === feedMatch.seat)) key = feedMatch.key;
+    if (job.feed && url && !fed.has(url)) fed.set(url, { key, seat: job.seat });
     const prev = seen.get(key);
     if (!prev) {
       seen.set(key, { ...job, alsoListedIn: [] });

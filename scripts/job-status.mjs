@@ -179,6 +179,8 @@ export function nextEntry(previous = {}, result, now) {
 
 export function isListed(job, entry, now) {
   if (entry && (entry.strikes || 0) >= CLOSED_STRIKES) return false;
+  // An employer feed drops a job that closes, so a job it still lists does not age out.
+  if (job.feed) return true;
   if (entry && now - Date.parse(entry.lastOpen || "") < CONFIRMED_GRACE_DAYS * DAY) return true;
   return now - Date.parse(job.issueDate) < UNCONFIRMED_DAYS * DAY;
 }
