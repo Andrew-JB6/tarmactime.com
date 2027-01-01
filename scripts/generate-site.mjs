@@ -399,10 +399,15 @@ export async function readJobOverrides(root) {
 }
 
 // Openings found outside the newsletter. They join the issue jobs before the link check.
-export async function readSourcedJobs(root) {
+// `closes` is the employer's own last day to apply. The day after it, the opening comes down.
+export function stillTaking(entry, now = Date.now()) {
+  return !entry.closes || now < Date.parse(`${entry.closes}T00:00:00Z`) + 36 * 3_600_000;
+}
+
+export async function readSourcedJobs(root, now = Date.now()) {
   try {
     const stored = JSON.parse(await readFile(path.join(root, "data", "sourced-jobs.json"), "utf8"));
-    return (stored.jobs || []).map(sourcedJob);
+    return (stored.jobs || []).filter((entry) => stillTaking(entry, now)).map(sourcedJob);
   } catch (error) {
     if (error.code === "ENOENT") return [];
     throw error;
@@ -509,7 +514,7 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
     .map(({ post }) => post.slug);
 
   // Sourced and feed jobs go first so a job keeps its page address if an issue lists it later.
-  const sourced = await readSourcedJobs(root);
+  const sourced = await readSourcedJobs(root, now);
   const feedJobs = await readFeedJobs(root, { fetch: checkLinks, now });
   const everyJob = uniqueJobs([...mergeFeedJobs(sourced, feedJobs), ...allJobs]);
   // The same title and employer can appear in two issues under different links.

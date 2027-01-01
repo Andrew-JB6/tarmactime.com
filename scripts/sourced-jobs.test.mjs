@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { sourcedJob, uniqueJobs } from "./parse-issue.mjs";
-import { jobDatePosted } from "./generate-site.mjs";
+import { jobDatePosted, stillTaking } from "./generate-site.mjs";
 
 const entry = {
   employer: "Example Air",
@@ -76,4 +76,11 @@ test("every sourced entry names the employer, links to it once, and never to a j
     assert.doesNotMatch(job.applyUrl, /flighthired|bizjetjobs|aeroscout|linkedin|indeed|ziprecruiter|flyhire|bestpilotjobs/i);
     assert.ok(!Number.isNaN(Date.parse(job.added)), job.slug);
   }
+});
+
+test("an opening comes down after the employer's last day to apply", () => {
+  const closing = { ...entry, closes: "2027-01-06" };
+  assert.ok(stillTaking(closing, Date.parse("2027-01-06T23:00:00Z")));
+  assert.ok(!stillTaking(closing, Date.parse("2027-01-08T19:15:00Z")));
+  assert.ok(stillTaking(entry, Date.parse("2030-01-01T00:00:00Z")));
 });

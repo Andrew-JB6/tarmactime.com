@@ -339,6 +339,7 @@ Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`,
 - `added` is the day the job went on the board. It sets the order and the 45-day limit for jobs whose link cannot be confirmed. `posted` is the employer's own date, when stated.
 - Do not change a `slug` after it is live. It is the page address and the Instagram log key.
 - To take a job down by hand, delete its entry and rebuild.
+- `closes` (`YYYY-MM-DD`) is the employer's stated last day to apply. The opening comes down after it.
 
 ### Employer job feeds
 
