@@ -2943,6 +2943,98 @@
       "applyUrl": "https://cirrusav.zohorecruit.com/jobs/Careers/658203000000463718/Pilot---Captain",
       "slug": "captain-challenger-850-605-hawker-900xp-learjet-45xr-60-cirrus-aviation-services",
       "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Aims Community College",
+      "title": "Check Instructor",
+      "location": "Loveland, CO",
+      "state": "CO",
+      "operation": "University aviation program",
+      "hoursText": "300 hours as a flight instructor",
+      "payMin": 76585,
+      "payMax": 82712,
+      "posted": "2026-12-14",
+      "applyUrl": "https://aims.wd1.myworkdayjobs.com/en-US/Jobs/job/Loveland-CO/Check-Instructor_R1958-1",
+      "slug": "check-instructor-aims-community-college-loveland-co",
+      "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Sutter Butte Dusters",
+      "title": "Year-round ag pilot",
+      "location": "Live Oak, CA",
+      "state": "CA",
+      "operation": "Part 137 agricultural",
+      "payMin": 150000,
+      "payMax": 180000,
+      "posted": "2026-11-02",
+      "applyUrl": "https://www.sutterbuttedusters.com/careers/year-round-ag-pilot",
+      "slug": "year-round-ag-pilot-sutter-butte-dusters-live-oak-ca",
+      "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Sutter Butte Dusters",
+      "title": "Seasonal ag pilot",
+      "location": "Live Oak, CA",
+      "state": "CA",
+      "operation": "Part 137 agricultural",
+      "posted": "2026-11-02",
+      "applyUrl": "https://www.sutterbuttedusters.com/careers/ag-pilot",
+      "slug": "seasonal-ag-pilot-sutter-butte-dusters-live-oak-ca",
+      "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Coast Flight Training",
+      "title": "Flight Instructor 2-Year",
+      "location": "San Diego, CA",
+      "state": "CA",
+      "operation": "Flight school",
+      "posted": "2026-09-01",
+      "applyUrl": "https://iflycoast.com/careers/flight-instructor-2-year-san-diego",
+      "slug": "flight-instructor-2-year-coast-flight-training-san-diego-ca",
+      "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Coast Flight Training",
+      "title": "Flight Instructor 2-Year",
+      "location": "San Marcos, TX",
+      "state": "TX",
+      "operation": "Flight school",
+      "applyUrl": "https://iflycoast.com/careers/flight-instructor-2-year-san-marcos",
+      "slug": "flight-instructor-2-year-coast-flight-training-san-marcos-tx",
+      "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Coast Flight Training",
+      "title": "Flight Instructor 2-Year",
+      "location": "Dallas, TX",
+      "state": "TX",
+      "operation": "Flight school",
+      "applyUrl": "https://iflycoast.com/careers/flight-instructor-2-year-dallas",
+      "slug": "flight-instructor-2-year-coast-flight-training-dallas-tx",
+      "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Yute Commuter Service",
+      "title": "Pilot-in-Command (Cessna 172/207/208, Piper Navajo)",
+      "location": "Bethel, AK",
+      "state": "AK",
+      "operation": "Part 135 scheduled and charter",
+      "minHours": 500,
+      "hoursText": "500 hours total time VFR; 1,500 hours total time IFR",
+      "applyUrl": "https://yutebethel.com/pilots/",
+      "slug": "pilot-in-command-cessna-172-207-208-piper-navajo-yute-commuter-service-bethel-ak",
+      "added": "2027-01-01T13:30:00.000Z"
+    },
+    {
+      "employer": "Yute Commuter Service",
+      "title": "Second-in-Command, Cessna 208 Caravan (Professional Development Program)",
+      "location": "Bethel, AK",
+      "state": "AK",
+      "operation": "Part 135 scheduled and charter",
+      "hoursText": "Commercial Pilot (single-engine land) and second class medical",
+      "applyUrl": "https://yutebethel.com/pilots/",
+      "slug": "second-in-command-cessna-208-caravan-professional-development-program-yute-commu",
+      "added": "2027-01-01T13:30:00.000Z"
     }
   ]
 }
