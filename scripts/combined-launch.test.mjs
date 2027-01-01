@@ -183,7 +183,8 @@ test("no locked, blurred, or gated job cards remain anywhere", async () => {
     const html = (await readFile(page, "utf8"))
       .replaceAll("No locks.", "")
       .replaceAll("Nothing is locked", "")
-      .replace(/Windsor[- ]Locks/gi, "");
+      .replace(/Windsor[- ]Locks/gi, "")
+      .replace(/Lockheed/gi, "");
     assert.doesNotMatch(html, lockPattern, page.pathname);
   }
   for (const file of ["jobs.js", "home.js", "join.js", "nav.js"]) {
