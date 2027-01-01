@@ -171,6 +171,25 @@ test("a page is open, closed, or unknown", () => {
   assert.equal(classify({ ...base, applyUrl: "https://example.com/careers", body: open }), "unknown");
 });
 
+test("a Phenom page is judged by its own data, not its hidden filled message", () => {
+  const base = {
+    applyUrl: "https://careers.flexjet.com/us/en/job/1286/First-Officer-United-States",
+    title: "First Officer (home-based)",
+    status: 200,
+  };
+  const page = (detail) =>
+    `<p>We're sorry\u2026 the job you are trying to apply for has been filled.</p><script>var widgets = {"jobDetail":"job-detail"}; var ddo = {"jobDetail":${JSON.stringify(detail)},"next":{}};</script>`;
+  const job = { jobId: "1286", title: "First Officer - United States", description: 'Braces } and "quotes" {' };
+  const open = { status: 200, hits: 1, data: { job } };
+  assert.equal(classify({ ...base, body: page(open) }), "open");
+  assert.equal(classify({ ...base, body: page({ status: 200, hits: 0, data: {} }) }), "closed");
+  assert.equal(classify({ ...base, body: page(open), status: 410 }), "closed");
+  assert.equal(classify({ ...base, body: page({ ...open, data: { job: { ...job, jobId: "99" } } }) }), "unknown");
+  assert.equal(classify({ ...base, body: page({ ...open, data: { job: { ...job, title: "Cabin Server" } } }) }), "unknown");
+  assert.equal(classify({ ...base, body: page({ status: 500 }) }), "unknown");
+  assert.equal(classify({ ...base, body: '<p>has been filled</p><script>{"jobDetail":{"status":200' }), "unknown");
+});
+
 test("a posting comes down after two closed days, and one bad day does not count", () => {
   const job = { issueDate: new Date(NOW - 5 * DAY).toISOString() };
   let entry = nextEntry(undefined, "closed", NOW);

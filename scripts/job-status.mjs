@@ -76,6 +76,47 @@ export function mentionsTitle(text, title) {
   return words.length > 0 && hits / words.length >= 0.6;
 }
 
+// Phenom career sites (Flexjet) carry a hidden "has been filled" message in every page, open or
+// not. The posting is in the page's own data: one hit when it is open, none when it is gone.
+export function embeddedPosting(body) {
+  const marker = '"jobDetail":{';
+  const start = body.indexOf(marker);
+  if (start < 0) return null;
+  const from = start + marker.length - 1;
+  let depth = 0;
+  let quoted = false;
+  for (let at = from; at < body.length; at += 1) {
+    const char = body[at];
+    if (quoted) {
+      if (char === "\\") at += 1;
+      else if (char === '"') quoted = false;
+    } else if (char === '"') quoted = true;
+    else if (char === "{") depth += 1;
+    else if (char === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        try {
+          return JSON.parse(body.slice(from, at + 1));
+        } catch {
+          return {};
+        }
+      }
+    }
+  }
+  return {};
+}
+
+function classifyEmbedded(detail, id, title) {
+  if (detail.status !== 200) return "unknown";
+  if (detail.hits === 0) return "closed";
+  const job = (detail.data && detail.data.job) || {};
+  // Notes such as "(home-based)" are ours, not part of the employer's title.
+  const ownTitle = title.replace(/\([^)]*\)/g, " ");
+  return [job.jobId, job.reqId].map(String).includes(id) && mentionsTitle(`${job.title || ""}`, ownTitle)
+    ? "open"
+    : "unknown";
+}
+
 // "open", "closed", or "unknown". Unknown never takes a posting down by itself.
 export function classify({ applyUrl, finalUrl = applyUrl, status, body = "", title }) {
   if (status === 404 || status === 410) return "closed";
@@ -83,6 +124,8 @@ export function classify({ applyUrl, finalUrl = applyUrl, status, body = "", tit
   const text = stripTags(body.replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, " "));
   const id = postingId(applyUrl);
   if (!id) return "unknown";
+  const embedded = embeddedPosting(body);
+  if (embedded) return classifyEmbedded(embedded, id, title);
   if (CLOSED_TEXT.test(text)) return "closed";
   // Paycom keeps the title of a closed posting but drops its posting data.
   if (new URL(applyUrl).hostname.endsWith("paycomonline.net") && !body.includes('"datePosted"')) return "unknown";
