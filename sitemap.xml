@@ -2,39 +2,283 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tarmactime.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/time-bands/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/time-bands/low-time/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/time-bands/middle-time/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/time-bands/high-time/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/resources/low-time-business-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/salaries/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/part-135/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-pilatus-pc-12-alaska-seaplanes-juneau-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-ifr-cessna-208-alaska-seaplanes-juneau-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/float-pilot-dhc-2-beaver-c208-amphib-c206-amphib-alaska-seaplanes-juneau-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/check-instructor-north-star-aviation-mankato-mn/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/chief-flight-instructor-delta-state-university/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/fire-pilot-orange-county-fire-authority-fullerton-ca/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-fire-services-county-of-los-angeles-fire-department/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/police-officer-helicopter-pilot-east-bay-regional-park-district-castro-valley-ca/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/air-support-pilot-public-safety-county-of-santa-barbara-santa-ynez-valley-ca/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/air-tactical-aviation-officer-pilot-cal-fire/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/chief-pilot-state-of-nevada-department-of-transportation-carson-city-nv/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/aircraft-pilot-2-alaska-department-of-fish-and-game-kodiak-chignik-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/aircraft-pilot-1-r44-instructor-pilot-alaska-state-troopers-anchorage-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/law-enforcement-pilot-i-south-carolina-law-enforcement-division-columbia-sc/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-law-enforcement-alabama-law-enforcement-agency/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/rotor-wing-captain-lifeflight-of-maine-bangor-sanford-me/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-mercy-flight-western-new-york/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-united-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-frontier-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-boeing-737-sun-country-airlines-minneapolis-mn/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-boeing-737-avelo-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/direct-entry-captain-boeing-737-avelo-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-skywest-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-piedmont-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-envoy-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/experienced-first-officer-envoy-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/direct-entry-captain-envoy-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-endeavor-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-crj-550-gojet-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/direct-entry-captain-crj-550-gojet-airlines/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/first-officer-air-wisconsin/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-ifl-group/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/aircraft-captain-b1900-alpine-air-express-provo-ut/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/floater-pilot-b1900-alpine-air-express-provo-ut/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/captain-cessna-208-csa-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/second-in-command-cessna-208-csa-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-production-flight-test-and-delivery-textron-aviation-wichita-ks/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/entry-level-pilot-flight-operations-pilot-development-program-textron-aviation-w/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/aviation-captain-the-home-depot-atlanta-ga/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/f-16-test-pilot-level-5-lockheed-martin-edwards-afb-ca/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/f-35-test-pilot-level-5-lockheed-martin-fort-worth-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/production-and-training-pilot-principal-e6-lockheed-martin-fort-worth-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/production-and-training-pilot-senior-staff-e5-lockheed-martin-greenville-sc/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/production-and-training-pilot-senior-staff-e5-lockheed-martin-marietta-ga/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/lead-pilot-boeing-757-l3harris-sandston-va/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/principal-pilot-experimental-test-pilot-l3harris-greenville-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/director-pilot-flight-test-and-flight-operations-l3harris-greenville-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/captain-citation-xl-typed-and-current-jet-access-zionsville-in/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/captain-citation-x-typed-and-current-home-based-jet-access/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/captain-citation-x-typed-and-current-stuart-base-jet-access-stuart-fl/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/captain-challenger-604-typed-and-current-jet-access-zionsville-in/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-captain-or-first-officer-home-based-nicholas-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/captain-challenger-850-605-hawker-900xp-learjet-45xr-60-cirrus-aviation-services/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/check-instructor-aims-community-college-loveland-co/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/year-round-ag-pilot-sutter-butte-dusters-live-oak-ca/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/seasonal-ag-pilot-sutter-butte-dusters-live-oak-ca/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/flight-instructor-2-year-coast-flight-training-san-diego-ca/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/flight-instructor-2-year-coast-flight-training-san-marcos-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/flight-instructor-2-year-coast-flight-training-dallas-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-in-command-cessna-172-207-208-piper-navajo-yute-commuter-service-bethel-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/second-in-command-cessna-208-caravan-professional-development-program-yute-commu/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/citation-type-rated-x-pic-baker-aviation-fort-worth-tx/</loc>
@@ -53,32 +297,88 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://tarmactime.com/jobs/c208-c212-c408-b190-be20-captain-bering-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/seasonal-and-full-time-helicopter-pilot-bering-air/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/certified-flight-instructor-cfi-cfii-triad-aviation-academy-greensboro-nc/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/certified-flight-instructor-cfi-cfii-mei-parrish-aviation-dallas-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/flight-instructor-spartan-education-watkins-co/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/flight-instructor-spartan-education-grand-prairie-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/helicopter-line-pilot-papillon-grand-canyon-helicopters-boulder-city-nv/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/seasonal-tour-pilot-coastal-helicopters-juneau-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/seasonal-professional-float-pilot-rust-s-flying-service-anchorage-ak/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pipeline-patrol-pilot-american-patrols-inc-midland-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pipeline-patrol-pilot-houston-part-time-american-patrols-inc-houston-tx/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/full-time-survey-pilot-keystone-aerial-surveys-philadelphia-pa/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/pilot-collier-mosquito-control-district-naples-fl/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/jobs/flight-instructor-epic-flight-academy/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://tarmactime.com/jobs/first-officer-gulfstream-g280-priester-aviation-sheboygan-wi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-embraer-legacy-600-contour-aviation-smyrna-tn/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-caravan-seaplane-flyexclusive-miami-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-citation-xls-jet-linx-tulsa-ok/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-south-and-south-central-gateways-netjets-south-and-south-central-u-s-gateway/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/contract-pilot-gulfstream-giv-sta-jets-costa-mesa-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-challenger-350-3500-home-based-bond/</loc>
@@ -94,15 +394,15 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-citation-xls-flyadvanced-new-castle-de/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-las-vegas-based-thrive-aviation-las-vegas-nv/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-learjet-60xr-northeastern-aviation-corp-odessa-tx/</loc>
@@ -110,11 +410,11 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-phenom-300-jet-aviation-teterboro-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-pilot-challenger-300-home-based-western-u-s-advanced-air-hawthorne-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-learjet-45-bkl-aery-aviation-cleveland-oh/</loc>
@@ -122,19 +422,19 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-naples-jet-center-naples-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-citation-m2-skyshare-ogden-ut/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-challenger-605-aci-jet-san-luis-obispo-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-citation-bravo-flyusa-tampa-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-boeing-business-jet-silver-air-van-nuys-ca/</loc>
@@ -142,19 +442,19 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-global-7500-managed-airshare-teterboro-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-king-air-350-triton-airways-llc-lexington-ky/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/assistant-chief-pilot-northeast-tradewind-aviation-west-harrison-ny/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/international-captain-gulfstream-g650er-hp-inc-palo-alto-ca/</loc>
@@ -162,27 +462,27 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/fixed-wing-air-ambulance-pilot-king-air-200-priester-aviation-durango-co/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-hondajet-managed-flyexclusive-atlanta-ga/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-citation-xls-jet-linx-omaha-ne/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-east-midwest-central-and-west-gateways-netjets-east-midwest-central-and-west/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-citation-x-sta-jets-costa-mesa-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-challenger-300-flightworks-inc-smyrna-tn/</loc>
@@ -202,15 +502,15 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-citation-xls-flyadvanced-new-castle-de/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g450-thrive-aviation-henderson-nv/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-challenger-605-650-northeastern-aviation-corp-teterboro-nj/</loc>
@@ -218,11 +518,11 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-pilot-challenger-300-advanced-air-hawthorne-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-aery-aviation-fort-lauderdale-fl/</loc>
@@ -230,7 +530,7 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/aircraft-and-crew-manager-and-pilot-in-command-challenger-605-aci-jet-san-luis-obispo-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-boeing-business-jet-silver-air-van-nuys-ca/</loc>
@@ -238,27 +538,27 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-falcon-900b-managed-airshare-kansas-city-mo/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-pc-24-priester-aviation-englewood-co/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-hondajet-managed-flyexclusive-atlanta-ga/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-global-5000-jet-linx-miami-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-citation-xl-sta-jets-englewood-co/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga/</loc>
@@ -270,35 +570,35 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-citation-mustang-flyadvanced-new-castle-de/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-pilot-challenger-300-advanced-air-crescent-city-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-global-6000-silver-air-addison-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-falcon-900ex-easy-managed-airshare-shelton-ct/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g200-priester-aviation-kenosha-wi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-citation-xls-flyexclusive/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-citation-xls-xls-floater-commutable-jet-linx/</loc>
@@ -318,7 +618,7 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation/</loc>
@@ -326,23 +626,23 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-global-6000-silver-air-addison-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-hawker-900xp-managed-airshare-frederick-md/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g280-priester-aviation-wheeling-il/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-hondajet-flyexclusive/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-gulfstream-giv-home-based-sta-jets/</loc>
@@ -354,7 +654,7 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-challenger-350-executive-jet-management-dallas-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation/</loc>
@@ -362,23 +662,23 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-challenger-350-silver-air-van-nuys-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g450-priester-aviation-oklahoma-city-ok/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-citation-cj-flyexclusive/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-citation-xl-jet-linx-houston-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-hawker-800xp-sta-jets-costa-mesa-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-global-8000-home-based-bond/</loc>
@@ -386,19 +686,19 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g500-jet-aviation-burbank-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-giv-silver-air-teterboro-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-bombardier-global-xrs-priester-aviation-dallas-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-floater-8-6-schedule-commutable-jet-linx/</loc>
@@ -406,19 +706,19 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-hawker-international-jet-sta-jets-scottsdale-az/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-falcon-900ex-easy-executive-jet-management-austin-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-gulfstream-g500-jet-aviation-burbank-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-embraer-praetor-500-priester-aviation-wheeling-il/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-floater-commutable-jet-linx/</loc>
@@ -426,15 +726,15 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-citation-xl-sta-jets-englewood-co/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-challenger-604-jet-aviation-trenton-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-floater-15-13-schedule-commutable-jet-linx/</loc>
@@ -442,95 +742,95 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-citation-x-sta-jets-costa-mesa-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g650er-jet-aviation-addison-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-san-antonio-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-giv-sta-jets-teterboro-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-global-6000-jet-aviation-opa-locka-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-dallas-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-giv-20-10-schedule-sta-jets-teterboro-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-global-7500-executive-jet-management-teterboro-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-global-6000-jet-aviation-trenton-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-houston-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-hawker-international-jet-sta-jets-scottsdale-az/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g550-jet-aviation-farmingdale-ny/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g200-jet-linx-austin-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-gulfstream-g5-jet-aviation-waterford-mi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g600-jet-aviation-middletown-pa/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-global-6500-executive-jet-management-hayward-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g500-jet-aviation-dallas-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g280-jet-aviation-waterford-mi/</loc>
@@ -538,147 +838,147 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-embraer-praetor-600-jet-aviation-henderson-nv/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/regional-chief-pilot-southeast-executive-jet-management-florida/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-embraer-praetor-600-jet-aviation-henderson-nv/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g700-jet-aviation-san-jose-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g600-g650-jet-aviation-white-plains-ny/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g650-jet-aviation-burbank-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-challenger-605-jet-aviation-windsor-locks-ct/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-citation-cj4-jet-aviation-dallas-tx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g600-jet-aviation-clearwater-fl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-caravan-amphibian-tropic-ocean-airways/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-pc-12-boutique-air/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-hondajet-ha420-cutter-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/lead-captain-bombardier-global-aci-jet/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-challenger-300-advanced-air/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-citation-xls-jet-linx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-learjet-45-kalitta-charters/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/sic-falcon-2000-easy-jet-linx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pic-pc-12-cutter-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/sic-challenger-350-jet-linx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-citation-xls-aci-jet/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pic-global-5000-jet-linx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/sic-gulfstream-g-ivsp-wheels-up/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/sic-challenger-300-advanced-air/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-gulfstream-g280-jet-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-falcon-2000ex-easy-solairus-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pic-challenger-300-350-jet-linx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-sic-pc-12-tradewind-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-citation-x-jet-linx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pilot-in-command-challenger-350-pentastar-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-pc-12-planesense/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-citation-xls-solairus-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-phenom-300-solairus-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-global-7500-jet-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/captain-phenom-300-solairus-aviation/</loc>
@@ -686,55 +986,55 @@
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/sic-citation-xl-jet-linx/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/hawker-hs-125-contract-pilot-sta-jets/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/citation-excel-captain-pic-triton-airways-llc/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/challenger-300-sic-flightworks-inc/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/g200-first-officer-sic-george-j-priester-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/second-in-command-revv-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-private-jets-inc/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/pc-24-second-in-command-flyadvanced/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/fractional-phenom-300-sic-airshare/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/first-officer-crj200-contour-aviation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/light-twin-instructor-pilot-allen-corporation-of-america/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/jobs/flight-instructor-aero-city-group/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/king-air/</loc>
@@ -742,19 +1042,19 @@
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/citation/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/challenger/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/gulfstream/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/pc-12/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/pc-24/</loc>
@@ -762,15 +1062,15 @@
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/caravan/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/learjet/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/hawker/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/phenom/</loc>
@@ -778,26 +1078,38 @@
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/falcon/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/embraer/</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://tarmactime.com/aircraft/cessna/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/aircraft/beaver/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tarmactime.com/aircraft/casa/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://tarmactime.com/aircraft/crj/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/boeing/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/global/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tarmactime.com/aircraft/hondajet/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
