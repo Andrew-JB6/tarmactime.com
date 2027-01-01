@@ -22,4 +22,4 @@ jobs:
           node-version: "22"
 
       - name: Run the full test suite
-        run: node --test worker/test/*.js scripts/*.test.mjs
+        run: node --test worker/test/*.js workers/instagram-trigger/test/*.js scripts/*.test.mjs

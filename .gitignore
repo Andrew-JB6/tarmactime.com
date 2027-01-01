@@ -3,5 +3,6 @@
 .dev.vars
 .vercel
 node_modules
+.wrangler
 social/out/**
 !social/out/.gitkeep

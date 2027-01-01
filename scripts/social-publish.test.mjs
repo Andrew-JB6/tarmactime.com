@@ -189,7 +189,14 @@ test("the card must be a public JPEG before Instagram is asked to fetch it", asy
 
 test("workflow runs at 11 AM Arizona time and only posts from main", async () => {
   const workflow = await readFile(new URL("../.github/workflows/social-publish.yml", import.meta.url), "utf8");
-  assert.match(workflow, /cron: "0 18 \* \* \*"/);
+  assert.match(workflow, /cron: "7 18 \* \* \*"/);
   assert.match(workflow, /dry_run:/);
   assert.match(workflow, /github\.ref != 'refs\/heads\/main'/);
+});
+
+test("prepare refuses a second live post on the same Arizona date", async () => {
+  const source = await readFile(new URL("../social/publish.mjs", import.meta.url), "utf8");
+  assert.match(source, /export function postedToday/);
+  assert.match(source, /if \(!dry && today\)/);
+  assert.match(source, /Today's job is already handled/);
 });

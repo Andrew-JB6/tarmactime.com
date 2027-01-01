@@ -84,7 +84,7 @@ Nothing here uses AI, so the daily refresh costs no tokens.
 ## Test
 
 ```bash
-node --test worker/test/*.js scripts/*.test.mjs
+node --test worker/test/*.js workers/instagram-trigger/test/*.js scripts/*.test.mjs
 ```
 
 The tests mock `fetch`. They do not call beehiiv and do not subscribe an address.

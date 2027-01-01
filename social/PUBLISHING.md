@@ -1,6 +1,6 @@
 # Daily Instagram auto-publishing
 
-The GitHub workflow **Publish daily Instagram post** posts one Sourced pilot job to Instagram `@tarmac.time` every day at 11:00 AM Arizona time (18:00 UTC). GitHub can start scheduled runs some minutes late.
+The GitHub workflow **Publish daily Instagram post** posts one Sourced pilot job to Instagram `@tarmac.time` every day at 11:00 AM Arizona time. A Cloudflare Cron Trigger in `workers/instagram-trigger/` starts that workflow at 18:00 UTC, because GitHub's own scheduler has delayed or skipped runs. GitHub still has a backup cron at 18:07 UTC. A second run on the same Arizona date does not post again. Deploy steps for the Worker are in `workers/instagram-trigger/README.md`.
 
 Nothing is posted until you add the secrets, **so adding them is what makes it live**: the next 11:00 AM run will post.
 

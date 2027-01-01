@@ -1,0 +1,19 @@
+name = "tarmactime-instagram-trigger"
+main = "src/index.js"
+compatibility_date = "2027-01-01"
+account_id = "f6483cc9b001be5402cf04cb82b4ed61"
+workers_dev = false
+
+# Cron Triggers use UTC. Arizona is UTC-7 all year.
+# 18:00 UTC = 11:00 AM America/Phoenix
+# 19:30 UTC = 12:30 PM America/Phoenix (retry if no live run succeeded today)
+[triggers]
+crons = [ "0 18 * * *", "30 19 * * *" ]
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
+# Set with `wrangler secret put GH_DISPATCH_TOKEN`. Do not commit the value.

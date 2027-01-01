@@ -2,8 +2,10 @@ name: Publish daily Instagram post
 
 on:
   schedule:
-    # 11:00 AM in Arizona, which has no daylight saving. GitHub can start it some minutes late.
-    - cron: "0 18 * * *"
+    # Backup for the Cloudflare Cron Trigger in workers/instagram-trigger/.
+    # 11:07 AM in Arizona, which has no daylight saving. GitHub can still start it late.
+    # A second run on the same Arizona date does not post again.
+    - cron: "7 18 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

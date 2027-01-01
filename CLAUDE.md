@@ -219,7 +219,7 @@ Claude Code owns job-post creation. Clark, a separate Grok Bot agent, owns follo
 
 ### Automated daily post
 
-`.github/workflows/social-publish.yml` posts one Sourced job to Instagram `@tarmac.time` every day at 11:00 AM Arizona time (cron `0 18 * * *`). Setup, secrets, dry runs, and recovery are in `social/PUBLISHING.md`.
+`.github/workflows/social-publish.yml` posts one Sourced job to Instagram `@tarmac.time` every day at 11:00 AM Arizona time. The Cloudflare Worker `tarmactime-instagram-trigger` (`workers/instagram-trigger/`) dispatches that workflow at 18:00 UTC. GitHub's own cron is a backup at `7 18 * * *`. Setup, secrets, dry runs, and recovery are in `social/PUBLISHING.md`. Worker deploy steps are in `workers/instagram-trigger/README.md`. Do not change the signup Worker `tarmactime-signup` when deploying the trigger.
 
 - `social/publish.mjs` picks the job, renders the card, and records the result. `social/instagram.mjs` talks to Composio or the Instagram Graph API.
 - It takes the newest job not in `social/posted.json` whose apply link checks as `open` right then. `unknown` links are passed over because nobody is there to look. If nothing qualifies, the day is skipped.
@@ -227,6 +227,7 @@ Claude Code owns job-post creation. Clark, a separate Grok Bot agent, owns follo
 - Instagram goes through Composio, or the Instagram API with Instagram Login if only `IG_USER_ID` and `IG_ACCESS_TOKEN` are set. It accepts JPEG only, so a `.jpg` copy is committed beside each PNG.
 - **Exception to the no-direct-push rule:** this workflow pushes `social/published/` and `social/posted.json` straight to `main`, the same way the daily jobs refresh pushes its files. It pushes nothing else.
 - The job is claimed in `social/posted.json` before posting, so a crash can never cause a double post. An `unconfirmed` or `pending` result may be live: check the account before posting again.
+- `prepare` in `social/publish.mjs` skips a live run when `posted.json` already has today's Arizona date, so the Cloudflare trigger, the GitHub backup cron, and a 12:30 PM retry cannot post twice.
 
 ### Posts made by hand
 
@@ -292,6 +293,7 @@ social/published/                Cards posted by the daily workflow
 worker/src/index.js              Signup Worker
 worker/wrangler.toml             Worker name tarmactime-signup
 worker/test/*.js                 Worker tests (mocked fetch)
+workers/instagram-trigger/       Cron Trigger that dispatches the daily Instagram workflow
 .github/workflows/refresh-issues.yml   Daily jobs refresh
 .github/workflows/social-publish.yml   Daily Instagram job post
 .github/workflows/tests.yml            Full test suite on every pull request
@@ -354,6 +356,17 @@ npx wrangler secret put BEEHIIV_PUBLICATION_ID
 
 `GATE_SECRET` is also stored as a Worker secret for leftover token helpers. The public site no longer ships `gate.js` or a subscriber reader.
 
+## Instagram trigger Worker
+
+Directory: `workers/instagram-trigger/`
+
+- Name: `tarmactime-instagram-trigger` (`workers/instagram-trigger/wrangler.toml`)
+- Separate from `tarmactime-signup`. Do not deploy this from `worker/`, and do not change the signup Worker when deploying the trigger.
+- Cron `0 18 * * *` (11:00 AM Arizona) dispatches `social-publish.yml` on `main` with `dry_run: false`.
+- Cron `30 19 * * *` (12:30 PM Arizona) dispatches once more if no live run succeeded that Arizona date.
+- Secret name: `GH_DISPATCH_TOKEN` (fine-grained PAT, this repo only, Actions read and write).
+- Deploy steps: `workers/instagram-trigger/README.md`.
+
 Live routes still implemented in the Worker include `POST /` (subscribe), `GET /posts`, `GET /latest`, `GET /post/<id>`, and `POST /access`. The public website uses signup and `/posts`. Do not restore public issue pages just because the Worker still has reader endpoints.
 
 Visitor-facing errors stay generic. A filled honeypot returns success and does not call Beehiiv.
@@ -387,14 +400,14 @@ Actions needs permission to write to `main`. The workflow CI subset is smaller t
 
 ### Publish daily Instagram post
 
-`.github/workflows/social-publish.yml` (`Publish daily Instagram post`). Cron `0 18 * * *`, plus `workflow_dispatch` with a `dry_run` input that is on by default. See Social posts above.
+`.github/workflows/social-publish.yml` (`Publish daily Instagram post`). Backup cron `7 18 * * *`, plus `workflow_dispatch` with a `dry_run` input that is on by default. The primary 11:00 AM Arizona start is the Cloudflare Worker in `workers/instagram-trigger/`. See Social posts above.
 
 ## Commands and testing
 
 Full local test suite (mocked `fetch`; does not call Beehiiv or subscribe an address):
 
 ```bash
-node --test worker/test/*.js scripts/*.test.mjs
+node --test worker/test/*.js workers/instagram-trigger/test/*.js scripts/*.test.mjs
 ```
 
 This includes the social kit tests in `scripts/social-kit.test.mjs` and the publisher tests in `scripts/social-publish.test.mjs`.
@@ -424,7 +437,7 @@ python3 -m http.server 8080
 
 Then open `http://127.0.0.1:8080/`. The jobs board needs HTTP so `fetch("/data/jobs.json")` succeeds.
 
-Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.test.js`, and `worker/test/gate.test.js`.
+Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.test.js`, and `worker/test/gate.test.js`. Instagram trigger tests live in `workers/instagram-trigger/test/index.test.js`.
 
 ## Working rules for future changes
 
@@ -438,5 +451,5 @@ Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.t
 - If you change `scripts/site-chrome.mjs`, rebuild so generated pages pick up header/footer/signup changes.
 - Never commit `.env`, `.dev.vars`, Beehiiv keys, Worker secrets, or analytics tokens. `.gitignore` already covers `.env`, `.env.*`, and `.dev.vars`.
 - After UI changes, check desktop and mobile, including `/`, `/jobs/`, `/#join`, and a generated landing page.
-- Run `node --test worker/test/*.js scripts/*.test.mjs` before considering work done.
+- Run `node --test worker/test/*.js workers/instagram-trigger/test/*.js scripts/*.test.mjs` before considering work done.
 - For social posts, follow the Social posts section and `.claude/skills/instagram-post/SKILL.md`. Only the `Publish daily Instagram post` workflow publishes. Never publish from a Claude Code session.
