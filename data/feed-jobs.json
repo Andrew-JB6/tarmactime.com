@@ -1,0 +1,3291 @@
+{
+  "feeds": {
+    "netjets-ejm": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Executive Jet Management",
+          "title": "Lead Pilot in Command or Pilot in Command Challenger 3500",
+          "location": "West Mifflin, PA",
+          "state": "PA",
+          "posted": "2026-12-08",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Mifflin-Lead-Pilot-in-Command-or-Pilot-in-Command-Challenger-3500-PA-15122/1448999900/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Lead Pilot in Command or Pilot in Command Global 7500",
+          "location": "West Palm Beach, FL",
+          "state": "FL",
+          "posted": "2026-12-21",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Lead-Pilot-in-Command-or-Pilot-in-Command-Global-7500-FL-33406/1460542900/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Challenger 300",
+          "location": "West Palm Beach, FL",
+          "state": "FL",
+          "posted": "2026-12-11",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Challenger-300-FL-33406/1458077600/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Challenger 300 (Home-Based)",
+          "location": "Las Vegas, NV",
+          "state": "NV",
+          "posted": "2026-12-20",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Challenger-300-%28Home-Based%29-NV-89169/1377586900/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Challenger 350",
+          "location": "Dallas, TX",
+          "state": "TX",
+          "posted": "2026-12-30",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Dallas-Pilot-in-Command-Challenger-350-TX-75209/1461943500/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-challenger-350-executive-jet-management-dallas-tx"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Citation X+ (Home-based)",
+          "location": "Wichita, KS",
+          "state": "KS",
+          "posted": "2026-12-22",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Wichita-Pilot-in-Command-Citation-X%2B-%28Home-based%29-KS-67209/1460771600/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "pilot-in-command-citation-x-home-based-executive-jet-management-wichita-ks"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Falcon 7X",
+          "location": "West Chicago, IL",
+          "state": "IL",
+          "posted": "2026-12-12",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Chicago-Pilot-in-Command-Falcon-7X-IL-60185/1385271200/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Global 5000 Vision",
+          "location": "Bedford, MA",
+          "state": "MA",
+          "posted": "2026-12-17",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Bedford-Pilot-in-Command-Global-5000-Vision-MA-01730/1451823200/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Global 6500",
+          "location": "Oakland, CA",
+          "state": "CA",
+          "posted": "2026-12-29",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Hayward-Pilot-in-Command-Global-6500-CA-94541/1426934600/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-global-6500-executive-jet-management-hayward-ca"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Global 7500",
+          "location": "Teterboro, NJ",
+          "state": "NJ",
+          "posted": "2026-12-16",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Teterboro-Pilot-in-Command-Global-7500-NJ-07608/1402214500/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-global-7500-executive-jet-management-teterboro-nj"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Gulfstream 280",
+          "location": "Las Vegas, NV",
+          "state": "NV",
+          "posted": "2026-12-04",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Gulfstream-280-NV-89169/1437995000/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Gulfstream 280",
+          "location": "Stratford, CT",
+          "state": "CT",
+          "posted": "2026-12-04",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Stratford-Pilot-in-Command-Gulfstream-280-CT-06497/1437896600/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Gulfstream G280 (Home-Based)",
+          "location": "Fort Worth, TX",
+          "state": "TX",
+          "posted": "2026-12-11",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1430218700/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Gulfstream 500",
+          "location": "Broomfield, CO",
+          "state": "CO",
+          "posted": "2026-12-31",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Broomfield-Pilot-in-Command-Gulfstream-500-CO-80021/1441126100/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Gulfstream G550",
+          "location": "E. Granby, CT",
+          "state": "CT",
+          "posted": "2026-12-30",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/E_-Granby-Pilot-in-Command-Gulfstream-G550-CT-06026/1454754700/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot in Command Gulfstream 650",
+          "location": "West Palm Beach, FL",
+          "state": "FL",
+          "posted": "2026-12-13",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Gulfstream-650-FL-33406/1441041900/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Regional Chief Pilot- Southeast (FL)",
+          "location": "",
+          "state": "",
+          "posted": "2026-12-31",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Regional-Chief-Pilot-Southeast-%28FL%29-FL/1396451100/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "regional-chief-pilot-southeast-executive-jet-management-florida"
+        },
+        {
+          "employer": "Executive Jet Management",
+          "title": "Pilot Second in Command Gulfstream G280 (Home-Based)",
+          "location": "Fort Worth, TX",
+          "state": "TX",
+          "posted": "2026-12-17",
+          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-Second-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1459542100/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx"
+        }
+      ]
+    },
+    "netjets": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": []
+    },
+    "jet-aviation": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Challenger 604 - Trenton, New Jersey",
+          "location": "Ewing Township, NJ",
+          "state": "NJ",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-26",
+          "applyUrl": "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Challenger-604-Trenton%2C-New-Jersey-NJ/1373634357/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-challenger-604-jet-aviation-trenton-nj"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Challenger 650 (Rochester, NY)",
+          "location": "Rochester, NY",
+          "state": "NY",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2027-01-01",
+          "applyUrl": "https://jobs.jetaviation.com/job/Rochester-Captain-Challenger-650-%28Rochester%2C-NY%29-NY-14602/1375992957/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "captain-challenger-650-rochester-ny-jet-aviation-rochester-ny"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Cessna Citation CJ4 (Dallas, TX)",
+          "location": "Dallas, TX",
+          "state": "TX",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-10",
+          "applyUrl": "https://jobs.jetaviation.com/job/Dallas-Captain-Cessna-Citation-CJ4-%28Dallas%2C-TX%29-TX-75235/1379849957/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-citation-cj4-jet-aviation-dallas-tx"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Praetor 600 (Henderson, NV)",
+          "location": "Henderson, NV",
+          "state": "NV",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-15",
+          "applyUrl": "https://jobs.jetaviation.com/job/Henderson-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380245057/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-embraer-praetor-600-jet-aviation-henderson-nv"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Global 6000- Opa Locka , Florida",
+          "location": "Opa-locka, FL",
+          "state": "FL",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-23",
+          "applyUrl": "https://jobs.jetaviation.com/job/Opa-locka-Captain-Global-6000-Opa-Locka-%2C-Florida-FL-89080/1362311857/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-global-6000-jet-aviation-opa-locka-fl"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain- Global 6000 - Trenton, New Jersey",
+          "location": "Ewing Township, NJ",
+          "state": "NJ",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-23",
+          "applyUrl": "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Global-6000-Trenton%2C-New-Jersey-NJ/1354622257/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-global-6000-jet-aviation-trenton-nj"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain-Global 6000 (Oxford, CT)",
+          "location": "Oxford, CT",
+          "state": "CT",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2027-01-01",
+          "applyUrl": "https://jobs.jetaviation.com/job/Oxford-Captain-Global-6000-%28Oxford%2C-CT%29-CT-6478/1373510757/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "captain-global-6000-oxford-ct-jet-aviation-oxford-ct"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Global 7500 (New York, NY)",
+          "location": "New York City, NY",
+          "state": "NY",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-26",
+          "applyUrl": "https://jobs.jetaviation.com/job/New-York-City-Captain-Global-7500-%28New-York%2C-NY%29-NY-10001/1376241157/",
+          "added": "2026-12-02T16:26:09.000Z",
+          "detailed": true,
+          "slug": "captain-global-7500-jet-aviation"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Global 8000 (Bradley, CT)",
+          "location": "Windsor Locks, CT",
+          "state": "CT",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2027-01-01",
+          "applyUrl": "https://jobs.jetaviation.com/job/Windsor-Locks-Captain-Global-8000-%28Bradley%2C-CT%29-CT-6096/1379247457/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "captain-global-8000-bradley-ct-jet-aviation-windsor-locks-ct"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain Gulfstream 600/ G650, White Plains, New York",
+          "location": "White Plains, NY",
+          "state": "NY",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-31",
+          "applyUrl": "https://jobs.jetaviation.com/job/White-Plains-Captain-Gulfstream-600-G650%2C-White-Plains%2C-New-York-NY-10604/1381238757/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-600-g650-white-plains-new-york-jet-aviation-white-plains-ny"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Gulfstream 280 - Tampa, FL",
+          "location": "Tampa, FL",
+          "state": "FL",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-26",
+          "applyUrl": "https://jobs.jetaviation.com/job/Tampa-Captain-Gulfstream-280-Tampa%2C-FL-FL-33609/1376249157/",
+          "added": "2026-12-17T16:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g280-jet-aviation"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Jet Aviation Staffing - Captain - Gulfstream 280 (Houston, TX)",
+          "location": "Houston, TX",
+          "state": "TX",
+          "minHours": 3000,
+          "hoursText": "3000 hours total flight time",
+          "posted": "2026-12-10",
+          "applyUrl": "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-Captain-Gulfstream-280-%28Houston%2C-TX%29-TX-77001/1374739257/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Gulfstream 500 - Burbank, Califormia",
+          "location": "Burbank, CA",
+          "state": "CA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-30",
+          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-500-Burbank%2C-Califormia-CA-91505/1381216357/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g500-jet-aviation-burbank-ca"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Gulfstream 500 (Dallas, TX)",
+          "location": "Dallas, TX",
+          "state": "TX",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-17",
+          "applyUrl": "https://jobs.jetaviation.com/job/Dallas-Captain-Gulfstream-500-%28Dallas%2C-TX%29-TX-75235/1380504257/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g500-jet-aviation-dallas-tx"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Jet Aviation Staffing-G500 Captain-Houston, Texas",
+          "location": "Houston, TX",
+          "state": "TX",
+          "minHours": 3000,
+          "hoursText": "3000 hours total flight time",
+          "posted": "2026-12-09",
+          "applyUrl": "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-G500-Captain-Houston%2C-Texas-TX-77001/1361461657/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain- Gulfstream 550- Farmingdale, New York",
+          "location": "Farmingdale, NY",
+          "state": "NY",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-19",
+          "applyUrl": "https://jobs.jetaviation.com/job/Farmingdale-Captain-Gulfstream-550-Farmingdale%2C-New-York-NY-89067/1366485257/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g550-jet-aviation-farmingdale-ny"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain Gulfstream 600/ G650, White Plains, New York",
+          "location": "White Plains, NY",
+          "state": "NY",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-14",
+          "applyUrl": "https://jobs.jetaviation.com/job/White-Plains-Captain-Gulfstream-600-G650%2C-White-Plains%2C-New-York-NY-10604/1380112757/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g600-g650-jet-aviation-white-plains-ny"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain G600 Harrisburg, PA",
+          "location": "Middletown, PA",
+          "state": "PA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-17",
+          "applyUrl": "https://jobs.jetaviation.com/job/Middletown-Captain-G600-Harrisburg%2C-PA-PA-17057/1380476157/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g600-jet-aviation-middletown-pa"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Gulfstream 650 (Burbank, CA)",
+          "location": "Burbank, CA",
+          "state": "CA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-14",
+          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-650-%28Burbank%2C-CA%29-CA-91505/1380117957/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g650-jet-aviation-burbank-ca"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain - Gulfstream 700 (San Jose, CA)",
+          "location": "",
+          "state": "",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-15",
+          "applyUrl": "https://jobs.jetaviation.com/job/Captain-Gulfstream-700-%28San-Jose%2C-CA%29/1380244457/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g700-jet-aviation-san-jose-ca"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Captain Phenom 300 - Teterboro, New Jersey",
+          "location": "Teterboro, NJ",
+          "state": "NJ",
+          "minHours": 3000,
+          "hoursText": "3,000 hours total fixed-wing time",
+          "posted": "2026-12-13",
+          "applyUrl": "https://jobs.jetaviation.com/job/Teterboro-Captain-Phenom-300-Teterboro%2C-New-Jersey-NJ-07608/1376819657/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-phenom-300-jet-aviation-teterboro-nj"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Chief Pilot - Gulfstream 600 ( Houston, TX) Part 91",
+          "location": "Conroe, TX",
+          "state": "TX",
+          "posted": "2026-12-04",
+          "applyUrl": "https://jobs.jetaviation.com/job/Conroe%2C-TX-%28KCXO%29-Chief-Pilot-Gulfstream-600-%28-Houston%2C-TX%29-Part-91-TX/1374253057/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "chief-pilot-gulfstream-600-houston-tx-part-91-jet-aviation-conroe-tx"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Jet Aviation Staffing - Chief Pilot - Challenger 350 , Bedford, MA (BED)",
+          "location": "Bedford, MA",
+          "state": "MA",
+          "posted": "2027-01-01",
+          "applyUrl": "https://jobs.jetaviation.com/job/Bedford-Jet-Aviation-Staffing-Chief-Pilot-Challenger-350-%2C-Bedford%2C-MA-%28BED%29-MA-02740/1376698057/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "jet-aviation-staffing-chief-pilot-challenger-350-bedford-ma-bed-jet-aviation-bed"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Lead Captain - Challenger 605 (Bradley, CT)",
+          "location": "Windsor Locks, CT",
+          "state": "CT",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-11",
+          "applyUrl": "https://jobs.jetaviation.com/job/Windsor-Locks-Lead-Captain-Challenger-605-%28Bradley%2C-CT%29-CT-6096/1379977857/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-captain-challenger-605-jet-aviation-windsor-locks-ct"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Lead Captain - Praetor 600 (Henderson, NV)",
+          "location": "Henderson, NV",
+          "state": "NV",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-15",
+          "applyUrl": "https://jobs.jetaviation.com/job/Henderson-Lead-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380244957/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-captain-embraer-praetor-600-jet-aviation-henderson-nv"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Lead Captain Gulfstream 500/ 600, Teterboro, New Jersey",
+          "location": "Teterboro, NJ",
+          "state": "NJ",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-11",
+          "applyUrl": "https://jobs.jetaviation.com/job/Teterboro-Lead-Captain-Gulfstream-500-600%2C-Teterboro%2C-New-Jersey-NJ-07608/1379982557/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Lead Captain - Gulfstream 500 - Burbank, California",
+          "location": "Burbank, CA",
+          "state": "CA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-30",
+          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-500-Burbank%2C-California-CA-91505/1381216457/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-captain-gulfstream-g500-jet-aviation-burbank-ca"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Lead Captain - Gulfstream 550 & Gulfstream 450 (Burbank, CA)",
+          "location": "Burbank, CA",
+          "state": "CA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total fixed-wing time",
+          "posted": "2026-12-12",
+          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-550-&-Gulfstream-450-%28Burbank%2C-CA%29-CA-91505/1366464057/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Jet Aviation Staffing-LR-60 PIC-Commutable",
+          "location": "",
+          "state": "",
+          "minHours": 3000,
+          "hoursText": "3,000 hours total time",
+          "posted": "2026-12-07",
+          "applyUrl": "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-LR-60-PIC-Commutable/1349135057/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation"
+        },
+        {
+          "employer": "Jet Aviation",
+          "title": "Jet Aviation Staffing-PC-24 PIC-Commutable",
+          "location": "",
+          "state": "",
+          "minHours": 3000,
+          "hoursText": "3,000 hours total flight time",
+          "posted": "2026-12-07",
+          "applyUrl": "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-PC-24-PIC-Commutable/1349134957/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation"
+        }
+      ]
+    },
+    "jet-linx": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Jet Linx",
+          "title": "Base Chief Pilot",
+          "location": "",
+          "state": "",
+          "applyUrl": "https://careers.jetlinx.com/jobs/base-chief-pilot-2/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "base-chief-pilot-jet-linx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "Base Chief Pilot",
+          "location": "",
+          "state": "",
+          "applyUrl": "https://careers.jetlinx.com/jobs/base-chief-pilot/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "base-chief-pilot-jet-linx-ef-pilot"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Citation XLS",
+          "location": "Omaha, NE",
+          "state": "NE",
+          "minHours": 3500,
+          "hoursText": "Total Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-citation-xls-3/",
+          "added": "2026-12-22T16:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-citation-xls-jet-linx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Bombardier Global 5000 (Based in DJT)",
+          "location": "Miami, FL",
+          "state": "FL",
+          "minHours": 3500,
+          "hoursText": "Total Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-bombardier-global-5000-based-in-djt/",
+          "added": "2026-12-17T16:00:00.000Z",
+          "detailed": true,
+          "slug": "pic-global-5000-jet-linx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Citation XL",
+          "location": "Houston, TX",
+          "state": "TX",
+          "minHours": 3500,
+          "hoursText": "Total Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-citation-xl/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-citation-xl-jet-linx-houston-tx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Citation XLS *KLNK Based Account*",
+          "location": "Omaha, NE",
+          "state": "NE",
+          "minHours": 3500,
+          "hoursText": "Total Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-citation-xls-4/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Citation XLS/XLS+ Floater",
+          "location": "",
+          "state": "",
+          "minHours": 3500,
+          "hoursText": "Total Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-citation-xls-xls-floater/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-citation-xls-xls-floater-commutable-jet-linx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Gulfstream G200 Floater",
+          "location": "",
+          "state": "",
+          "minHours": 3500,
+          "hoursText": "Total Flight Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g200-floater-commutable-jet-linx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Gulfstream G200",
+          "location": "",
+          "state": "",
+          "minHours": 3500,
+          "hoursText": "Total Flight Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g200-jet-linx-austin-tx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Gulfstream G200",
+          "location": "Dallas, TX",
+          "state": "TX",
+          "minHours": 3500,
+          "hoursText": "Total Flight Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-3/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g200-jet-linx-dallas-tx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Gulfstream G200",
+          "location": "",
+          "state": "",
+          "minHours": 3500,
+          "hoursText": "Total Flight Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-2/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g200-jet-linx-houston-tx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "PIC – Gulfstream G200",
+          "location": "San Antonio, TX",
+          "state": "TX",
+          "minHours": 3500,
+          "hoursText": "Total Flight Time – 3500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/pic-gulfstream/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g200-jet-linx-san-antonio-tx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "SIC – Citation X (*Part 91 Only, KPUW Based Account*)",
+          "location": "Pullman, WA",
+          "state": "WA",
+          "minHours": 1500,
+          "hoursText": "Total Time – 1500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-x-part-91/",
+          "added": "2026-12-10T16:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-citation-x-jet-linx"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "SIC – Citation XLS",
+          "location": "Omaha, NE",
+          "state": "NE",
+          "minHours": 1500,
+          "hoursText": "Total Time – 1500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-xls/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-citation-xls-jet-linx-omaha-ne"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "SIC – Citation XLS",
+          "location": "Tulsa, OK",
+          "state": "OK",
+          "minHours": 1500,
+          "hoursText": "Total Time – 1500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-xls-4/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-citation-xls-jet-linx-tulsa-ok"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "SIC – Bombardier Global 5000 (Based in DJT)",
+          "location": "",
+          "state": "",
+          "minHours": 2500,
+          "hoursText": "Total Time – 2500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/sic-bombardier-global-5000-based-in-djt/",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-global-5000-jet-linx-miami-fl"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "SIC – Citation XLS",
+          "location": "Omaha, NE",
+          "state": "NE",
+          "minHours": 1500,
+          "hoursText": "Total Time – 1500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-xls-2/",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "sic-citation-xls-jet-linx-omaha-ne"
+        },
+        {
+          "employer": "Jet Linx",
+          "title": "SIC – Falcon 2000 EASy",
+          "location": "",
+          "state": "",
+          "minHours": 2500,
+          "hoursText": "Total Time – 2500",
+          "applyUrl": "https://careers.jetlinx.com/jobs/sic-falcon-2000-easy/",
+          "added": "2026-12-17T16:00:00.000Z",
+          "detailed": true,
+          "slug": "sic-falcon-2000-easy-jet-linx"
+        }
+      ]
+    },
+    "phi-health": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "PHI Health",
+          "title": "Captain, IFR 9",
+          "location": "Troy, MI",
+          "state": "MI",
+          "posted": "2026-12-31",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Troy-MI/Captain--IFR-9_REQ002664",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "captain-ifr-9-phi-health-troy-mi"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Cleveland, OH",
+          "state": "OH",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-29",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Cleveland-OH/IFR-Pilot_REQ002623",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-cleveland-oh"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Greenville, KY",
+          "state": "KY",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-04",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Greenville-KY/IFR-Pilot_REQ001482",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-greenville-ky"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Jefferson, OH",
+          "state": "OH",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-23",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Jefferson-OH/IFR-Pilot_REQ002597",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-jefferson-oh"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "London, KY",
+          "state": "KY",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-14",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/London-KY/IFR-Pilot_REQ002612-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-london-ky"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "London, KY",
+          "state": "KY",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-04",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/London-KY/IFR-Pilot_REQ002457",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-london-ky-002457"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Manassas, VA",
+          "state": "VA",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-03",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Manassas-VA/Captain--IFR-9-Pass-Less_REQ002468",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-manassas-va"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Oklahoma City, OK",
+          "state": "OK",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-17",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Oklahoma-City-OK/Lead-IFR-Pilot_REQ002370",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-oklahoma-city-ok"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Oklahoma City, OK",
+          "state": "OK",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-03",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Oklahoma-City-OK/IFR-Pilot_REQ002367",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-oklahoma-city-ok-002367"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Oklahoma City, OK",
+          "state": "OK",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-03",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Oklahoma-City-OK/IFR-Pilot_REQ002368",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-oklahoma-city-ok-002368"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pilot",
+          "location": "Oklahoma City, OK",
+          "state": "OK",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-03",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Oklahoma-City-OK/IFR-Pilot_REQ002369",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pilot-phi-health-oklahoma-city-ok-002369"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Pool Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-04",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/IFR-Pool-Pilot_REQ002387",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-pool-pilot-phi-health"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "IFR Travel Pilot",
+          "location": "Greenville, KY",
+          "state": "KY",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-04",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Greenville-KY/IFR-Travel-Pilot_REQ002330",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ifr-travel-pilot-phi-health-greenville-ky"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "Lead VFR Pilot",
+          "location": "Weatherford, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-30",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Weatherford-TX/Lead-VFR-Pilot_REQ002552",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "lead-vfr-pilot-phi-health-weatherford-tx"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "STAR IFR Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-29",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/STAR-IFR-Pilot_REQ002637",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "star-ifr-pilot-phi-health"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "STAR VFR Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/STAR-VFR-Pilot_REQ001864",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "star-vfr-pilot-phi-health"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "STAR VFR Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/STAR-VFR-Pilot_REQ002261",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "star-vfr-pilot-phi-health-002261"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "STAR VFR Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-18",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote---Arizona/STAR-VFR-Pilot_REQ002437",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "star-vfr-pilot-phi-health-002437"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "STAR VFR Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-30",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/STAR-IFR-Pilot_REQ002639",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "star-vfr-pilot-phi-health-002639"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "STAR VFR Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-30",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/STAR-VFR-Pilot_REQ002661",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "star-vfr-pilot-phi-health-002661"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "Travel VFR Pilot",
+          "location": "Mt. Pleasant, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-29",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Mt-Pleasant-TX/VFR-Pilot_REQ002462",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "travel-vfr-pilot-phi-health-mt-pleasant-tx"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Lead Pilot",
+          "location": "Sierra Vista, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Sierra-Vista-AZ/VFR-Lead-Pilot_REQ001922",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-lead-pilot-phi-health-sierra-vista-az"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot, H125 Captain",
+          "location": "Tucumcari, NM",
+          "state": "NM",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-23",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Tucumcari-NM/VFR-Pilot--H125-Captain_REQ002062",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-h125-captain-phi-health-tucumcari-nm"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot, Part-Time",
+          "location": "Sierra Vista, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Sierra-Vista-AZ/VFR-Pilot--Part-Time_REQ002213-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-part-time-phi-health-sierra-vista-az"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Bay City, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-29",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Bay-City-TX/VFR-Pilot_REQ002484",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-bay-city-tx"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Columbus, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Columbus-TX/VFR-Pilot_REQ002421",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-columbus-tx"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Corsicana, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-14",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Corsicana-TX/VFR-Pilot_REQ002589",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-corsicana-tx"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Eloy, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-04",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Eloy-AZ/VFR-Pilot_REQ002423",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-eloy-az"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Mt. Pleasant, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-29",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Mt-Pleasant-TX/VFR-Pilot_REQ002463",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-mt-pleasant-tx"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Mt. Pleasant, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-01",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Mt-Pleasant-TX/VFR-Pilot_REQ002556",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-mt-pleasant-tx-002556"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Oracle, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Oracle-AZ/VFR-Pilot_REQ002429",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-oracle-az"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Oracle, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Oracle-AZ/VFR-Pilot_REQ002411",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-oracle-az-002411"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Rushville, IN",
+          "state": "IN",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-03",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Rushville-IN/VFR-Pilot_REQ002572",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-rushville-in"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Safford, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-03",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Safford-AZ/VFR-Pilot_REQ002356",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-safford-az"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Seymour, IN",
+          "state": "IN",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-29",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Seymour-IN/VFR-Pilot_REQ002461",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-seymour-in"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Weatherford, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-30",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Weatherford-TX/VFR-Pilot_REQ002550",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-weatherford-tx"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pilot",
+          "location": "Weatherford, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-30",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Weatherford-TX/VFR-Pilot_REQ002551-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pilot-phi-health-weatherford-tx-002551"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pool Pilot - EVERGREEN",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-10",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/VFR-Pool-Pilot---EVERGREEN_REQ001104",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pool-pilot-evergreen-phi-health"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Pool Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/VFR-Pool-Pilot_REQ001958-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-pool-pilot-phi-health"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Travel Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-08",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/VFR-Travel-Pilot_REQ002440",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-travel-pilot-phi-health"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Travel Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-07",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/IFR-Travel-Pilot_REQ000899-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-travel-pilot-phi-health-000899"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Travel Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-12-08",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Remote/VFR-Travel-Pilot_REQ002441",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-travel-pilot-phi-health-002441"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Travel Pilot",
+          "location": "Oracle, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Oracle-AZ/VFR-Travel-Pilot_REQ002331",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-travel-pilot-phi-health-oracle-az"
+        },
+        {
+          "employer": "PHI Health",
+          "title": "VFR Travel Pilot",
+          "location": "Sierra Vista, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "2,000 Total Hours",
+          "posted": "2026-11-11",
+          "applyUrl": "https://phigroup.wd12.myworkdayjobs.com/en-US/phihealthcareers/job/Sierra-Vista-AZ/VFR-Travel-Pilot_REQ002287",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "vfr-travel-pilot-phi-health-sierra-vista-az"
+        }
+      ]
+    },
+    "metro-aviation": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance National Relief Pilot - Remote",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-01-13",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/536/helicopter-air-ambulance-national-relief-pilot-remote",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-national-relief-pilot-remote-metro-aviation"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - AEX",
+          "location": "Woodworth, LA",
+          "state": "LA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-20",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/675/helicopter-air-ambulance-pilot-ifrpic-ec135-aex",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-aex-metro-aviation-woodworth-la"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - BTV",
+          "location": "South Burlington, VT",
+          "state": "VT",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-12-01",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/866/helicopter-air-ambulance-pilot-ifrpic-ec135-btv",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-btv-metro-aviation-south-burlington"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - CVL",
+          "location": "Cookeville, TN",
+          "state": "TN",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-25",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/262/helicopter-air-ambulance-pilot-ifrpic-ec135-cvl",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-cvl-metro-aviation-cookeville-tn"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - FTS",
+          "location": "Fort Smith, AR",
+          "state": "AR",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-25",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/766/helicopter-air-ambulance-pilot-ifrpic-ec135-fts",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-fts-metro-aviation-fort-smith-ar"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - HBT",
+          "location": "Humboldt, TN",
+          "state": "TN",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-10",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/721/helicopter-air-ambulance-pilot-ifrpic-ec135-hbt",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-hbt-metro-aviation-humboldt-tn"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - SMC",
+          "location": "California, MD",
+          "state": "MD",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-12-02",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/867/helicopter-air-ambulance-pilot-ifrpic-ec135-smc",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-smc-metro-aviation-california-md"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - TBN",
+          "location": "Saint Robert, MO",
+          "state": "MO",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-16",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/692/helicopter-air-ambulance-pilot-ifrpic-ec135-tbn",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-tbn-metro-aviation-saint-robert-mo"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC135 - THA",
+          "location": "Tullahoma, TN",
+          "state": "TN",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-12-16",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/884/helicopter-air-ambulance-pilot-ifrpic-ec135-tha",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-tha-metro-aviation-tullahoma-tn"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - CNB",
+          "location": "Canonsburg, PA",
+          "state": "PA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-09-08",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/759/helicopter-air-ambulance-pilot-ifrpic-ec145-cnb",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-cnb-metro-aviation-canonsburg-pa"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - HMP",
+          "location": "Atlanta, GA",
+          "state": "GA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-05-26",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/687/helicopter-air-ambulance-pilot-ifrpic-ec145-hmp",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-hmp-metro-aviation-atlanta-ga"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - IN2",
+          "location": "New Castle, IN",
+          "state": "IN",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-07-21",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/734/helicopter-air-ambulance-pilot-ifrpic-ec145-in2",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-in2-metro-aviation-new-castle-in"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - JAX",
+          "location": "Richlands, NC",
+          "state": "NC",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-04-02",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/622/helicopter-air-ambulance-pilot-ifrpic-ec145-jax",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-jax-metro-aviation-richlands-nc"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - LAC2",
+          "location": "Decorah, IA",
+          "state": "IA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-10-23",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/765/helicopter-air-ambulance-pilot-ifrpic-ec145-lac2",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-lac2-metro-aviation-decorah-ia"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - MTO",
+          "location": "Mount Olive, NC",
+          "state": "NC",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-30",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/862/helicopter-air-ambulance-pilot-ifrpic-ec145-mto",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-mto-metro-aviation-mount-olive-nc"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - POR",
+          "location": "Portage, WI",
+          "state": "WI",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-06-12",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/699/helicopter-air-ambulance-pilot-ifrpic-ec145-por",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-por-metro-aviation-portage-wi"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - PS1",
+          "location": "Blue Bell, PA",
+          "state": "PA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-12-18",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/887/helicopter-air-ambulance-pilot-ifrpic-ec145-ps1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-ps1-metro-aviation-blue-bell-pa"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - RST",
+          "location": "Belle Vernon, PA",
+          "state": "PA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-05-27",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/689/helicopter-air-ambulance-pilot-ifrpic-ec145-rst",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-rst-metro-aviation-belle-vernon-pa"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - RWI",
+          "location": "Elm City, NC",
+          "state": "NC",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-02-17",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/562/helicopter-air-ambulance-pilot-ifrpic-ec145-rwi",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-rwi-metro-aviation-elm-city-nc"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - UVA",
+          "location": "Charlottesville, VA",
+          "state": "VA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-12-04",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/871/helicopter-air-ambulance-pilot-ifrpic-ec145-uva",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-uva-metro-aviation-charlottesville"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - WAS",
+          "location": "Washington, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-09-22",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/790/helicopter-air-ambulance-pilot-ifrpic-ec145-was",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-was-metro-aviation-washington-tx"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - IFR/PIC - EC145 - XLL",
+          "location": "Allentown, PA",
+          "state": "PA",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-09-08",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/772/helicopter-air-ambulance-pilot-ifrpic-ec145-xll",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-xll-metro-aviation-allentown-pa"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - AS350 - BES",
+          "location": "Bessemer, AL",
+          "state": "AL",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-08-07",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/746/helicopter-air-ambulance-pilot-vfrpic-as350-bes",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-as350-bes-metro-aviation-bessemer-al"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - DGF",
+          "location": "Daingerfield, TX",
+          "state": "TX",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-10-07",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/803/helicopter-air-ambulance-pilot-vfrpic-b407-dgf",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-dgf-metro-aviation-daingerfield-tx"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - HOT",
+          "location": "Hot Springs, AR",
+          "state": "AR",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-03",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/631/helicopter-air-ambulance-pilot-vfrpic-b407-hot",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-hot-metro-aviation-hot-springs-ar"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - LRY",
+          "location": "Harrisonville, MO",
+          "state": "MO",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-12-28",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/889/helicopter-air-ambulance-pilot-vfrpic-b407-lry",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-lry-metro-aviation-harrisonville-mo"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - SHORW",
+          "location": "Show Low, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-25",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/658/helicopter-air-ambulance-pilot-vfrpic-b407-shorw",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-shorw-metro-aviation-show-low-az"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - TUB",
+          "location": "Tuba City, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-12-09",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/873/helicopter-air-ambulance-pilot-vfrpic-b407-tub",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-tub-metro-aviation-tuba-city-az"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - TXKRW",
+          "location": "Texarkana, AR",
+          "state": "AR",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-03",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/630/helicopter-air-ambulance-pilot-vfrpic-b407-txkrw",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-txkrw-metro-aviation-texarkana-ar"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - WIN",
+          "location": "Winslow, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-10-09",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/814/helicopter-air-ambulance-pilot-vfrpic-b407-win",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-win-metro-aviation-winslow-az"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - B407 - WIN2",
+          "location": "Winslow, AZ",
+          "state": "AZ",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-06-19",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/705/helicopter-air-ambulance-pilot-vfrpic-b407-win2",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-win2-metro-aviation-winslow-az"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - EC130/AS350 - JAS",
+          "location": "Jasper, AL",
+          "state": "AL",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-23",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/860/helicopter-air-ambulance-pilot-vfrpic-ec130as350-jas",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-as350-jas-metro-aviation-jasper-al"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - EC130 - MF1",
+          "location": "Chillicothe, OH",
+          "state": "OH",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-10",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/844/helicopter-air-ambulance-pilot-vfrpic-ec130-mf1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf1-metro-aviation-chillicothe-oh"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - EC130 - MF3",
+          "location": "Pomeroy, OH",
+          "state": "OH",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-11-10",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/386/helicopter-air-ambulance-pilot-vfrpic-ec130-mf3",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf3-metro-aviation-pomeroy-oh"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Helicopter Air Ambulance Pilot - VFR/PIC - EC130 - MF5",
+          "location": "Galion, OH",
+          "state": "OH",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-09-14",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/290/helicopter-air-ambulance-pilot-vfrpic-ec130-mf5",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf5-metro-aviation-galion-oh"
+        },
+        {
+          "employer": "Metro Aviation",
+          "title": "Maintenance Test Pilot and HAA Regional Relief Pilot - EC135/EC145 - Region 2",
+          "location": "Washington, NC",
+          "state": "NC",
+          "minHours": 2000,
+          "hoursText": "Total Flight Time = 2,000",
+          "posted": "2026-07-28",
+          "applyUrl": "https://metroaviation.workgr8.com/jobs/737/maintenance-test-pilot-and-haa-regional-relief-pilot-ec135ec145-region-2",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "maintenance-test-pilot-and-haa-regional-relief-pilot-ec135-ec145-region-2-metro"
+        }
+      ]
+    },
+    "life-flight-network": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Life Flight Network",
+          "title": "Fixed Wing Pilot",
+          "location": "Butte, MT",
+          "state": "MT",
+          "posted": "2026-12-05",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=588327&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "fixed-wing-pilot-life-flight-network-butte-mt"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Fixed Wing Pilot",
+          "location": "Hilo, HI",
+          "state": "HI",
+          "posted": "2026-10-21",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=586055&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "fixed-wing-pilot-life-flight-network-hilo-hi"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Float Fixed Wing Pilot",
+          "location": "Boise, ID",
+          "state": "ID",
+          "posted": "2026-10-10",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=585672&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "float-fixed-wing-pilot-life-flight-network-boise-id"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Float Fixed Wing Pilot",
+          "location": "Renton, WA",
+          "state": "WA",
+          "posted": "2026-10-10",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=585671&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "float-fixed-wing-pilot-life-flight-network-renton-wa"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Float Fixed Wing Pilot",
+          "location": "Spokane, WA",
+          "state": "WA",
+          "posted": "2026-12-23",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=589061&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "float-fixed-wing-pilot-life-flight-network-spokane-wa"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Float Rotor Wing Pilot - IFR",
+          "location": "Aurora, OR",
+          "state": "OR",
+          "minHours": 2000,
+          "hoursText": "2000 hours Total Time",
+          "posted": "2026-12-01",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=588010&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "float-rotor-wing-pilot-ifr-life-flight-network-aurora-or"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Float Rotor Wing Pilot",
+          "location": "Boise, ID",
+          "state": "ID",
+          "minHours": 2000,
+          "hoursText": "2000 hours Total Time",
+          "posted": "2026-10-10",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=585673&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "float-rotor-wing-pilot-life-flight-network-boise-id"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Float Rotor Wing Pilot",
+          "location": "Richland, WA",
+          "state": "WA",
+          "minHours": 2000,
+          "hoursText": "2000 hours Total Time",
+          "posted": "2026-09-22",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=584526&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "float-rotor-wing-pilot-life-flight-network-richland-wa"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Logistics Pilot",
+          "location": "Aurora, OR",
+          "state": "OR",
+          "posted": "2026-12-18",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=588828&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "logistics-pilot-life-flight-network-aurora-or"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Rotor Wing Pilot - IFR",
+          "location": "Waimea, HI",
+          "state": "HI",
+          "minHours": 2000,
+          "hoursText": "2000 hours Total Time",
+          "posted": "2026-01-29",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=573290&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "rotor-wing-pilot-ifr-life-flight-network-waimea-hi"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Rotor Wing Pilot",
+          "location": "Brewster, WA",
+          "state": "WA",
+          "minHours": 2000,
+          "hoursText": "2000 hours Total Time",
+          "posted": "2026-11-28",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=587709&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "rotor-wing-pilot-life-flight-network-brewster-wa"
+        },
+        {
+          "employer": "Life Flight Network",
+          "title": "Rotor Wing Pilot",
+          "location": "Pendleton, OR",
+          "state": "OR",
+          "minHours": 2000,
+          "hoursText": "2000 hours Total Time",
+          "posted": "2026-08-22",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6fd3b46c-43dd-44a2-9cfc-105047c7227d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=583119&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "rotor-wing-pilot-life-flight-network-pendleton-or"
+        }
+      ]
+    },
+    "intermountain": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Intermountain Health",
+          "title": "Advocate Health Rotor Wing Pilot in Command",
+          "location": "",
+          "state": "",
+          "minHours": 2500,
+          "hoursText": "2,500 hours of total flight time",
+          "posted": "2026-12-07",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Concord-Air-Base/Advocate-Health-Rotor-Wing-Pilot-in-Command_R160085",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "advocate-health-rotor-wing-pilot-in-command-intermountain-health"
+        },
+        {
+          "employer": "Intermountain Health",
+          "title": "Advocate Health Rotor Wing Pilot in Command",
+          "location": "",
+          "state": "",
+          "minHours": 2500,
+          "hoursText": "2,500 hours of total flight time",
+          "posted": "2026-12-07",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Martinsville-Air-Base/Advocate-Health-Rotor-Wing-Pilot-in-Command_R176460-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "advocate-health-rotor-wing-pilot-in-command-intermountain-health-176460"
+        },
+        {
+          "employer": "Intermountain Health",
+          "title": "Fixed Wing Pilot in Command",
+          "location": "",
+          "state": "",
+          "posted": "2026-12-01",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Page-Air-Base/Fixed-Wing-Pilot-in-Command_R159357",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "fixed-wing-pilot-in-command-intermountain-health"
+        },
+        {
+          "employer": "Intermountain Health",
+          "title": "MedFlight Ohio Rotor Wing Assistant Chief Pilot Operations",
+          "location": "",
+          "state": "",
+          "posted": "2026-12-18",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Columbus-Air-Base/MedFlight-Ohio-Rotor-Wing-Assistant-Chief-Pilot-Operations_R190680",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "medflight-ohio-rotor-wing-assistant-chief-pilot-operations-intermountain-health"
+        },
+        {
+          "employer": "Intermountain Health",
+          "title": "MedFlight Ohio Rotor Wing Instructor Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 hours of total flight time",
+          "posted": "2026-12-18",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Columbus-Air-Base/MedFlight-Ohio-Rotor-Wing-Instructor-Pilot_R190683",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "medflight-ohio-rotor-wing-instructor-pilot-intermountain-health"
+        },
+        {
+          "employer": "Intermountain Health",
+          "title": "Rotor Wing Pilot in Command",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 hours of total flight time",
+          "posted": "2026-12-10",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Ely-Air-Base/Rotor-Wing-Pilot-in-Command_R191631-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "rotor-wing-pilot-in-command-intermountain-health"
+        },
+        {
+          "employer": "Intermountain Health",
+          "title": "Rotor Wing Pilot in Command",
+          "location": "",
+          "state": "",
+          "minHours": 2500,
+          "hoursText": "2,500 hours of total flight time",
+          "posted": "2026-07-13",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Neenah-Air-Base/Flight-for-Life-Rotor-Wing-Pilot-in-Command_R162580",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "rotor-wing-pilot-in-command-intermountain-health-162580"
+        },
+        {
+          "employer": "Intermountain Health",
+          "title": "Rotor Wing Pilot in Command",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2,000 hours of total flight time",
+          "posted": "2026-11-23",
+          "applyUrl": "https://imh.wd108.myworkdayjobs.com/en-US/IntermountainCareers/job/Steamboat-Air-Base/Rotor-Wing-Pilot-in-Command_R184843-1",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "rotor-wing-pilot-in-command-intermountain-health-184843"
+        }
+      ]
+    },
+    "life-link-iii": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Life Link III",
+          "title": "Fixed Wing Pilot",
+          "location": "Anoka, MN",
+          "state": "MN",
+          "minHours": 2500,
+          "hoursText": "2500 Total time",
+          "posted": "2026-12-21",
+          "applyUrl": "https://job-boards.greenhouse.io/lifelinkiii/jobs/4559895009",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "fixed-wing-pilot-life-link-iii-anoka-mn"
+        },
+        {
+          "employer": "Life Link III",
+          "title": "Rotor Wing Relief Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 2000,
+          "hoursText": "2000 total flight hours",
+          "posted": "2026-07-21",
+          "applyUrl": "https://job-boards.greenhouse.io/lifelinkiii/jobs/4326142009",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "rotor-wing-relief-pilot-life-link-iii"
+        }
+      ]
+    },
+    "coulson": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Coulson Aviation",
+          "title": "737 - IA Captain",
+          "location": "Thermal, CA",
+          "state": "CA",
+          "minHours": 2500,
+          "hoursText": "2500 hours total time",
+          "posted": "2026-11-25",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=92144dc3-94dc-44b9-8a18-90099bf3a77c&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=563864&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "737-ia-captain-coulson-aviation-thermal-ca"
+        },
+        {
+          "employer": "Coulson Aviation",
+          "title": "Citation Captain",
+          "location": "Thermal, CA",
+          "state": "CA",
+          "posted": "2026-10-30",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=92144dc3-94dc-44b9-8a18-90099bf3a77c&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=562483&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "citation-captain-coulson-aviation-thermal-ca"
+        },
+        {
+          "employer": "Coulson Aviation",
+          "title": "Pilot In Command-S61",
+          "location": "Thermal, CA",
+          "state": "CA",
+          "posted": "2026-12-02",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=92144dc3-94dc-44b9-8a18-90099bf3a77c&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=563141&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "pilot-in-command-s61-coulson-aviation-thermal-ca"
+        }
+      ]
+    },
+    "ameriflight": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": []
+    },
+    "empire": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Empire Airlines",
+          "title": "ATR Captain (BIL)",
+          "location": "Billings, MT",
+          "state": "MT",
+          "minHours": 2500,
+          "hoursText": "2500 TT",
+          "posted": "2026-12-11",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4575616",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "atr-captain-bil-empire-airlines-billings-mt"
+        },
+        {
+          "employer": "Empire Airlines",
+          "title": "ATR Captain (Home Base)",
+          "location": "",
+          "state": "",
+          "minHours": 2500,
+          "hoursText": "2500 TT",
+          "posted": "2026-12-11",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3953031",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "atr-captain-home-base-empire-airlines"
+        },
+        {
+          "employer": "Empire Airlines",
+          "title": "ATR Captain (LBB)",
+          "location": "Lubbock, TX",
+          "state": "TX",
+          "minHours": 2500,
+          "hoursText": "2500 TT",
+          "posted": "2026-12-11",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3605715",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "atr-captain-lbb-empire-airlines-lubbock-tx"
+        },
+        {
+          "employer": "Empire Airlines",
+          "title": "ATR Captain (MAF)",
+          "location": "Midland, TX",
+          "state": "TX",
+          "minHours": 2500,
+          "hoursText": "2500 TT",
+          "posted": "2026-12-11",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3074716",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "atr-captain-maf-empire-airlines-midland-tx"
+        },
+        {
+          "employer": "Empire Airlines",
+          "title": "ATR Captain (MSO)",
+          "location": "Missoula, MT",
+          "state": "MT",
+          "minHours": 2500,
+          "hoursText": "2500 TT",
+          "posted": "2026-12-11",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4575708",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "atr-captain-mso-empire-airlines-missoula-mt"
+        }
+      ]
+    },
+    "kalitta-air": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Kalitta Air",
+          "title": "Assistant Chief Pilot",
+          "location": "Ypsilanti, MI",
+          "state": "MI",
+          "minHours": 2500,
+          "hoursText": "2500+ hours of total time",
+          "posted": "2024-12-05",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=17b87f3e-11d6-434a-b3df-0d83d72f832b&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=528407&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "assistant-chief-pilot-kalitta-air-ypsilanti-mi"
+        },
+        {
+          "employer": "Kalitta Air",
+          "title": "First Officer",
+          "location": "Ypsilanti, MI",
+          "state": "MI",
+          "minHours": 1500,
+          "hoursText": "1500 total time",
+          "posted": "2026-03-24",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=17b87f3e-11d6-434a-b3df-0d83d72f832b&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=550062&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "first-officer-kalitta-air-ypsilanti-mi"
+        }
+      ]
+    },
+    "kalitta-charters": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Kalitta Charters",
+          "title": "Boeing 737 Captain",
+          "location": "Ypsilanti, MI",
+          "state": "MI",
+          "minHours": 2500,
+          "hoursText": "2,500 hours total time",
+          "posted": "2026-12-21",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4748921",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "boeing-737-captain-kalitta-charters-ypsilanti-mi"
+        },
+        {
+          "employer": "Kalitta Charters",
+          "title": "Boeing 737 First Officer",
+          "location": "Ypsilanti, MI",
+          "state": "MI",
+          "minHours": 1000,
+          "hoursText": "1,000 hours total time",
+          "posted": "2026-12-30",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4763501",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "boeing-737-first-officer-kalitta-charters-ypsilanti-mi"
+        },
+        {
+          "employer": "Kalitta Charters",
+          "title": "Learjet 45 Captain",
+          "location": "Ypsilanti, MI",
+          "state": "MI",
+          "minHours": 2000,
+          "hoursText": "2,000+ hours total time",
+          "posted": "2026-05-05",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4121717",
+          "added": "2026-12-17T16:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-learjet-45-kalitta-charters"
+        }
+      ]
+    },
+    "cape-air": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Cape Air",
+          "title": "Captain",
+          "location": "Hyannis, MA",
+          "state": "MA",
+          "minHours": 1500,
+          "hoursText": "1,500 hours Total Time",
+          "posted": "2021-01-08",
+          "applyUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=2c321bb8-d2d8-42ea-84da-d65418a47761&ccId=701637444_1168&lang=en_US&locale=en_US&jobId=374981&selectedMenuKey=CareerCenter",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "captain-cape-air-hyannis-ma"
+        }
+      ]
+    },
+    "allegiant": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Allegiant",
+          "title": "First Officer",
+          "location": "Las Vegas, NV",
+          "state": "NV",
+          "minHours": 1500,
+          "hoursText": "1,500 total flight hours",
+          "posted": "2026-11-04",
+          "applyUrl": "https://jobs.lever.co/allegiantair/e1be967a-c15e-4d40-a73b-d6d5509fb326",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "first-officer-allegiant-las-vegas-nv"
+        }
+      ]
+    },
+    "abx-air": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "ABX Air",
+          "title": "ABX 767 First Officer",
+          "location": "Erlanger, KY",
+          "state": "KY",
+          "posted": "2026-11-06",
+          "applyUrl": "https://recruiting.ultipro.com/AIR1013ATSG/JobBoard/7f7953dc-22ab-4b56-ad7a-2fe1ad00de22/OpportunityDetail?opportunityId=fe5e6682-a6a4-4216-974f-3bac9f1cb4af",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "abx-767-first-officer-abx-air-erlanger-ky"
+        }
+      ]
+    },
+    "ati": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Air Transport International",
+          "title": "ATI ASSISTANT CHIEF PILOT",
+          "location": "WILMINGTON, OH",
+          "state": "OH",
+          "posted": "2026-08-24",
+          "applyUrl": "https://recruiting.ultipro.com/AIR1013ATSG/JobBoard/f0c3fb52-3e72-4e42-8fe6-e5f5d6d6bd7e/OpportunityDetail?opportunityId=ffc47f0c-2df4-4fbd-8cc0-53bdb861213f",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ati-assistant-chief-pilot-air-transport-international-wilmington-oh"
+        },
+        {
+          "employer": "Air Transport International",
+          "title": "ATI FIRST OFFICER",
+          "location": "",
+          "state": "",
+          "posted": "2026-12-29",
+          "applyUrl": "https://recruiting.ultipro.com/AIR1013ATSG/JobBoard/f0c3fb52-3e72-4e42-8fe6-e5f5d6d6bd7e/OpportunityDetail?opportunityId=87c3b2d3-3468-48d8-8e64-659c1bd33dfd",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "ati-first-officer-air-transport-international"
+        }
+      ]
+    },
+    "aci-jet": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "ACI Jet",
+          "title": "Pilot - Aircraft and Crew Manager (ACM) - Challenger 605 PIC (KSBP Based)",
+          "location": "San Luis Obispo, CA",
+          "state": "CA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total time",
+          "posted": "2026-12-29",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4760716",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "aircraft-and-crew-manager-and-pilot-in-command-challenger-605-aci-jet-san-luis-obispo-ca"
+        },
+        {
+          "employer": "ACI Jet",
+          "title": "Pilot - Challenger 605 Captain (PIC) (KSBP Based)",
+          "location": "San Luis Obispo, CA",
+          "state": "CA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total time",
+          "posted": "2026-12-29",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4760714",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-challenger-605-aci-jet-san-luis-obispo-ca"
+        },
+        {
+          "employer": "ACI Jet",
+          "title": "Pilot - Citation XLS Captain (KSBP Based)",
+          "location": "San Luis Obispo, CA",
+          "state": "CA",
+          "minHours": 3500,
+          "hoursText": "3,500 hours total time",
+          "posted": "2026-10-13",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4582888",
+          "added": "2026-12-17T16:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-citation-xls-aci-jet"
+        },
+        {
+          "employer": "ACI Jet",
+          "title": "Pilot - Global 8000 Lead Captain (PIC) (KOPF Based)",
+          "location": "Opa Locka, FL",
+          "state": "FL",
+          "minHours": 5000,
+          "hoursText": "Total Time: Minimum 5,000",
+          "posted": "2026-11-04",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4636839",
+          "added": "2026-12-22T16:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-captain-bombardier-global-aci-jet"
+        }
+      ]
+    },
+    "advanced-air": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Advanced Air",
+          "title": "Challenger 300 - Lead Pilot",
+          "location": "Crescent City, CA",
+          "state": "CA",
+          "minHours": 3000,
+          "hoursText": "3000 hours total time",
+          "payMin": 200000,
+          "payMax": 250000,
+          "posted": "2026-07-30",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4378042",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-pilot-challenger-300-advanced-air-crescent-city-ca"
+        },
+        {
+          "employer": "Advanced Air",
+          "title": "Challenger 300 - Lead Pilot",
+          "location": "Hawthorne, CA",
+          "state": "CA",
+          "minHours": 3000,
+          "hoursText": "3,000 hours Total Time",
+          "payMin": 25000,
+          "payMax": 350000,
+          "posted": "2026-08-07",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4402685",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-pilot-challenger-300-advanced-air-hawthorne-ca"
+        },
+        {
+          "employer": "Advanced Air",
+          "title": "Challenger 300 - Lead Pilot (Home Based/ Western U.S.)",
+          "location": "Hawthorne, CA",
+          "state": "CA",
+          "minHours": 3000,
+          "hoursText": "3,000 hours Total Time",
+          "payMin": 200000,
+          "payMax": 300000,
+          "posted": "2026-10-22",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4609815",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "lead-pilot-challenger-300-home-based-western-u-s-advanced-air-hawthorne-ca"
+        },
+        {
+          "employer": "Advanced Air",
+          "title": "Challenger 300 - Pilot in Command",
+          "location": "Hawthorne, CA",
+          "state": "CA",
+          "minHours": 3000,
+          "hoursText": "3,000 hours Total Time",
+          "payMin": 200000,
+          "payMax": 300000,
+          "posted": "2026-08-18",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4430507",
+          "added": "2026-12-22T16:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-challenger-300-advanced-air"
+        },
+        {
+          "employer": "Advanced Air",
+          "title": "Second in Command Pilot - Challenger 300",
+          "location": "Hawthorne, CA",
+          "state": "CA",
+          "minHours": 2500,
+          "hoursText": "2,500 hours Total Time",
+          "payMin": 130000,
+          "payMax": 130000,
+          "posted": "2026-08-27",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4456564",
+          "added": "2026-12-17T16:00:00.000Z",
+          "detailed": true,
+          "slug": "sic-challenger-300-advanced-air"
+        }
+      ]
+    },
+    "pentastar": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Pentastar Aviation",
+          "title": "Pilot Challenger 350",
+          "location": "Traverse City, MI",
+          "state": "MI",
+          "minHours": 4000,
+          "hoursText": "4,000 hours of Total Flight Time",
+          "posted": "2026-10-20",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4030442",
+          "added": "2026-12-10T16:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-challenger-350-pentastar-aviation"
+        },
+        {
+          "employer": "Pentastar Aviation",
+          "title": "Pilot G600/G800 PIC",
+          "location": "Waterford, MI",
+          "state": "MI",
+          "minHours": 4000,
+          "hoursText": "4,000 hours of Total Flight Time",
+          "posted": "2026-12-10",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4725427",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi"
+        },
+        {
+          "employer": "Pentastar Aviation",
+          "title": "Pilot GIV",
+          "location": "Waterford, MI",
+          "state": "MI",
+          "minHours": 4000,
+          "hoursText": "4,000 hours of total flight time",
+          "posted": "2026-12-14",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3739040",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi"
+        }
+      ]
+    },
+    "thrive": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Thrive Aviation",
+          "title": "Captain - G450 (Las Vegas Based)",
+          "location": "Henderson, NV",
+          "state": "NV",
+          "minHours": 4000,
+          "hoursText": "4,000 hours of total time",
+          "posted": "2026-11-17",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4673524",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-g450-thrive-aviation-henderson-nv"
+        },
+        {
+          "employer": "Thrive Aviation",
+          "title": "First Officer (LAS Based)",
+          "location": "Las Vegas, NV",
+          "state": "NV",
+          "minHours": 2500,
+          "hoursText": "2,500 hours of total time",
+          "posted": "2026-10-19",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4433456",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "first-officer-las-vegas-based-thrive-aviation-las-vegas-nv"
+        }
+      ]
+    },
+    "tradewind": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Tradewind Aviation",
+          "title": "Assistant Chief Pilot- Northeast",
+          "location": "West Harrison, NY",
+          "state": "NY",
+          "posted": "2026-10-14",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4585565",
+          "added": "2026-12-31T06:00:00.000Z",
+          "slug": "assistant-chief-pilot-northeast-tradewind-aviation-west-harrison-ny"
+        },
+        {
+          "employer": "Tradewind Aviation",
+          "title": "Pilot FT - PC-12 First Officer",
+          "location": "West Harrison, NY",
+          "state": "NY",
+          "posted": "2025-07-02",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3363152",
+          "added": "2026-12-10T16:00:00.000Z",
+          "slug": "first-officer-sic-pc-12-tradewind-aviation"
+        }
+      ]
+    },
+    "triton": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Triton Airways, LLC",
+          "title": "Captain PIC - KA 350",
+          "location": "",
+          "state": "",
+          "posted": "2025-07-02",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1719213",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-king-air-350-triton-airways-llc-lexington-ky"
+        },
+        {
+          "employer": "Triton Airways, LLC",
+          "title": "Captain PIC 15/13 - Citation Excel",
+          "location": "",
+          "state": "",
+          "posted": "2025-07-21",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1719243",
+          "added": "2026-07-14T18:27:02.000Z",
+          "detailed": true,
+          "slug": "citation-excel-captain-pic-triton-airways-llc"
+        }
+      ]
+    },
+    "sta-jets": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "STA Jets",
+          "title": "GIV Captain (PIC) - TEB Base",
+          "location": "Teterboro, NJ",
+          "state": "NJ",
+          "minHours": 4000,
+          "hoursText": "4,000 hours total time",
+          "payMin": 180000,
+          "payMax": 280000,
+          "posted": "2026-12-10",
+          "applyUrl": "https://stajets.applytojob.com/apply/7Vvlg0aXbk/GIV-Captain-PIC-TEB-Base",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-gulfstream-giv-sta-jets-teterboro-nj"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Contract GIV Pilot Group",
+          "location": "Costa Mesa, CA",
+          "state": "CA",
+          "applyUrl": "https://stajets.applytojob.com/apply/Q5ObjJ1WGE/Contract-GIV-Pilot-Group",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "contract-pilot-gulfstream-giv-sta-jets-costa-mesa-ca"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Citation X - PIC - KSNA Base",
+          "location": "Costa Mesa, CA",
+          "state": "CA",
+          "applyUrl": "https://stajets.applytojob.com/apply/ENbchtITPx/Citation-X-PIC-KSNA-Base",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-citation-x-sta-jets-costa-mesa-ca"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Citation XL - PIC - KAPA Base",
+          "location": "Englewood, CO",
+          "state": "CO",
+          "payMin": 160000,
+          "payMax": 180000,
+          "posted": "2026-11-25",
+          "applyUrl": "https://stajets.applytojob.com/apply/jKmCcNdxqc/Citation-XL-PIC-KAPA-Base",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-citation-xl-sta-jets-englewood-co"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "GIV PIC - TEB Base (20/10)",
+          "location": "Teterboro, NJ",
+          "state": "NJ",
+          "minHours": 4000,
+          "hoursText": "4,000 hours total time",
+          "payMin": 180000,
+          "payMax": 200000,
+          "posted": "2026-11-25",
+          "applyUrl": "https://stajets.applytojob.com/apply/wQAZrtDOW7/GIV-PIC-TEB-Base-2010",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-giv-20-10-schedule-sta-jets-teterboro-nj"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Hawker PIC - KSDL (International Jet)",
+          "location": "Scottsdale, AZ",
+          "state": "AZ",
+          "payMin": 160000,
+          "payMax": 180000,
+          "posted": "2026-11-25",
+          "applyUrl": "https://stajets.applytojob.com/apply/ASPX8oKO6V/Hawker-PIC-KSDL-International-Jet",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-hawker-international-jet-sta-jets-scottsdale-az"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "CL601 SIC - SoCal Base",
+          "location": "",
+          "state": "",
+          "payMin": 110000,
+          "payMax": 150000,
+          "posted": "2026-12-19",
+          "applyUrl": "https://stajets.applytojob.com/apply/G0ahJKs3eu/CL601-SIC-SoCal-Base",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-challenger-601-sta-jets-southern-california"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Citation X SIC: SNA Based",
+          "location": "Costa Mesa, CA",
+          "state": "CA",
+          "applyUrl": "https://stajets.applytojob.com/apply/rgb8hJbdTq/Citation-X-SIC-SNA-Based",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-citation-x-sta-jets-costa-mesa-ca"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Citation XL SIC - KAPA Base",
+          "location": "Englewood, CO",
+          "state": "CO",
+          "payMin": 70000,
+          "payMax": 110000,
+          "posted": "2026-11-25",
+          "applyUrl": "https://stajets.applytojob.com/apply/BjAgpyHJwO/Citation-XL-SIC-KAPA-Base",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-citation-xl-sta-jets-englewood-co"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "GIV SIC - Home Base",
+          "location": "",
+          "state": "",
+          "applyUrl": "https://stajets.applytojob.com/apply/Y1TCSUH7Rq/GIV-SIC-Home-Base",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-gulfstream-giv-home-based-sta-jets"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Hawker 800XP SIC - KSNA",
+          "location": "Costa Mesa, CA",
+          "state": "CA",
+          "applyUrl": "https://stajets.applytojob.com/apply/bzgLe7lq8Z/Hawker-800XP-SIC-KSNA",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-hawker-800xp-sta-jets-costa-mesa-ca"
+        },
+        {
+          "employer": "STA Jets",
+          "title": "Hawker SIC - KSDL (International Jet)",
+          "location": "Scottsdale, AZ",
+          "state": "AZ",
+          "minHours": 2500,
+          "hoursText": "2,500 hours total time",
+          "payMin": 70000,
+          "payMax": 110000,
+          "posted": "2026-11-25",
+          "applyUrl": "https://stajets.applytojob.com/apply/IRfy8UejzN/Hawker-SIC-KSDL-International-Jet",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "second-in-command-hawker-international-jet-sta-jets-scottsdale-az"
+        }
+      ]
+    },
+    "flyusa": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "FlyUSA",
+          "title": "Part 135 Captain - Citation Bravo",
+          "location": "Tampa, FL",
+          "state": "FL",
+          "minHours": 3500,
+          "hoursText": "Total Time: 3,500",
+          "posted": "2026-12-17",
+          "applyUrl": "https://flyusainc.applytojob.com/apply/WnBFn4qqtG/Part-135-Captain-Citation-Bravo",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-citation-bravo-flyusa-tampa-fl"
+        }
+      ]
+    },
+    "latitude-33": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Latitude 33 Aviation",
+          "title": "Citation CJ4 Captain - Part 91",
+          "location": "Carlsbad, CA",
+          "state": "CA",
+          "minHours": 2500,
+          "hoursText": "2,500 hours total flight time",
+          "payMin": 160000,
+          "payMax": 200000,
+          "posted": "2026-12-30",
+          "applyUrl": "https://latitude33aviation.applytojob.com/apply/gR9kbyUy6O/Citation-CJ4-Captain-Part-91",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "citation-cj4-captain-part-91-latitude-33-aviation-carlsbad-ca"
+        },
+        {
+          "employer": "Latitude 33 Aviation",
+          "title": "Gulfstream 550 PIC Part 135 - Long Beach, CA",
+          "location": "Long Beach, CA",
+          "state": "CA",
+          "minHours": 5500,
+          "hoursText": "5,500+ hours total flight time",
+          "payMin": 275000,
+          "payMax": 300000,
+          "posted": "2026-12-11",
+          "applyUrl": "https://latitude33aviation.applytojob.com/apply/2gaz3JVfpl/Gulfstream-550-PIC-Part-135-Long-Beach-CA",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "gulfstream-550-pic-part-135-long-beach-ca-latitude-33-aviation-long-beach-ca"
+        }
+      ]
+    },
+    "aviators": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Aviators Flight Academy",
+          "title": "Certified Flight Instructor (CFII) - Aviators Flight Academy, Van Nuys, CA",
+          "location": "Van Nuys, CA",
+          "state": "CA",
+          "applyUrl": "https://aviatorsinc.applytojob.com/apply/Pnz02lvMij/Certified-Flight-Instructor-CFII-Aviators-Flight-Academy-Van-Nuys-CA",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "certified-flight-instructor-cfii-aviators-flight-academy-van-nuys-ca-aviators-fl"
+        },
+        {
+          "employer": "Aviators Flight Academy",
+          "title": "Chief Flight Instructor",
+          "location": "Los Angeles, CA",
+          "state": "CA",
+          "applyUrl": "https://aviatorsinc.applytojob.com/apply/GxTkrkVnhK/Chief-Flight-Instructor",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "chief-flight-instructor-aviators-flight-academy-los-angeles-ca"
+        }
+      ]
+    },
+    "aery": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Aery Aviation",
+          "title": "G-200 PIC (Ft. Lauderdale)",
+          "location": "Fort Lauderdale, FL",
+          "state": "FL",
+          "minHours": 4000,
+          "hoursText": "4,000 hours total flight time",
+          "posted": "2026-06-01",
+          "applyUrl": "https://ats.rippling.com/aery-aviation-llc/jobs/7ac8aad8-33da-4b9b-9acd-2c81cf8c67e6",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-gulfstream-g200-aery-aviation-fort-lauderdale-fl"
+        },
+        {
+          "employer": "Aery Aviation",
+          "title": "Lear 45 PIC (BKL)",
+          "location": "Cleveland, OH",
+          "state": "OH",
+          "minHours": 3000,
+          "hoursText": "3,000 hours total flight time",
+          "posted": "2026-08-25",
+          "applyUrl": "https://ats.rippling.com/aery-aviation-llc/jobs/c0c540b2-6166-4c66-9d4d-55d378e0548c",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "pilot-in-command-learjet-45-bkl-aery-aviation-cleveland-oh"
+        }
+      ]
+    },
+    "neajets": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Northeastern Aviation Corp.",
+          "title": "Challenger 605/650 Captain (PIC)",
+          "location": "Teterboro, NJ",
+          "state": "NJ",
+          "minHours": 3500,
+          "hoursText": "Total flight time: 3,500",
+          "posted": "2026-08-07",
+          "applyUrl": "https://ats.rippling.com/neajets/jobs/44f62105-b012-4de5-9d0b-878726c858f1",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-challenger-605-650-northeastern-aviation-corp-teterboro-nj"
+        },
+        {
+          "employer": "Northeastern Aviation Corp.",
+          "title": "Pilot - LR60XR Captain Part 135/91",
+          "location": "Odessa, TX",
+          "state": "TX",
+          "minHours": 2500,
+          "hoursText": "2,500 hours total flight time",
+          "posted": "2026-08-06",
+          "applyUrl": "https://ats.rippling.com/neajets/jobs/38f2ed05-8499-4eee-9016-6e3b310ee5fd",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "captain-learjet-60xr-northeastern-aviation-corp-odessa-tx"
+        }
+      ]
+    },
+    "bond": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": []
+    },
+    "monolithic": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Monolithic Power Systems",
+          "title": "Corporate Pilot (Citation CJ4 & Falcon 8X)",
+          "location": "",
+          "state": "",
+          "posted": "2026-12-17",
+          "applyUrl": "https://monolithicpower.wd12.myworkdayjobs.com/en-US/mps_careers/job/San-Jose-CA/Corporate-Pilot--Citation-CJ4---Falcon-8X-_R-2131",
+          "added": "2026-12-31T06:00:00.000Z",
+          "detailed": true,
+          "slug": "corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca"
+        }
+      ]
+    },
+    "national": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "National Airlines",
+          "title": "Captain 777",
+          "location": "Orlando, FL",
+          "state": "FL",
+          "minHours": 5000,
+          "hoursText": "5000 hours total time",
+          "posted": "2026-07-13",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4197506",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "captain-777-national-airlines-orlando-fl"
+        },
+        {
+          "employer": "National Airlines",
+          "title": "First Officer",
+          "location": "Orlando, FL",
+          "state": "FL",
+          "posted": "2026-05-26",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4197495",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "first-officer-national-airlines-orlando-fl"
+        }
+      ]
+    },
+    "west-air": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": []
+    },
+    "cutter": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Cutter Aviation",
+          "title": "PILOT - PC12 PIC",
+          "location": "Phoenix, AZ",
+          "state": "AZ",
+          "posted": "2026-05-11",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4161521",
+          "added": "2026-12-17T16:00:00.000Z",
+          "slug": "pic-pc-12-cutter-aviation"
+        },
+        {
+          "employer": "Cutter Aviation",
+          "title": "PILOT - HA420 PIC",
+          "location": "Phoenix, AZ",
+          "state": "AZ",
+          "posted": "2026-12-08",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4719871",
+          "added": "2026-12-22T16:00:00.000Z",
+          "slug": "pilot-in-command-hondajet-ha420-cutter-aviation"
+        }
+      ]
+    },
+    "blue-line": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Blue Line Aviation",
+          "title": "Flight Instructor",
+          "location": "",
+          "state": "",
+          "posted": "2025-09-25",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3602032",
+          "added": "2027-01-01T23:05:02.560Z",
+          "slug": "flight-instructor-blue-line-aviation"
+        }
+      ]
+    },
+    "chantilly": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Chantilly Air",
+          "title": "Challenger 350 Pilot In Command",
+          "location": "Boca Raton, FL",
+          "state": "FL",
+          "posted": "2026-10-28",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3481879",
+          "added": "2027-01-01T23:05:02.560Z",
+          "slug": "challenger-350-pilot-in-command-chantilly-air-boca-raton-fl"
+        },
+        {
+          "employer": "Chantilly Air",
+          "title": "Global 6000 Pilot In Command",
+          "location": "Manassas, VA",
+          "state": "VA",
+          "posted": "2026-11-09",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4652461",
+          "added": "2027-01-01T23:05:02.560Z",
+          "slug": "global-6000-pilot-in-command-chantilly-air-manassas-va"
+        }
+      ]
+    },
+    "craft": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Craft Charter",
+          "title": "Pilot in Command- Challenger 300",
+          "location": "",
+          "state": "",
+          "minHours": 3000,
+          "hoursText": "3000 total flight time",
+          "posted": "2026-05-15",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1818785",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "pilot-in-command-challenger-300-craft-charter"
+        },
+        {
+          "employer": "Craft Charter",
+          "title": "Second in Command",
+          "location": "",
+          "state": "",
+          "posted": "2026-05-20",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/2821506",
+          "added": "2027-01-01T23:05:02.560Z",
+          "slug": "second-in-command-craft-charter"
+        }
+      ]
+    },
+    "tenax": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Tenax Aerospace",
+          "title": "G-V Program (SIC/PIC) Pilot",
+          "location": "",
+          "state": "",
+          "minHours": 3000,
+          "hoursText": "total time of 3,000",
+          "posted": "2026-11-18",
+          "applyUrl": "https://tenaxaerospace.applytojob.com/apply/WARpyEZOVW/GV-Program-SICPIC-Pilot",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "g-v-program-sic-pic-pilot-tenax-aerospace"
+        }
+      ]
+    },
+    "high-performance": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "High Performance Aviation",
+          "title": "Pilot & Aircraft Manager - Cessna 340A",
+          "location": "Conroe, TX",
+          "state": "TX",
+          "minHours": 1200,
+          "hoursText": "1,200 hours total time",
+          "posted": "2026-12-11",
+          "applyUrl": "https://flyhpa.applytojob.com/apply/ku5qa0YhEb/Pilot-Aircraft-Manager-Cessna-340A",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "pilot-and-aircraft-manager-cessna-340a-high-performance-aviation-conroe-tx"
+        }
+      ]
+    },
+    "rampart": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": []
+    },
+    "jbi": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "JBI Helicopter Services",
+          "title": "Utility Powerline & Pipeline Patrol Helicopter Pilot",
+          "location": "Pembroke, NH",
+          "state": "NH",
+          "posted": "2026-04-03",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/2505066",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "utility-powerline-and-pipeline-patrol-helicopter-pilot-jbi-helicopter-services-p"
+        }
+      ]
+    },
+    "beta-technologies": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "BETA Technologies",
+          "title": "Part Time Fixed Wing Certified Flight Instructor",
+          "location": "South Burlington, VT",
+          "state": "VT",
+          "minHours": 500,
+          "hoursText": "500 hrs Total Time",
+          "posted": "2026-04-08",
+          "applyUrl": "https://job-boards.greenhouse.io/betatechnologiesinc/jobs/4211389009",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "part-time-fixed-wing-certified-flight-instructor-beta-technologies-south-burling"
+        }
+      ]
+    },
+    "careflite": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "CareFlite",
+          "title": "Line Pilot",
+          "location": "Grand Prairie, TX",
+          "state": "TX",
+          "posted": "2026-11-23",
+          "applyUrl": "https://jobs.smartrecruiters.com/careflite/3743990017041026",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "line-pilot-careflite-grand-prairie-tx"
+        }
+      ]
+    },
+    "weyerhaeuser": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Weyerhaeuser",
+          "title": "Chief Pilot",
+          "location": "McMinnville, OR",
+          "state": "OR",
+          "posted": "2026-12-31",
+          "applyUrl": "https://weyerhaeuser.rec.pro.ukg.net/WEY1001WEYE/JobBoard/29f87a50-a2b7-400b-9a35-308261dedb42/OpportunityDetail?opportunityId=5964b028-a5ac-411d-bb34-cd87e26982e6",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "chief-pilot-weyerhaeuser-mcminnville-or"
+        }
+      ]
+    },
+    "sierra-west": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Sierra West Airlines / InterJet West",
+          "title": "InterJet West - B-737 Captain",
+          "location": "Swanton, OH",
+          "state": "OH",
+          "posted": "2024-06-04",
+          "applyUrl": "https://gofly365.bamboohr.com/careers/85",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "interjet-west-b-737-captain-sierra-west-airlines-interjet-west-swanton-oh"
+        },
+        {
+          "employer": "Sierra West Airlines / InterJet West",
+          "title": "Sierra West Airlines - SA227 Captain",
+          "location": "El Paso, TX",
+          "state": "TX",
+          "minHours": 1500,
+          "hoursText": "1500 Hours TT",
+          "posted": "2025-01-03",
+          "applyUrl": "https://gofly365.bamboohr.com/careers/69",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "sierra-west-airlines-sa227-captain-sierra-west-airlines-interjet-west-el-paso-tx"
+        }
+      ]
+    },
+    "mente-group": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "Mente Group",
+          "title": "Pilot in Command (PIC) - G700 - Bay Area, CA",
+          "location": "Bay Area, CA",
+          "state": "CA",
+          "minHours": 4500,
+          "hoursText": "4500 hours total time",
+          "posted": "2026-08-28",
+          "applyUrl": "https://job-boards.greenhouse.io/mentegroup/jobs/4728713005",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "pilot-in-command-pic-g700-bay-area-ca-mente-group-bay-area-ca"
+        }
+      ]
+    },
+    "nicholas-air": {
+      "fetchedAt": "2027-01-01T23:05:02.560Z",
+      "jobs": [
+        {
+          "employer": "NICHOLAS AIR",
+          "title": "Chief Pilot",
+          "location": "Oxford, MS",
+          "state": "MS",
+          "posted": "2026-10-07",
+          "applyUrl": "https://www.nicholasair.com/careers/corporate-careers/flight-crew/job-detail?gh_jid=5447218008&gh_jid=5447218008",
+          "added": "2027-01-01T23:05:02.560Z",
+          "detailed": true,
+          "slug": "chief-pilot-nicholas-air-oxford-ms"
+        }
+      ]
+    }
+  }
+}
