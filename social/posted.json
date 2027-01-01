@@ -68,11 +68,15 @@
       "employer": "Executive Jet Management",
       "title": "Pilot in Command Citation X+ (Home-based)",
       "date": "2027-01-01",
-      "platforms": [],
+      "platforms": [
+        "instagram"
+      ],
       "card": "social/published/2027-01-01-pilot-in-command-citation-x-home-based-executive-jet-management-wichita-ks.png",
       "results": {
         "instagram": {
-          "status": "pending"
+          "status": "posted",
+          "id": "18137853622816624",
+          "url": "https://www.instagram.com/p/Dhq8jFBIbXy/"
         }
       }
     }
