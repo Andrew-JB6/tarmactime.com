@@ -79,6 +79,20 @@
           "url": "https://www.instagram.com/p/Dhq8jFBIbXy/"
         }
       }
+    },
+    {
+      "id": "captain-challenger-650-rochester-ny-jet-aviation-rochester-ny",
+      "slug": "captain-challenger-650-rochester-ny-jet-aviation-rochester-ny",
+      "employer": "Jet Aviation",
+      "title": "Captain - Challenger 650 (Rochester, NY)",
+      "date": "2027-01-02",
+      "platforms": [],
+      "card": "social/published/2027-01-02-captain-challenger-650-rochester-ny-jet-aviation-rochester-ny.png",
+      "results": {
+        "instagram": {
+          "status": "pending"
+        }
+      }
     }
   ]
 }
