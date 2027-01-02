@@ -1,0 +1,54 @@
+name: Weekly job audit
+
+on:
+  schedule:
+    # Sunday 15:00 UTC. Opens a pull request; never pushes to main.
+    - cron: "0 15 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-job-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-fund --no-audit playwright@1.66.1
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Audit every listing in a browser
+        run: node scripts/browser-audit.mjs
+
+      - name: Compare the audit with the daily checker
+        id: compare
+        run: node scripts/weekly-job-audit.mjs
+
+      - name: Open a pull request for verified closed jobs
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="audit/closed-jobs-$(date -u +%Y-%m-%d)"
+          git checkout -b "$BRANCH"
+          git add -A -- audit data index.html sitemap.xml jobs time-bands aircraft resources salaries
+          git commit -m "Remove jobs the weekly browser audit verified closed."
+          git push -u origin "$BRANCH"
+          gh pr create --title "Remove jobs the weekly browser audit verified closed" --body-file audit/weekly-audit-pr.md

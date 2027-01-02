@@ -174,20 +174,76 @@ async function previousBoard(root) {
 }
 
 // The jobs of every configured feed, in the shape of the rest of the board.
+export function feedDropUnsafe(previousCount, nextCount) {
+  if (previousCount > 0 && nextCount === 0) return "returned 0 jobs";
+  if (previousCount > 0 && nextCount < previousCount * 0.5) return `dropped from ${previousCount} to ${nextCount}`;
+  return "";
+}
+
+export function urlBelongsToFeed(applyUrl, feed, job = {}) {
+  if (job.feed && job.feed === feed.id) return true;
+  const url = String(applyUrl || "");
+  try {
+    const parsed = new URL(url);
+    if (feed.type === "paycom") return parsed.hostname.endsWith("paycomonline.net") && url.toUpperCase().includes(String(feed.portal || "").toUpperCase());
+    if (feed.type === "paylocity") {
+      return /recruiting\.paylocity\.com/i.test(parsed.hostname) && (!job.employer || job.employer === feed.employer);
+    }
+    if (feed.type === "greenhouse") return url.includes(`/${feed.board}/`) || (feed.board === "nicholas-air-flight-crew" && /nicholasair\.com/i.test(parsed.hostname));
+    if (feed.type === "lever") return url.includes(`jobs.lever.co/${feed.board}/`);
+    if (feed.type === "applytojob") return parsed.hostname === `${feed.board}.applytojob.com`;
+    if (feed.type === "bamboohr") return parsed.hostname === `${feed.board}.bamboohr.com`;
+    if (feed.type === "rippling") return url.includes(`ats.rippling.com/${feed.board}/`);
+    if (feed.type === "smartrecruiters") return url.includes(`smartrecruiters.com/${feed.board}/`);
+    if (feed.type === "workday") return parsed.hostname === feed.host;
+    if (feed.type === "successfactors") return parsed.hostname === feed.host && (!feed.only || url.includes(feed.only));
+    if (feed.type === "adp") return parsed.hostname.endsWith("adp.com") && url.includes(`cid=${feed.cid}`);
+    if (feed.type === "ukg") return parsed.hostname === feed.host && url.includes(`/${feed.company}/`) && url.includes(feed.board);
+    if (feed.type === "workgr8") return parsed.hostname === `${feed.board}.workgr8.com`;
+    if (feed.type === "html") {
+      const hosts = []
+        .concat(feed.url || [])
+        .map((item) => {
+          try {
+            return new URL(String(item).replace("{page}", "1")).hostname;
+          } catch {
+            return "";
+          }
+        })
+        .filter(Boolean);
+      return hosts.includes(parsed.hostname);
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 export async function readFeedJobs(root, { fetch: live = false, fetchImpl = fetch, now = Date.now() } = {}) {
   const feeds = await readFeedConfig(root);
   if (!feeds.length) return [];
   const cache = await readJson(path.join(root, CACHE_FILE), { feeds: {} });
   const results = new Map();
+  const attempts = {};
   if (live) {
     const queue = [...feeds];
     await Promise.all(
       Array.from({ length: 4 }, async () => {
         for (let feed = queue.shift(); feed; feed = queue.shift()) {
+          const saved = cache.feeds[feed.id]?.jobs || [];
+          const previousCount = cache.feeds[feed.id]?.lastSuccessCount ?? saved.length;
           try {
-            const saved = cache.feeds[feed.id]?.jobs || [];
-            results.set(feed.id, await fetchFeed(feed, { fetchImpl, now, saved }));
+            const fresh = await fetchFeed(feed, { fetchImpl, now, saved });
+            const unsafe = feedDropUnsafe(previousCount, fresh.length);
+            if (unsafe) {
+              attempts[feed.id] = { ok: false, error: unsafe };
+              console.warn(`::warning::Feed ${feed.id} ${unsafe}; keeping its last result`);
+            } else {
+              results.set(feed.id, fresh);
+              attempts[feed.id] = { ok: true, count: fresh.length };
+            }
           } catch (error) {
+            attempts[feed.id] = { ok: false, error: error.message };
             console.warn(`::warning::Feed ${feed.id} failed, keeping its last result: ${error.message}`);
           }
         }
@@ -219,12 +275,40 @@ export async function readFeedJobs(root, { fetch: live = false, fetchImpl = fetc
       return true;
     });
     list.sort((a, b) => a.slug.localeCompare(b.slug));
-    next.feeds[feed.id] = { fetchedAt, jobs: list };
-    for (const entry of list) jobs.push({ ...sourcedJob(entry), feed: feed.id, feedSeen: fetchedAt });
+    const lastSuccessAt = fresh ? fetchedAt : stored.lastSuccessAt || stored.fetchedAt;
+    const lastSuccessCount = fresh ? list.length : stored.lastSuccessCount ?? list.length;
+    next.feeds[feed.id] = {
+      fetchedAt,
+      lastSuccessAt,
+      lastSuccessCount,
+      lastAttemptAt: live ? new Date(now).toISOString() : stored.lastAttemptAt || stored.fetchedAt,
+      lastError: attempts[feed.id]?.ok === false ? attempts[feed.id].error : "",
+      jobs: list,
+    };
+    for (const entry of list) {
+      jobs.push({ ...sourcedJob(entry), feed: feed.id, feedSeen: fetchedAt, sourceType: "feed" });
+    }
   }
   if (live) {
     await mkdir(path.join(root, "data"), { recursive: true });
     await writeFile(path.join(root, CACHE_FILE), JSON.stringify(next, null, 2) + "\n");
   }
   return jobs;
+}
+
+export async function readFeedCacheFile(root) {
+  return readJson(path.join(root, CACHE_FILE), { feeds: {} });
+}
+
+// A successful feed is the source of truth for jobs that came from that feed.
+// An empty saved list is not enough to take an employer's other openings down.
+export function missingFromSuccessfulFeed(job, feeds, cache) {
+  if (!job.feed) return false;
+  const feed = feeds.find((item) => item.id === job.feed);
+  if (!feed) return false;
+  const stored = cache.feeds?.[feed.id];
+  if (!stored || stored.lastError) return false;
+  if (!(stored.jobs || []).length) return false;
+  const listed = new Set((stored.jobs || []).map((entry) => sameUrl(entry.applyUrl)));
+  return !listed.has(sameUrl(job.applyUrl));
 }

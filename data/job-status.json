@@ -176,7 +176,7 @@
     "strikes": 0,
     "facts": {
       "minHours": 3500,
-      "hoursText": "Total Time – 3500"
+      "hoursText": "Total Time \u2013 3500"
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-2/ Captain": {
@@ -198,7 +198,7 @@
     "strikes": 0,
     "facts": {
       "minHours": 3500,
-      "hoursText": "Total Flight Time – 3500"
+      "hoursText": "Total Flight Time \u2013 3500"
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater-8-6-schedule/ Captain": {
@@ -208,7 +208,7 @@
     "strikes": 0,
     "facts": {
       "minHours": 3500,
-      "hoursText": "Total Flight Time – 3500"
+      "hoursText": "Total Flight Time \u2013 3500"
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200-floater/ Captain": {
@@ -218,7 +218,7 @@
     "strikes": 0,
     "facts": {
       "minHours": 3500,
-      "hoursText": "Total Flight Time – 3500"
+      "hoursText": "Total Flight Time \u2013 3500"
     }
   },
   "https://careers.jetlinx.com/jobs/pic-gulfstream-g200/ Captain": {
@@ -720,11 +720,11 @@
     "result": "unknown"
   },
   "https://jobs.jetaviation.com/job/Addison-Captain-Gulfstream-650ER-%28Dallas%2C-TX%29-TX-75001/1376117157/ Captain": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "strikes": 2,
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-500-Burbank%2C-Califormia-CA-91505/1381216357/ Captain": {
     "checked": "2027-01-02T00:39:12.734Z",
@@ -757,11 +757,11 @@
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Clearwater-Captain-Gulfstream-600-Clearwater%2C-FL-FL-33762/1374458857/ Captain": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "strikes": 2,
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://jobs.jetaviation.com/job/Dallas-Captain-Cessna-Citation-CJ4-%28Dallas%2C-TX%29-TX-75235/1379849957/ Captain": {
     "checked": "2027-01-02T00:39:12.734Z",
@@ -886,11 +886,11 @@
     "strikes": 0
   },
   "https://jobs.jetaviation.com/job/Teterboro-Lead-Captain-Gulfstream-500-600%2C-Teterboro%2C-New-Jersey-NJ-07608/1379982557/ Captain": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T23:05:02.560Z",
-    "strikes": 1,
-    "lastStrike": "2027-01-02T00:02:03.671Z"
+    "strikes": 2,
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://jobs.jetaviation.com/job/Waterford-Captain-Gulfstream-280-%28Pontiac%2C-Michigan%29-MI-48327/1377625657/ Captain": {
     "checked": "2027-01-02T00:39:12.734Z",
@@ -900,11 +900,11 @@
     "lastStrike": "2027-01-01T23:05:02.560Z"
   },
   "https://jobs.jetaviation.com/job/Waterford-Lead-Captain-G5-%28Pontiac%2C-MI%29-MI-48327/1375521057/ Captain": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "strikes": 2,
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://jobs.jetaviation.com/job/West-Chicago-Captain-PC-24-DuPage%2C-Illinois-%28KDPA%29-IL-60185/1361951857/ Captain": {
     "checked": "2026-12-28T23:07:14.830Z",
@@ -1191,11 +1191,11 @@
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Austin-Pilot-in-Command-Falcon-900EX-EASy-TX-78719/1440596500/ Captain": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "strikes": 2,
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://netjets.jobs.hr.cloud.sap/ejm/job/Bedford-Pilot-in-Command-Global-5000-Vision-MA-01730/1451823200/ Captain": {
     "checked": "2027-01-02T00:39:12.734Z",
@@ -1300,18 +1300,18 @@
     "strikes": 0
   },
   "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-East%2C-Midwest-Central%2C-West-Region/1454721800/ First Officer": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "strikes": 2,
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-South%2C-South-Central-Region/1454302700/ First Officer": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "strikes": 2,
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://nicholasair.com/careers/pilot-careers/": {
     "checked": "2027-01-02T00:39:12.734Z",
@@ -2070,17 +2070,17 @@
     "result": "unknown"
   },
   "https://www.flyexclusive.com/job-openings/210190-cj-first-officer First Officer": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
+    "strikes": 2,
     "facts": {
       "minHours": 2000,
       "hoursText": "2,000 hours Total Time",
       "location": "Kinston, NC",
       "state": "NC"
     },
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://www.flyexclusive.com/job-openings/237844-caravan-seaplane-captain Captain": {
     "checked": "2027-01-02T00:39:12.734Z",
@@ -2089,17 +2089,17 @@
     "strikes": 0
   },
   "https://www.flyexclusive.com/job-openings/245075-citation-xls-first-officer First Officer": {
-    "checked": "2027-01-02T00:39:12.734Z",
+    "checked": "2027-01-02T01:01:46.763671Z",
     "result": "closed",
     "lastOpen": "2027-01-01T00:24:16.198Z",
-    "strikes": 1,
+    "strikes": 2,
     "facts": {
       "minHours": 2000,
       "hoursText": "2,000 hours Total Time",
       "location": "Kinston, NC",
       "state": "NC"
     },
-    "lastStrike": "2027-01-01T23:05:02.560Z"
+    "lastStrike": "2027-01-02T01:01:46.763671Z"
   },
   "https://www.flyexclusive.com/job-openings/245506-honda-jet-sic First Officer": {
     "checked": "2027-01-02T00:39:12.734Z",

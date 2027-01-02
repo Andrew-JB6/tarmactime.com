@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { FETCHERS } from "./job-fetchers.mjs";
-import { isPilotTitle, mergeFeedJobs, place, readFeedJobs } from "./job-feeds.mjs";
+import { feedDropUnsafe, isPilotTitle, mergeFeedJobs, missingFromSuccessfulFeed, place, readFeedJobs } from "./job-feeds.mjs";
 import { isListed } from "./job-status.mjs";
 import { sourcedJob, uniqueJobs } from "./parse-issue.mjs";
 
@@ -103,6 +103,51 @@ test("an opening already on the board keeps its page address and date", async (t
   const [job] = await readFeedJobs(root, { fetch: true, now: NOW, fetchImpl: board(opening(1, "Captain")) });
   assert.equal(job.slug, "old-address");
   assert.equal(job.issueDate, "2026-12-31T06:00:00.000Z");
+});
+
+test("a successful feed drops a missing job, and a bad fetch never mass-deletes", async (t) => {
+  const root = await site(t);
+  const first = await readFeedJobs(root, {
+    fetch: true,
+    now: NOW,
+    fetchImpl: board(opening(1, "Captain"), opening(2, "Captain"), opening(3, "Captain"), opening(4, "Captain")),
+  });
+  assert.equal(first.length, 4);
+  const emptied = await readFeedJobs(root, { fetch: true, now: NOW + 86_400_000, fetchImpl: board() });
+  assert.equal(emptied.length, 4, "0 jobs after a previous success keeps the saved list");
+  const halved = await readFeedJobs(root, {
+    fetch: true,
+    now: NOW + 2 * 86_400_000,
+    fetchImpl: board(opening(1, "Captain")),
+  });
+  assert.equal(halved.length, 4, "a drop of more than 50% keeps the saved list");
+  const modest = await readFeedJobs(root, {
+    fetch: true,
+    now: NOW + 3 * 86_400_000,
+    fetchImpl: board(opening(1, "Captain"), opening(2, "Captain"), opening(3, "Captain")),
+  });
+  assert.equal(modest.length, 3);
+  const saved = JSON.parse(await readFile(path.join(root, "data", "feed-jobs.json"), "utf8"));
+  assert.equal(saved.feeds.example.lastSuccessCount, 3);
+  assert.ok(saved.feeds.example.lastSuccessAt);
+  assert.equal(feedDropUnsafe(4, 0), "returned 0 jobs");
+  assert.ok(feedDropUnsafe(4, 1));
+  assert.equal(feedDropUnsafe(4, 2), "");
+  assert.ok(
+    missingFromSuccessfulFeed(
+      { applyUrl: "https://job-boards.greenhouse.io/example/jobs/4", employer: "Example Air", feed: "example" },
+      [feed],
+      saved
+    )
+  );
+  assert.ok(
+    !missingFromSuccessfulFeed(
+      { applyUrl: "https://job-boards.greenhouse.io/example/jobs/4", employer: "Example Air" },
+      [feed],
+      saved
+    ),
+    "a one-off is not taken down just because the employer also has a feed"
+  );
 });
 
 test("a job its feed still lists does not age out, and two closed checks still take it down", async (t) => {

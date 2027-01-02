@@ -233,12 +233,16 @@ test("a posting comes down after two closed days, and one bad day does not count
 
 test("old postings stay only while the employer page confirms them", () => {
   const job = { issueDate: new Date(NOW - 200 * DAY).toISOString() };
-  assert.ok(!isListed(job, undefined, NOW));
+  assert.ok(!isListed(job, undefined, NOW), "an old unchecked one-off stays off the board");
+  const staleUnknown = nextEntry(undefined, "unknown", NOW);
+  assert.ok(!isListed(job, staleUnknown, NOW, { checkedThisRun: true }), "after 14 days an unverified one-off comes down");
+  assert.ok(!isListed(job, staleUnknown, NOW), "an old unknown one-off stays off a rebuild that skipped the checker");
   const entry = nextEntry(undefined, "open", NOW);
   assert.ok(isListed(job, entry, NOW));
   const outage = nextEntry(entry, "unknown", NOW + 3 * DAY);
   assert.ok(isListed(job, outage, NOW + 3 * DAY));
-  assert.ok(!isListed(job, outage, NOW + 8 * DAY));
+  assert.ok(isListed(job, outage, NOW + 8 * DAY), "UNKNOWN alone does not remove a one-off inside 14 days");
+  assert.ok(!isListed(job, outage, NOW + 15 * DAY, { checkedThisRun: true }));
 });
 
 test("a network failure is unknown, and dropped postings leave the file", async () => {

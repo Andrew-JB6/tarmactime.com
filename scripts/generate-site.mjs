@@ -14,7 +14,7 @@ import {
 } from "./job-status.mjs";
 import { groupOperators } from "./operators.mjs";
 import { applyEmployerFacts, refreshFacts } from "./employer-facts.mjs";
-import { mergeFeedJobs, readFeedJobs } from "./job-feeds.mjs";
+import { mergeFeedJobs, missingFromSuccessfulFeed, readFeedCacheFile, readFeedConfig, readFeedJobs } from "./job-feeds.mjs";
 import { breadcrumbLd, footerHtml, pageHtml, signupHtml, SITE } from "./site-chrome.mjs";
 import {
   applyIssueJsonLd,
@@ -57,7 +57,7 @@ export function jobDatePosted(job) {
 
 export function jobValidThrough(job, entry) {
   // An employer feed that still lists the job confirms it too.
-  const seen = [entry && entry.lastOpen, job.feedSeen].filter(Boolean).sort().pop();
+  const seen = [entry && (entry.lastVerifiedOpen || entry.lastOpen), job.feedSeen].filter(Boolean).sort().pop();
   if (seen) return addDays(seen, CONFIRMED_GRACE_DAYS);
   if (job.issueDate) return addDays(job.issueDate, UNCONFIRMED_DAYS);
   return "";
@@ -832,7 +832,15 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
   // Sourced and feed jobs go first so a job keeps its page address if an issue lists it later.
   const sourced = await readSourcedJobs(root, now);
   const feedJobs = await readFeedJobs(root, { fetch: checkLinks, now });
-  const everyJob = uniqueJobs([...mergeFeedJobs(sourced, feedJobs), ...allJobs]);
+  const feeds = await readFeedConfig(root);
+  const feedCache = await readFeedCacheFile(root);
+  const merged = uniqueJobs([...mergeFeedJobs(sourced, feedJobs), ...allJobs]).filter(
+    (job) => !missingFromSuccessfulFeed(job, feeds, feedCache)
+  );
+  const everyJob = merged.map((job) => ({
+    ...job,
+    sourceType: job.feed ? "feed" : "one-off",
+  }));
   // The same title and employer can appear in two issues under different links.
   const slugs = new Set();
   for (const job of everyJob) {
@@ -846,7 +854,7 @@ export async function generateSite(root, posts, bodies, now = Date.now(), { chec
     status = await refreshStatus(everyJob, status, now);
     await writeStatus(root, status);
   }
-  const openJobs = everyJob.filter((job) => isListed(job, status[statusKey(job)], now));
+  const openJobs = everyJob.filter((job) => isListed(job, status[statusKey(job)], now, { checkedThisRun: checkLinks }));
   if (everyJob.length && !openJobs.length) {
     throw new Error("Every posting would be taken down, so the site was left as it was.");
   }
