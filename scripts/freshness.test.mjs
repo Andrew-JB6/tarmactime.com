@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseIssueHtml, uniqueJobs } from "./parse-issue.mjs";
-import { checkUrl, classify, isListed, nextEntry, postingId, refreshStatus, statusKey } from "./job-status.mjs";
+import { readFile } from "node:fs/promises";
+import { checkUrl, checkJob, classify, isListed, nextEntry, postingId, refreshStatus, statusKey } from "./job-status.mjs";
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.parse("2026-12-28T12:00:00.000Z");
@@ -167,8 +168,37 @@ test("a page is open, closed, or unknown", () => {
   assert.equal(classify({ ...base, body: "<p>The job listing no longer exists.</p>" }), "closed");
   const paycom = { ...base, applyUrl: "https://www.paycomonline.net/v4/ats/web.php/portal/AB/jobs/12345" };
   assert.equal(classify({ ...paycom, body: open }), "unknown");
-  assert.equal(classify({ ...paycom, body: open + '<script>{"datePosted":"2026-12-01"}</script>12345' }), "open");
+  assert.equal(classify({ ...paycom, body: open + '<script>{"datePosted":"2026-12-01"}</script>12345' }), "unknown");
   assert.equal(classify({ ...base, applyUrl: "https://example.com/careers", body: open }), "unknown");
+});
+
+test("a Paycom job is judged by the live detail API, not leftover JSON-LD", async () => {
+  const fixture = (name) => readFile(new URL(`./fixtures/paycom/${name}`, import.meta.url), "utf8");
+  const career = await fixture("career-page.html");
+  const closedHtml = await fixture("job-closed.html");
+  const openDetail = await fixture("job-open.json");
+  const closedDetail = await fixture("job-closed.json");
+  const portal = "4E8FCB0F31AC88147F0DB7B85238B354";
+  const fetchFor = (detailStatus, detailBody) => async (url) => {
+    if (String(url).includes("/career-page")) return { ok: true, status: 200, url, text: async () => career };
+    if (String(url).includes("/jobs/")) return { ok: true, status: 200, url, text: async () => closedHtml };
+    if (String(url).includes("/api/ats/job-postings/")) {
+      return { ok: detailStatus < 300, status: detailStatus, url, text: async () => detailBody };
+    }
+    throw new Error(url);
+  };
+  const openJob = {
+    title: "First Officer, Embraer Legacy 600",
+    applyUrl: `https://www.paycomonline.net/v4/ats/web.php/portal/${portal}/jobs/413869`,
+  };
+  const closedJob = {
+    title: "First Officer CRJ200",
+    applyUrl: `https://www.paycomonline.net/v4/ats/web.php/portal/${portal}/jobs/372305`,
+  };
+  assert.equal(await checkJob(openJob, fetchFor(200, openDetail)), "open");
+  assert.equal(await checkJob(closedJob, fetchFor(404, closedDetail)), "closed");
+  assert.equal(await checkJob(closedJob, fetchFor(200, closedHtml)), "unknown");
+  assert.equal(classify({ ...closedJob, status: 200, body: closedHtml }), "unknown");
 });
 
 test("a Phenom page is judged by its own data, not its hidden filled message", () => {

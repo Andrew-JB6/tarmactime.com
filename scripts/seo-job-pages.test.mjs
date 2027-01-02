@@ -37,10 +37,12 @@ test("each open job has a page, a Sourced link, and JobPosting markup when a pla
     assert.match(sitemap, new RegExp(`<loc>https://tarmactime.com/jobs/${job.slug}/</loc>`));
     const posting = jsonLdBlocks(html).find((block) => block["@type"] === "JobPosting");
     if (!hasPostalPlace(job)) {
-      assert.equal(posting, undefined, job.slug);
-      continue;
+      if (!posting) continue;
+      assert.equal(posting.jobLocationType, "TELECOMMUTE", job.slug);
+    } else {
+      assert.ok(posting, job.slug);
+      assert.equal(posting.jobLocation["@type"], "Place");
     }
-    assert.ok(posting, job.slug);
     assert.equal(posting.url, `https://tarmactime.com/jobs/${job.slug}/`);
     assert.equal(posting.title, job.title);
     assert.equal(posting.hiringOrganization.name, job.employer);
@@ -53,7 +55,6 @@ test("each open job has a page, a Sourced link, and JobPosting markup when a pla
     } else {
       assert.equal(posting.baseSalary, undefined);
     }
-    assert.equal(posting.jobLocation["@type"], "Place");
   }
 });
 

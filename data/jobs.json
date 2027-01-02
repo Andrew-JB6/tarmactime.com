@@ -1,16 +1,564 @@
 {
-  "generatedAt": "2027-01-01T23:05:02.560Z",
+  "generatedAt": "2027-01-02T00:04:52.582Z",
   "publicIssueCount": 19,
-  "postingCount": 399,
+  "postingCount": 410,
   "jobs": [
     {
-      "title": "Pilot in Command Citation X+ (Home-based)",
-      "employer": "Executive Jet Management",
-      "location": "Wichita, KS",
-      "state": "KS",
+      "title": "FAA Career CFI Flight Instructor",
+      "employer": "Skyborne Airline Academy",
+      "location": "Vero Beach, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Instructor",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2000 hours total time",
+      "requirements": [
+        "2000 hours total time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/2434468",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2024-11-15",
+      "slug": "faa-career-cfi-flight-instructor-skyborne-airline-academy-vero-beach-fl",
+      "id": "faa-career-cfi-flight-instructor-skyborne-airline-academy-vero-beach-fl",
+      "feed": "skyborne",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Certified Flight Instructor",
+      "employer": "North Star Aviation",
+      "location": "Mankato, MN",
+      "state": "MN",
       "icao": "",
       "band": "",
       "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Instructor",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4389784",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-08-04",
+      "slug": "certified-flight-instructor-north-star-aviation-mankato-mn",
+      "id": "certified-flight-instructor-north-star-aviation-mankato-mn",
+      "feed": "north-star-aviation",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Chief Pilot",
+      "employer": "Mercy Flight Central",
+      "location": "Canandaigua, NY",
+      "state": "NY",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Chief Pilot",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "$115,000–$125,000/year",
+      "payMin": 115000,
+      "payMax": 125000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1482837",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-11-03",
+      "slug": "chief-pilot-mercy-flight-central-canandaigua-ny",
+      "id": "chief-pilot-mercy-flight-central-canandaigua-ny",
+      "feed": "mercy-flight-central",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Helicopter Pilot",
+      "employer": "Mercy Flight Central",
+      "location": "Canandaigua, NY",
+      "state": "NY",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 total flight hours",
+      "requirements": [
+        "2,000 total flight hours"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$105,000–$110,000/year",
+      "payMin": 105000,
+      "payMax": 110000,
+      "payUnit": "year",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/113063",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-12-01",
+      "slug": "helicopter-pilot-mercy-flight-central-canandaigua-ny",
+      "id": "helicopter-pilot-mercy-flight-central-canandaigua-ny",
+      "feed": "mercy-flight-central",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Helicopter Pilot",
+      "employer": "Mercy Flight Central",
+      "location": "New York",
+      "state": "NY",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 total flight hours",
+      "requirements": [
+        "2,000 total flight hours"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/164764",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-09-22",
+      "slug": "helicopter-pilot-mercy-flight-central-new-york",
+      "id": "helicopter-pilot-mercy-flight-central-new-york",
+      "feed": "mercy-flight-central",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Helicopter Pilot",
+      "employer": "Mercy Flight Central",
+      "location": "New York",
+      "state": "NY",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2,000 total flight hours",
+      "requirements": [
+        "2,000 total flight hours"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/164777",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-09-22",
+      "slug": "helicopter-pilot-mercy-flight-central-new-york-164777",
+      "id": "helicopter-pilot-mercy-flight-central-new-york-164777",
+      "feed": "mercy-flight-central",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Global 5000 - Captain - KORL",
+      "employer": "Alerion Aviation",
+      "location": "Orlando, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4000 Total Flight Time",
+      "requirements": [
+        "4000 Total Flight Time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4374411",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-08-03",
+      "slug": "global-5000-captain-korl-alerion-aviation-orlando-fl",
+      "id": "global-5000-captain-korl-alerion-aviation-orlando-fl",
+      "feed": "alerion",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Global 5000 - First Officer - KORL",
+      "employer": "Alerion Aviation",
+      "location": "Orlando, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2000 Total Flight Time",
+      "requirements": [
+        "2000 Total Flight Time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4374377",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-08-03",
+      "slug": "global-5000-first-officer-korl-alerion-aviation-orlando-fl",
+      "id": "global-5000-first-officer-korl-alerion-aviation-orlando-fl",
+      "feed": "alerion",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Gulfstream 200 -Captain - DJT",
+      "employer": "Alerion Aviation",
+      "location": "Florida",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4000 Total Flight Time",
+      "requirements": [
+        "4000 Total Flight Time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3794373",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-11-23",
+      "slug": "gulfstream-200-captain-djt-alerion-aviation-florida",
+      "id": "gulfstream-200-captain-djt-alerion-aviation-florida",
+      "feed": "alerion",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Hawker 800XP - Captain - OPF",
+      "employer": "Alerion Aviation",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hawker"
+      ],
+      "aircraftNames": [
+        "Hawker"
+      ],
+      "aircraftModel": "Hawker",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 4000,
+      "hoursText": "4000 Total Flight Time",
+      "requirements": [
+        "4000 Total Flight Time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4615331",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-10-28",
+      "slug": "hawker-800xp-captain-opf-alerion-aviation",
+      "id": "hawker-800xp-captain-opf-alerion-aviation",
+      "feed": "alerion",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Hawker 800XP - First Officer - OPF",
+      "employer": "Alerion Aviation",
+      "location": "Opa Locka, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "hawker"
+      ],
+      "aircraftNames": [
+        "Hawker"
+      ],
+      "aircraftModel": "Hawker",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 2000,
+      "hoursText": "2000 Total Flight Time",
+      "requirements": [
+        "2000 Total Flight Time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4615392",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-10-28",
+      "slug": "hawker-800xp-first-officer-opf-alerion-aviation-opa-locka-fl",
+      "id": "hawker-800xp-first-officer-opf-alerion-aviation-opa-locka-fl",
+      "feed": "alerion",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Chief Pilot",
+      "employer": "Premier Private Jets",
+      "location": "Stuart, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Chief Pilot",
+      "rotation": "",
+      "minHours": 8000,
+      "hoursText": "8000 hours total time",
+      "requirements": [
+        "8000 hours total time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4744337",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-12-18",
+      "slug": "chief-pilot-premier-private-jets-stuart-fl",
+      "id": "chief-pilot-premier-private-jets-stuart-fl",
+      "feed": "premier",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "(PIC) Pilot in Command",
+      "employer": "Premier Private Jets",
+      "location": "Stuart, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3000,
+      "hoursText": "3,000 hours total flight time",
+      "requirements": [
+        "3,000 hours total flight time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4595354",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-12-14",
+      "slug": "pic-pilot-in-command-premier-private-jets-stuart-fl",
+      "id": "pic-pilot-in-command-premier-private-jets-stuart-fl",
+      "feed": "premier",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "(SIC) First Officer",
+      "employer": "Premier Private Jets",
+      "location": "Stuart, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "First Officer",
+      "rotation": "",
+      "minHours": 1500,
+      "hoursText": "1,500 hours total flight time",
+      "requirements": [
+        "1,500 hours total flight time"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4600395",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-12-04",
+      "slug": "sic-first-officer-premier-private-jets-stuart-fl",
+      "id": "sic-first-officer-premier-private-jets-stuart-fl",
+      "feed": "premier",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Citation XL PIC",
+      "employer": "Ventura Air Services",
+      "location": "",
+      "state": "",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
       "operation": "",
       "aircraftFamilies": [
         "citation"
@@ -21,213 +569,121 @@
       "aircraftModel": "Citation",
       "seat": "Captain",
       "rotation": "",
-      "minHours": null,
-      "hoursText": "",
-      "requirements": [],
+      "minHours": 3000,
+      "hoursText": "3,000 hours total flight time",
+      "requirements": [
+        "3,000 hours total flight time"
+      ],
       "certs": [],
       "notes": "",
       "payText": "",
       "payMin": null,
       "payMax": null,
       "payUnit": "",
-      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Wichita-Pilot-in-Command-Citation-X%2B-%28Home-based%29-KS-67209/1460771600/",
+      "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3801235",
       "applyLabel": "Sourced",
       "issueId": "sourced",
       "issueSlug": "",
       "issueTitle": "",
-      "issueDate": "2027-01-01T23:05:02.560Z",
-      "postedDate": "2026-12-22",
-      "slug": "pilot-in-command-citation-x-home-based-executive-jet-management-wichita-ks",
-      "id": "pilot-in-command-citation-x-home-based-executive-jet-management-wichita-ks",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-08-28",
+      "slug": "citation-xl-pic-ventura-air-services",
+      "id": "citation-xl-pic-ventura-air-services",
+      "feed": "ventura",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
-      "title": "Captain - Challenger 650 (Rochester, NY)",
-      "employer": "Jet Aviation",
-      "location": "Rochester, NY",
-      "state": "NY",
+      "title": "Captain - Bombardier Canadair Regional Jet (CRJ200)",
+      "employer": "Contour Aviation",
+      "location": "Smyrna, TN",
+      "state": "TN",
       "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
       "operation": "",
       "aircraftFamilies": [
-        "challenger"
+        "crj"
       ],
       "aircraftNames": [
-        "Challenger"
+        "CRJ"
       ],
-      "aircraftModel": "Challenger",
+      "aircraftModel": "CRJ",
       "seat": "Captain",
       "rotation": "",
-      "minHours": 3500,
-      "hoursText": "3,500 hours total fixed-wing time",
+      "minHours": 1500,
+      "hoursText": "Total Time: 1500",
       "requirements": [
-        "3,500 hours total fixed-wing time"
+        "Total Time: 1500"
       ],
       "certs": [],
       "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/Rochester-Captain-Challenger-650-%28Rochester%2C-NY%29-NY-14602/1375992957/",
+      "payText": "$118,000–$153,963/year",
+      "payMin": 118000,
+      "payMax": 153963,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/jobs/413764",
       "applyLabel": "Sourced",
       "issueId": "sourced",
       "issueSlug": "",
       "issueTitle": "",
-      "issueDate": "2027-01-01T23:05:02.560Z",
-      "postedDate": "2027-01-01",
-      "slug": "captain-challenger-650-rochester-ny-jet-aviation-rochester-ny",
-      "id": "captain-challenger-650-rochester-ny-jet-aviation-rochester-ny",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-10-08",
+      "slug": "captain-bombardier-canadair-regional-jet-crj200-contour-aviation-smyrna-tn",
+      "id": "captain-bombardier-canadair-regional-jet-crj200-contour-aviation-smyrna-tn",
+      "feed": "contour",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
-      "title": "Captain-Global 6000 (Oxford, CT)",
-      "employer": "Jet Aviation",
-      "location": "Oxford, CT",
-      "state": "CT",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "global"
-      ],
-      "aircraftNames": [
-        "Global"
-      ],
-      "aircraftModel": "Global",
-      "seat": "Captain",
-      "rotation": "",
-      "minHours": 3500,
-      "hoursText": "3,500 hours total fixed-wing time",
-      "requirements": [
-        "3,500 hours total fixed-wing time"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/Oxford-Captain-Global-6000-%28Oxford%2C-CT%29-CT-6478/1373510757/",
-      "applyLabel": "Sourced",
-      "issueId": "sourced",
-      "issueSlug": "",
-      "issueTitle": "",
-      "issueDate": "2027-01-01T23:05:02.560Z",
-      "postedDate": "2027-01-01",
-      "slug": "captain-global-6000-oxford-ct-jet-aviation-oxford-ct",
-      "id": "captain-global-6000-oxford-ct-jet-aviation-oxford-ct",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
-      "alsoListedIn": []
-    },
-    {
-      "title": "Captain - Global 8000 (Bradley, CT)",
-      "employer": "Jet Aviation",
-      "location": "Windsor Locks, CT",
-      "state": "CT",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "global"
-      ],
-      "aircraftNames": [
-        "Global"
-      ],
-      "aircraftModel": "Global",
-      "seat": "Captain",
-      "rotation": "",
-      "minHours": 3500,
-      "hoursText": "3,500 hours total fixed-wing time",
-      "requirements": [
-        "3,500 hours total fixed-wing time"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/Windsor-Locks-Captain-Global-8000-%28Bradley%2C-CT%29-CT-6096/1379247457/",
-      "applyLabel": "Sourced",
-      "issueId": "sourced",
-      "issueSlug": "",
-      "issueTitle": "",
-      "issueDate": "2027-01-01T23:05:02.560Z",
-      "postedDate": "2027-01-01",
-      "slug": "captain-global-8000-bradley-ct-jet-aviation-windsor-locks-ct",
-      "id": "captain-global-8000-bradley-ct-jet-aviation-windsor-locks-ct",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
-      "alsoListedIn": []
-    },
-    {
-      "title": "Captain Gulfstream 600/ G650, White Plains, New York",
-      "employer": "Jet Aviation",
-      "location": "White Plains, NY",
-      "state": "NY",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "gulfstream"
-      ],
-      "aircraftNames": [
-        "Gulfstream"
-      ],
-      "aircraftModel": "Gulfstream",
-      "seat": "Captain",
-      "rotation": "",
-      "minHours": 3500,
-      "hoursText": "3,500 hours total fixed-wing time",
-      "requirements": [
-        "3,500 hours total fixed-wing time"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/White-Plains-Captain-Gulfstream-600-G650%2C-White-Plains%2C-New-York-NY-10604/1381238757/",
-      "applyLabel": "Sourced",
-      "issueId": "sourced",
-      "issueSlug": "",
-      "issueTitle": "",
-      "issueDate": "2027-01-01T23:05:02.560Z",
-      "postedDate": "2026-12-31",
-      "slug": "captain-gulfstream-600-g650-white-plains-new-york-jet-aviation-white-plains-ny",
-      "id": "captain-gulfstream-600-g650-white-plains-new-york-jet-aviation-white-plains-ny",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
-      "alsoListedIn": []
-    },
-    {
-      "title": "Chief Pilot - Gulfstream 600 ( Houston, TX) Part 91",
-      "employer": "Jet Aviation",
-      "location": "Conroe, TX",
-      "state": "TX",
+      "title": "ASSISTANT CHIEF FLIGHT INSTRUCTOR",
+      "employer": "Spartan Education",
+      "location": "Watkins, CO",
+      "state": "CO",
       "icao": "",
       "band": "",
       "bandLabel": "",
       "operation": "",
-      "aircraftFamilies": [
-        "gulfstream"
-      ],
-      "aircraftNames": [
-        "Gulfstream"
-      ],
-      "aircraftModel": "Gulfstream",
-      "seat": "Chief Pilot",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Instructor",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "$100,000/year",
+      "payMin": 100000,
+      "payMax": 100000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/jobs/335558",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-12-21",
+      "slug": "assistant-chief-flight-instructor-spartan-education-watkins-co",
+      "id": "assistant-chief-flight-instructor-spartan-education-watkins-co",
+      "feed": "spartan",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "FLIGHT INSTRUCTOR",
+      "employer": "Spartan Education",
+      "location": "BROOMFIELD, CO",
+      "state": "CO",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Instructor",
       "rotation": "",
       "minHours": null,
       "hoursText": "",
@@ -238,24 +694,96 @@
       "payMin": null,
       "payMax": null,
       "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/Conroe%2C-TX-%28KCXO%29-Chief-Pilot-Gulfstream-600-%28-Houston%2C-TX%29-Part-91-TX/1374253057/",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/jobs/336173",
       "applyLabel": "Sourced",
       "issueId": "sourced",
       "issueSlug": "",
       "issueTitle": "",
-      "issueDate": "2027-01-01T23:05:02.560Z",
-      "postedDate": "2026-12-04",
-      "slug": "chief-pilot-gulfstream-600-houston-tx-part-91-jet-aviation-conroe-tx",
-      "id": "chief-pilot-gulfstream-600-houston-tx-part-91-jet-aviation-conroe-tx",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-12-28",
+      "slug": "flight-instructor-spartan-education-broomfield-co",
+      "id": "flight-instructor-spartan-education-broomfield-co",
+      "feed": "spartan",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
-      "title": "Jet Aviation Staffing - Chief Pilot - Challenger 350 , Bedford, MA (BED)",
-      "employer": "Jet Aviation",
-      "location": "Bedford, MA",
-      "state": "MA",
+      "title": "FLIGHT INSTRUCTOR",
+      "employer": "Spartan Education",
+      "location": "TULSA, OK",
+      "state": "OK",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Instructor",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/jobs/146636",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2024-06-09",
+      "slug": "flight-instructor-spartan-education-tulsa-ok",
+      "id": "flight-instructor-spartan-education-tulsa-ok",
+      "feed": "spartan",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "FLIGHT INSTRUCTOR",
+      "employer": "Spartan Education",
+      "location": "West Chicago, IL",
+      "state": "IL",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Instructor",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/jobs/146640",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2024-06-09",
+      "slug": "flight-instructor-spartan-education-west-chicago-il",
+      "id": "flight-instructor-spartan-education-west-chicago-il",
+      "feed": "spartan",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Managed Challenger 3500 Captain - SUN",
+      "employer": "Airshare",
+      "location": "",
+      "state": "",
       "icao": "",
       "band": "",
       "bandLabel": "",
@@ -267,7 +795,43 @@
         "Challenger"
       ],
       "aircraftModel": "Challenger",
-      "seat": "Chief Pilot",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "$225,000–$250,000/year",
+      "payMin": 225000,
+      "payMax": 250000,
+      "payUnit": "year",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/271140",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-11-18",
+      "slug": "managed-challenger-3500-captain-sun-airshare",
+      "id": "managed-challenger-3500-captain-sun-airshare",
+      "feed": "airshare",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Managed G280 PIC - IAD",
+      "employer": "Airshare",
+      "location": "Virginia, VA",
+      "state": "VA",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Captain",
       "rotation": "",
       "minHours": null,
       "hoursText": "",
@@ -278,17 +842,53 @@
       "payMin": null,
       "payMax": null,
       "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/Bedford-Jet-Aviation-Staffing-Chief-Pilot-Challenger-350-%2C-Bedford%2C-MA-%28BED%29-MA-02740/1376698057/",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/jobs/201788",
       "applyLabel": "Sourced",
       "issueId": "sourced",
       "issueSlug": "",
       "issueTitle": "",
-      "issueDate": "2027-01-01T23:05:02.560Z",
-      "postedDate": "2027-01-01",
-      "slug": "jet-aviation-staffing-chief-pilot-challenger-350-bedford-ma-bed-jet-aviation-bed",
-      "id": "jet-aviation-staffing-chief-pilot-challenger-350-bedford-ma-bed-jet-aviation-bed",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-04-29",
+      "slug": "managed-g280-pic-iad-airshare-virginia-va",
+      "id": "managed-g280-pic-iad-airshare-virginia-va",
+      "feed": "airshare",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Certified Flight Instructor (PT)",
+      "employer": "Revv Aviation",
+      "location": "Omaha, NE",
+      "state": "NE",
+      "icao": "",
+      "band": "",
+      "bandLabel": "",
+      "operation": "",
+      "aircraftFamilies": [],
+      "aircraftNames": [],
+      "aircraftModel": "",
+      "seat": "Instructor",
+      "rotation": "",
+      "minHours": null,
+      "hoursText": "",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/6EA5FEEA0B0887E537F88C1095924E29/jobs/280145",
+      "applyLabel": "Sourced",
+      "issueId": "sourced",
+      "issueSlug": "",
+      "issueTitle": "",
+      "issueDate": "2027-01-02T00:02:03.671Z",
+      "postedDate": "2026-12-15",
+      "slug": "certified-flight-instructor-pt-revv-aviation-omaha-ne",
+      "id": "certified-flight-instructor-pt-revv-aviation-omaha-ne",
+      "feed": "revv",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -324,7 +924,7 @@
       "slug": "base-chief-pilot-jet-linx",
       "id": "base-chief-pilot-jet-linx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -360,7 +960,7 @@
       "slug": "base-chief-pilot-jet-linx-ef-pilot",
       "id": "base-chief-pilot-jet-linx-ef-pilot",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -402,7 +1002,7 @@
       "slug": "sic-citation-xls-jet-linx-omaha-ne",
       "id": "sic-citation-xls-jet-linx-omaha-ne",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -438,7 +1038,7 @@
       "slug": "captain-ifr-9-phi-health-troy-mi",
       "id": "captain-ifr-9-phi-health-troy-mi",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -476,7 +1076,7 @@
       "slug": "ifr-pilot-phi-health-cleveland-oh",
       "id": "ifr-pilot-phi-health-cleveland-oh",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -514,7 +1114,7 @@
       "slug": "ifr-pilot-phi-health-greenville-ky",
       "id": "ifr-pilot-phi-health-greenville-ky",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -552,7 +1152,7 @@
       "slug": "ifr-pilot-phi-health-jefferson-oh",
       "id": "ifr-pilot-phi-health-jefferson-oh",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -590,7 +1190,7 @@
       "slug": "ifr-pilot-phi-health-london-ky",
       "id": "ifr-pilot-phi-health-london-ky",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -628,7 +1228,7 @@
       "slug": "ifr-pilot-phi-health-london-ky-002457",
       "id": "ifr-pilot-phi-health-london-ky-002457",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -666,7 +1266,7 @@
       "slug": "ifr-pilot-phi-health-manassas-va",
       "id": "ifr-pilot-phi-health-manassas-va",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -704,7 +1304,7 @@
       "slug": "ifr-pilot-phi-health-oklahoma-city-ok",
       "id": "ifr-pilot-phi-health-oklahoma-city-ok",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -742,7 +1342,7 @@
       "slug": "ifr-pilot-phi-health-oklahoma-city-ok-002367",
       "id": "ifr-pilot-phi-health-oklahoma-city-ok-002367",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -780,7 +1380,7 @@
       "slug": "ifr-pilot-phi-health-oklahoma-city-ok-002368",
       "id": "ifr-pilot-phi-health-oklahoma-city-ok-002368",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -818,7 +1418,7 @@
       "slug": "ifr-pilot-phi-health-oklahoma-city-ok-002369",
       "id": "ifr-pilot-phi-health-oklahoma-city-ok-002369",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -856,7 +1456,7 @@
       "slug": "ifr-pool-pilot-phi-health",
       "id": "ifr-pool-pilot-phi-health",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -894,7 +1494,7 @@
       "slug": "ifr-travel-pilot-phi-health-greenville-ky",
       "id": "ifr-travel-pilot-phi-health-greenville-ky",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -932,7 +1532,7 @@
       "slug": "lead-vfr-pilot-phi-health-weatherford-tx",
       "id": "lead-vfr-pilot-phi-health-weatherford-tx",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -970,7 +1570,7 @@
       "slug": "star-ifr-pilot-phi-health",
       "id": "star-ifr-pilot-phi-health",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1008,7 +1608,7 @@
       "slug": "star-vfr-pilot-phi-health",
       "id": "star-vfr-pilot-phi-health",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1046,7 +1646,7 @@
       "slug": "star-vfr-pilot-phi-health-002261",
       "id": "star-vfr-pilot-phi-health-002261",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1084,7 +1684,7 @@
       "slug": "star-vfr-pilot-phi-health-002437",
       "id": "star-vfr-pilot-phi-health-002437",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1122,7 +1722,7 @@
       "slug": "star-vfr-pilot-phi-health-002639",
       "id": "star-vfr-pilot-phi-health-002639",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1160,7 +1760,7 @@
       "slug": "star-vfr-pilot-phi-health-002661",
       "id": "star-vfr-pilot-phi-health-002661",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1198,7 +1798,7 @@
       "slug": "travel-vfr-pilot-phi-health-mt-pleasant-tx",
       "id": "travel-vfr-pilot-phi-health-mt-pleasant-tx",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1236,7 +1836,7 @@
       "slug": "vfr-lead-pilot-phi-health-sierra-vista-az",
       "id": "vfr-lead-pilot-phi-health-sierra-vista-az",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1274,7 +1874,7 @@
       "slug": "vfr-pilot-h125-captain-phi-health-tucumcari-nm",
       "id": "vfr-pilot-h125-captain-phi-health-tucumcari-nm",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1312,7 +1912,7 @@
       "slug": "vfr-pilot-part-time-phi-health-sierra-vista-az",
       "id": "vfr-pilot-part-time-phi-health-sierra-vista-az",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1350,7 +1950,7 @@
       "slug": "vfr-pilot-phi-health-bay-city-tx",
       "id": "vfr-pilot-phi-health-bay-city-tx",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1388,7 +1988,7 @@
       "slug": "vfr-pilot-phi-health-columbus-tx",
       "id": "vfr-pilot-phi-health-columbus-tx",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1426,7 +2026,7 @@
       "slug": "vfr-pilot-phi-health-corsicana-tx",
       "id": "vfr-pilot-phi-health-corsicana-tx",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1464,7 +2064,7 @@
       "slug": "vfr-pilot-phi-health-eloy-az",
       "id": "vfr-pilot-phi-health-eloy-az",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1502,7 +2102,7 @@
       "slug": "vfr-pilot-phi-health-mt-pleasant-tx",
       "id": "vfr-pilot-phi-health-mt-pleasant-tx",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1540,7 +2140,7 @@
       "slug": "vfr-pilot-phi-health-mt-pleasant-tx-002556",
       "id": "vfr-pilot-phi-health-mt-pleasant-tx-002556",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1578,7 +2178,7 @@
       "slug": "vfr-pilot-phi-health-oracle-az",
       "id": "vfr-pilot-phi-health-oracle-az",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1616,7 +2216,7 @@
       "slug": "vfr-pilot-phi-health-oracle-az-002411",
       "id": "vfr-pilot-phi-health-oracle-az-002411",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1654,7 +2254,7 @@
       "slug": "vfr-pilot-phi-health-rushville-in",
       "id": "vfr-pilot-phi-health-rushville-in",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1692,7 +2292,7 @@
       "slug": "vfr-pilot-phi-health-safford-az",
       "id": "vfr-pilot-phi-health-safford-az",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1730,7 +2330,7 @@
       "slug": "vfr-pilot-phi-health-seymour-in",
       "id": "vfr-pilot-phi-health-seymour-in",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1768,7 +2368,7 @@
       "slug": "vfr-pilot-phi-health-weatherford-tx",
       "id": "vfr-pilot-phi-health-weatherford-tx",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1806,7 +2406,7 @@
       "slug": "vfr-pilot-phi-health-weatherford-tx-002551",
       "id": "vfr-pilot-phi-health-weatherford-tx-002551",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1844,7 +2444,7 @@
       "slug": "vfr-pool-pilot-evergreen-phi-health",
       "id": "vfr-pool-pilot-evergreen-phi-health",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1882,7 +2482,7 @@
       "slug": "vfr-pool-pilot-phi-health",
       "id": "vfr-pool-pilot-phi-health",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1920,7 +2520,7 @@
       "slug": "vfr-travel-pilot-phi-health",
       "id": "vfr-travel-pilot-phi-health",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1958,7 +2558,7 @@
       "slug": "vfr-travel-pilot-phi-health-000899",
       "id": "vfr-travel-pilot-phi-health-000899",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -1996,7 +2596,7 @@
       "slug": "vfr-travel-pilot-phi-health-002441",
       "id": "vfr-travel-pilot-phi-health-002441",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2034,7 +2634,7 @@
       "slug": "vfr-travel-pilot-phi-health-oracle-az",
       "id": "vfr-travel-pilot-phi-health-oracle-az",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2072,7 +2672,7 @@
       "slug": "vfr-travel-pilot-phi-health-sierra-vista-az",
       "id": "vfr-travel-pilot-phi-health-sierra-vista-az",
       "feed": "phi-health",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2110,7 +2710,7 @@
       "slug": "helicopter-air-ambulance-national-relief-pilot-remote-metro-aviation",
       "id": "helicopter-air-ambulance-national-relief-pilot-remote-metro-aviation",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2148,7 +2748,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-aex-metro-aviation-woodworth-la",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-aex-metro-aviation-woodworth-la",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2186,7 +2786,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-btv-metro-aviation-south-burlington",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-btv-metro-aviation-south-burlington",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2224,7 +2824,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-cvl-metro-aviation-cookeville-tn",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-cvl-metro-aviation-cookeville-tn",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2262,7 +2862,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-fts-metro-aviation-fort-smith-ar",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-fts-metro-aviation-fort-smith-ar",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2300,7 +2900,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-hbt-metro-aviation-humboldt-tn",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-hbt-metro-aviation-humboldt-tn",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2338,7 +2938,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-smc-metro-aviation-california-md",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-smc-metro-aviation-california-md",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2376,7 +2976,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-tbn-metro-aviation-saint-robert-mo",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-tbn-metro-aviation-saint-robert-mo",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2414,7 +3014,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec135-tha-metro-aviation-tullahoma-tn",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec135-tha-metro-aviation-tullahoma-tn",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2452,7 +3052,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-cnb-metro-aviation-canonsburg-pa",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-cnb-metro-aviation-canonsburg-pa",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2490,7 +3090,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-hmp-metro-aviation-atlanta-ga",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-hmp-metro-aviation-atlanta-ga",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2528,7 +3128,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-in2-metro-aviation-new-castle-in",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-in2-metro-aviation-new-castle-in",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2566,7 +3166,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-jax-metro-aviation-richlands-nc",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-jax-metro-aviation-richlands-nc",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2604,7 +3204,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-lac2-metro-aviation-decorah-ia",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-lac2-metro-aviation-decorah-ia",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2642,7 +3242,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-mto-metro-aviation-mount-olive-nc",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-mto-metro-aviation-mount-olive-nc",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2680,7 +3280,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-por-metro-aviation-portage-wi",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-por-metro-aviation-portage-wi",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2718,7 +3318,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-ps1-metro-aviation-blue-bell-pa",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-ps1-metro-aviation-blue-bell-pa",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2756,7 +3356,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-rst-metro-aviation-belle-vernon-pa",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-rst-metro-aviation-belle-vernon-pa",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2794,7 +3394,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-rwi-metro-aviation-elm-city-nc",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-rwi-metro-aviation-elm-city-nc",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2832,7 +3432,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-uva-metro-aviation-charlottesville",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-uva-metro-aviation-charlottesville",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2870,7 +3470,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-was-metro-aviation-washington-tx",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-was-metro-aviation-washington-tx",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2908,7 +3508,7 @@
       "slug": "helicopter-air-ambulance-pilot-ifr-pic-ec145-xll-metro-aviation-allentown-pa",
       "id": "helicopter-air-ambulance-pilot-ifr-pic-ec145-xll-metro-aviation-allentown-pa",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2946,7 +3546,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-as350-bes-metro-aviation-bessemer-al",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-as350-bes-metro-aviation-bessemer-al",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -2984,7 +3584,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-dgf-metro-aviation-daingerfield-tx",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-dgf-metro-aviation-daingerfield-tx",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3022,7 +3622,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-hot-metro-aviation-hot-springs-ar",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-hot-metro-aviation-hot-springs-ar",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3060,7 +3660,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-lry-metro-aviation-harrisonville-mo",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-lry-metro-aviation-harrisonville-mo",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3098,7 +3698,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-shorw-metro-aviation-show-low-az",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-shorw-metro-aviation-show-low-az",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3136,7 +3736,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-tub-metro-aviation-tuba-city-az",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-tub-metro-aviation-tuba-city-az",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3174,7 +3774,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-txkrw-metro-aviation-texarkana-ar",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-txkrw-metro-aviation-texarkana-ar",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3212,7 +3812,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-win-metro-aviation-winslow-az",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-win-metro-aviation-winslow-az",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3250,7 +3850,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-b407-win2-metro-aviation-winslow-az",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-b407-win2-metro-aviation-winslow-az",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3288,7 +3888,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-as350-jas-metro-aviation-jasper-al",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-ec130-as350-jas-metro-aviation-jasper-al",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3326,7 +3926,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf1-metro-aviation-chillicothe-oh",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf1-metro-aviation-chillicothe-oh",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3364,7 +3964,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf3-metro-aviation-pomeroy-oh",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf3-metro-aviation-pomeroy-oh",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3402,7 +4002,7 @@
       "slug": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf5-metro-aviation-galion-oh",
       "id": "helicopter-air-ambulance-pilot-vfr-pic-ec130-mf5-metro-aviation-galion-oh",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3440,7 +4040,7 @@
       "slug": "maintenance-test-pilot-and-haa-regional-relief-pilot-ec135-ec145-region-2-metro",
       "id": "maintenance-test-pilot-and-haa-regional-relief-pilot-ec135-ec145-region-2-metro",
       "feed": "metro-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3476,7 +4076,7 @@
       "slug": "fixed-wing-pilot-life-flight-network-butte-mt",
       "id": "fixed-wing-pilot-life-flight-network-butte-mt",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3512,7 +4112,7 @@
       "slug": "fixed-wing-pilot-life-flight-network-hilo-hi",
       "id": "fixed-wing-pilot-life-flight-network-hilo-hi",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3548,7 +4148,7 @@
       "slug": "float-fixed-wing-pilot-life-flight-network-boise-id",
       "id": "float-fixed-wing-pilot-life-flight-network-boise-id",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3584,7 +4184,7 @@
       "slug": "float-fixed-wing-pilot-life-flight-network-renton-wa",
       "id": "float-fixed-wing-pilot-life-flight-network-renton-wa",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3620,7 +4220,7 @@
       "slug": "float-fixed-wing-pilot-life-flight-network-spokane-wa",
       "id": "float-fixed-wing-pilot-life-flight-network-spokane-wa",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3658,7 +4258,7 @@
       "slug": "float-rotor-wing-pilot-ifr-life-flight-network-aurora-or",
       "id": "float-rotor-wing-pilot-ifr-life-flight-network-aurora-or",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3696,7 +4296,7 @@
       "slug": "float-rotor-wing-pilot-life-flight-network-boise-id",
       "id": "float-rotor-wing-pilot-life-flight-network-boise-id",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3734,7 +4334,7 @@
       "slug": "float-rotor-wing-pilot-life-flight-network-richland-wa",
       "id": "float-rotor-wing-pilot-life-flight-network-richland-wa",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3770,7 +4370,7 @@
       "slug": "logistics-pilot-life-flight-network-aurora-or",
       "id": "logistics-pilot-life-flight-network-aurora-or",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3808,7 +4408,7 @@
       "slug": "rotor-wing-pilot-ifr-life-flight-network-waimea-hi",
       "id": "rotor-wing-pilot-ifr-life-flight-network-waimea-hi",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3846,7 +4446,7 @@
       "slug": "rotor-wing-pilot-life-flight-network-brewster-wa",
       "id": "rotor-wing-pilot-life-flight-network-brewster-wa",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3884,7 +4484,7 @@
       "slug": "rotor-wing-pilot-life-flight-network-pendleton-or",
       "id": "rotor-wing-pilot-life-flight-network-pendleton-or",
       "feed": "life-flight-network",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3922,7 +4522,7 @@
       "slug": "advocate-health-rotor-wing-pilot-in-command-intermountain-health",
       "id": "advocate-health-rotor-wing-pilot-in-command-intermountain-health",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3960,7 +4560,7 @@
       "slug": "advocate-health-rotor-wing-pilot-in-command-intermountain-health-176460",
       "id": "advocate-health-rotor-wing-pilot-in-command-intermountain-health-176460",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -3996,7 +4596,7 @@
       "slug": "fixed-wing-pilot-in-command-intermountain-health",
       "id": "fixed-wing-pilot-in-command-intermountain-health",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4032,7 +4632,7 @@
       "slug": "medflight-ohio-rotor-wing-assistant-chief-pilot-operations-intermountain-health",
       "id": "medflight-ohio-rotor-wing-assistant-chief-pilot-operations-intermountain-health",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4070,7 +4670,7 @@
       "slug": "medflight-ohio-rotor-wing-instructor-pilot-intermountain-health",
       "id": "medflight-ohio-rotor-wing-instructor-pilot-intermountain-health",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4108,7 +4708,7 @@
       "slug": "rotor-wing-pilot-in-command-intermountain-health",
       "id": "rotor-wing-pilot-in-command-intermountain-health",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4146,7 +4746,7 @@
       "slug": "rotor-wing-pilot-in-command-intermountain-health-162580",
       "id": "rotor-wing-pilot-in-command-intermountain-health-162580",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4184,7 +4784,7 @@
       "slug": "rotor-wing-pilot-in-command-intermountain-health-184843",
       "id": "rotor-wing-pilot-in-command-intermountain-health-184843",
       "feed": "intermountain",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4222,7 +4822,7 @@
       "slug": "fixed-wing-pilot-life-link-iii-anoka-mn",
       "id": "fixed-wing-pilot-life-link-iii-anoka-mn",
       "feed": "life-link-iii",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4260,7 +4860,7 @@
       "slug": "rotor-wing-relief-pilot-life-link-iii",
       "id": "rotor-wing-relief-pilot-life-link-iii",
       "feed": "life-link-iii",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4298,7 +4898,7 @@
       "slug": "737-ia-captain-coulson-aviation-thermal-ca",
       "id": "737-ia-captain-coulson-aviation-thermal-ca",
       "feed": "coulson",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4338,7 +4938,7 @@
       "slug": "citation-captain-coulson-aviation-thermal-ca",
       "id": "citation-captain-coulson-aviation-thermal-ca",
       "feed": "coulson",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4374,7 +4974,7 @@
       "slug": "pilot-in-command-s61-coulson-aviation-thermal-ca",
       "id": "pilot-in-command-s61-coulson-aviation-thermal-ca",
       "feed": "coulson",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4412,7 +5012,7 @@
       "slug": "atr-captain-bil-empire-airlines-billings-mt",
       "id": "atr-captain-bil-empire-airlines-billings-mt",
       "feed": "empire",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4450,7 +5050,7 @@
       "slug": "atr-captain-home-base-empire-airlines",
       "id": "atr-captain-home-base-empire-airlines",
       "feed": "empire",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4488,7 +5088,7 @@
       "slug": "atr-captain-lbb-empire-airlines-lubbock-tx",
       "id": "atr-captain-lbb-empire-airlines-lubbock-tx",
       "feed": "empire",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4526,7 +5126,7 @@
       "slug": "atr-captain-maf-empire-airlines-midland-tx",
       "id": "atr-captain-maf-empire-airlines-midland-tx",
       "feed": "empire",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4564,7 +5164,7 @@
       "slug": "atr-captain-mso-empire-airlines-missoula-mt",
       "id": "atr-captain-mso-empire-airlines-missoula-mt",
       "feed": "empire",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4602,7 +5202,7 @@
       "slug": "assistant-chief-pilot-kalitta-air-ypsilanti-mi",
       "id": "assistant-chief-pilot-kalitta-air-ypsilanti-mi",
       "feed": "kalitta-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4640,7 +5240,7 @@
       "slug": "first-officer-kalitta-air-ypsilanti-mi",
       "id": "first-officer-kalitta-air-ypsilanti-mi",
       "feed": "kalitta-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4682,7 +5282,7 @@
       "slug": "boeing-737-captain-kalitta-charters-ypsilanti-mi",
       "id": "boeing-737-captain-kalitta-charters-ypsilanti-mi",
       "feed": "kalitta-charters",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4724,7 +5324,7 @@
       "slug": "boeing-737-first-officer-kalitta-charters-ypsilanti-mi",
       "id": "boeing-737-first-officer-kalitta-charters-ypsilanti-mi",
       "feed": "kalitta-charters",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4762,7 +5362,7 @@
       "slug": "captain-cape-air-hyannis-ma",
       "id": "captain-cape-air-hyannis-ma",
       "feed": "cape-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4800,7 +5400,7 @@
       "slug": "first-officer-allegiant-las-vegas-nv",
       "id": "first-officer-allegiant-las-vegas-nv",
       "feed": "allegiant",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4836,7 +5436,7 @@
       "slug": "abx-767-first-officer-abx-air-erlanger-ky",
       "id": "abx-767-first-officer-abx-air-erlanger-ky",
       "feed": "abx-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4872,7 +5472,7 @@
       "slug": "ati-assistant-chief-pilot-air-transport-international-wilmington-oh",
       "id": "ati-assistant-chief-pilot-air-transport-international-wilmington-oh",
       "feed": "ati",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4908,7 +5508,7 @@
       "slug": "ati-first-officer-air-transport-international",
       "id": "ati-first-officer-air-transport-international",
       "feed": "ati",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4950,7 +5550,7 @@
       "slug": "citation-cj4-captain-part-91-latitude-33-aviation-carlsbad-ca",
       "id": "citation-cj4-captain-part-91-latitude-33-aviation-carlsbad-ca",
       "feed": "latitude-33",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -4992,7 +5592,7 @@
       "slug": "gulfstream-550-pic-part-135-long-beach-ca-latitude-33-aviation-long-beach-ca",
       "id": "gulfstream-550-pic-part-135-long-beach-ca-latitude-33-aviation-long-beach-ca",
       "feed": "latitude-33",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5028,7 +5628,7 @@
       "slug": "certified-flight-instructor-cfii-aviators-flight-academy-van-nuys-ca-aviators-fl",
       "id": "certified-flight-instructor-cfii-aviators-flight-academy-van-nuys-ca-aviators-fl",
       "feed": "aviators",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5064,7 +5664,7 @@
       "slug": "chief-flight-instructor-aviators-flight-academy-los-angeles-ca",
       "id": "chief-flight-instructor-aviators-flight-academy-los-angeles-ca",
       "feed": "aviators",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5102,7 +5702,7 @@
       "slug": "captain-777-national-airlines-orlando-fl",
       "id": "captain-777-national-airlines-orlando-fl",
       "feed": "national",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5138,7 +5738,7 @@
       "slug": "first-officer-national-airlines-orlando-fl",
       "id": "first-officer-national-airlines-orlando-fl",
       "feed": "national",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5174,7 +5774,7 @@
       "slug": "flight-instructor-blue-line-aviation",
       "id": "flight-instructor-blue-line-aviation",
       "feed": "blue-line",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5214,7 +5814,7 @@
       "slug": "challenger-350-pilot-in-command-chantilly-air-boca-raton-fl",
       "id": "challenger-350-pilot-in-command-chantilly-air-boca-raton-fl",
       "feed": "chantilly",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5254,7 +5854,7 @@
       "slug": "global-6000-pilot-in-command-chantilly-air-manassas-va",
       "id": "global-6000-pilot-in-command-chantilly-air-manassas-va",
       "feed": "chantilly",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5296,7 +5896,7 @@
       "slug": "pilot-in-command-challenger-300-craft-charter",
       "id": "pilot-in-command-challenger-300-craft-charter",
       "feed": "craft",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5332,7 +5932,7 @@
       "slug": "second-in-command-craft-charter",
       "id": "second-in-command-craft-charter",
       "feed": "craft",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5370,7 +5970,7 @@
       "slug": "g-v-program-sic-pic-pilot-tenax-aerospace",
       "id": "g-v-program-sic-pic-pilot-tenax-aerospace",
       "feed": "tenax",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5412,7 +6012,7 @@
       "slug": "pilot-and-aircraft-manager-cessna-340a-high-performance-aviation-conroe-tx",
       "id": "pilot-and-aircraft-manager-cessna-340a-high-performance-aviation-conroe-tx",
       "feed": "high-performance",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5448,7 +6048,7 @@
       "slug": "utility-powerline-and-pipeline-patrol-helicopter-pilot-jbi-helicopter-services-p",
       "id": "utility-powerline-and-pipeline-patrol-helicopter-pilot-jbi-helicopter-services-p",
       "feed": "jbi",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5486,7 +6086,7 @@
       "slug": "part-time-fixed-wing-certified-flight-instructor-beta-technologies-south-burling",
       "id": "part-time-fixed-wing-certified-flight-instructor-beta-technologies-south-burling",
       "feed": "beta-technologies",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5522,7 +6122,7 @@
       "slug": "line-pilot-careflite-grand-prairie-tx",
       "id": "line-pilot-careflite-grand-prairie-tx",
       "feed": "careflite",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5558,7 +6158,7 @@
       "slug": "chief-pilot-weyerhaeuser-mcminnville-or",
       "id": "chief-pilot-weyerhaeuser-mcminnville-or",
       "feed": "weyerhaeuser",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5594,7 +6194,7 @@
       "slug": "interjet-west-b-737-captain-sierra-west-airlines-interjet-west-swanton-oh",
       "id": "interjet-west-b-737-captain-sierra-west-airlines-interjet-west-swanton-oh",
       "feed": "sierra-west",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5632,7 +6232,7 @@
       "slug": "sierra-west-airlines-sa227-captain-sierra-west-airlines-interjet-west-el-paso-tx",
       "id": "sierra-west-airlines-sa227-captain-sierra-west-airlines-interjet-west-el-paso-tx",
       "feed": "sierra-west",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5670,7 +6270,7 @@
       "slug": "pilot-in-command-pic-g700-bay-area-ca-mente-group-bay-area-ca",
       "id": "pilot-in-command-pic-g700-bay-area-ca-mente-group-bay-area-ca",
       "feed": "mente-group",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -5706,7 +6306,7 @@
       "slug": "chief-pilot-nicholas-air-oxford-ms",
       "id": "chief-pilot-nicholas-air-oxford-ms",
       "feed": "nicholas-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -8317,6 +8917,8 @@
       "postedDate": "",
       "slug": "flight-instructor-spartan-education-watkins-co",
       "id": "flight-instructor-spartan-education-watkins-co",
+      "feed": "spartan",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -8351,6 +8953,8 @@
       "postedDate": "",
       "slug": "flight-instructor-spartan-education-grand-prairie-tx",
       "id": "flight-instructor-spartan-education-grand-prairie-tx",
+      "feed": "spartan",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -8682,6 +9286,8 @@
       "postedDate": "2026-10-07",
       "slug": "first-officer-gulfstream-g280-priester-aviation-sheboygan-wi",
       "id": "first-officer-gulfstream-g280-priester-aviation-sheboygan-wi",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -8727,6 +9333,8 @@
       "postedDate": "2026-10-09",
       "slug": "first-officer-embraer-legacy-600-contour-aviation-smyrna-tn",
       "id": "first-officer-embraer-legacy-600-contour-aviation-smyrna-tn",
+      "feed": "contour",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -8812,7 +9420,7 @@
       "slug": "second-in-command-citation-xls-jet-linx-tulsa-ok",
       "id": "second-in-command-citation-xls-jet-linx-tulsa-ok",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -8895,7 +9503,7 @@
       "slug": "contract-pilot-gulfstream-giv-sta-jets-costa-mesa-ca",
       "id": "contract-pilot-gulfstream-giv-sta-jets-costa-mesa-ca",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -8937,6 +9545,8 @@
       "postedDate": "2026-12-22",
       "slug": "second-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
       "id": "second-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "feed": "flightworks",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9108,6 +9718,8 @@
       "postedDate": "2026-12-15",
       "slug": "first-officer-citation-xls-flyadvanced-new-castle-de",
       "id": "first-officer-citation-xls-flyadvanced-new-castle-de",
+      "feed": "flyadvanced",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9148,8 +9760,6 @@
       "postedDate": "",
       "slug": "second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
       "id": "second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -9187,7 +9797,7 @@
       "slug": "first-officer-las-vegas-based-thrive-aviation-las-vegas-nv",
       "id": "first-officer-las-vegas-based-thrive-aviation-las-vegas-nv",
       "feed": "thrive",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9229,7 +9839,7 @@
       "slug": "captain-learjet-60xr-northeastern-aviation-corp-odessa-tx",
       "id": "captain-learjet-60xr-northeastern-aviation-corp-odessa-tx",
       "feed": "neajets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9274,8 +9884,6 @@
       "postedDate": "",
       "slug": "captain-phenom-300-jet-aviation-teterboro-nj",
       "id": "captain-phenom-300-jet-aviation-teterboro-nj",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -9321,7 +9929,7 @@
       "slug": "lead-pilot-challenger-300-home-based-western-u-s-advanced-air-hawthorne-ca",
       "id": "lead-pilot-challenger-300-home-based-western-u-s-advanced-air-hawthorne-ca",
       "feed": "advanced-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9364,7 +9972,7 @@
       "slug": "pilot-in-command-learjet-45-bkl-aery-aviation-cleveland-oh",
       "id": "pilot-in-command-learjet-45-bkl-aery-aviation-cleveland-oh",
       "feed": "aery",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9446,6 +10054,8 @@
       "postedDate": "",
       "slug": "captain-citation-m2-skyshare-ogden-ut",
       "id": "captain-citation-m2-skyshare-ogden-ut",
+      "feed": "skyshare",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9528,7 +10138,7 @@
       "slug": "captain-challenger-605-aci-jet-san-luis-obispo-ca",
       "id": "captain-challenger-605-aci-jet-san-luis-obispo-ca",
       "feed": "aci-jet",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9571,7 +10181,7 @@
       "slug": "captain-citation-bravo-flyusa-tampa-fl",
       "id": "captain-citation-bravo-flyusa-tampa-fl",
       "feed": "flyusa",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9657,6 +10267,8 @@
       "postedDate": "2026-09-28",
       "slug": "captain-global-7500-managed-airshare-teterboro-nj",
       "id": "captain-global-7500-managed-airshare-teterboro-nj",
+      "feed": "airshare",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9702,7 +10314,7 @@
       "slug": "pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi",
       "id": "pilot-in-command-gulfstream-giv-dtw-based-pentastar-aviation-detroit-mi",
       "feed": "pentastar",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9746,7 +10358,7 @@
       "slug": "captain-king-air-350-triton-airways-llc-lexington-ky",
       "id": "captain-king-air-350-triton-airways-llc-lexington-ky",
       "feed": "triton",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9782,7 +10394,7 @@
       "slug": "assistant-chief-pilot-northeast-tradewind-aviation-west-harrison-ny",
       "id": "assistant-chief-pilot-northeast-tradewind-aviation-west-harrison-ny",
       "feed": "tradewind",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9865,8 +10477,6 @@
       "postedDate": "",
       "slug": "corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca",
       "id": "corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca",
-      "feed": "monolithic",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -9908,6 +10518,8 @@
       "postedDate": "2026-11-10",
       "slug": "fixed-wing-air-ambulance-pilot-king-air-200-priester-aviation-durango-co",
       "id": "fixed-wing-air-ambulance-pilot-king-air-200-priester-aviation-durango-co",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -9992,7 +10604,7 @@
       "slug": "second-in-command-citation-xls-jet-linx-omaha-ne",
       "id": "second-in-command-citation-xls-jet-linx-omaha-ne",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10073,7 +10685,7 @@
       "slug": "second-in-command-citation-x-sta-jets-costa-mesa-ca",
       "id": "second-in-command-citation-x-sta-jets-costa-mesa-ca",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10115,6 +10727,8 @@
       "postedDate": "2026-12-22",
       "slug": "pilot-in-command-challenger-300-flightworks-inc-smyrna-tn",
       "id": "pilot-in-command-challenger-300-flightworks-inc-smyrna-tn",
+      "feed": "flightworks",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10290,6 +10904,8 @@
       "postedDate": "2026-12-15",
       "slug": "captain-citation-xls-flyadvanced-new-castle-de",
       "id": "captain-citation-xls-flyadvanced-new-castle-de",
+      "feed": "flyadvanced",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10332,8 +10948,6 @@
       "postedDate": "",
       "slug": "lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi",
       "id": "lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -10375,7 +10989,7 @@
       "slug": "captain-gulfstream-g450-thrive-aviation-henderson-nv",
       "id": "captain-gulfstream-g450-thrive-aviation-henderson-nv",
       "feed": "thrive",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10419,7 +11033,7 @@
       "slug": "captain-challenger-605-650-northeastern-aviation-corp-teterboro-nj",
       "id": "captain-challenger-605-650-northeastern-aviation-corp-teterboro-nj",
       "feed": "neajets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10460,8 +11074,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx",
       "id": "captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -10507,7 +11119,7 @@
       "slug": "lead-pilot-challenger-300-advanced-air-hawthorne-ca",
       "id": "lead-pilot-challenger-300-advanced-air-hawthorne-ca",
       "feed": "advanced-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10550,7 +11162,7 @@
       "slug": "pilot-in-command-gulfstream-g200-aery-aviation-fort-lauderdale-fl",
       "id": "pilot-in-command-gulfstream-g200-aery-aviation-fort-lauderdale-fl",
       "feed": "aery",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10597,7 +11209,7 @@
       "slug": "aircraft-and-crew-manager-and-pilot-in-command-challenger-605-aci-jet-san-luis-obispo-ca",
       "id": "aircraft-and-crew-manager-and-pilot-in-command-challenger-605-aci-jet-san-luis-obispo-ca",
       "feed": "aci-jet",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10683,6 +11295,8 @@
       "postedDate": "2026-09-25",
       "slug": "pilot-in-command-falcon-900b-managed-airshare-kansas-city-mo",
       "id": "pilot-in-command-falcon-900b-managed-airshare-kansas-city-mo",
+      "feed": "airshare",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10727,7 +11341,7 @@
       "slug": "pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi",
       "id": "pilot-in-command-gulfstream-g600-g800-pentastar-aviation-waterford-mi",
       "feed": "pentastar",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10770,6 +11384,8 @@
       "postedDate": "2026-10-02",
       "slug": "captain-pc-24-priester-aviation-englewood-co",
       "id": "captain-pc-24-priester-aviation-englewood-co",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10855,7 +11471,7 @@
       "slug": "second-in-command-global-5000-jet-linx-miami-fl",
       "id": "second-in-command-global-5000-jet-linx-miami-fl",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10899,7 +11515,7 @@
       "slug": "second-in-command-citation-xl-sta-jets-englewood-co",
       "id": "second-in-command-citation-xl-sta-jets-englewood-co",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -10941,6 +11557,8 @@
       "postedDate": "2026-12-22",
       "slug": "pilot-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
       "id": "pilot-in-command-gulfstream-g280-flightworks-inc-kennesaw-ga",
+      "feed": "flightworks",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11024,6 +11642,8 @@
       "postedDate": "2026-10-14",
       "slug": "captain-citation-mustang-flyadvanced-new-castle-de",
       "id": "captain-citation-mustang-flyadvanced-new-castle-de",
+      "feed": "flyadvanced",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11066,8 +11686,6 @@
       "postedDate": "",
       "slug": "lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b",
       "id": "lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -11108,8 +11726,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx",
       "id": "captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -11155,7 +11771,7 @@
       "slug": "lead-pilot-challenger-300-advanced-air-crescent-city-ca",
       "id": "lead-pilot-challenger-300-advanced-air-crescent-city-ca",
       "feed": "advanced-air",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11241,6 +11857,8 @@
       "postedDate": "2026-09-18",
       "slug": "pilot-in-command-falcon-900ex-easy-managed-airshare-shelton-ct",
       "id": "pilot-in-command-falcon-900ex-easy-managed-airshare-shelton-ct",
+      "feed": "airshare",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11282,6 +11900,8 @@
       "postedDate": "2026-09-15",
       "slug": "captain-gulfstream-g200-priester-aviation-kenosha-wi",
       "id": "captain-gulfstream-g200-priester-aviation-kenosha-wi",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11366,7 +11986,7 @@
       "slug": "pilot-in-command-citation-xls-xls-floater-commutable-jet-linx",
       "id": "pilot-in-command-citation-xls-xls-floater-commutable-jet-linx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11408,7 +12028,7 @@
       "slug": "second-in-command-challenger-601-sta-jets-southern-california",
       "id": "second-in-command-challenger-601-sta-jets-southern-california",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11450,6 +12070,8 @@
       "postedDate": "2026-12-22",
       "slug": "pilot-in-command-challenger-300-flightworks-inc-driggs-id",
       "id": "pilot-in-command-challenger-300-flightworks-inc-driggs-id",
+      "feed": "flightworks",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11533,8 +12155,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
       "id": "pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -11576,8 +12196,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation",
       "id": "pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -11663,6 +12281,8 @@
       "postedDate": "2026-12-22",
       "slug": "captain-hawker-900xp-managed-airshare-frederick-md",
       "id": "captain-hawker-900xp-managed-airshare-frederick-md",
+      "feed": "airshare",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11704,6 +12324,8 @@
       "postedDate": "2026-12-18",
       "slug": "captain-gulfstream-g280-priester-aviation-wheeling-il",
       "id": "captain-gulfstream-g280-priester-aviation-wheeling-il",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11788,7 +12410,7 @@
       "slug": "pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne",
       "id": "pilot-in-command-citation-xls-klnk-account-jet-linx-omaha-ne",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11833,7 +12455,7 @@
       "slug": "second-in-command-gulfstream-giv-home-based-sta-jets",
       "id": "second-in-command-gulfstream-giv-home-based-sta-jets",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -11920,8 +12542,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-challenger-350-executive-jet-management-dallas-tx",
       "id": "pilot-in-command-challenger-350-executive-jet-management-dallas-tx",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -11963,8 +12583,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation",
       "id": "pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -12049,6 +12667,8 @@
       "postedDate": "2026-11-25",
       "slug": "captain-gulfstream-g450-priester-aviation-oklahoma-city-ok",
       "id": "captain-gulfstream-g450-priester-aviation-oklahoma-city-ok",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12133,7 +12753,7 @@
       "slug": "pilot-in-command-citation-xl-jet-linx-houston-tx",
       "id": "pilot-in-command-citation-xl-jet-linx-houston-tx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12176,7 +12796,7 @@
       "slug": "second-in-command-hawker-800xp-sta-jets-costa-mesa-ca",
       "id": "second-in-command-hawker-800xp-sta-jets-costa-mesa-ca",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12264,8 +12884,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv",
       "id": "pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -12310,8 +12928,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g500-jet-aviation-burbank-ca",
       "id": "captain-gulfstream-g500-jet-aviation-burbank-ca",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -12396,6 +13012,8 @@
       "postedDate": "2026-11-16",
       "slug": "captain-bombardier-global-xrs-priester-aviation-dallas-tx",
       "id": "captain-bombardier-global-xrs-priester-aviation-dallas-tx",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12480,7 +13098,7 @@
       "slug": "second-in-command-hawker-international-jet-sta-jets-scottsdale-az",
       "id": "second-in-command-hawker-international-jet-sta-jets-scottsdale-az",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12567,8 +13185,6 @@
       "postedDate": "",
       "slug": "lead-captain-gulfstream-g500-jet-aviation-burbank-ca",
       "id": "lead-captain-gulfstream-g500-jet-aviation-burbank-ca",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -12610,6 +13226,8 @@
       "postedDate": "2026-10-19",
       "slug": "captain-embraer-praetor-500-priester-aviation-wheeling-il",
       "id": "captain-embraer-praetor-500-priester-aviation-wheeling-il",
+      "feed": "priester",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12653,7 +13271,7 @@
       "slug": "pilot-in-command-gulfstream-g200-floater-commutable-jet-linx",
       "id": "pilot-in-command-gulfstream-g200-floater-commutable-jet-linx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12699,7 +13317,7 @@
       "slug": "pilot-in-command-citation-xl-sta-jets-englewood-co",
       "id": "pilot-in-command-citation-xl-sta-jets-englewood-co",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12742,8 +13360,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl",
       "id": "pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -12788,8 +13404,6 @@
       "postedDate": "",
       "slug": "captain-challenger-604-jet-aviation-trenton-nj",
       "id": "captain-challenger-604-jet-aviation-trenton-nj",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -12873,7 +13487,7 @@
       "slug": "pilot-in-command-citation-x-sta-jets-costa-mesa-ca",
       "id": "pilot-in-command-citation-x-sta-jets-costa-mesa-ca",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -12916,8 +13530,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl",
       "id": "pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13005,7 +13617,7 @@
       "slug": "pilot-in-command-gulfstream-g200-jet-linx-san-antonio-tx",
       "id": "pilot-in-command-gulfstream-g200-jet-linx-san-antonio-tx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -13047,7 +13659,7 @@
       "slug": "captain-gulfstream-giv-sta-jets-teterboro-nj",
       "id": "captain-gulfstream-giv-sta-jets-teterboro-nj",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -13090,8 +13702,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct",
       "id": "pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13136,8 +13746,6 @@
       "postedDate": "",
       "slug": "captain-global-6000-jet-aviation-opa-locka-fl",
       "id": "captain-global-6000-jet-aviation-opa-locka-fl",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13181,7 +13789,7 @@
       "slug": "pilot-in-command-gulfstream-g200-jet-linx-dallas-tx",
       "id": "pilot-in-command-gulfstream-g200-jet-linx-dallas-tx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -13223,7 +13831,7 @@
       "slug": "pilot-in-command-gulfstream-giv-20-10-schedule-sta-jets-teterboro-nj",
       "id": "pilot-in-command-gulfstream-giv-20-10-schedule-sta-jets-teterboro-nj",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -13266,8 +13874,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-global-7500-executive-jet-management-teterboro-nj",
       "id": "pilot-in-command-global-7500-executive-jet-management-teterboro-nj",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13312,8 +13918,6 @@
       "postedDate": "",
       "slug": "captain-global-6000-jet-aviation-trenton-nj",
       "id": "captain-global-6000-jet-aviation-trenton-nj",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13357,7 +13961,7 @@
       "slug": "pilot-in-command-gulfstream-g200-jet-linx-houston-tx",
       "id": "pilot-in-command-gulfstream-g200-jet-linx-houston-tx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -13399,7 +14003,7 @@
       "slug": "pilot-in-command-hawker-international-jet-sta-jets-scottsdale-az",
       "id": "pilot-in-command-hawker-international-jet-sta-jets-scottsdale-az",
       "feed": "sta-jets",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -13442,8 +14046,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct",
       "id": "pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13488,8 +14090,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g550-jet-aviation-farmingdale-ny",
       "id": "captain-gulfstream-g550-jet-aviation-farmingdale-ny",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13533,7 +14133,7 @@
       "slug": "pilot-in-command-gulfstream-g200-jet-linx-austin-tx",
       "id": "pilot-in-command-gulfstream-g200-jet-linx-austin-tx",
       "feed": "jet-linx",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
+      "feedSeen": "2027-01-02T00:02:03.671Z",
       "alsoListedIn": []
     },
     {
@@ -13576,8 +14176,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il",
       "id": "pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13664,8 +14262,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co",
       "id": "pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13710,8 +14306,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g600-jet-aviation-middletown-pa",
       "id": "captain-gulfstream-g600-jet-aviation-middletown-pa",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13754,8 +14348,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-global-6500-executive-jet-management-hayward-ca",
       "id": "pilot-in-command-global-6500-executive-jet-management-hayward-ca",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13800,8 +14392,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g500-jet-aviation-dallas-tx",
       "id": "captain-gulfstream-g500-jet-aviation-dallas-tx",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13844,8 +14434,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma",
       "id": "pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13888,8 +14476,6 @@
       "postedDate": "",
       "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv",
       "id": "pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13934,8 +14520,6 @@
       "postedDate": "",
       "slug": "captain-embraer-praetor-600-jet-aviation-henderson-nv",
       "id": "captain-embraer-praetor-600-jet-aviation-henderson-nv",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -13972,8 +14556,6 @@
       "postedDate": "",
       "slug": "regional-chief-pilot-southeast-executive-jet-management-florida",
       "id": "regional-chief-pilot-southeast-executive-jet-management-florida",
-      "feed": "netjets-ejm",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14018,8 +14600,6 @@
       "postedDate": "",
       "slug": "lead-captain-embraer-praetor-600-jet-aviation-henderson-nv",
       "id": "lead-captain-embraer-praetor-600-jet-aviation-henderson-nv",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14064,8 +14644,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g700-jet-aviation-san-jose-ca",
       "id": "captain-gulfstream-g700-jet-aviation-san-jose-ca",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14110,8 +14688,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g600-g650-jet-aviation-white-plains-ny",
       "id": "captain-gulfstream-g600-g650-jet-aviation-white-plains-ny",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14156,8 +14732,6 @@
       "postedDate": "",
       "slug": "captain-gulfstream-g650-jet-aviation-burbank-ca",
       "id": "captain-gulfstream-g650-jet-aviation-burbank-ca",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14202,8 +14776,6 @@
       "postedDate": "",
       "slug": "lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca",
       "id": "lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14248,8 +14820,6 @@
       "postedDate": "",
       "slug": "lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj",
       "id": "lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14294,8 +14864,6 @@
       "postedDate": "",
       "slug": "lead-captain-challenger-605-jet-aviation-windsor-locks-ct",
       "id": "lead-captain-challenger-605-jet-aviation-windsor-locks-ct",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14340,8 +14908,6 @@
       "postedDate": "",
       "slug": "captain-citation-cj4-jet-aviation-dallas-tx",
       "id": "captain-citation-cj4-jet-aviation-dallas-tx",
-      "feed": "jet-aviation",
-      "feedSeen": "2027-01-01T23:05:02.560Z",
       "alsoListedIn": []
     },
     {
@@ -14686,51 +15252,6 @@
       "alsoListedIn": []
     },
     {
-      "title": "Captain, Gulfstream G280",
-      "employer": "Jet Aviation",
-      "location": "Tampa, FL",
-      "state": "FL",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "gulfstream"
-      ],
-      "aircraftNames": [
-        "Gulfstream"
-      ],
-      "aircraftModel": "Gulfstream",
-      "seat": "Captain",
-      "rotation": "",
-      "minHours": 3500,
-      "hoursText": "3,500 hours total fixed-wing time",
-      "requirements": [
-        "3,500 hours total fixed-wing time"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://jobs.jetaviation.com/job/Tampa-Captain-Gulfstream-280-Tampa%2C-FL-FL-33609/1376249157/",
-      "applyLabel": "Sourced",
-      "issueId": "post_5fcc8658-7f3a-4179-95e4-ae02bc6b5f80",
-      "issueSlug": "missed-it-on-instagram-16-jobs",
-      "issueTitle": "Missed It on Instagram? 14 Jobs Still Open",
-      "issueDate": "2026-12-17T16:00:00.000Z",
-      "slug": "captain-gulfstream-g280-jet-aviation",
-      "id": "captain-gulfstream-g280-jet-aviation",
-      "alsoListedIn": [
-        {
-          "slug": "",
-          "date": "2026-12-17T16:00:00.000Z",
-          "title": ""
-        }
-      ]
-    },
-    {
       "title": "PIC, Global 5000",
       "employer": "Jet Linx",
       "location": "Opa-locka, FL",
@@ -14979,8 +15500,10 @@
       "seat": "Captain",
       "rotation": "",
       "minHours": 1200,
-      "hoursText": "1200 total time",
-      "requirements": [],
+      "hoursText": "1200 Total time",
+      "requirements": [
+        "1200 Total time"
+      ],
       "certs": [
         "Cutter Aviation is hiring a PIC for a PC-12 based out of their Phoenix Sky Harbor location — preferred requirements are 1200 total time, 500 cross country, and 75 instrument. 24/7 year round ability and willingness to be available. More info on the application!"
       ],
@@ -15082,6 +15605,43 @@
       "issueDate": "2026-12-17T16:00:00.000Z",
       "slug": "sic-gulfstream-g-ivsp-wheels-up",
       "id": "sic-gulfstream-g-ivsp-wheels-up",
+      "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Gulfstream G280",
+      "employer": "Jet Aviation",
+      "location": "Tampa, FL",
+      "state": "FL",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "gulfstream"
+      ],
+      "aircraftNames": [
+        "Gulfstream"
+      ],
+      "aircraftModel": "Gulfstream",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 hours total fixed-wing time",
+      "requirements": [],
+      "certs": [],
+      "notes": "",
+      "payText": "",
+      "payMin": null,
+      "payMax": null,
+      "payUnit": "",
+      "applyUrl": "https://jobs.jetaviation.com/job/Tampa-Captain-Gulfstream-280-Tampa%2C-FL-FL-33609/1376249157/",
+      "applyLabel": "Sourced",
+      "issueId": "post_5fcc8658-7f3a-4179-95e4-ae02bc6b5f80",
+      "issueSlug": "missed-it-on-instagram-16-jobs",
+      "issueTitle": "Missed It on Instagram? 14 Jobs Still Open",
+      "issueDate": "2026-12-17T16:00:00.000Z",
+      "slug": "captain-gulfstream-g280-jet-aviation",
+      "id": "captain-gulfstream-g280-jet-aviation",
       "alsoListedIn": []
     },
     {
@@ -15322,57 +15882,6 @@
       ]
     },
     {
-      "title": "Captain, Global 7500",
-      "employer": "Jet Aviation",
-      "location": "New York, NY",
-      "state": "NY",
-      "icao": "",
-      "band": "high-time",
-      "bandLabel": "High Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "global"
-      ],
-      "aircraftNames": [
-        "Global"
-      ],
-      "aircraftModel": "Global",
-      "seat": "Captain",
-      "rotation": "",
-      "minHours": 3500,
-      "hoursText": "3,500 TT",
-      "requirements": [
-        "3,500 TT",
-        "1,500 PIC"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "$350,000–$390,000/year",
-      "payMin": 350000,
-      "payMax": 390000,
-      "payUnit": "year",
-      "applyUrl": "https://jobs.jetaviation.com/job/New-York-City-Captain-Global-7500-(New-York,-NY)-NY-10001/1376241157/",
-      "applyLabel": "Sourced",
-      "issueId": "post_2f2db7bc-122b-4f9f-9e53-c3a277892160",
-      "issueSlug": "tarmac-time-vol-009",
-      "issueTitle": "Holiday Hiring: Who's Got Seats Open",
-      "issueDate": "2026-12-02T16:26:09.000Z",
-      "slug": "captain-global-7500-jet-aviation",
-      "id": "captain-global-7500-jet-aviation",
-      "alsoListedIn": [
-        {
-          "slug": "",
-          "date": "2026-12-02T16:26:09.000Z",
-          "title": ""
-        },
-        {
-          "slug": "happy-thanksgiving-from-tarmac-time",
-          "date": "2026-11-24T16:00:00.000Z",
-          "title": "Happy Thanksgiving from Tarmac Time"
-        }
-      ]
-    },
-    {
       "title": "First Officer, PC-12",
       "employer": "PlaneSense",
       "location": "U.S. reporting bases",
@@ -15502,6 +16011,52 @@
       "slug": "second-in-command-phenom-300-solairus-aviation",
       "id": "second-in-command-phenom-300-solairus-aviation",
       "alsoListedIn": []
+    },
+    {
+      "title": "Captain, Global 7500",
+      "employer": "Jet Aviation",
+      "location": "New York, NY",
+      "state": "NY",
+      "icao": "",
+      "band": "high-time",
+      "bandLabel": "High Time",
+      "operation": "",
+      "aircraftFamilies": [
+        "global"
+      ],
+      "aircraftNames": [
+        "Global"
+      ],
+      "aircraftModel": "Global",
+      "seat": "Captain",
+      "rotation": "",
+      "minHours": 3500,
+      "hoursText": "3,500 TT",
+      "requirements": [
+        "3,500 TT",
+        "1,500 PIC"
+      ],
+      "certs": [],
+      "notes": "",
+      "payText": "$350,000–$390,000/year",
+      "payMin": 350000,
+      "payMax": 390000,
+      "payUnit": "year",
+      "applyUrl": "https://jobs.jetaviation.com/job/New-York-City-Captain-Global-7500-(New-York,-NY)-NY-10001/1376241157/",
+      "applyLabel": "Sourced",
+      "issueId": "post_2f2db7bc-122b-4f9f-9e53-c3a277892160",
+      "issueSlug": "tarmac-time-vol-009",
+      "issueTitle": "Holiday Hiring: Who's Got Seats Open",
+      "issueDate": "2026-12-02T16:26:09.000Z",
+      "slug": "captain-global-7500-jet-aviation",
+      "id": "captain-global-7500-jet-aviation",
+      "alsoListedIn": [
+        {
+          "slug": "happy-thanksgiving-from-tarmac-time",
+          "date": "2026-11-24T16:00:00.000Z",
+          "title": "Happy Thanksgiving from Tarmac Time"
+        }
+      ]
     },
     {
       "title": "Captain, Phenom 300",
@@ -15685,133 +16240,6 @@
       "alsoListedIn": []
     },
     {
-      "title": "Challenger 300 SIC",
-      "employer": "FlightWorks, Inc.",
-      "location": "Atlanta, GA",
-      "state": "GA",
-      "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "challenger"
-      ],
-      "aircraftNames": [
-        "Challenger"
-      ],
-      "aircraftModel": "Challenger",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1250,
-      "hoursText": "Total: 1,250 hrs",
-      "requirements": [
-        "Total: 1,250 hrs",
-        "PIC: 500 hrs",
-        "Multi-Engine: 1,000 hrs"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/jobs/175146",
-      "applyLabel": "Sourced",
-      "issueId": "post_934da6f0-42de-4c10-ac36-19ce7a5b95a7",
-      "issueSlug": "tarmac-time-vol-005",
-      "issueTitle": "Tarmac Time Vol. #005",
-      "issueDate": "2026-06-27T18:36:42.000Z",
-      "slug": "challenger-300-sic-flightworks-inc",
-      "id": "challenger-300-sic-flightworks-inc",
-      "alsoListedIn": []
-    },
-    {
-      "title": "G200 First Officer (SIC)",
-      "employer": "Priester Aviation",
-      "location": "Kenosha, WI",
-      "state": "WI",
-      "icao": "",
-      "band": "middle-time",
-      "bandLabel": "Middle Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "gulfstream"
-      ],
-      "aircraftNames": [
-        "Gulfstream"
-      ],
-      "aircraftModel": "Gulfstream",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1500,
-      "hoursText": "Total: 1,500 hrs",
-      "requirements": [
-        "Total: 1,500 hrs",
-        "PIC: 1,000 hrs",
-        "Multi-Engine: 500 hrs"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/jobs/121889",
-      "applyLabel": "Sourced",
-      "issueId": "post_934da6f0-42de-4c10-ac36-19ce7a5b95a7",
-      "issueSlug": "tarmac-time-vol-005",
-      "issueTitle": "Tarmac Time Vol. #005",
-      "issueDate": "2026-06-27T18:36:42.000Z",
-      "slug": "g200-first-officer-sic-george-j-priester-aviation",
-      "id": "g200-first-officer-sic-george-j-priester-aviation",
-      "alsoListedIn": [],
-      "employerListedAs": [
-        "George J. Priester Aviation"
-      ]
-    },
-    {
-      "title": "Second in Command",
-      "employer": "Revv Aviation",
-      "location": "Fort Lauderdale, FL",
-      "state": "FL",
-      "icao": "",
-      "band": "low-time",
-      "bandLabel": "Low Time",
-      "operation": "",
-      "aircraftFamilies": [],
-      "aircraftNames": [],
-      "aircraftModel": "",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 750,
-      "hoursText": "Total: 750 hrs",
-      "requirements": [
-        "Total: 750 hrs",
-        "PIC: 250 hrs",
-        "Multi-Engine: 25 hrs",
-        "Night: 50 hrs",
-        "Instrument: 35 hrs (25 in aircraft)",
-        "25 hrs in last 6 months"
-      ],
-      "certs": [
-        "Instrument: 35 hrs (25 in aircraft)"
-      ],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/6EA5FEEA0B0887E537F88C1095924E29/jobs/226819",
-      "applyLabel": "Sourced",
-      "issueId": "post_934da6f0-42de-4c10-ac36-19ce7a5b95a7",
-      "issueSlug": "tarmac-time-vol-005",
-      "issueTitle": "Tarmac Time Vol. #005",
-      "issueDate": "2026-06-27T18:36:42.000Z",
-      "slug": "second-in-command-revv-aviation",
-      "id": "second-in-command-revv-aviation",
-      "alsoListedIn": []
-    },
-    {
       "title": "First Officer",
       "employer": "Private Jets, Inc.",
       "location": "Oklahoma City",
@@ -15847,58 +16275,13 @@
       "alsoListedIn": []
     },
     {
-      "title": "PC-24 Second-in-Command",
-      "employer": "flyADVANCED",
-      "location": "New Castle, DE",
-      "state": "DE",
-      "icao": "",
-      "band": "low-time",
-      "bandLabel": "Low Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "pc-24"
-      ],
-      "aircraftNames": [
-        "PC-24"
-      ],
-      "aircraftModel": "PC-24",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 1000,
-      "hoursText": "Total: 1,000 hrs",
-      "requirements": [
-        "Total: 1,000 hrs",
-        "Recent PC-24 simulator-basing training in the last 12 months",
-        "Multi-Engine Rating",
-        "ATP Certificate"
-      ],
-      "certs": [
-        "Multi-Engine Rating",
-        "ATP Certificate"
-      ],
-      "notes": "",
-      "payText": "",
-      "payMin": null,
-      "payMax": null,
-      "payUnit": "",
-      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/jobs/177569",
-      "applyLabel": "Sourced",
-      "issueId": "post_25b68ce3-34b0-4a77-96f3-53acda96810b",
-      "issueSlug": "10pilotjobsopen",
-      "issueTitle": "10 Open Pilot Jobs (As low as 350 hours!)",
-      "issueDate": "2026-06-21T17:33:29.000Z",
-      "slug": "pc-24-second-in-command-flyadvanced",
-      "id": "pc-24-second-in-command-flyadvanced",
-      "alsoListedIn": []
-    },
-    {
       "title": "Fractional Phenom 300 SIC",
       "employer": "Airshare",
       "location": "All Airshare Markets",
       "state": "",
       "icao": "",
-      "band": "low-time",
-      "bandLabel": "Low Time",
+      "band": "middle-time",
+      "bandLabel": "Middle Time",
       "operation": "",
       "aircraftFamilies": [
         "phenom"
@@ -15909,9 +16292,11 @@
       "aircraftModel": "Phenom",
       "seat": "First Officer",
       "rotation": "8 days on/6 days off",
-      "minHours": 900,
-      "hoursText": "",
-      "requirements": [],
+      "minHours": 1500,
+      "hoursText": "1500 fixed-wing total time",
+      "requirements": [
+        "1500 fixed-wing total time"
+      ],
       "certs": [],
       "notes": "Airshare is hiring Phenom 300 SICs with a minimum of 900 hours total fixed-wing time and 25 multi-engine. They offer a choice of \"8 days on/6 days off or 7 days on/7 days off\" schedule and benefits are included.",
       "payText": "",
@@ -15928,58 +16313,14 @@
       "id": "fractional-phenom-300-sic-airshare",
       "alsoListedIn": [
         {
+          "slug": "",
+          "date": "2026-06-14T15:00:00.000Z",
+          "title": ""
+        },
+        {
           "slug": "tarmac-time-vol-002",
           "date": "2026-05-30T15:00:00.000Z",
           "title": "Tarmac Time Vol. #002"
-        }
-      ]
-    },
-    {
-      "title": "First Officer CRJ200",
-      "employer": "Contour Aviation",
-      "location": "Nashville, TN",
-      "state": "TN",
-      "icao": "",
-      "band": "low-time",
-      "bandLabel": "Low Time",
-      "operation": "",
-      "aircraftFamilies": [
-        "crj"
-      ],
-      "aircraftNames": [
-        "CRJ"
-      ],
-      "aircraftModel": "CRJ",
-      "seat": "First Officer",
-      "rotation": "",
-      "minHours": 500,
-      "hoursText": "Total: 500 hrs",
-      "requirements": [
-        "Total: 500 hrs",
-        "Multi-Engine: 25 hrs",
-        "Salary Range: $36,000.00 - $44,959.07",
-        "Full Time",
-        "Benefits listed"
-      ],
-      "certs": [],
-      "notes": "",
-      "payText": "$36,000.00 - $44,959.07/year",
-      "payMin": 36000,
-      "payMax": 44959.07,
-      "payUnit": "year",
-      "applyUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/jobs/372305",
-      "applyLabel": "Sourced",
-      "issueId": "post_701f0748-696c-4c4c-8a52-e8ca2468ffb4",
-      "issueSlug": "low-time-pilot-jobs",
-      "issueTitle": "LOW TIME PILOT JOB RECAP",
-      "issueDate": "2026-06-14T15:00:00.000Z",
-      "slug": "first-officer-crj200-contour-aviation",
-      "id": "first-officer-crj200-contour-aviation",
-      "alsoListedIn": [
-        {
-          "slug": "tarmac-time-003",
-          "date": "2026-06-06T16:20:47.000Z",
-          "title": "Tarmac Time #003"
         }
       ]
     },

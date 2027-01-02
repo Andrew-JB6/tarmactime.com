@@ -3,6 +3,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { postingKey, stripTags } from "./parse-issue.mjs";
+import { classifyPaycomDetail, paycomDetail, paycomPosting, paycomSession } from "./job-fetchers.mjs";
 
 const DAY = 24 * 60 * 60 * 1000;
 // A posting whose page cannot confirm it (a general careers page, a page built by
@@ -127,16 +128,24 @@ export function classify({ applyUrl, finalUrl = applyUrl, status, body = "", tit
   const embedded = embeddedPosting(body);
   if (embedded) return classifyEmbedded(embedded, id, title);
   if (CLOSED_TEXT.test(text)) return "closed";
-  // Paycom keeps the title of a closed posting but drops its posting data.
-  if (new URL(applyUrl).hostname.endsWith("paycomonline.net") && !body.includes('"datePosted"')) return "unknown";
+  // Paycom's HTML keeps JobPosting JSON-LD after a job closes. Open/closed is decided in checkJob.
+  if (new URL(applyUrl).hostname.endsWith("paycomonline.net")) return "unknown";
   if (!mentionsTitle(text, title)) return "unknown";
   // Sent from one posting to a general page that merely lists similar jobs.
   if (!`${finalUrl}`.includes(id) && !body.includes(id)) return "unknown";
   return "open";
 }
 
+async function checkPaycomJob(job, fetchImpl) {
+  const posting = paycomPosting(job.applyUrl);
+  if (!posting) return "unknown";
+  const session = await paycomSession(posting.portal, fetchImpl);
+  return classifyPaycomDetail({ ...(await paycomDetail(session, posting.jobId, fetchImpl)), jobId: posting.jobId });
+}
+
 export async function checkJob(job, fetchImpl = fetch) {
   try {
+    if (paycomPosting(job.applyUrl)) return await checkPaycomJob(job, fetchImpl);
     const target = checkUrl(job.applyUrl);
     const response = await fetchImpl(target, {
       redirect: "follow",

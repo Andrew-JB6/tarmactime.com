@@ -123,6 +123,38 @@ test("two ADP postings from one career center stay separate", () => {
   assert.equal(jobs.length, 2);
 });
 
+test("Paycom: reads the live list and ignores a closed HTML page", async () => {
+  const fixture = (name) => readFile(new URL(`./fixtures/paycom/${name}`, import.meta.url), "utf8");
+  const career = await fixture("career-page.html");
+  const list = JSON.parse(await fixture("job-list.json"));
+  const open = JSON.parse(await fixture("job-open.json"));
+  const closed = JSON.parse(await fixture("job-closed.json"));
+  const fetchImpl = async (url, options = {}) => {
+    if (String(url).includes("/career-page")) return answer(career);
+    if (String(url).includes("/job-posting-previews/search")) {
+      assert.equal(options.headers.Authorization, "test-jwt");
+      assert.equal(JSON.parse(options.body).filtersForQuery.sortOption, "");
+      return answer(list);
+    }
+    if (String(url).includes("/job-postings/413869")) return answer(open);
+    if (String(url).includes("/job-postings/372305")) return answer(closed, 404);
+    throw new Error(url);
+  };
+  const feed = { portal: "4E8FCB0F31AC88147F0DB7B85238B354", employer: "Contour Aviation", usOnly: true };
+  const jobs = await FETCHERS.paycom.list(feed, fetchImpl);
+  assert.equal(jobs.length, 3);
+  assert.equal(jobs[0].url, "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/jobs/413869");
+  assert.deepEqual([jobs[0].city, jobs[0].state], ["Smyrna", "TN"]);
+  const detail = await FETCHERS.paycom.detail(jobs[0], feed, fetchImpl);
+  assert.equal(detail.city, "Smyrna");
+  assert.equal(detail.state, "TN");
+  assert.equal(detail.payMin, 36000);
+  assert.match(detail.description, /1,000 hours/);
+  assert.match(detail.description, /500 hours PIC/);
+  await assert.rejects(FETCHERS.paycom.detail({ id: "372305" }, feed, fetchImpl));
+  await assert.rejects(FETCHERS.paycom.list(feed, async () => answer("<p>blocked</p>")));
+});
+
 test("Paylocity: reads the list, then the posting", async () => {
   const page = `<script>window.pageData = {"Jobs":[{"JobId":7,"JobTitle":"Captain","PublishedDate":"2026-12-01","JobLocation":{"City":"Reno","State":"NV","Country":"USA"}}]};\n</script>`;
   const detail = `<script type="application/ld+json">{"@type":"JobPosting","description":"3,000 hours total time","baseSalary":{"value":{"unitText":"YEAR","minValue":90000,"maxValue":120000}}}</script>`;

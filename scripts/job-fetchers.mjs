@@ -11,7 +11,7 @@ const HEADERS = {
   "User-Agent": "Mozilla/5.0 (compatible; JobLinkCheck/1.0)",
 };
 
-async function request(fetchImpl, url, { body, accept } = {}) {
+async function request(fetchImpl, url, { body, accept, headers } = {}) {
   const response = await fetchImpl(url, {
     method: body ? "POST" : "GET",
     redirect: "follow",
@@ -19,6 +19,7 @@ async function request(fetchImpl, url, { body, accept } = {}) {
       ...HEADERS,
       Accept: accept || "text/html,application/xhtml+xml,*/*;q=0.8",
       ...(body ? { "Content-Type": "application/json" } : {}),
+      ...headers,
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
     signal: AbortSignal.timeout(TIMEOUT),
@@ -475,6 +476,188 @@ const workgr8 = {
   },
 };
 
+// Paycom career pages are a JavaScript app. The HTML shell embeds an anonymous session
+// token and the regional API host. The job list is POST /api/ats/job-posting-previews/search
+// and one posting is GET /api/ats/job-postings/{id}. A closed posting still serves
+// JobPosting JSON-LD on the public HTML page, so open/closed has to come from this API.
+const PAYCOM_HOST = "https://www.paycomonline.net";
+const paycomSessions = new WeakMap();
+
+export function paycomPosting(applyUrl) {
+  try {
+    const url = new URL(applyUrl);
+    if (!url.hostname.endsWith("paycomonline.net")) return null;
+    const match = url.pathname.match(/\/portal\/([A-Fa-f0-9]+)\/jobs\/(\d+)/i);
+    return match ? { portal: match[1], jobId: match[2] } : null;
+  } catch {
+    return null;
+  }
+}
+
+function jsonAfter(html, marker) {
+  const start = String(html).indexOf(marker);
+  if (start < 0) return null;
+  const from = String(html).indexOf("{", start);
+  if (from < 0) return null;
+  let depth = 0;
+  let quoted = false;
+  for (let at = from; at < html.length; at += 1) {
+    const char = html[at];
+    if (quoted) {
+      if (char === "\\") at += 1;
+      else if (char === '"') quoted = false;
+    } else if (char === '"') quoted = true;
+    else if (char === "{") depth += 1;
+    else if (char === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        try {
+          return JSON.parse(html.slice(from, at + 1));
+        } catch {
+          return null;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+export function paycomSessionFromHtml(html) {
+  const configs = jsonAfter(html, "configsFromHost");
+  if (!configs?.sessionJWT || !configs.libConfig) return null;
+  try {
+    const lib = typeof configs.libConfig === "string" ? JSON.parse(configs.libConfig) : configs.libConfig;
+    const base = String(lib.atsPortalMantleServiceUrl || "").replace(/\/+$/, "");
+    return base ? { jwt: configs.sessionJWT, base } : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function paycomSession(portal, fetchImpl = fetch) {
+  let byPortal = paycomSessions.get(fetchImpl);
+  if (!byPortal) {
+    byPortal = new Map();
+    paycomSessions.set(fetchImpl, byPortal);
+  }
+  const key = String(portal).toUpperCase();
+  if (!byPortal.has(key)) {
+    byPortal.set(
+      key,
+      (async () => {
+        const page = await text(fetchImpl, `${PAYCOM_HOST}/v4/ats/web.php/portal/${portal}/career-page`);
+        const session = paycomSessionFromHtml(page);
+        if (!session) throw new Error(`No Paycom session for ${portal}`);
+        return session;
+      })()
+    );
+  }
+  return byPortal.get(key);
+}
+
+function paycomAuth(session) {
+  return { Authorization: session.jwt, Origin: PAYCOM_HOST, Referer: `${PAYCOM_HOST}/` };
+}
+
+export async function paycomDetail(session, jobId, fetchImpl = fetch) {
+  const url = `${session.base}/api/ats/job-postings/${jobId}`;
+  const response = await fetchImpl(url, {
+    redirect: "follow",
+    headers: {
+      ...HEADERS,
+      Accept: "application/json",
+      ...paycomAuth(session),
+    },
+    signal: AbortSignal.timeout(TIMEOUT),
+  });
+  const body = await response.text();
+  return { status: response.status, body };
+}
+
+export function classifyPaycomDetail({ status, body = "", jobId }) {
+  if (status === 404 || status === 410) return "closed";
+  if (/active job posting not found/i.test(body)) return "closed";
+  if (status < 200 || status >= 300) return "unknown";
+  try {
+    const posting = JSON.parse(body)?.jobPosting;
+    if (!posting) return "unknown";
+    if (posting.applyAvailable === false) return "closed";
+    return String(posting.jobId) === String(jobId) ? "open" : "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+function paycomPlace(raw) {
+  const text = String(raw || "").split(";")[0].trim();
+  const match = text.match(/([^,]+),\s*([A-Za-z]{2})(?:\s+\d{5}(?:-\d{4})?)?\s*$/);
+  if (!match) return { city: "", state: "", country: "US" };
+  const city = match[1].split(" - ").pop().replace(/\s+/g, " ").trim();
+  return { city, state: match[2].toUpperCase(), country: "US" };
+}
+
+function paycomGoogleJob(posting) {
+  const raw = posting?.googleJobJson;
+  if (!raw) return null;
+  try {
+    return typeof raw === "string" ? JSON.parse(raw) : raw;
+  } catch {
+    return null;
+  }
+}
+
+const paycom = {
+  async list(feed, fetchImpl) {
+    const session = await paycomSession(feed.portal, fetchImpl);
+    const found = [];
+    let skip = 0;
+    let total = Infinity;
+    while (skip < total) {
+      if (skip >= MAX_PAGES * 50) throw new Error(`Paycom portal ${feed.portal} has too many results`);
+      const data = await json(fetchImpl, `${session.base}/api/ats/job-posting-previews/search`, {
+        body: { skip, take: 50, filtersForQuery: { sortOption: "" } },
+        headers: paycomAuth(session),
+      });
+      const rows = need(data.jobPostingPreviews, feed.portal);
+      if (skip === 0) total = Number(data.jobPostingPreviewsCount ?? rows.length);
+      if (!rows.length) break;
+      for (const row of rows) {
+        const place = paycomPlace(row.locations);
+        found.push({
+          title: row.jobTitle,
+          url: `${PAYCOM_HOST}/v4/ats/web.php/portal/${feed.portal}/jobs/${row.jobId}`,
+          city: place.city,
+          state: place.state,
+          country: place.country,
+          id: String(row.jobId),
+        });
+      }
+      skip += rows.length;
+    }
+    if (Number.isFinite(total) && found.length < total) throw new Error(`Incomplete Paycom list for ${feed.portal}`);
+    return found;
+  },
+  async detail(job, feed, fetchImpl) {
+    const session = await paycomSession(feed.portal, fetchImpl);
+    const { status, body } = await paycomDetail(session, job.id, fetchImpl);
+    if (status !== 200) throw new Error(`Paycom job ${job.id} answered ${status}`);
+    const posting = JSON.parse(body)?.jobPosting;
+    if (!posting) throw new Error("No posting data");
+    const google = paycomGoogleJob(posting) || {};
+    const address = [].concat(google.jobLocation || [])[0]?.address || {};
+    const salary = google.baseSalary?.value || {};
+    const description = [posting.description, posting.qualifications].filter(Boolean).join("\n");
+    return {
+      description,
+      ...(address.addressLocality || posting.city ? { city: address.addressLocality || posting.city } : {}),
+      ...(address.addressRegion ? { state: address.addressRegion } : {}),
+      ...(address.addressCountry ? { country: address.addressCountry } : {}),
+      ...(google.datePosted ? { posted: google.datePosted } : {}),
+      ...yearlyPay(salary.unitText, salary.minValue ?? salary.value, salary.maxValue),
+    };
+  },
+};
+
 export const FETCHERS = {
   adp,
   applytojob,
@@ -482,6 +665,7 @@ export const FETCHERS = {
   greenhouse,
   html,
   lever,
+  paycom,
   paylocity,
   rippling,
   smartrecruiters,

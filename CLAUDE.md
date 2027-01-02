@@ -347,7 +347,7 @@ Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`,
 
 `scripts/job-sources.json` lists employer job feeds (`feeds`) and every operator already checked (`operators`, with `result` and `lastChecked`). Single verified openings stay in `data/sourced-jobs.json`. Never list one job in both.
 
-- `scripts/job-feeds.mjs` keeps US pilot titles and turns each opening into the sourced-job entry format. `scripts/job-fetchers.mjs` holds one fetcher per system: `adp`, `applytojob`, `bamboohr`, `greenhouse`, `html`, `lever`, `paylocity`, `rippling`, `smartrecruiters`, `successfactors`, `ukg`, `workday`, `workgr8`.
+- `scripts/job-feeds.mjs` keeps US pilot titles and turns each opening into the sourced-job entry format. `scripts/job-fetchers.mjs` holds one fetcher per system: `adp`, `applytojob`, `bamboohr`, `greenhouse`, `html`, `lever`, `paycom`, `paylocity`, `rippling`, `smartrecruiters`, `successfactors`, `ukg`, `workday`, `workgr8`.
 - Feeds are fetched only with `CHECK_LINKS=1`. The last good result of each is saved in `data/feed-jobs.json`, which a rebuild without `CHECK_LINKS` uses. A feed that fails, times out, or cannot be read keeps its saved jobs. A job missing from a successful response comes down.
 - A feed job does not age out while its feed lists it. Two "closed" link checks still take it down.
 - Slugs and first-seen dates come from the saved copy or the current board, so page addresses stay put.
