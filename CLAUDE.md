@@ -351,6 +351,7 @@ Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`,
 `scripts/job-sources.json` lists employer job feeds (`feeds`) and every operator already checked (`operators`, with `result` and `lastChecked`). Single verified openings stay in `data/sourced-jobs.json`. Never list one job in both.
 
 - `scripts/job-feeds.mjs` keeps US pilot titles and turns each opening into the sourced-job entry format. `scripts/job-fetchers.mjs` holds one fetcher per system: `adp`, `applytojob`, `bamboohr`, `greenhouse`, `html`, `lever`, `paycom`, `paylocity`, `rippling`, `smartrecruiters`, `successfactors`, `ukg`, `workday`, `workgr8`.
+- Paylocity and Workday limit how fast one address may ask. `politeFetch()` in `scripts/job-fetchers.mjs` sends their requests one at a time with a gap and asks again after a 429. Feeds that have waited longest for a good read go first.
 - Feeds are fetched only with `CHECK_LINKS=1`. The last good result of each is saved in `data/feed-jobs.json`, which a rebuild without `CHECK_LINKS` uses. Each feed also stores `lastSuccessAt` and `lastSuccessCount`.
 - Feeds are the source of truth. A job that belongs to an employer feed stays on the board only while that feed lists it. The first successful refresh where it is missing removes it.
 - Never mass-delete on a bad day. If a feed errors, is rate-limited (429/403), times out, returns 0 jobs when it previously had some, or drops by more than 50% versus its previous successful count, keep its existing jobs unchanged, log the failure, and retry next run.
