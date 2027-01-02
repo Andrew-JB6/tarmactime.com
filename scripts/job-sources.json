@@ -33,7 +33,7 @@
     {"id": "aery", "employer": "Aery Aviation", "type": "rippling", "board": "aery-aviation-llc", "usOnly": true, "url": "https://ats.rippling.com/aery-aviation-llc/jobs"},
     {"id": "neajets", "employer": "Northeastern Aviation Corp.", "type": "rippling", "board": "neajets", "usOnly": true, "url": "https://ats.rippling.com/neajets/jobs"},
     {"id": "bond", "employer": "BOND", "type": "greenhouse", "board": "bondcareers", "url": "https://job-boards.greenhouse.io/bondcareers"},
-    {"id": "transmedics", "employer": "TransMedics", "type": "workday", "host": "transmedics.wd1.myworkdayjobs.com", "site": "TransMedics_Careers", "usOnly": true, "url": "https://transmedics.wd1.myworkdayjobs.com/TransMedics_Careers"},
+    {"id": "transmedics", "exclude": "\\b(Germany|Italy|Netherlands|Europe|EU)\\b", "employer": "TransMedics", "type": "workday", "host": "transmedics.wd1.myworkdayjobs.com", "site": "TransMedics_Careers", "usOnly": true, "url": "https://transmedics.wd1.myworkdayjobs.com/TransMedics_Careers"},
     {"id": "hp", "employer": "HP Inc.", "type": "workday", "host": "hp.wd5.myworkdayjobs.com", "site": "externalcareersite", "search": ["international captain", "corporate pilot"], "url": "https://hp.wd5.myworkdayjobs.com/externalcareersite"},
     {"id": "monolithic", "employer": "Monolithic Power Systems", "type": "workday", "host": "monolithicpower.wd12.myworkdayjobs.com", "site": "mps_careers", "url": "https://monolithicpower.wd12.myworkdayjobs.com/mps_careers"},
     {"id": "slu", "employer": "Saint Louis University", "type": "workday", "host": "slu.wd5.myworkdayjobs.com", "site": "Careers", "search": "flight instructor", "usOnly": true, "url": "https://slu.wd5.myworkdayjobs.com/Careers"},
