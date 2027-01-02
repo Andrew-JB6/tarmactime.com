@@ -3,11 +3,11 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { postingKey, stripTags } from "./parse-issue.mjs";
-import { classifyPaycomDetail, paycomDetail, paycomPosting, paycomSession } from "./job-fetchers.mjs";
+import { checkAts } from "./job-ats.mjs";
 
 const DAY = 24 * 60 * 60 * 1000;
-// A posting whose page cannot confirm it (a general careers page, a page built by
-// JavaScript, a site that blocks bots) comes down this long after it was last printed.
+// A one-off whose page cannot be reliably confirmed comes down this long after it was last verified.
+export const ONE_OFF_VERIFY_DAYS = 14;
 export const UNCONFIRMED_DAYS = 45;
 // A confirmed posting survives this long without a new confirmation, so an outage does not hide it.
 export const CONFIRMED_GRACE_DAYS = 7;
@@ -128,24 +128,20 @@ export function classify({ applyUrl, finalUrl = applyUrl, status, body = "", tit
   const embedded = embeddedPosting(body);
   if (embedded) return classifyEmbedded(embedded, id, title);
   if (CLOSED_TEXT.test(text)) return "closed";
+  if (/sorry,? this position has been filled/i.test(text)) return "closed";
   // Paycom's HTML keeps JobPosting JSON-LD after a job closes. Open/closed is decided in checkJob.
   if (new URL(applyUrl).hostname.endsWith("paycomonline.net")) return "unknown";
+  if (/JobNotFound/i.test(finalUrl)) return "closed";
   if (!mentionsTitle(text, title)) return "unknown";
   // Sent from one posting to a general page that merely lists similar jobs.
   if (!`${finalUrl}`.includes(id) && !body.includes(id)) return "unknown";
   return "open";
 }
 
-async function checkPaycomJob(job, fetchImpl) {
-  const posting = paycomPosting(job.applyUrl);
-  if (!posting) return "unknown";
-  const session = await paycomSession(posting.portal, fetchImpl);
-  return classifyPaycomDetail({ ...(await paycomDetail(session, posting.jobId, fetchImpl)), jobId: posting.jobId });
-}
-
-export async function checkJob(job, fetchImpl = fetch) {
+export async function checkJobDetail(job, fetchImpl = fetch) {
   try {
-    if (paycomPosting(job.applyUrl)) return await checkPaycomJob(job, fetchImpl);
+    const ats = await checkAts(job, fetchImpl);
+    if (ats) return ats;
     const target = checkUrl(job.applyUrl);
     const response = await fetchImpl(target, {
       redirect: "follow",
@@ -156,23 +152,30 @@ export async function checkJob(job, fetchImpl = fetch) {
       },
       signal: AbortSignal.timeout(TIMEOUT),
     });
-    const body = response.ok ? await response.text() : "";
-    return classify({
+    const body = response.ok || response.status === 404 || response.status === 410 ? await response.text() : "";
+    const result = classify({
       applyUrl: job.applyUrl,
       finalUrl: response.url || target,
       status: response.status,
       body,
       title: job.title,
     });
+    const reliable = result !== "unknown";
+    return { result, method: "page", reliable };
   } catch {
-    return "unknown";
+    return { result: "unknown", method: "page", reliable: false };
   }
 }
 
-export function nextEntry(previous = {}, result, now) {
+export async function checkJob(job, fetchImpl = fetch) {
+  return (await checkJobDetail(job, fetchImpl)).result;
+}
+
+export function nextEntry(previous = {}, result, now, { reliable = result === "open" } = {}) {
   const entry = { ...previous, checked: new Date(now).toISOString(), result };
   if (result === "open") {
     entry.lastOpen = entry.checked;
+    if (reliable) entry.lastVerifiedOpen = entry.checked;
     entry.strikes = 0;
     delete entry.lastStrike;
   } else if (result === "closed") {
@@ -186,12 +189,19 @@ export function nextEntry(previous = {}, result, now) {
   return entry;
 }
 
-export function isListed(job, entry, now) {
+export function isListed(job, entry, now, { checkedThisRun = false } = {}) {
   if (entry && (entry.strikes || 0) >= CLOSED_STRIKES) return false;
-  // An employer feed drops a job that closes, so a job it still lists does not age out.
+  // An employer feed is the source of truth: a job it still lists stays up.
   if (job.feed) return true;
-  if (entry && now - Date.parse(entry.lastOpen || "") < CONFIRMED_GRACE_DAYS * DAY) return true;
-  return now - Date.parse(job.issueDate) < UNCONFIRMED_DAYS * DAY;
+  if (!entry) return now - Date.parse(job.issueDate) < UNCONFIRMED_DAYS * DAY;
+  const verified = Date.parse(entry.lastVerifiedOpen || entry.lastOpen || "");
+  if (verified && now - verified <= ONE_OFF_VERIFY_DAYS * DAY) return true;
+  // UNKNOWN alone never removes a one-off during the first 14 days.
+  if (now - Date.parse(job.issueDate) <= ONE_OFF_VERIFY_DAYS * DAY) return true;
+  // A rebuild that skipped the checker keeps the previous 45-day unconfirmed window,
+  // so old jobs already off the board do not return.
+  if (!checkedThisRun) return now - Date.parse(job.issueDate) < UNCONFIRMED_DAYS * DAY;
+  return false;
 }
 
 // Old postings that are already down and never confirmed are not requested again.
@@ -215,8 +225,8 @@ export async function refreshStatus(jobs, status, now, fetchImpl = fetch, limit 
   await Promise.all(
     Array.from({ length: limit }, async () => {
       for (let job = queue.shift(); job; job = queue.shift()) {
-        const result = await checkJob(job, fetchImpl);
-        next[statusKey(job)] = nextEntry(status[statusKey(job)], result, now);
+        const detail = await checkJobDetail(job, fetchImpl);
+        next[statusKey(job)] = nextEntry(status[statusKey(job)], detail.result, now, { reliable: detail.reliable });
       }
     })
   );

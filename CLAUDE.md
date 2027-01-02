@@ -273,6 +273,7 @@ data/sourced-jobs.json     Openings found outside the newsletter (input)
 data/posts.json            Committed Beehiiv post list fallback
 data/issue-sources/        Sanitized HTML for public issues
 data/job-status.json       Last link check for each job
+data/feed-jobs.json        Last successful result of each employer feed
 jobs/part-135/             Generated Part 135 landing page
 time-bands/                Generated time-band pages
 aircraft/                  Generated aircraft-family pages
@@ -338,7 +339,9 @@ Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`,
 
 - Copy every fact from the employer's own posting. Leave out any value it does not state. Pay is yearly USD in `payMin` / `payMax`.
 - `applyUrl` must be the employer's own posting. FlightHired, BizJetJobs, and LinkedIn are for finding leads only. A test rejects links to them.
-- `added` is the day the job went on the board. It sets the order and the 45-day limit for jobs whose link cannot be confirmed. `posted` is the employer's own date, when stated.
+- `added` is the day the job went on the board. It sets the order. A one-off that cannot be reliably verified open for 14 days comes down. `posted` is the employer's own date, when stated.
+- Prefer adding an employer's whole feed over single openings. Add a one-off only when the employer has no readable job list, and only with a reliable closure check for that ATS.
+- If a new ATS type is encountered, implement and test its feed parser and closure check in the same PR before adding its jobs.
 - Do not change a `slug` after it is live. It is the page address and the Instagram log key.
 - To take a job down by hand, delete its entry and rebuild.
 - `closes` (`YYYY-MM-DD`) is the employer's stated last day to apply. The opening comes down after it.
@@ -348,7 +351,9 @@ Job fields in `data/jobs.json` include `title`, `employer`, `location`, `state`,
 `scripts/job-sources.json` lists employer job feeds (`feeds`) and every operator already checked (`operators`, with `result` and `lastChecked`). Single verified openings stay in `data/sourced-jobs.json`. Never list one job in both.
 
 - `scripts/job-feeds.mjs` keeps US pilot titles and turns each opening into the sourced-job entry format. `scripts/job-fetchers.mjs` holds one fetcher per system: `adp`, `applytojob`, `bamboohr`, `greenhouse`, `html`, `lever`, `paycom`, `paylocity`, `rippling`, `smartrecruiters`, `successfactors`, `ukg`, `workday`, `workgr8`.
-- Feeds are fetched only with `CHECK_LINKS=1`. The last good result of each is saved in `data/feed-jobs.json`, which a rebuild without `CHECK_LINKS` uses. A feed that fails, times out, or cannot be read keeps its saved jobs. A job missing from a successful response comes down.
+- Feeds are fetched only with `CHECK_LINKS=1`. The last good result of each is saved in `data/feed-jobs.json`, which a rebuild without `CHECK_LINKS` uses. Each feed also stores `lastSuccessAt` and `lastSuccessCount`.
+- Feeds are the source of truth. A job that belongs to an employer feed stays on the board only while that feed lists it. The first successful refresh where it is missing removes it.
+- Never mass-delete on a bad day. If a feed errors, is rate-limited (429/403), times out, returns 0 jobs when it previously had some, or drops by more than 50% versus its previous successful count, keep its existing jobs unchanged, log the failure, and retry next run.
 - A feed job does not age out while its feed lists it. Two "closed" link checks still take it down.
 - Slugs and first-seen dates come from the saved copy or the current board, so page addresses stay put.
 - Hours come from the posting's text through `readHours()`. Pay is kept only when the feed states a yearly salary.
@@ -392,6 +397,10 @@ Visitor-facing errors stay generic. A filled honeypot returns success and does n
 ### Tests
 
 `.github/workflows/tests.yml` (`Tests`) runs the full test suite on every pull request. It can only read the repository and uses no secrets. Do not merge while it is failing.
+
+### Weekly job audit
+
+`.github/workflows/weekly-job-audit.yml` runs Sundays at 15:00 UTC and on `workflow_dispatch`. It installs Playwright, loads every listing in a headless browser, compares that result with the daily checker, and if the checker called a verified-closed job open, opens a pull request that removes those jobs and names the ATS or host that was wrong. It never pushes to `main`.
 
 ### Refresh public jobs data
 
@@ -460,6 +469,7 @@ Worker unit tests live in `worker/test/subscribe.test.js`, `worker/test/latest.t
 - **Ask Andrew before pushing anything straight to `main`.** This includes urgent fixes. Work on a branch and open a pull request.
 - **Always bump the `jobs.js` version tag when `jobs.js` changes.** In `jobs/index.html`, set `/jobs.js?v=<tag>` to the first 8 characters of `git hash-object jobs.js`, in the same change. Cloudflare and browsers keep the old file for up to 4 hours, and an old script on a new page can leave the board empty. A test in `scripts/combined-launch.test.mjs` fails and prints the right tag if it is missed.
 - Keep the product pilots-only and jobs-first.
+- Prefer an employer's whole feed over single openings. Never remove jobs because a feed failed.
 - Keep every posting unlocked, named, and linked with `Sourced`.
 - Preserve footer, nav, homepage intro, featured-card, and newsletter rules above.
 - Edit generated pages through the scripts, then rebuild. Do not hand-edit generated HTML and expect it to survive the next refresh.

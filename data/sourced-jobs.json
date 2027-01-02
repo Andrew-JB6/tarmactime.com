@@ -73,20 +73,6 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
-      "employer": "NetJets",
-      "title": "First Officer, South and South Central gateways",
-      "location": "South and South Central U.S. gateways",
-      "state": "",
-      "minHours": 1500,
-      "hoursText": "1,500 TT",
-      "requirements": [
-        "1,500 hours total flight time, or restricted-privileges ATP minimums"
-      ],
-      "applyUrl": "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-South%2C-South-Central-Region/1454302700/",
-      "slug": "first-officer-south-and-south-central-gateways-netjets-south-and-south-central-u-s-gateway",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
       "employer": "STA Jets",
       "title": "Contract Pilot, Gulfstream GIV",
       "location": "Costa Mesa, CA",
@@ -507,22 +493,6 @@
       "posted": "2026-12-08",
       "applyUrl": "https://careers.jetlinx.com/jobs/sic-citation-xls/",
       "slug": "second-in-command-citation-xls-jet-linx-omaha-ne",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
-      "employer": "NetJets",
-      "title": "First Officer, East, Midwest Central, and West gateways",
-      "location": "East, Midwest Central, and West U.S. gateways",
-      "state": "",
-      "minHours": 1500,
-      "hoursText": "1,500 TT",
-      "requirements": [
-        "1,500 hours total flight time, or restricted-privileges ATP minimums"
-      ],
-      "payMin": 86015,
-      "payMax": 117706,
-      "applyUrl": "https://netjets.jobs.hr.cloud.sap/us/job/Pilot-%28First-Officer%29-East%2C-Midwest-Central%2C-West-Region/1454721800/",
-      "slug": "first-officer-east-midwest-central-and-west-gateways-netjets-east-midwest-central-and-west",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -990,20 +960,6 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
-      "employer": "flyExclusive",
-      "title": "First Officer, Citation XLS",
-      "location": "",
-      "state": "",
-      "minHours": 2000,
-      "hoursText": "2,000 TT",
-      "requirements": [
-        "200 hours multi-engine"
-      ],
-      "applyUrl": "https://www.flyexclusive.com/job-openings/245075-citation-xls-first-officer",
-      "slug": "first-officer-citation-xls-flyexclusive",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
       "employer": "Jet Linx",
       "title": "Pilot in Command, Citation XLS/XLS+ Floater (commutable)",
       "location": "",
@@ -1280,21 +1236,6 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
-      "employer": "flyExclusive",
-      "title": "First Officer, Citation CJ",
-      "location": "",
-      "state": "",
-      "minHours": 2000,
-      "hoursText": "2,000 TT",
-      "requirements": [
-        "200 hours multi-engine"
-      ],
-      "operation": "Part 135",
-      "applyUrl": "https://www.flyexclusive.com/job-openings/210190-cj-first-officer",
-      "slug": "first-officer-citation-cj-flyexclusive",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
       "employer": "Jet Linx",
       "title": "Pilot in Command, Citation XL",
       "location": "Houston, TX",
@@ -1447,21 +1388,6 @@
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
-      "employer": "Executive Jet Management",
-      "title": "Pilot in Command, Falcon 900EX EASy",
-      "location": "Austin, TX",
-      "state": "TX",
-      "minHours": 3500,
-      "hoursText": "3,500 TT",
-      "requirements": [
-        "2,000 hours PIC",
-        "500 hours jet"
-      ],
-      "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Austin-Pilot-in-Command-Falcon-900EX-EASy-TX-78719/1440596500/",
-      "slug": "pilot-in-command-falcon-900ex-easy-executive-jet-management-austin-tx",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
       "employer": "Jet Aviation",
       "title": "Lead Captain, Gulfstream G500",
       "location": "Burbank, CA",
@@ -1606,23 +1532,6 @@
       ],
       "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Gulfstream-650-FL-33406/1441041900/",
       "slug": "pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
-      "employer": "Jet Aviation",
-      "title": "Captain, Gulfstream G650ER",
-      "location": "Addison, TX",
-      "state": "TX",
-      "minHours": 3500,
-      "hoursText": "3,500 TT",
-      "requirements": [
-        "1,500 hours PIC",
-        "ATP and 1st class medical"
-      ],
-      "payMin": 340000,
-      "payMax": 360000,
-      "applyUrl": "https://jobs.jetaviation.com/job/Addison-Captain-Gulfstream-650ER-%28Dallas%2C-TX%29-TX-75001/1376117157/",
-      "slug": "captain-gulfstream-g650er-jet-aviation-addison-tx",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -1849,23 +1758,6 @@
       "payMax": 325000,
       "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Chicago-Pilot-in-Command-Falcon-7X-IL-60185/1385271200/",
       "slug": "pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
-      "employer": "Jet Aviation",
-      "title": "Lead Captain, Gulfstream G5",
-      "location": "Waterford, MI",
-      "state": "MI",
-      "minHours": 3500,
-      "hoursText": "3,500 TT",
-      "requirements": [
-        "1,500 hours PIC",
-        "ATP and 1st class medical"
-      ],
-      "payMin": 275000,
-      "payMax": 295000,
-      "applyUrl": "https://jobs.jetaviation.com/job/Waterford-Lead-Captain-G5-%28Pontiac%2C-MI%29-MI-48327/1375521057/",
-      "slug": "lead-captain-gulfstream-g5-jet-aviation-waterford-mi",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
@@ -2100,23 +1992,6 @@
     },
     {
       "employer": "Jet Aviation",
-      "title": "Lead Captain, Gulfstream G500/G600",
-      "location": "Teterboro, NJ",
-      "state": "NJ",
-      "minHours": 3500,
-      "hoursText": "3,500 TT",
-      "requirements": [
-        "1,500 hours PIC",
-        "ATP and 1st class medical"
-      ],
-      "payMin": 350000,
-      "payMax": 385000,
-      "applyUrl": "https://jobs.jetaviation.com/job/Teterboro-Lead-Captain-Gulfstream-500-600%2C-Teterboro%2C-New-Jersey-NJ-07608/1379982557/",
-      "slug": "lead-captain-gulfstream-g500-g600-jet-aviation-teterboro-nj",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
-      "employer": "Jet Aviation",
       "title": "Lead Captain, Challenger 605",
       "location": "Windsor Locks, CT",
       "state": "CT",
@@ -2143,23 +2018,6 @@
       ],
       "applyUrl": "https://jobs.jetaviation.com/job/Dallas-Captain-Cessna-Citation-CJ4-%28Dallas%2C-TX%29-TX-75235/1379849957/",
       "slug": "captain-citation-cj4-jet-aviation-dallas-tx",
-      "added": "2026-12-31T06:00:00.000Z"
-    },
-    {
-      "employer": "Jet Aviation",
-      "title": "Captain, Gulfstream G600",
-      "location": "Clearwater, FL",
-      "state": "FL",
-      "minHours": 3500,
-      "hoursText": "3,500 TT",
-      "requirements": [
-        "1,500 hours PIC",
-        "ATP and 1st class medical"
-      ],
-      "payMin": 300000,
-      "payMax": 350000,
-      "applyUrl": "https://jobs.jetaviation.com/job/Clearwater-Captain-Gulfstream-600-Clearwater%2C-FL-FL-33762/1374458857/",
-      "slug": "captain-gulfstream-g600-jet-aviation-clearwater-fl",
       "added": "2026-12-31T06:00:00.000Z"
     },
     {
