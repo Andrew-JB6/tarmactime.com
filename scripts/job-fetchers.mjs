@@ -11,6 +11,51 @@ const HEADERS = {
   "User-Agent": "Mozilla/5.0 (compatible; JobLinkCheck/1.0)",
 };
 
+// Paylocity and Workday answer 429 when one address asks too quickly. Requests to each of them go
+// one at a time with a gap, and a 429 is asked again after a wait.
+const PACED = [
+  { key: "paylocity", host: /(^|\.)paylocity\.com$/i, gap: 2000 },
+  { key: "workday", host: /(^|\.)myworkdayjobs\.com$/i, gap: 1000 },
+];
+const RETRY_WAITS = [10000, 30000, 60000];
+
+export function politeFetch(fetchImpl = fetch, { sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
+  const queues = new Map();
+  // A host that stays limited is not waited on again and again.
+  const givenUp = new Set();
+  return async (url, options = {}) => {
+    let hostname = "";
+    try {
+      hostname = new URL(url).hostname;
+    } catch {
+      // Not an address; let fetch report it.
+    }
+    const paced = PACED.find((item) => item.host.test(hostname));
+    if (!paced) return fetchImpl(url, options);
+    const turn = (queues.get(paced.key) || Promise.resolve()).then(async () => {
+      for (let attempt = 0; ; attempt += 1) {
+        // Each try gets its own time limit; the caller's started before the wait in line.
+        const response = await fetchImpl(url, options.signal ? { ...options, signal: AbortSignal.timeout(TIMEOUT) } : options);
+        if (response.status !== 429) {
+          givenUp.delete(paced.key);
+          return response;
+        }
+        if (attempt >= RETRY_WAITS.length || givenUp.has(paced.key)) {
+          givenUp.add(paced.key);
+          return response;
+        }
+        const asked = Number(response.headers?.get?.("retry-after")) * 1000;
+        await sleep(asked > 0 ? Math.min(asked, 120000) : RETRY_WAITS[attempt]);
+      }
+    });
+    queues.set(
+      paced.key,
+      turn.catch(() => {}).then(() => sleep(paced.gap))
+    );
+    return turn;
+  };
+}
+
 async function request(fetchImpl, url, { body, accept, headers } = {}) {
   const response = await fetchImpl(url, {
     method: body ? "POST" : "GET",

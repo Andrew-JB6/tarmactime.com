@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { FETCHERS } from "./job-fetchers.mjs";
+import { FETCHERS, politeFetch } from "./job-fetchers.mjs";
 import { feedDropUnsafe, isPilotTitle, mergeFeedJobs, missingFromSuccessfulFeed, place, readFeedJobs } from "./job-feeds.mjs";
 import { isListed } from "./job-status.mjs";
 import { sourcedJob, uniqueJobs } from "./parse-issue.mjs";
@@ -255,4 +255,25 @@ test("a hand-checked opening stands over the same posting from a feed", () => {
   assert.equal(jobs.length, 1);
   assert.equal(jobs[0].slug, "mine");
   assert.equal(jobs[0].feed, "x");
+});
+
+test("waits and asks again when Paylocity or Workday limit the rate", async () => {
+  const waits = [];
+  const sleep = async (ms) => waits.push(ms);
+  let calls = 0;
+  const limited = politeFetch(async () => answer("", (calls += 1) < 3 ? 429 : 200), { sleep });
+  assert.equal((await limited("https://recruiting.paylocity.com/recruiting/jobs/All/x")).status, 200);
+  assert.deepEqual(waits.slice(0, 2), [10000, 30000]);
+
+  // Once a host has stayed limited, the next request is not waited on again.
+  waits.length = 0;
+  const closed = politeFetch(async () => answer("", 429), { sleep });
+  assert.equal((await closed("https://a.wd1.myworkdayjobs.com/x")).status, 429);
+  assert.equal((await closed("https://b.wd5.myworkdayjobs.com/y")).status, 429);
+  assert.deepEqual(waits.filter((ms) => ms >= 10000), [10000, 30000, 60000]);
+
+  // Other hosts are left alone.
+  waits.length = 0;
+  await closed("https://api.lever.co/v0/postings/x");
+  assert.deepEqual(waits, []);
 });

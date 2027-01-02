@@ -7,7 +7,7 @@ import path from "node:path";
 import { slugify } from "./html-utils.mjs";
 import { postingKey, sourcedJob, stripTags, STATE_NAMES } from "./parse-issue.mjs";
 import { readHours } from "./employer-facts.mjs";
-import { FETCHERS } from "./job-fetchers.mjs";
+import { FETCHERS, politeFetch } from "./job-fetchers.mjs";
 
 const CONFIG_FILE = path.join("scripts", "job-sources.json");
 const CACHE_FILE = path.join("data", "feed-jobs.json");
@@ -219,21 +219,25 @@ export function urlBelongsToFeed(applyUrl, feed, job = {}) {
   return false;
 }
 
-export async function readFeedJobs(root, { fetch: live = false, fetchImpl = fetch, now = Date.now() } = {}) {
+export async function readFeedJobs(root, { fetch: live = false, fetchImpl = fetch, now = Date.now(), sleep } = {}) {
   const feeds = await readFeedConfig(root);
   if (!feeds.length) return [];
   const cache = await readJson(path.join(root, CACHE_FILE), { feeds: {} });
   const results = new Map();
   const attempts = {};
   if (live) {
-    const queue = [...feeds];
+    // Feeds that have waited longest for a good read go first, so a rate limit does not starve the
+    // same ones every day.
+    const lastGood = (feed) => (cache.feeds[feed.id] && !cache.feeds[feed.id].lastError ? cache.feeds[feed.id].lastSuccessAt || "" : "");
+    const queue = [...feeds].sort((a, b) => lastGood(a).localeCompare(lastGood(b)));
+    const polite = politeFetch(fetchImpl, { sleep });
     await Promise.all(
       Array.from({ length: 4 }, async () => {
         for (let feed = queue.shift(); feed; feed = queue.shift()) {
           const saved = cache.feeds[feed.id]?.jobs || [];
           const previousCount = cache.feeds[feed.id]?.lastSuccessCount ?? saved.length;
           try {
-            const fresh = await fetchFeed(feed, { fetchImpl, now, saved });
+            const fresh = await fetchFeed(feed, { fetchImpl: polite, now, saved });
             const unsafe = feedDropUnsafe(previousCount, fresh.length);
             if (unsafe) {
               attempts[feed.id] = { ok: false, error: unsafe };
