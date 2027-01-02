@@ -86,11 +86,15 @@
       "employer": "Jet Aviation",
       "title": "Captain - Challenger 650 (Rochester, NY)",
       "date": "2027-01-02",
-      "platforms": [],
+      "platforms": [
+        "instagram"
+      ],
       "card": "social/published/2027-01-02-captain-challenger-650-rochester-ny-jet-aviation-rochester-ny.png",
       "results": {
         "instagram": {
-          "status": "pending"
+          "status": "posted",
+          "id": "17921939157561728",
+          "url": "https://www.instagram.com/p/Dhs-Lm8Hc_D/"
         }
       }
     }
