@@ -65,6 +65,8 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh the public jobs data and sitemap."
+          # The run takes minutes, so main may have moved, for example by the daily Instagram post.
+          git pull --rebase origin main
           git push origin HEAD
 
       # A failed run emails the repository owner. The site itself has already been updated above.
