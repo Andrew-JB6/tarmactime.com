@@ -1,6 +1,7 @@
 // Reads the minimum hours and the location from the employer's own posting when the
 // newsletter left them out. Nothing is guessed: a page that does not state a value adds none.
-import { checkUrl, classify, isListed, statusKey } from "./job-status.mjs";
+import { paycomPosting } from "./job-fetchers.mjs";
+import { checkJob, checkUrl, classify, isListed, statusKey } from "./job-status.mjs";
 import { STATE_NAMES, bandForHours, stripTags, BANDS } from "./parse-issue.mjs";
 
 const TIMEOUT = 20000;
@@ -141,7 +142,11 @@ export async function refreshFacts(jobs, status, now, fetchImpl = fetch) {
     try {
       const page = await fetchPage(factsUrl(job.applyUrl), fetchImpl);
       // A closed posting, or a page that is not this posting, says nothing about the job.
-      if (classify({ applyUrl: job.applyUrl, ...page, title: job.title }) !== "open") continue;
+      // Paycom HTML keeps JobPosting data after a job closes, so that check uses the live API.
+      const verdict = paycomPosting(job.applyUrl)
+        ? await checkJob(job, fetchImpl)
+        : classify({ applyUrl: job.applyUrl, ...page, title: job.title });
+      if (verdict !== "open") continue;
       let facts = readFacts(page.body);
       // An instructor works at the school, so the school's one address stands in for a missing
       // location. Other pilots are often based away from the office, so theirs stays blank.

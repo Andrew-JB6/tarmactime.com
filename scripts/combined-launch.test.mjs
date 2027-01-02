@@ -184,6 +184,7 @@ test("no locked, blurred, or gated job cards remain anywhere", async () => {
       .replaceAll("No locks.", "")
       .replaceAll("Nothing is locked", "")
       .replace(/Windsor[- ]Locks/gi, "")
+      .replace(/Opa[- ]Locka/gi, "")
       .replace(/Lockheed/gi, "");
     assert.doesNotMatch(html, lockPattern, page.pathname);
   }

@@ -68,7 +68,16 @@
     {"id": "weyerhaeuser", "employer": "Weyerhaeuser", "type": "ukg", "host": "weyerhaeuser.rec.pro.ukg.net", "company": "WEY1001WEYE", "board": "29f87a50-a2b7-400b-9a35-308261dedb42"},
     {"id": "sierra-west", "employer": "Sierra West Airlines / InterJet West", "type": "bamboohr", "board": "gofly365", "url": "https://gofly365.bamboohr.com/careers"},
     {"id": "mente-group", "employer": "Mente Group", "type": "greenhouse", "board": "mentegroup", "url": "https://job-boards.greenhouse.io/mentegroup"},
-    {"id": "nicholas-air", "employer": "NICHOLAS AIR", "type": "greenhouse", "board": "nicholas-air-flight-crew", "url": "https://boards-api.greenhouse.io/v1/boards/nicholas-air-flight-crew/jobs"}
+    {"id": "nicholas-air", "employer": "NICHOLAS AIR", "type": "greenhouse", "board": "nicholas-air-flight-crew", "url": "https://boards-api.greenhouse.io/v1/boards/nicholas-air-flight-crew/jobs"},
+    {"id": "contour", "employer": "Contour Aviation", "type": "paycom", "portal": "4E8FCB0F31AC88147F0DB7B85238B354", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/career-page"},
+    {"id": "spartan", "employer": "Spartan Education", "type": "paycom", "portal": "2d3376131c979d864ffb12b1443bbc6d", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/career-page"},
+    {"id": "priester", "employer": "Priester Aviation", "type": "paycom", "portal": "5B38AB21689247C295AB4151C7710C07", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/career-page"},
+    {"id": "flightworks", "employer": "FlightWorks, Inc.", "type": "paycom", "portal": "06135C5ED0692286E69524082A5ABED1", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/career-page"},
+    {"id": "flyadvanced", "employer": "flyADVANCED", "type": "paycom", "portal": "D3B7E1B63CB1E3E93997355B29CCAA13", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/career-page"},
+    {"id": "skyshare", "employer": "SkyShare", "type": "paycom", "portal": "44340AAAC01BB643C7F3E4071DBACA03", "usOnly": true, "exclude": "No Active Openings|General (?:First Officer )?Pilot Application", "url": "https://www.paycomonline.net/v4/ats/web.php/portal/44340AAAC01BB643C7F3E4071DBACA03/career-page"},
+    {"id": "airshare", "employer": "Airshare", "type": "paycom", "portal": "EFB6DEFFC727A2FC82DD4522CB84EA1D", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/career-page"},
+    {"id": "revv", "employer": "Revv Aviation", "type": "paycom", "portal": "6EA5FEEA0B0887E537F88C1095924E29", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/6EA5FEEA0B0887E537F88C1095924E29/career-page"},
+    {"id": "wing-aviation", "employer": "Wing Aviation", "type": "paycom", "portal": "97345CFA705B3022E406362FC54C3A4F", "usOnly": true, "url": "https://www.paycomonline.net/v4/ats/web.php/portal/97345CFA705B3022E406362FC54C3A4F/career-page"}
   ],
   "operators": [
     {"name": "Executive Jet Management", "careersUrl": "https://netjets.jobs.hr.cloud.sap/search/?q=pilot", "ats": "successfactors", "result": "feed added", "lastChecked": "2026-12-31"},
@@ -121,7 +130,7 @@
     {"name": "Bering Air", "careersUrl": "https://www.beringair.com/careers/", "ats": "own site", "result": "single job added", "lastChecked": "2026-12-31"},
     {"name": "Triad Aviation Academy", "careersUrl": "https://flytaa.com/careers/", "ats": "own site", "result": "single job added", "lastChecked": "2026-12-31"},
     {"name": "Parrish Aviation", "careersUrl": "https://www.parrishaviation.com/careers/cfi", "ats": "own site", "result": "single job added", "lastChecked": "2026-12-31"},
-    {"name": "Spartan Education", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/career-page", "ats": "paycom", "result": "single job added", "lastChecked": "2026-12-31"},
+    {"name": "Spartan Education", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/2d3376131c979d864ffb12b1443bbc6d/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
     {"name": "Papillon Grand Canyon Helicopters", "careersUrl": "https://jobs.papillon.com/", "ats": "own site", "result": "single job added", "lastChecked": "2026-12-31"},
     {"name": "Coastal Helicopters", "careersUrl": "https://coastalhelicopters.com/employment/", "ats": "own site", "result": "single job added", "lastChecked": "2026-12-31"},
     {"name": "Rust's Flying Service", "careersUrl": "https://flyrusts.com/employment/", "ats": "own site", "result": "single job added", "lastChecked": "2026-12-31"},
@@ -355,7 +364,7 @@
     {"name": "Ventura Air Services", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/0df8706a-0526-4b79-8ee5-71b47dfab3cb", "ats": "paylocity", "result": "feed added", "lastChecked": "2027-01-01"},
     {"name": "Cirrus Aviation Services", "careersUrl": "https://cirrusav.zohorecruit.com/jobs/Careers", "ats": "Zoho Recruit", "result": "single job added", "lastChecked": "2027-01-01"},
     {"name": "Desert Jet", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/78eafd0e-df88-42ea-b431-2aa25ba2bceb", "ats": "paylocity", "result": "no pilot openings", "lastChecked": "2027-01-01"},
-    {"name": "Wing Aviation", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/97345CFA705B3022E406362FC54C3A4F/career-page", "ats": "paycom (list did not render)", "result": "no public listing", "lastChecked": "2027-01-01"},
+    {"name": "Wing Aviation", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/97345CFA705B3022E406362FC54C3A4F/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
     {"name": "Corporate Wings", "careersUrl": "https://apply.clearcompany.com/corporatewings", "ats": "clearcompany (widget did not render)", "result": "blocked", "lastChecked": "2027-01-01"},
     {"name": "Mountain Aviation", "careersUrl": "https://www.mountainaviation.com/", "ats": "unknown (careers page 404)", "result": "no public listing", "lastChecked": "2027-01-01"},
     {"name": "Journey Aviation", "careersUrl": "https://journeyflight.com/", "ats": "unknown (careers page 404)", "result": "no public listing", "lastChecked": "2027-01-01"},
@@ -407,6 +416,13 @@
     {"name": "Royal Air Freight", "careersUrl": "https://www.royalairfreight.com/careers", "ats": "unknown (404)", "result": "no public listing", "lastChecked": "2027-01-01"},
     {"name": "Devall (ADP 'Captain/Pilot' titles are towboat crew)", "careersUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=36430bde-b746-4186-9d34-f69aafae7e47", "ats": "adp", "result": "no pilot openings", "lastChecked": "2027-01-01"},
     {"name": "Jet Edge", "careersUrl": "https://jetedge.bamboohr.com/careers", "ats": "bamboohr (board redirects to vendor site)", "result": "no public listing", "lastChecked": "2027-01-01"},
-    {"name": "Airlift Tech", "careersUrl": "https://airlifttech.bamboohr.com/careers", "ats": "bamboohr (board redirects to vendor site)", "result": "no public listing", "lastChecked": "2027-01-01"}
+    {"name": "Airlift Tech", "careersUrl": "https://airlifttech.bamboohr.com/careers", "ats": "bamboohr (board redirects to vendor site)", "result": "no public listing", "lastChecked": "2027-01-01"},
+    {"name": "Contour Aviation", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/4E8FCB0F31AC88147F0DB7B85238B354/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
+    {"name": "Priester Aviation", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/5B38AB21689247C295AB4151C7710C07/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
+    {"name": "FlightWorks, Inc.", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/06135C5ED0692286E69524082A5ABED1/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
+    {"name": "flyADVANCED", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/D3B7E1B63CB1E3E93997355B29CCAA13/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
+    {"name": "SkyShare", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/44340AAAC01BB643C7F3E4071DBACA03/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
+    {"name": "Airshare", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/EFB6DEFFC727A2FC82DD4522CB84EA1D/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"},
+    {"name": "Revv Aviation", "careersUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/6EA5FEEA0B0887E537F88C1095924E29/career-page", "ats": "paycom", "result": "feed added", "lastChecked": "2027-01-01"}
   ]
 }

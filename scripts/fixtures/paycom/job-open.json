@@ -1,0 +1,12 @@
+{
+  "jobPosting": {
+    "jobId": 413869,
+    "jobTitle": "First Officer - Embraer Legacy 600 Jet",
+    "city": "Smyrna",
+    "location": "Contour Home Based - Smyrna, TN 37167",
+    "applyAvailable": true,
+    "description": "<p>Total Time: 1,000 hours</p>",
+    "qualifications": "<ul><li>500 hours PIC</li></ul>",
+    "googleJobJson": "{\"@type\":\"JobPosting\",\"title\":\"First Officer - Embraer Legacy 600 Jet\",\"datePosted\":\"2026-10-09\",\"jobLocation\":{\"address\":{\"addressLocality\":\"Smyrna\",\"addressRegion\":\"TN\",\"addressCountry\":\"USA\"}},\"baseSalary\":{\"value\":{\"unitText\":\"YEAR\",\"minValue\":36000,\"maxValue\":70939}}}"
+  }
+}
