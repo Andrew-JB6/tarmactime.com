@@ -1,592 +1,19 @@
 {
   "feeds": {
     "netjets-ejm": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
-      "jobs": [
-        {
-          "employer": "Executive Jet Management",
-          "title": "Lead Pilot in Command or Pilot in Command Challenger 3500",
-          "location": "West Mifflin, PA",
-          "state": "PA",
-          "posted": "2026-12-08",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Mifflin-Lead-Pilot-in-Command-or-Pilot-in-Command-Challenger-3500-PA-15122/1448999900/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "lead-pilot-in-command-or-pilot-in-command-challenger-3500-executive-jet-management-west-mi"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Lead Pilot in Command or Pilot in Command Global 7500",
-          "location": "West Palm Beach, FL",
-          "state": "FL",
-          "posted": "2026-12-21",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Lead-Pilot-in-Command-or-Pilot-in-Command-Global-7500-FL-33406/1460542900/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "lead-pilot-in-command-or-pilot-in-command-global-7500-executive-jet-management-west-palm-b"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Challenger 300",
-          "location": "West Palm Beach, FL",
-          "state": "FL",
-          "posted": "2026-12-11",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Challenger-300-FL-33406/1458077600/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-challenger-300-executive-jet-management-west-palm-beach-fl"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Challenger 300 (Home-Based)",
-          "location": "Las Vegas, NV",
-          "state": "NV",
-          "posted": "2026-12-20",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Challenger-300-%28Home-Based%29-NV-89169/1377586900/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-challenger-300-home-based-executive-jet-management-las-vegas-nv"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Challenger 350",
-          "location": "Dallas, TX",
-          "state": "TX",
-          "posted": "2026-12-30",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Dallas-Pilot-in-Command-Challenger-350-TX-75209/1461943500/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-challenger-350-executive-jet-management-dallas-tx"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Citation X+ (Home-based)",
-          "location": "Wichita, KS",
-          "state": "KS",
-          "posted": "2026-12-22",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Wichita-Pilot-in-Command-Citation-X%2B-%28Home-based%29-KS-67209/1460771600/",
-          "added": "2027-01-02T00:09:23.042Z",
-          "detailed": true,
-          "slug": "pilot-in-command-citation-x-home-based-executive-jet-management-wichita-ks"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Falcon 7X",
-          "location": "West Chicago, IL",
-          "state": "IL",
-          "posted": "2026-12-12",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Chicago-Pilot-in-Command-Falcon-7X-IL-60185/1385271200/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-falcon-7x-executive-jet-management-west-chicago-il"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Global 5000 Vision",
-          "location": "Bedford, MA",
-          "state": "MA",
-          "posted": "2026-12-17",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Bedford-Pilot-in-Command-Global-5000-Vision-MA-01730/1451823200/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-global-5000-vision-executive-jet-management-bedford-ma"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Global 6500",
-          "location": "Oakland, CA",
-          "state": "CA",
-          "posted": "2026-12-29",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Hayward-Pilot-in-Command-Global-6500-CA-94541/1426934600/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-global-6500-executive-jet-management-hayward-ca"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Global 7500",
-          "location": "Teterboro, NJ",
-          "state": "NJ",
-          "posted": "2026-12-16",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Teterboro-Pilot-in-Command-Global-7500-NJ-07608/1402214500/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-global-7500-executive-jet-management-teterboro-nj"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Gulfstream 280",
-          "location": "Las Vegas, NV",
-          "state": "NV",
-          "posted": "2026-12-04",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Las-Vegas-Pilot-in-Command-Gulfstream-280-NV-89169/1437995000/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-las-vegas-nv"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Gulfstream 280",
-          "location": "Stratford, CT",
-          "state": "CT",
-          "posted": "2026-12-04",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Stratford-Pilot-in-Command-Gulfstream-280-CT-06497/1437896600/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-gulfstream-g280-executive-jet-management-stratford-ct"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Gulfstream G280 (Home-Based)",
-          "location": "Fort Worth, TX",
-          "state": "TX",
-          "posted": "2026-12-11",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1430218700/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Gulfstream 500",
-          "location": "Broomfield, CO",
-          "state": "CO",
-          "posted": "2026-12-31",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Broomfield-Pilot-in-Command-Gulfstream-500-CO-80021/1441126100/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-gulfstream-g500-executive-jet-management-broomfield-co"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Gulfstream G550",
-          "location": "E. Granby, CT",
-          "state": "CT",
-          "posted": "2026-12-30",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/E_-Granby-Pilot-in-Command-Gulfstream-G550-CT-06026/1454754700/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-gulfstream-g550-executive-jet-management-east-granby-ct"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot in Command Gulfstream 650",
-          "location": "West Palm Beach, FL",
-          "state": "FL",
-          "posted": "2026-12-13",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/West-Palm-Beach-Pilot-in-Command-Gulfstream-650-FL-33406/1441041900/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-gulfstream-g650-executive-jet-management-west-palm-beach-fl"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Regional Chief Pilot- Southeast (FL)",
-          "location": "",
-          "state": "",
-          "posted": "2026-12-31",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Regional-Chief-Pilot-Southeast-%28FL%29-FL/1396451100/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "regional-chief-pilot-southeast-executive-jet-management-florida"
-        },
-        {
-          "employer": "Executive Jet Management",
-          "title": "Pilot Second in Command Gulfstream G280 (Home-Based)",
-          "location": "Fort Worth, TX",
-          "state": "TX",
-          "posted": "2026-12-17",
-          "applyUrl": "https://netjets.jobs.hr.cloud.sap/ejm/job/Fort-Worth-Pilot-Second-in-Command-Gulfstream-G280-%28Home-Based%29-TX-76177/1459542100/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "second-in-command-gulfstream-g280-home-based-executive-jet-management-fort-worth-tx"
-        }
-      ]
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
+      "jobs": []
     },
     "netjets": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": []
     },
     "jet-aviation": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
-      "jobs": [
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Challenger 604 - Trenton, New Jersey",
-          "location": "Ewing Township, NJ",
-          "state": "NJ",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-26",
-          "applyUrl": "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Challenger-604-Trenton%2C-New-Jersey-NJ/1373634357/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-challenger-604-jet-aviation-trenton-nj"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Challenger 650 (Rochester, NY)",
-          "location": "Rochester, NY",
-          "state": "NY",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2027-01-01",
-          "applyUrl": "https://jobs.jetaviation.com/job/Rochester-Captain-Challenger-650-%28Rochester%2C-NY%29-NY-14602/1375992957/",
-          "added": "2027-01-02T00:09:23.042Z",
-          "detailed": true,
-          "slug": "captain-challenger-650-rochester-ny-jet-aviation-rochester-ny"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Cessna Citation CJ4 (Dallas, TX)",
-          "location": "Dallas, TX",
-          "state": "TX",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-10",
-          "applyUrl": "https://jobs.jetaviation.com/job/Dallas-Captain-Cessna-Citation-CJ4-%28Dallas%2C-TX%29-TX-75235/1379849957/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-citation-cj4-jet-aviation-dallas-tx"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Praetor 600 (Henderson, NV)",
-          "location": "Henderson, NV",
-          "state": "NV",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-15",
-          "applyUrl": "https://jobs.jetaviation.com/job/Henderson-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380245057/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-embraer-praetor-600-jet-aviation-henderson-nv"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Global 6000- Opa Locka , Florida",
-          "location": "Opa-locka, FL",
-          "state": "FL",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-23",
-          "applyUrl": "https://jobs.jetaviation.com/job/Opa-locka-Captain-Global-6000-Opa-Locka-%2C-Florida-FL-89080/1362311857/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-global-6000-jet-aviation-opa-locka-fl"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain- Global 6000 - Trenton, New Jersey",
-          "location": "Ewing Township, NJ",
-          "state": "NJ",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-23",
-          "applyUrl": "https://jobs.jetaviation.com/job/Ewing-Township-Captain-Global-6000-Trenton%2C-New-Jersey-NJ/1354622257/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-global-6000-jet-aviation-trenton-nj"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain-Global 6000 (Oxford, CT)",
-          "location": "Oxford, CT",
-          "state": "CT",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2027-01-01",
-          "applyUrl": "https://jobs.jetaviation.com/job/Oxford-Captain-Global-6000-%28Oxford%2C-CT%29-CT-6478/1373510757/",
-          "added": "2027-01-02T00:09:23.042Z",
-          "detailed": true,
-          "slug": "captain-global-6000-oxford-ct-jet-aviation-oxford-ct"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Global 7500 (New York, NY)",
-          "location": "New York City, NY",
-          "state": "NY",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-26",
-          "applyUrl": "https://jobs.jetaviation.com/job/New-York-City-Captain-Global-7500-%28New-York%2C-NY%29-NY-10001/1376241157/",
-          "added": "2026-12-02T16:26:09.000Z",
-          "detailed": true,
-          "slug": "captain-global-7500-jet-aviation"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Global 8000 (Bradley, CT)",
-          "location": "Windsor Locks, CT",
-          "state": "CT",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2027-01-01",
-          "applyUrl": "https://jobs.jetaviation.com/job/Windsor-Locks-Captain-Global-8000-%28Bradley%2C-CT%29-CT-6096/1379247457/",
-          "added": "2027-01-02T00:09:23.042Z",
-          "detailed": true,
-          "slug": "captain-global-8000-bradley-ct-jet-aviation-windsor-locks-ct"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain Gulfstream 600/ G650, White Plains, New York",
-          "location": "White Plains, NY",
-          "state": "NY",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-31",
-          "applyUrl": "https://jobs.jetaviation.com/job/White-Plains-Captain-Gulfstream-600-G650%2C-White-Plains%2C-New-York-NY-10604/1381238757/",
-          "added": "2027-01-02T00:09:23.042Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-600-g650-white-plains-new-york-jet-aviation-white-plains-ny"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Gulfstream 280 - Tampa, FL",
-          "location": "Tampa, FL",
-          "state": "FL",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-26",
-          "applyUrl": "https://jobs.jetaviation.com/job/Tampa-Captain-Gulfstream-280-Tampa%2C-FL-FL-33609/1376249157/",
-          "added": "2026-12-17T16:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g280-jet-aviation"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Jet Aviation Staffing - Captain - Gulfstream 280 (Houston, TX)",
-          "location": "Houston, TX",
-          "state": "TX",
-          "minHours": 3000,
-          "hoursText": "3000 hours total flight time",
-          "posted": "2026-12-10",
-          "applyUrl": "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-Captain-Gulfstream-280-%28Houston%2C-TX%29-TX-77001/1374739257/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g280-jet-aviation-staffing-jet-aviation-houston-tx"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Gulfstream 500 - Burbank, Califormia",
-          "location": "Burbank, CA",
-          "state": "CA",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-30",
-          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-500-Burbank%2C-Califormia-CA-91505/1381216357/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g500-jet-aviation-burbank-ca"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Gulfstream 500 (Dallas, TX)",
-          "location": "Dallas, TX",
-          "state": "TX",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-17",
-          "applyUrl": "https://jobs.jetaviation.com/job/Dallas-Captain-Gulfstream-500-%28Dallas%2C-TX%29-TX-75235/1380504257/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g500-jet-aviation-dallas-tx"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Jet Aviation Staffing-G500 Captain-Houston, Texas",
-          "location": "Houston, TX",
-          "state": "TX",
-          "minHours": 3000,
-          "hoursText": "3000 hours total flight time",
-          "posted": "2026-12-09",
-          "applyUrl": "https://jobs.jetaviation.com/job/Houston-Jet-Aviation-Staffing-G500-Captain-Houston%2C-Texas-TX-77001/1361461657/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g500-jet-aviation-staffing-jet-aviation-houston-tx"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain- Gulfstream 550- Farmingdale, New York",
-          "location": "Farmingdale, NY",
-          "state": "NY",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-19",
-          "applyUrl": "https://jobs.jetaviation.com/job/Farmingdale-Captain-Gulfstream-550-Farmingdale%2C-New-York-NY-89067/1366485257/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g550-jet-aviation-farmingdale-ny"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain Gulfstream 600/ G650, White Plains, New York",
-          "location": "White Plains, NY",
-          "state": "NY",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-14",
-          "applyUrl": "https://jobs.jetaviation.com/job/White-Plains-Captain-Gulfstream-600-G650%2C-White-Plains%2C-New-York-NY-10604/1380112757/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g600-g650-jet-aviation-white-plains-ny"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain G600 Harrisburg, PA",
-          "location": "Middletown, PA",
-          "state": "PA",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-17",
-          "applyUrl": "https://jobs.jetaviation.com/job/Middletown-Captain-G600-Harrisburg%2C-PA-PA-17057/1380476157/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g600-jet-aviation-middletown-pa"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Gulfstream 650 (Burbank, CA)",
-          "location": "Burbank, CA",
-          "state": "CA",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-14",
-          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Captain-Gulfstream-650-%28Burbank%2C-CA%29-CA-91505/1380117957/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g650-jet-aviation-burbank-ca"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain - Gulfstream 700 (San Jose, CA)",
-          "location": "",
-          "state": "",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-15",
-          "applyUrl": "https://jobs.jetaviation.com/job/Captain-Gulfstream-700-%28San-Jose%2C-CA%29/1380244457/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-gulfstream-g700-jet-aviation-san-jose-ca"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Captain Phenom 300 - Teterboro, New Jersey",
-          "location": "Teterboro, NJ",
-          "state": "NJ",
-          "minHours": 3000,
-          "hoursText": "3,000 hours total fixed-wing time",
-          "posted": "2026-12-13",
-          "applyUrl": "https://jobs.jetaviation.com/job/Teterboro-Captain-Phenom-300-Teterboro%2C-New-Jersey-NJ-07608/1376819657/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "captain-phenom-300-jet-aviation-teterboro-nj"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Chief Pilot - Gulfstream 600 ( Houston, TX) Part 91",
-          "location": "Conroe, TX",
-          "state": "TX",
-          "posted": "2026-12-04",
-          "applyUrl": "https://jobs.jetaviation.com/job/Conroe%2C-TX-%28KCXO%29-Chief-Pilot-Gulfstream-600-%28-Houston%2C-TX%29-Part-91-TX/1374253057/",
-          "added": "2027-01-02T00:09:23.042Z",
-          "detailed": true,
-          "slug": "chief-pilot-gulfstream-600-houston-tx-part-91-jet-aviation-conroe-tx"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Jet Aviation Staffing - Chief Pilot - Challenger 350 , Bedford, MA (BED)",
-          "location": "Bedford, MA",
-          "state": "MA",
-          "posted": "2027-01-01",
-          "applyUrl": "https://jobs.jetaviation.com/job/Bedford-Jet-Aviation-Staffing-Chief-Pilot-Challenger-350-%2C-Bedford%2C-MA-%28BED%29-MA-02740/1376698057/",
-          "added": "2027-01-02T00:09:23.042Z",
-          "detailed": true,
-          "slug": "jet-aviation-staffing-chief-pilot-challenger-350-bedford-ma-bed-jet-aviation-bed"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Lead Captain - Challenger 605 (Bradley, CT)",
-          "location": "Windsor Locks, CT",
-          "state": "CT",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-11",
-          "applyUrl": "https://jobs.jetaviation.com/job/Windsor-Locks-Lead-Captain-Challenger-605-%28Bradley%2C-CT%29-CT-6096/1379977857/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "lead-captain-challenger-605-jet-aviation-windsor-locks-ct"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Lead Captain - Praetor 600 (Henderson, NV)",
-          "location": "Henderson, NV",
-          "state": "NV",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-15",
-          "applyUrl": "https://jobs.jetaviation.com/job/Henderson-Lead-Captain-Praetor-600-%28Henderson%2C-NV%29-NV-89052/1380244957/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "lead-captain-embraer-praetor-600-jet-aviation-henderson-nv"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Lead Captain - Gulfstream 500 - Burbank, California",
-          "location": "Burbank, CA",
-          "state": "CA",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-30",
-          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-500-Burbank%2C-California-CA-91505/1381216457/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "lead-captain-gulfstream-g500-jet-aviation-burbank-ca"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Lead Captain - Gulfstream 550 & Gulfstream 450 (Burbank, CA)",
-          "location": "Burbank, CA",
-          "state": "CA",
-          "minHours": 3500,
-          "hoursText": "3,500 hours total fixed-wing time",
-          "posted": "2026-12-12",
-          "applyUrl": "https://jobs.jetaviation.com/job/Burbank-Lead-Captain-Gulfstream-550-&-Gulfstream-450-%28Burbank%2C-CA%29-CA-91505/1366464057/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "lead-captain-gulfstream-g550-g450-jet-aviation-burbank-ca"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Jet Aviation Staffing-LR-60 PIC-Commutable",
-          "location": "",
-          "state": "",
-          "minHours": 3000,
-          "hoursText": "3,000 hours total time",
-          "posted": "2026-12-07",
-          "applyUrl": "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-LR-60-PIC-Commutable/1349135057/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-learjet-60-jet-aviation-staffing-commutable-jet-aviation"
-        },
-        {
-          "employer": "Jet Aviation",
-          "title": "Jet Aviation Staffing-PC-24 PIC-Commutable",
-          "location": "",
-          "state": "",
-          "minHours": 3000,
-          "hoursText": "3,000 hours total flight time",
-          "posted": "2026-12-07",
-          "applyUrl": "https://jobs.jetaviation.com/job/Jet-Aviation-Staffing-PC-24-PIC-Commutable/1349134957/",
-          "added": "2026-12-31T06:00:00.000Z",
-          "detailed": true,
-          "slug": "pilot-in-command-pc-24-jet-aviation-staffing-commutable-jet-aviation"
-        }
-      ]
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
+      "jobs": []
     },
     "jet-linx": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Jet Linx",
@@ -803,7 +230,7 @@
       ]
     },
     "phi-health": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "PHI Health",
@@ -1378,7 +805,7 @@
       ]
     },
     "metro-aviation": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Metro Aviation",
@@ -1851,7 +1278,7 @@
       ]
     },
     "life-flight-network": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Life Flight Network",
@@ -2000,7 +1427,7 @@
       ]
     },
     "intermountain": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Intermountain Health",
@@ -2105,7 +1532,7 @@
       ]
     },
     "life-link-iii": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Life Link III",
@@ -2136,7 +1563,7 @@
       ]
     },
     "coulson": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Coulson Aviation",
@@ -2176,11 +1603,11 @@
       ]
     },
     "ameriflight": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": []
     },
     "empire": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Empire Airlines",
@@ -2250,7 +1677,7 @@
       ]
     },
     "kalitta-air": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Kalitta Air",
@@ -2281,7 +1708,7 @@
       ]
     },
     "kalitta-charters": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Kalitta Charters",
@@ -2325,7 +1752,7 @@
       ]
     },
     "cape-air": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Cape Air",
@@ -2343,7 +1770,7 @@
       ]
     },
     "allegiant": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Allegiant",
@@ -2361,7 +1788,7 @@
       ]
     },
     "abx-air": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "ABX Air",
@@ -2377,7 +1804,7 @@
       ]
     },
     "ati": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Air Transport International",
@@ -2404,7 +1831,7 @@
       ]
     },
     "aci-jet": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "ACI Jet",
@@ -2461,7 +1888,7 @@
       ]
     },
     "advanced-air": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Advanced Air",
@@ -2541,7 +1968,7 @@
       ]
     },
     "pentastar": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Pentastar Aviation",
@@ -2585,7 +2012,7 @@
       ]
     },
     "thrive": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Thrive Aviation",
@@ -2616,7 +2043,7 @@
       ]
     },
     "tradewind": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Tradewind Aviation",
@@ -2647,7 +2074,7 @@
       ]
     },
     "triton": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Triton Airways, LLC",
@@ -2674,7 +2101,7 @@
       ]
     },
     "sta-jets": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "STA Jets",
@@ -2826,7 +2253,7 @@
       ]
     },
     "flyusa": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "FlyUSA",
@@ -2844,7 +2271,7 @@
       ]
     },
     "latitude-33": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Latitude 33 Aviation",
@@ -2879,7 +2306,7 @@
       ]
     },
     "aviators": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Aviators Flight Academy",
@@ -2904,7 +2331,7 @@
       ]
     },
     "aery": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Aery Aviation",
@@ -2935,7 +2362,7 @@
       ]
     },
     "neajets": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Northeastern Aviation Corp.",
@@ -2966,27 +2393,51 @@
       ]
     },
     "bond": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": []
     },
-    "monolithic": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+    "transmedics": {
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
-          "employer": "Monolithic Power Systems",
-          "title": "Corporate Pilot (Citation CJ4 & Falcon 8X)",
-          "location": "",
-          "state": "",
-          "posted": "2026-12-17",
-          "applyUrl": "https://monolithicpower.wd12.myworkdayjobs.com/en-US/mps_careers/job/San-Jose-CA/Corporate-Pilot--Citation-CJ4---Falcon-8X-_R-2131",
+          "employer": "TransMedics",
+          "title": "Phenom 300 Captain",
+          "location": "Andover, MA",
+          "state": "MA",
+          "minHours": 3000,
+          "hoursText": "3,000 hours total flight time",
+          "posted": "2026-10-19",
+          "applyUrl": "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Captain_R-101483",
           "added": "2026-12-31T06:00:00.000Z",
           "detailed": true,
-          "slug": "corporate-pilot-citation-cj4-and-falcon-8x-monolithic-power-systems-san-jose-ca"
+          "slug": "captain-phenom-300-multiple-u-s-locations-transmedics"
+        },
+        {
+          "employer": "TransMedics",
+          "title": "Phenom 300 First Officer - Germany / EU",
+          "location": "",
+          "state": "",
+          "applyUrl": "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/WFH---Germany/First-Officer_R-101555",
+          "added": "2027-01-02T00:39:12.734Z",
+          "slug": "phenom-300-first-officer-germany-eu-transmedics"
+        },
+        {
+          "employer": "TransMedics",
+          "title": "Phenom 300 Second-In-Command",
+          "location": "",
+          "state": "",
+          "applyUrl": "https://transmedics.wd1.myworkdayjobs.com/en-US/TransMedics_Careers/job/Andover-MA/Phenom-300-Second-In-Command_R-101482",
+          "added": "2026-12-31T06:00:00.000Z",
+          "slug": "second-in-command-phenom-300-multiple-u-s-locations-transmedics"
         }
       ]
     },
+    "monolithic": {
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
+      "jobs": []
+    },
     "national": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "National Airlines",
@@ -3015,22 +2466,22 @@
       ]
     },
     "west-air": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": []
     },
     "cutter": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Cutter Aviation",
           "title": "PILOT - PC12 PIC",
           "location": "Phoenix, AZ",
           "state": "AZ",
-          "minHours": 1200,
-          "hoursText": "1200 Total time",
           "posted": "2026-05-11",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4161521",
           "added": "2026-12-17T16:00:00.000Z",
+          "minHours": 1200,
+          "hoursText": "1200 Total time",
           "detailed": true,
           "slug": "pic-pc-12-cutter-aviation"
         },
@@ -3039,18 +2490,18 @@
           "title": "PILOT - HA420 PIC",
           "location": "Phoenix, AZ",
           "state": "AZ",
-          "minHours": 3000,
-          "hoursText": "3000 Total Time",
           "posted": "2026-12-08",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4719871",
           "added": "2026-12-22T16:00:00.000Z",
+          "minHours": 3000,
+          "hoursText": "3000 Total Time",
           "detailed": true,
           "slug": "pilot-in-command-hondajet-ha420-cutter-aviation"
         }
       ]
     },
     "blue-line": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Blue Line Aviation",
@@ -3066,7 +2517,7 @@
       ]
     },
     "chantilly": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Chantilly Air",
@@ -3093,7 +2544,7 @@
       ]
     },
     "craft": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Craft Charter",
@@ -3122,7 +2573,7 @@
       ]
     },
     "tenax": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Tenax Aerospace",
@@ -3140,7 +2591,7 @@
       ]
     },
     "high-performance": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "High Performance Aviation",
@@ -3158,11 +2609,11 @@
       ]
     },
     "rampart": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": []
     },
     "jbi": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "JBI Helicopter Services",
@@ -3178,7 +2629,7 @@
       ]
     },
     "skyborne": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Skyborne Airline Academy",
@@ -3196,7 +2647,7 @@
       ]
     },
     "north-star-aviation": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "North Star Aviation",
@@ -3212,7 +2663,7 @@
       ]
     },
     "beta-technologies": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "BETA Technologies",
@@ -3230,7 +2681,7 @@
       ]
     },
     "careflite": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "CareFlite",
@@ -3246,18 +2697,18 @@
       ]
     },
     "mercy-flight-central": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Mercy Flight Central",
           "title": "Chief Pilot",
           "location": "Canandaigua, NY",
           "state": "NY",
-          "payMin": 115000,
-          "payMax": 125000,
           "posted": "2026-11-03",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1482837",
           "added": "2027-01-02T00:02:03.671Z",
+          "payMin": 115000,
+          "payMax": 125000,
           "detailed": true,
           "slug": "chief-pilot-mercy-flight-central-canandaigua-ny"
         },
@@ -3266,13 +2717,13 @@
           "title": "Helicopter Pilot",
           "location": "Canandaigua, NY",
           "state": "NY",
+          "posted": "2026-12-01",
+          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/113063",
+          "added": "2027-01-02T00:02:03.671Z",
           "minHours": 2000,
           "hoursText": "2,000 total flight hours",
           "payMin": 105000,
           "payMax": 110000,
-          "posted": "2026-12-01",
-          "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/113063",
-          "added": "2027-01-02T00:02:03.671Z",
           "detailed": true,
           "slug": "helicopter-pilot-mercy-flight-central-canandaigua-ny"
         },
@@ -3281,11 +2732,11 @@
           "title": "Helicopter Pilot",
           "location": "New York",
           "state": "NY",
-          "minHours": 2000,
-          "hoursText": "2,000 total flight hours",
           "posted": "2026-09-22",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/164764",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 2000,
+          "hoursText": "2,000 total flight hours",
           "detailed": true,
           "slug": "helicopter-pilot-mercy-flight-central-new-york"
         },
@@ -3294,29 +2745,29 @@
           "title": "Helicopter Pilot",
           "location": "New York",
           "state": "NY",
-          "minHours": 2000,
-          "hoursText": "2,000 total flight hours",
           "posted": "2026-09-22",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/164777",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 2000,
+          "hoursText": "2,000 total flight hours",
           "detailed": true,
           "slug": "helicopter-pilot-mercy-flight-central-new-york-164777"
         }
       ]
     },
     "alerion": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Alerion Aviation",
           "title": "Global 5000 - Captain - KORL",
           "location": "Orlando, FL",
           "state": "FL",
-          "minHours": 4000,
-          "hoursText": "4000 Total Flight Time",
           "posted": "2026-08-03",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4374411",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 4000,
+          "hoursText": "4000 Total Flight Time",
           "detailed": true,
           "slug": "global-5000-captain-korl-alerion-aviation-orlando-fl"
         },
@@ -3325,11 +2776,11 @@
           "title": "Global 5000 - First Officer - KORL",
           "location": "Orlando, FL",
           "state": "FL",
-          "minHours": 2000,
-          "hoursText": "2000 Total Flight Time",
           "posted": "2026-08-03",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4374377",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 2000,
+          "hoursText": "2000 Total Flight Time",
           "detailed": true,
           "slug": "global-5000-first-officer-korl-alerion-aviation-orlando-fl"
         },
@@ -3338,11 +2789,11 @@
           "title": "Gulfstream 200 -Captain - DJT",
           "location": "Florida",
           "state": "FL",
-          "minHours": 4000,
-          "hoursText": "4000 Total Flight Time",
           "posted": "2026-11-23",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3794373",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 4000,
+          "hoursText": "4000 Total Flight Time",
           "detailed": true,
           "slug": "gulfstream-200-captain-djt-alerion-aviation-florida"
         },
@@ -3351,11 +2802,11 @@
           "title": "Hawker 800XP - Captain - OPF",
           "location": "",
           "state": "",
-          "minHours": 4000,
-          "hoursText": "4000 Total Flight Time",
           "posted": "2026-10-28",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4615331",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 4000,
+          "hoursText": "4000 Total Flight Time",
           "detailed": true,
           "slug": "hawker-800xp-captain-opf-alerion-aviation"
         },
@@ -3364,18 +2815,18 @@
           "title": "Hawker 800XP - First Officer - OPF",
           "location": "Opa Locka, FL",
           "state": "FL",
-          "minHours": 2000,
-          "hoursText": "2000 Total Flight Time",
           "posted": "2026-10-28",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4615392",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 2000,
+          "hoursText": "2000 Total Flight Time",
           "detailed": true,
           "slug": "hawker-800xp-first-officer-opf-alerion-aviation-opa-locka-fl"
         }
       ]
     },
     "premier": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Premier Private Jets",
@@ -3419,25 +2870,25 @@
       ]
     },
     "ventura": {
-      "fetchedAt": "2027-01-02T00:02:03.671Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Ventura Air Services",
           "title": "Citation XL PIC",
           "location": "",
           "state": "",
-          "minHours": 3000,
-          "hoursText": "3,000 hours total flight time",
           "posted": "2026-08-28",
           "applyUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3801235",
           "added": "2027-01-02T00:02:03.671Z",
+          "minHours": 3000,
+          "hoursText": "3,000 hours total flight time",
           "detailed": true,
           "slug": "citation-xl-pic-ventura-air-services"
         }
       ]
     },
     "weyerhaeuser": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Weyerhaeuser",
@@ -3453,7 +2904,7 @@
       ]
     },
     "sierra-west": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Sierra West Airlines / InterJet West",
@@ -3482,7 +2933,7 @@
       ]
     },
     "mente-group": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Mente Group",
@@ -3500,7 +2951,7 @@
       ]
     },
     "nicholas-air": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "NICHOLAS AIR",
@@ -3516,7 +2967,7 @@
       ]
     },
     "contour": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Contour Aviation",
@@ -3551,7 +3002,7 @@
       ]
     },
     "spartan": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Spartan Education",
@@ -3624,7 +3075,7 @@
       ]
     },
     "priester": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Priester Aviation",
@@ -3749,7 +3200,7 @@
       ]
     },
     "flightworks": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "FlightWorks, Inc.",
@@ -3806,7 +3257,7 @@
       ]
     },
     "flyadvanced": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "flyADVANCED",
@@ -3848,7 +3299,7 @@
       ]
     },
     "skyshare": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "SkyShare",
@@ -3868,7 +3319,7 @@
       ]
     },
     "airshare": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Airshare",
@@ -3958,7 +3409,7 @@
       ]
     },
     "revv": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": [
         {
           "employer": "Revv Aviation",
@@ -3974,7 +3425,7 @@
       ]
     },
     "wing-aviation": {
-      "fetchedAt": "2027-01-02T00:09:23.042Z",
+      "fetchedAt": "2027-01-02T00:39:12.734Z",
       "jobs": []
     }
   }
